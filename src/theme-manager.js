@@ -1,11 +1,9 @@
-/* global snapshotAuxiliaryData */
-
 const path = require('path');
 const _ = require('underscore-plus');
 const { Emitter, CompositeDisposable } = require('event-kit');
 const { File } = require('pathwatcher');
 const fs = require('fs-plus');
-const LessCompileCache = require('./less-compile-cache');
+const LessCache = require('./less-cache');
 
 // Extended: Handles loading and activating available themes.
 //
@@ -35,20 +33,10 @@ module.exports = class ThemeManager {
     });
   }
 
-  initialize({ resourcePath, configDirPath, safeMode, devMode }) {
+  initialize({ resourcePath, configDirPath, safeMode }) {
     this.resourcePath = resourcePath;
     this.configDirPath = configDirPath;
     this.safeMode = safeMode;
-    this.lessSourcesByRelativeFilePath = null;
-    if (devMode || typeof snapshotAuxiliaryData === 'undefined') {
-      this.lessSourcesByRelativeFilePath = {};
-      this.importedFilePathsByRelativeImportPath = {};
-    } else {
-      this.lessSourcesByRelativeFilePath =
-        snapshotAuxiliaryData.lessSourcesByRelativeFilePath;
-      this.importedFilePathsByRelativeImportPath =
-        snapshotAuxiliaryData.importedFilePathsByRelativeImportPath;
-    }
   }
 
   /*
@@ -295,11 +283,8 @@ On linux there are currently problems with watch sizes. See
 
   loadLessStylesheet(lessStylesheetPath, importFallbackVariables = false) {
     if (this.lessCache == null) {
-      this.lessCache = new LessCompileCache({
+      this.lessCache = new LessCache({
         resourcePath: this.resourcePath,
-        lessSourcesByRelativeFilePath: this.lessSourcesByRelativeFilePath,
-        importedFilePathsByRelativeImportPath: this
-          .importedFilePathsByRelativeImportPath,
         importPaths: this.getImportPaths()
       });
     }
@@ -310,23 +295,9 @@ On linux there are currently problems with watch sizes. See
 @import "variables/ui-variables";
 @import "variables/syntax-variables";\
 `;
-        const relativeFilePath = path.relative(
-          this.resourcePath,
-          lessStylesheetPath
-        );
-        const lessSource = this.lessSourcesByRelativeFilePath[relativeFilePath];
-
-        let content, digest;
-        if (lessSource != null) {
-          ({ content } = lessSource);
-          ({ digest } = lessSource);
-        } else {
-          content =
-            baseVarImports + '\n' + fs.readFileSync(lessStylesheetPath, 'utf8');
-          digest = null;
-        }
-
-        return this.lessCache.cssForFile(lessStylesheetPath, content, digest);
+        const content =
+          baseVarImports + '\n' + fs.readFileSync(lessStylesheetPath, 'utf8');
+        return this.lessCache.cssForFile(lessStylesheetPath, content);
       } else {
         return this.lessCache.read(lessStylesheetPath);
       }
@@ -393,6 +364,7 @@ On linux there are currently problems with watch sizes. See
             this.refreshLessCache(); // Update cache again now that @getActiveThemes() is populated
             this.loadUserStylesheet();
             this.reloadBaseStylesheets();
+            this.updateColorScheme();
             this.initialLoadComplete = true;
             this.emitter.emit('did-change-active-themes');
             resolve();
@@ -415,6 +387,23 @@ On linux there are currently problems with watch sizes. See
 
   isInitialLoadComplete() {
     return this.initialLoadComplete;
+  }
+
+  // Tell the browser whether the UI theme is light or dark, which decides how it
+  // draws scrollbars and other things that themes don't style.
+  updateColorScheme() {
+    const workspaceElement = this.viewRegistry.getView(this.workspace);
+    if (!workspaceElement) return;
+
+    workspaceElement.style.colorScheme = '';
+    const { backgroundColor } = getComputedStyle(workspaceElement);
+    const [red, green, blue, alpha = 1] = (
+      backgroundColor.match(/[\d.]+/g) || []
+    ).map(Number);
+    if (blue === undefined || alpha === 0) return;
+
+    const luminance = 0.299 * red + 0.587 * green + 0.114 * blue;
+    workspaceElement.style.colorScheme = luminance < 128 ? 'dark' : 'light';
   }
 
   addActiveThemeClasses() {

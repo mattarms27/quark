@@ -815,7 +815,7 @@ describe('WorkspaceElement', () => {
   describe('the scrollbar visibility class', () => {
     it('has a class based on the style of the scrollbar', () => {
       let observeCallback;
-      const scrollbarStyle = require('scrollbar-style');
+      const scrollbarStyle = require('../src/scrollbar-style');
       spyOn(scrollbarStyle, 'observePreferredScrollbarStyle').andCallFake(
         cb => {
           observeCallback = cb;

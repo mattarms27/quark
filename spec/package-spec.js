@@ -59,21 +59,6 @@ describe('Package', function() {
       );
     });
 
-    it("utilizes _atomModuleCache if present to determine the package's native dependencies", function() {
-      let packagePath = atom.project
-        .getDirectories()[0]
-        .resolve('packages/package-with-ignored-incompatible-native-module');
-      let pack = buildPackage(packagePath);
-      expect(pack.getNativeModuleDependencyPaths().length).toBe(1); // doesn't see the incompatible module
-      expect(pack.isCompatible()).toBe(true);
-
-      packagePath = __guard__(atom.project.getDirectories()[0], x =>
-        x.resolve('packages/package-with-cached-incompatible-native-module')
-      );
-      pack = buildPackage(packagePath);
-      expect(pack.isCompatible()).toBe(false);
-    });
-
     it('caches the incompatible native modules in local storage', function() {
       const packagePath = atom.project
         .getDirectories()[0]

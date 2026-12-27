@@ -1,0 +1,13 @@
+diff --git a/src/tags.cc b/src/tags.cc
+index 01d2de684c26fe51ef01c9c84d40d863900c2b8e..d77ee97f624503016ec7114f45eb9aae1dbbe117 100644
+--- a/src/tags.cc
++++ b/src/tags.cc
+@@ -21,7 +21,7 @@ void Tags::Init(Local<Object> target) {
+               newTemplate->GetFunction(context).ToLocalChecked());
+ }
+ 
+-NODE_MODULE(ctags, Tags::Init)
++NAN_MODULE_WORKER_ENABLED(ctags, Tags::Init)
+ 
+ NAN_METHOD(Tags::New) {
+   Tags *tags = new Tags(Local<String>::Cast(info[0]));

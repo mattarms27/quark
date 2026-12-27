@@ -9,7 +9,7 @@ const CSON = require('season');
 const ServiceHub = require('service-hub');
 const Package = require('./package');
 const ThemePackage = require('./theme-package');
-const ModuleCache = require('./module-cache');
+const semver = require('semver');
 const packageJSON = require('../package.json');
 
 // Extended: Package manager for coordinating the lifecycle of Atom packages.
@@ -52,7 +52,7 @@ module.exports = class PackageManager {
       packageJSON.packageDependencies != null
         ? packageJSON.packageDependencies
         : {};
-    this.deprecatedPackages = packageJSON._deprecatedPackages || {};
+    this.deprecatedPackages = require('../static/deprecated-packages.json');
     this.deprecatedPackageRanges = {};
     this.initialPackagesLoaded = false;
     this.initialPackagesActivated = false;
@@ -183,32 +183,6 @@ module.exports = class PackageManager {
   Section: Package system data
   */
 
-  // Public: Get the path to the apm command.
-  //
-  // Uses the value of the `core.apmPath` config setting if it exists.
-  //
-  // Return a {String} file path to apm.
-  getApmPath() {
-    const configPath = atom.config.get('core.apmPath');
-    if (configPath || this.apmPath) {
-      return configPath || this.apmPath;
-    }
-
-    const commandName = process.platform === 'win32' ? 'apm.cmd' : 'apm';
-    const apmRoot = path.join(process.resourcesPath, 'app', 'apm');
-    this.apmPath = path.join(apmRoot, 'bin', commandName);
-    if (!fs.isFileSync(this.apmPath)) {
-      this.apmPath = path.join(
-        apmRoot,
-        'node_modules',
-        'atom-package-manager',
-        'bin',
-        commandName
-      );
-    }
-    return this.apmPath;
-  }
-
   // Public: Get the paths being used to look for packages.
   //
   // Returns an {Array} of {String} directory paths.
@@ -260,7 +234,7 @@ module.exports = class PackageManager {
     let range = this.deprecatedPackageRanges[metadata.version];
     if (!range) {
       try {
-        range = new ModuleCache.Range(metadata.version);
+        range = new semver.Range(metadata.version);
       } catch (error) {
         range = NullVersionRange;
       }

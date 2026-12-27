@@ -9,8 +9,8 @@
     "atom": "^1.0.0"
   },
   "dependencies": {
-    "atom-select-list": "^0.7.0",
-    "underscore-plus": "^1.7.0"
+    "atom-select-list": "catalog:",
+    "underscore-plus": "catalog:"
   },
   "consumedServices": {
     "status-bar": {
@@ -18,9 +18,6 @@
         "^1.0.0": "consumeStatusBar"
       }
     }
-  },
-  "devDependencies": {
-    "standard": "^5.1.0"
   },
   "configSchema": {
     "defaultLineEnding": {
@@ -34,22 +31,5 @@
         "CRLF"
       ]
     }
-  },
-  "standard": {
-    "globals": [
-      "advanceClock",
-      "atom",
-      "beforeEach",
-      "expect",
-      "describe",
-      "it",
-      "jasmine",
-      "MouseEvent",
-      "runs",
-      "spyOn",
-      "waits",
-      "waitsFor",
-      "waitsForPromise"
-    ]
   }
 }

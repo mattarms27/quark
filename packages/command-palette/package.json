@@ -1,0 +1,35 @@
+{
+  "name": "command-palette",
+  "version": "0.43.5",
+  "main": "./lib/command-palette-package",
+  "description": "Find and run available commands using `cmd-shift-p` (macOS) or `ctrl-shift-p` (Linux/Windows).",
+  "activationCommands": {
+    "atom-workspace": [
+      "command-palette:toggle"
+    ]
+  },
+  "repository": "https://github.com/atom/command-palette",
+  "license": "MIT",
+  "engines": {
+    "atom": "*"
+  },
+  "atomTestRunner": "atom-mocha-test-runner",
+  "dependencies": {
+    "atom-select-list": "catalog:",
+    "fuzzaldrin": "catalog:",
+    "fuzzaldrin-plus": "catalog:",
+    "underscore-plus": "catalog:"
+  },
+  "configSchema": {
+    "useAlternateScoring": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use an alternative scoring approach which prefers run of consecutive characters, acronyms and start of words."
+    },
+    "preserveLastSearch": {
+      "type": "boolean",
+      "default": false,
+      "description": "Preserve the last search when reopening the command palette."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/src/keyboard-layout-manager.cc b/src/keyboard-layout-manager.cc
+index ae6d25270b09af85c2e050e6ca4be90adfcf0ad9..3788b916a689de18b1e878201f70ed7505e25b87 100644
+--- a/src/keyboard-layout-manager.cc
++++ b/src/keyboard-layout-manager.cc
+@@ -21,7 +21,7 @@ NAN_MODULE_INIT(init) {
+ #if NODE_MAJOR_VERSION >= 10
+ NAN_MODULE_WORKER_ENABLED(keyboard_layout_manager, init)
+ #else
+-NODE_MODULE(keyboard_layout_manager, init)
++NAN_MODULE_WORKER_ENABLED(keyboard_layout_manager, init)
+ #endif
+ 
+ NAN_METHOD(KeyboardLayoutManager::New) {

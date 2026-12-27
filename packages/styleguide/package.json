@@ -1,0 +1,19 @@
+{
+  "name": "styleguide",
+  "main": "./lib/styleguide",
+  "version": "0.49.12",
+  "description": "A visual styleguide of the Atom's UI components.",
+  "repository": "https://github.com/atom/styleguide",
+  "license": "MIT",
+  "dependencies": {
+    "atom-select-list": "catalog:",
+    "dedent": "catalog:",
+    "etch": "catalog:"
+  },
+  "deserializers": {
+    "StyleguideView": "createStyleguideView"
+  },
+  "engines": {
+    "atom": "*"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "settings-view",
+  "version": "0.261.8",
+  "main": "./lib/main",
+  "description": "Edit config settings, install packages, and change themes",
+  "license": "MIT",
+  "uriHandler": {
+    "method": "handleURI",
+    "deferActivation": false
+  },
+  "configSchema": {
+    "packageUpdateConcurrency": {
+      "title": "Maximum simultaneous package updates",
+      "description": "Limit how many processes run simultaneously during package updates. If your machine slows down while updating many packages at once, set this value to a small positive number (e.g., `1` or `2`).",
+      "type": "integer",
+      "default": -1
+    }
+  },
+  "dependencies": {
+    "dompurify": "catalog:",
+    "etch": "catalog:",
+    "fs-plus": "catalog:",
+    "fuzzaldrin": "catalog:",
+    "marked": "catalog:",
+    "season": "catalog:",
+    "semver": "catalog:",
+    "underscore-plus": "catalog:"
+  },
+  "repository": "https://github.com/atom/settings-view",
+  "engines": {
+    "atom": "*"
+  },
+  "consumedServices": {
+    "snippets": {
+      "versions": {
+        "0.1.0": "consumeSnippets"
+      }
+    }
+  },
+  "deserializers": {
+    "SettingsView": "createSettingsView"
+  }
+}

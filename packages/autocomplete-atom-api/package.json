@@ -1,0 +1,18 @@
+{
+  "name": "autocomplete-atom-api",
+  "version": "0.10.7",
+  "description": "Atom API autocompletions",
+  "main": "./lib/main",
+  "license": "MIT",
+  "repository": "https://github.com/atom/autocomplete-atom-api",
+  "engines": {
+    "atom": ">=0.174.0 <2.0.0"
+  },
+  "providedServices": {
+    "autocomplete.provider": {
+      "versions": {
+        "2.0.0": "getProvider"
+      }
+    }
+  }
+}

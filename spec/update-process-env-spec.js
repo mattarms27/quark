@@ -26,7 +26,7 @@ describe('updateProcessEnv(launchEnv)', function() {
       childProcess.spawn = originalSpawn;
     }
     process.env = originalProcessEnv;
-    process.platform = originalProcessPlatform;
+    Object.defineProperty(process, 'platform', { value: originalProcessPlatform });
     try {
       temp.cleanupSync();
     } catch (e) {
@@ -252,7 +252,7 @@ describe('updateProcessEnv(launchEnv)', function() {
       it("updates process.env to match the environment in the user's login shell", async function() {
         if (process.platform === 'win32') return; // TestsThatFailOnWin32
 
-        process.platform = 'darwin';
+        Object.defineProperty(process, 'platform', { value: 'darwin' });
         process.env.SHELL = '/my/custom/bash';
         spawn.setDefault(
           spawn.simple(
@@ -283,7 +283,7 @@ describe('updateProcessEnv(launchEnv)', function() {
       it("updates process.env to match the environment in the user's login shell", async function() {
         if (process.platform === 'win32') return; // TestsThatFailOnWin32
 
-        process.platform = 'linux';
+        Object.defineProperty(process, 'platform', { value: 'linux' });
         process.env.SHELL = '/my/custom/bash';
         spawn.setDefault(
           spawn.simple(
@@ -312,7 +312,7 @@ describe('updateProcessEnv(launchEnv)', function() {
 
     describe('on windows', function() {
       it('does not update process.env', async function() {
-        process.platform = 'win32';
+        Object.defineProperty(process, 'platform', { value: 'win32' });
         spyOn(childProcess, 'spawn');
         process.env = { FOO: 'bar' };
 
@@ -326,7 +326,7 @@ describe('updateProcessEnv(launchEnv)', function() {
       it('indicates when the environment should be fetched from the shell', function() {
         if (process.platform === 'win32') return; // TestsThatFailOnWin32
 
-        process.platform = 'darwin';
+        Object.defineProperty(process, 'platform', { value: 'darwin' });
         expect(shouldGetEnvFromShell({ SHELL: '/bin/sh' })).toBe(true);
         expect(shouldGetEnvFromShell({ SHELL: '/usr/local/bin/sh' })).toBe(
           true
@@ -343,7 +343,7 @@ describe('updateProcessEnv(launchEnv)', function() {
         expect(shouldGetEnvFromShell({ SHELL: '/usr/local/bin/fish' })).toBe(
           true
         );
-        process.platform = 'linux';
+        Object.defineProperty(process, 'platform', { value: 'linux' });
         expect(shouldGetEnvFromShell({ SHELL: '/bin/sh' })).toBe(true);
         expect(shouldGetEnvFromShell({ SHELL: '/usr/local/bin/sh' })).toBe(
           true
@@ -363,14 +363,14 @@ describe('updateProcessEnv(launchEnv)', function() {
       });
 
       it('returns false when the environment indicates that Atom was launched from a shell', function() {
-        process.platform = 'darwin';
+        Object.defineProperty(process, 'platform', { value: 'darwin' });
         expect(
           shouldGetEnvFromShell({
             ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT: 'true',
             SHELL: '/bin/sh'
           })
         ).toBe(false);
-        process.platform = 'linux';
+        Object.defineProperty(process, 'platform', { value: 'linux' });
         expect(
           shouldGetEnvFromShell({
             ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT: 'true',
@@ -380,11 +380,11 @@ describe('updateProcessEnv(launchEnv)', function() {
       });
 
       it('returns false when the shell is undefined or empty', function() {
-        process.platform = 'darwin';
+        Object.defineProperty(process, 'platform', { value: 'darwin' });
         expect(shouldGetEnvFromShell(undefined)).toBe(false);
         expect(shouldGetEnvFromShell({})).toBe(false);
 
-        process.platform = 'linux';
+        Object.defineProperty(process, 'platform', { value: 'linux' });
         expect(shouldGetEnvFromShell(undefined)).toBe(false);
         expect(shouldGetEnvFromShell({})).toBe(false);
       });

@@ -1,0 +1,15 @@
+diff --git a/src/binding.cc b/src/binding.cc
+index c578559d646f8eaa8fbd790fa9b63abf43551118..2c7ae346f72d455284a951a5a6794b038cbdbf37 100644
+--- a/src/binding.cc
++++ b/src/binding.cc
+@@ -23,6 +23,8 @@ void Init(Local<Object> exports, Local<Object> module) {
+   Nan::Set(module, Nan::New("exports").ToLocalChecked(), instance);
+ }
+ 
+-NODE_MODULE(tree_sitter_html_binding, Init)
+-
+ }  // namespace
++
++NODE_MODULE_INIT() {
++  Init(exports, module.As<Object>());
++}

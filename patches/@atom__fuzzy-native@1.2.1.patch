@@ -1,0 +1,47 @@
+diff --git a/binding.gyp b/binding.gyp
+index e64244a1fbb2afc06bf60b39e862c0bd5e09d05d..8cd3ffe827b009f7e268f7fcbb445d3a5b039f55 100644
+--- a/binding.gyp
++++ b/binding.gyp
+@@ -4,16 +4,16 @@
+       'target_name': 'fuzzy-native',
+       'include_dirs': [ '<!(node -e "require(\'nan\')")' ],
+       'cflags': [
+-        '-std=c++17',
++        '-std=c++20',
+         '-O3',
+       ],
+       'xcode_settings': {
+         'OTHER_CPLUSPLUSFLAGS': [
+-          '-std=c++17',
++          '-std=c++20',
+           '-O3',
+           '-stdlib=libc++',
+         ],
+-        'MACOSX_DEPLOYMENT_TARGET': '10.7',
++        'MACOSX_DEPLOYMENT_TARGET': '12.0',
+       },
+       'sources': [
+         'src/binding.cpp',
+diff --git a/src/binding.cpp b/src/binding.cpp
+index a041cc3e081c4426b209b2c6b6125039a12f184b..e77cdeea975ac5a85ed2f1fdc1e5491102dfa00d 100644
+--- a/src/binding.cpp
++++ b/src/binding.cpp
+@@ -35,10 +35,8 @@ T get_property(const v8::Local<v8::Object> &object, const char *name)
+  */
+ std::string to_std_string(const v8::Local<v8::String> &v8str)
+ {
+-  v8::Isolate *isolate = v8::Isolate::GetCurrent();
+-  std::string str(v8str->Utf8Length(isolate), ' ');
+-  v8str->WriteUtf8(isolate, &str[0]);
+-  return str;
++  Nan::Utf8String str(v8str);
++  return std::string(*str, str.length());
+ }
+ 
+ std::string get_string_property(const v8::Local<v8::Object> &object,
+@@ -228,4 +226,4 @@ private:
+ 
+ void Init(v8::Local<v8::Object> exports) { Matcher::Init(exports); }
+ 
+-NODE_MODULE(addon, Init)
++NAN_MODULE_WORKER_ENABLED(addon, Init)

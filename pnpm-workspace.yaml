@@ -9,60 +9,176 @@ nodeLinker: hoisted
 autoInstallPeers: false
 strictPeerDependencies: false
 
+# One version of every library for the app and all bundled packages. The
+# tree-sitter runtime and grammars are held back: the highlighting rules in the
+# language packages are written against the syntax trees of these versions.
+catalog:
+  '@atom/fuzzy-native': 1.2.1
+  '@atom/source-map-support': ^0.3.4
+  '@electron/rebuild': ^4.2.1
+  '@electron/remote': ^2.1.4
+  '@vscode/ripgrep': ^1.18.0
+  async: ^3.2.6
+  atom-grammar-test: ^0.6.4
+  atom-keymap: ^8.2.15
+  atom-pathspec: ^0.0.0
+  atom-select-list: ^0.8.1
+  atom-slick: ^2.0.0
+  binary-search: ^1.3.6
+  bytes: ^3.1.2
+  chai: ^6.3.0
+  clear-cut: ^2.0.2
+  coffeescript: ^2.7.1
+  color: ^5.0.3
+  ctags: 3.1.0
+  debug: ^4.4.3
+  dedent: ^1.7.2
+  dompurify: ^3.5.2
+  electron: 45.8.2
+  emoji-images: ^0.1.1
+  etch: ^0.14.1
+  event-kit: ^2.5.3
+  find-parent-dir: ^0.3.1
+  first-mate: ^7.4.3
+  focus-trap: ^8.2.6
+  fs-admin: 0.20.0
+  fs-plus: ^3.1.1
+  fuzzaldrin: ^2.1.0
+  fuzzaldrin-plus: ^0.6.0
+  git-utils: 5.7.3
+  glob: ^15.0.0
+  grim: ^2.0.3
+  hosted-git-info: ^10.1.1
+  humanize-plus: ^1.8.2
+  iconv-lite: ^0.7.3
+  jasmine-json: ^0.0.3
+  jasmine-tagged: ^1.1.4
+  jschardet: ^4.1.0
+  key-path-helpers: ^0.4.0
+  less: ^4.9.1
+  line-top-index: ^0.3.1
+  marked: ^18.4.4
+  minimatch: ^11.0.0
+  mocha: ^12.0.3
+  mock-spawn: ^0.2.6
+  moment: ^2.31.0
+  multi-integer-range: ^6.1.0
+  normalize-package-data: ^9.0.0
+  nsfw: ^3.7.0
+  pathwatcher: 8.1.2
+  peggy: ^5.1.1
+  postcss: ^8.5.35
+  postcss-selector-parser: ^7.2.1
+  random-seed: ^0.3.0
+  resolve: ^1.22.14
+  scandal: ^3.2.0
+  scoped-property-store: ^0.17.0
+  season: ^6.0.2
+  selector-kit: ^0.1.0
+  semver: ^7.8.6
+  service-hub: ^0.7.4
+  sinon: ^22.1.0
+  spellchecker: 3.7.1
+  spelling-manager: ^1.3.0
+  stacktrace-parser: ^0.1.11
+  sucrase: ^3.35.1
+  superstring: 2.4.4
+  tar: ^8.0.0
+  temp: ^0.9.4
+  text-buffer: ^13.18.6
+  tree-sitter: 0.17.1
+  tree-sitter-bash: 0.16.1
+  tree-sitter-c: 0.15.3
+  tree-sitter-cpp: 0.15.1
+  tree-sitter-css: 0.19.0
+  tree-sitter-embedded-template: 0.15.2
+  tree-sitter-go: 0.15.1
+  tree-sitter-html: 0.15.1
+  tree-sitter-java-dev: 0.16.0-dev2
+  tree-sitter-javascript: 0.15.2
+  tree-sitter-jsdoc: 0.15.2
+  tree-sitter-json: 0.15.1
+  tree-sitter-python: 0.17.1
+  tree-sitter-regex: 0.15.1
+  tree-sitter-ruby: 0.17.0
+  tree-sitter-rust: 0.17.0
+  tree-sitter-typescript: 0.16.3
+  underscore-plus: ^1.7.0
+  winreg: ^1.2.5
+  yaml-front-matter: ^4.1.1
+  yargs: ^18.2.1
+  yauzl: ^3.4.0
+
 overrides:
   # jasmine-focused (via jasmine-tagged) pulls this in from git, which blockExoticSubdeps
   # (rightly) rejects. It is a direct, commit-pinned dependency in package.json
   # instead, so that protection stays on; the flat node_modules resolves it.
   'jasmine-focused>jasmine-node': '-'
-  # yauzl 2 silently stops partway through an archive on current Node versions,
-  # which leaves a truncated Electron.app behind and still exits 0.
-  yauzl: ^3.4.0
+  # Older versions don't compile against current versions of V8.
+  nan: ^2.30.0
+  'text-buffer>fs-admin': 0.20.0
+  'season>cson-parser': ^4.0.9
+  # Security fixes that the ranges of unmaintained packages exclude.
+  'scandal>minimatch': ^3.1.5
+  'text-buffer>diff': ^3.5.1
 
 # Install scripts are denied by default. Native modules must be compiled
 # against Electron's headers rather than the host Node's, so none of them build
 # on install; `pnpm rebuild:native` does that.
 allowBuilds:
-  electron: true
-  vscode-ripgrep: true
+  '@vscode/ripgrep': true
+  es5-ext: false
   '@atom/fuzzy-native': false
-  '@atom/nsfw': false
-  '@atom/watcher': false
-  'ctags': false
-  'fs-admin': false
-  'git-utils': false
-  'keyboard-layout': false
-  'keytar': false
-  'nslog': false
-  'oniguruma': false
-  'pathwatcher': false
-  'scrollbar-style': false
-  'spellchecker': false
-  'superstring': false
-  'tree-sitter': false
-  'tree-sitter-bash': false
-  'tree-sitter-c': false
-  'tree-sitter-cpp': false
-  'tree-sitter-css': false
-  'tree-sitter-embedded-template': false
-  'tree-sitter-go': false
-  'tree-sitter-html': false
-  'tree-sitter-java-dev': false
-  'tree-sitter-javascript': false
-  'tree-sitter-jsdoc': false
-  'tree-sitter-json': false
-  'tree-sitter-python': false
-  'tree-sitter-regex': false
-  'tree-sitter-ruby': false
-  'tree-sitter-rust': false
-  'tree-sitter-typescript': false
-  'core-js': false
-  'dugite': false
-  'es5-ext': false
-  'github': false
-  'highlight.js': false
-  'spawn-sync': false
+  ctags: false
+  fs-admin: false
+  git-utils: false
+  keyboard-layout: false
+  nsfw: false
+  oniguruma: false
+  pathwatcher: false
+  spellchecker: false
+  superstring: false
+  tree-sitter: false
+  tree-sitter-bash: false
+  tree-sitter-c: false
+  tree-sitter-cpp: false
+  tree-sitter-css: false
+  tree-sitter-embedded-template: false
+  tree-sitter-go: false
+  tree-sitter-html: false
+  tree-sitter-java-dev: false
+  tree-sitter-javascript: false
+  tree-sitter-jsdoc: false
+  tree-sitter-json: false
+  tree-sitter-python: false
+  tree-sitter-regex: false
+  tree-sitter-ruby: false
+  tree-sitter-rust: false
+  tree-sitter-typescript: false
 patchedDependencies:
-  fs-admin@0.19.0: patches/fs-admin@0.19.0.patch
-  git-utils@5.7.1: patches/git-utils@5.7.1.patch
   superstring@2.4.4: patches/superstring@2.4.4.patch
+  oniguruma@7.2.3: patches/oniguruma@7.2.3.patch
+  spellchecker@3.7.1: patches/spellchecker@3.7.1.patch
+  git-utils@5.7.3: patches/git-utils@5.7.3.patch
+  keyboard-layout@2.0.17: patches/keyboard-layout@2.0.17.patch
+  ctags@3.1.0: patches/ctags@3.1.0.patch
+  pathwatcher@8.1.2: patches/pathwatcher@8.1.2.patch
+  '@atom/fuzzy-native@1.2.1': patches/@atom__fuzzy-native@1.2.1.patch
   tree-sitter@0.17.1: patches/tree-sitter@0.17.1.patch
+  fs-admin@0.20.0: patches/fs-admin@0.20.0.patch
+  tree-sitter-bash@0.16.1: patches/tree-sitter-bash@0.16.1.patch
+  tree-sitter-c@0.15.3: patches/tree-sitter-c@0.15.3.patch
+  tree-sitter-cpp@0.15.1: patches/tree-sitter-cpp@0.15.1.patch
+  tree-sitter-css@0.19.0: patches/tree-sitter-css@0.19.0.patch
+  tree-sitter-embedded-template@0.15.2: patches/tree-sitter-embedded-template@0.15.2.patch
+  tree-sitter-go@0.15.1: patches/tree-sitter-go@0.15.1.patch
+  tree-sitter-html@0.15.1: patches/tree-sitter-html@0.15.1.patch
+  tree-sitter-java-dev@0.16.0-dev2: patches/tree-sitter-java-dev@0.16.0-dev2.patch
+  tree-sitter-javascript@0.15.2: patches/tree-sitter-javascript@0.15.2.patch
+  tree-sitter-jsdoc@0.15.2: patches/tree-sitter-jsdoc@0.15.2.patch
+  tree-sitter-json@0.15.1: patches/tree-sitter-json@0.15.1.patch
+  tree-sitter-python@0.17.1: patches/tree-sitter-python@0.17.1.patch
+  tree-sitter-regex@0.15.1: patches/tree-sitter-regex@0.15.1.patch
+  tree-sitter-ruby@0.17.0: patches/tree-sitter-ruby@0.17.0.patch
+  tree-sitter-rust@0.17.0: patches/tree-sitter-rust@0.17.0.patch
+  tree-sitter-typescript@0.16.3: patches/tree-sitter-typescript@0.16.3.patch

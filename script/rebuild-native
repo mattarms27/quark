@@ -14,13 +14,6 @@ const { spawnSync } = require('child_process');
 const root = path.resolve(__dirname, '..');
 const { electronVersion } = require('../package.json');
 
-const gypDefines = [
-  process.env.GYP_DEFINES,
-  // Electron 11's common.gypi reads this, but newer versions of Node no longer
-  // define it.
-  'openssl_fips='
-];
-
 const { status, error } = spawnSync(
   process.execPath,
   [
@@ -36,8 +29,7 @@ const { status, error } = spawnSync(
   ],
   {
     cwd: root,
-    stdio: 'inherit',
-    env: { ...process.env, GYP_DEFINES: gypDefines.filter(Boolean).join(' ') }
+    stdio: 'inherit'
   }
 );
 

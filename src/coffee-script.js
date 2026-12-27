@@ -10,7 +10,7 @@ exports.shouldCompile = function() {
 
 exports.getCachePath = function(sourceCode) {
   return path.join(
-    'coffee',
+    'coffee2',
     crypto
       .createHash('sha1')
       .update(sourceCode, 'utf8')
@@ -21,7 +21,7 @@ exports.getCachePath = function(sourceCode) {
 exports.compile = function(sourceCode, filePath) {
   if (!CoffeeScript) {
     const previousPrepareStackTrace = Error.prepareStackTrace;
-    CoffeeScript = require('coffee-script');
+    CoffeeScript = require('coffeescript');
 
     // When it loads, coffee-script reassigns Error.prepareStackTrace. We have
     // already reassigned it via the 'source-map-support' module, so we need

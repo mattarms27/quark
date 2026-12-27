@@ -1,9 +1,7 @@
 const { Disposable } = require('atom');
 const etch = require('etch');
-const { shell } = require('electron');
 const AtomLogo = require('./atom-logo');
 const EtchComponent = require('../etch-component');
-const UpdateView = require('./update-view');
 
 const $ = etch.dom;
 
@@ -28,30 +26,11 @@ module.exports = class AboutView extends EtchComponent {
     atom.clipboard.write(this.props.currentNodeVersion);
   }
 
-  handleReleaseNotesClick(e) {
-    e.preventDefault();
-    shell.openExternal(
-      this.props.updateManager.getReleaseNotesURLForAvailableVersion()
-    );
-  }
-
   handleLicenseClick(e) {
     e.preventDefault();
     atom.commands.dispatch(
       atom.views.getView(atom.workspace),
       'application:open-license'
-    );
-  }
-
-  handleTermsOfUseClick(e) {
-    e.preventDefault();
-    shell.openExternal('https://atom.io/terms');
-  }
-
-  handleHowToUpdateClick(e) {
-    e.preventDefault();
-    shell.openExternal(
-      'https://flight-manual.atom.io/getting-started/sections/installing-atom/'
     );
   }
 
@@ -79,7 +58,7 @@ module.exports = class AboutView extends EtchComponent {
         $.header(
           { className: 'about-header' },
           $.a(
-            { className: 'about-atom-io', href: 'https://atom.io' },
+            { className: 'about-atom-io' },
             $(AtomLogo)
           ),
           $.div(
@@ -94,13 +73,6 @@ module.exports = class AboutView extends EtchComponent {
                 `${this.props.currentAtomVersion} ${process.arch}`
               ),
               $.span({ className: 'icon icon-clippy about-copy-version' })
-            ),
-            $.a(
-              {
-                className: 'about-header-release-notes',
-                onclick: this.handleReleaseNotesClick.bind(this)
-              },
-              'Release Notes'
             )
           ),
           $.span(
@@ -159,13 +131,6 @@ module.exports = class AboutView extends EtchComponent {
         )
       ),
 
-      $(UpdateView, {
-        updateManager: this.props.updateManager,
-        availableVersion: this.props.availableVersion,
-        viewUpdateReleaseNotes: this.handleReleaseNotesClick.bind(this),
-        viewUpdateInstructions: this.handleHowToUpdateClick.bind(this)
-      }),
-
       $.div(
         { className: 'about-actions group-item' },
         $.div(
@@ -176,13 +141,6 @@ module.exports = class AboutView extends EtchComponent {
               onclick: this.handleLicenseClick.bind(this)
             },
             'License'
-          ),
-          $.button(
-            {
-              className: 'btn terms-of-use',
-              onclick: this.handleTermsOfUseClick.bind(this)
-            },
-            'Terms of Use'
           )
         )
       ),
@@ -198,11 +156,7 @@ module.exports = class AboutView extends EtchComponent {
 
       $.div(
         { className: 'about-credits group-item' },
-        $.span({ className: 'inline' }, 'And the awesome '),
-        $.a(
-          { href: 'https://github.com/atom/atom/contributors' },
-          'Atom Community'
-        )
+        $.span({ className: 'inline' }, 'And the awesome Atom Community')
       )
     );
   }

@@ -1,11 +1,11 @@
 'use strict';
 
-const crypto = require('crypto');
-const path = require('path');
-const defaultOptions = require('../static/babelrc.json');
+// Compiles files that opt in with one of the prefixes below. The names date from
+// when Babel did the work; packages still use them.
 
-let babel = null;
-let babelVersionDirectory = null;
+const sucrase = require('./sucrase');
+
+const TRANSFORMS = ['jsx', 'flow', 'imports'];
 
 const PREFIXES = [
   '/** @babel */',
@@ -15,66 +15,11 @@ const PREFIXES = [
   '// @flow'
 ];
 
-const PREFIX_LENGTH = Math.max.apply(
-  Math,
-  PREFIXES.map(function(prefix) {
-    return prefix.length;
-  })
-);
+exports.shouldCompile = sourceCode =>
+  PREFIXES.some(prefix => sourceCode.startsWith(prefix));
 
-exports.shouldCompile = function(sourceCode) {
-  const start = sourceCode.substr(0, PREFIX_LENGTH);
-  return PREFIXES.some(function(prefix) {
-    return start.indexOf(prefix) === 0;
-  });
-};
+exports.getCachePath = sourceCode =>
+  sucrase.getCachePath('js', TRANSFORMS, sourceCode);
 
-exports.getCachePath = function(sourceCode) {
-  if (babelVersionDirectory == null) {
-    const babelVersion = require('babel-core/package.json').version;
-    babelVersionDirectory = path.join(
-      'js',
-      'babel',
-      createVersionAndOptionsDigest(babelVersion, defaultOptions)
-    );
-  }
-
-  return path.join(
-    babelVersionDirectory,
-    crypto
-      .createHash('sha1')
-      .update(sourceCode, 'utf8')
-      .digest('hex') + '.js'
-  );
-};
-
-exports.compile = function(sourceCode, filePath) {
-  if (!babel) {
-    babel = require('babel-core');
-    const Logger = require('babel-core/lib/transformation/file/logger');
-    const noop = function() {};
-    Logger.prototype.debug = noop;
-    Logger.prototype.verbose = noop;
-  }
-
-  if (process.platform === 'win32') {
-    filePath = 'file:///' + path.resolve(filePath).replace(/\\/g, '/');
-  }
-
-  const options = { filename: filePath };
-  for (const key in defaultOptions) {
-    options[key] = defaultOptions[key];
-  }
-  return babel.transform(sourceCode, options).code;
-};
-
-function createVersionAndOptionsDigest(version, options) {
-  return crypto
-    .createHash('sha1')
-    .update('babel-core', 'utf8')
-    .update('\0', 'utf8')
-    .update(version, 'utf8')
-    .update('\0', 'utf8')
-    .update(JSON.stringify(options), 'utf8')
-    .digest('hex');
-}
+exports.compile = (sourceCode, filePath) =>
+  sucrase.compile(sourceCode, filePath, TRANSFORMS);

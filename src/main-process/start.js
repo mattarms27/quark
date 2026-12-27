@@ -1,9 +1,8 @@
 const { app } = require('electron');
-const nslog = require('nslog');
+const remote = require('@electron/remote/main');
 const path = require('path');
 const temp = require('temp');
 const parseCommandLine = require('./parse-command-line');
-const startCrashReporter = require('../crash-reporter-start');
 const getReleaseChannel = require('../get-release-channel');
 const atomPaths = require('../atom-paths');
 const fs = require('fs');
@@ -37,19 +36,11 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
     }
   });
 
-  // TodoElectronIssue this should be set to true before Electron 12 - https://github.com/electron/electron/issues/18397
-  app.allowRendererProcessReuse = false;
-
-  app.commandLine.appendSwitch('enable-experimental-web-platform-features');
+  remote.initialize();
 
   // When launched as `electron <repo>` rather than from a packaged app, argv also
   // contains the path to the app, which must not be opened as a project.
   const args = parseCommandLine(process.argv.slice(process.defaultApp ? 2 : 1));
-
-  // This must happen after parseCommandLine() because yargs uses console.log
-  // to display the usage message.
-  const previousConsoleLog = console.log;
-  console.log = nslog;
 
   args.resourcePath = normalizeDriveLetterName(resourcePath);
   args.devResourcePath = normalizeDriveLetterName(devResourcePath);
@@ -63,14 +54,11 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
     app.commandLine.appendSwitch('force-color-profile', colorProfile);
   }
 
-  if (handleStartupEventWithSquirrel()) {
-    return;
-  } else if (args.test && args.mainProcess) {
+  if (args.test && args.mainProcess) {
     app.setPath(
       'userData',
       temp.mkdirSync('atom-user-data-dir-for-main-process-tests')
     );
-    console.log = previousConsoleLog;
     app.on('ready', function() {
       const testRunner = require(path.join(
         args.resourcePath,
@@ -82,7 +70,7 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
   }
 
   const releaseChannel = getReleaseChannel(app.getVersion());
-  let appUserModelId = 'com.squirrel.atom.' + process.arch;
+  let appUserModelId = 'com.atom.' + process.arch;
 
   // If the release channel is not stable, we append it to the app user model id.
   // This allows having the different release channels as separate items in the taskbar.
@@ -105,12 +93,6 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
 
   app.on('open-file', addPathToOpen);
   app.on('open-url', addUrlToOpen);
-  app.on('will-finish-launching', () =>
-    startCrashReporter({
-      uploadToServer: config.get('core.telemetryConsent') === 'limited',
-      releaseChannel
-    })
-  );
 
   if (args.userDataDir != null) {
     app.setPath('userData', args.userDataDir);
@@ -132,16 +114,6 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
     AtomApplication.open(args);
   });
 };
-
-function handleStartupEventWithSquirrel() {
-  if (process.platform !== 'win32') {
-    return false;
-  }
-
-  const SquirrelUpdate = require('./squirrel-update');
-  const squirrelCommand = process.argv[1];
-  return SquirrelUpdate.handleStartupEvent(squirrelCommand);
-}
 
 function getConfig() {
   const config = new Config();

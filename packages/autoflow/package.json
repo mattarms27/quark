@@ -14,9 +14,6 @@
     "atom": "*"
   },
   "dependencies": {
-    "underscore-plus": "^1.7.0"
-  },
-  "devDependencies": {
-    "coffeelint": "^1.9.7"
+    "underscore-plus": "catalog:"
   }
 }

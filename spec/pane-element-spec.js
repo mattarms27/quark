@@ -296,6 +296,8 @@ describe('PaneElement', function() {
 
     describe('when a file is dragged to the pane', () =>
       it('opens it', function() {
+        const { webUtils } = require('electron');
+        spyOn(webUtils, 'getPathForFile').andCallFake(({ path }) => path);
         const event = buildDragEvent('drop', [
           { path: '/fake1' },
           { path: '/fake2' }

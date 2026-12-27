@@ -320,47 +320,11 @@ const configSchema = {
         type: 'integer',
         default: 15
       },
-      automaticallyUpdate: {
-        description:
-          'Automatically update Atom when a new release is available.',
-        type: 'boolean',
-        default: true
-      },
-      useProxySettingsWhenCallingApm: {
-        title: 'Use Proxy Settings When Calling APM',
-        description:
-          'Use detected proxy settings when calling the `apm` command-line tool.',
-        type: 'boolean',
-        default: true
-      },
       allowPendingPaneItems: {
         description:
           'Allow items to be previewed without adding them to a pane permanently, such as when single clicking files in the tree view.',
         type: 'boolean',
         default: true
-      },
-      telemetryConsent: {
-        description:
-          'Allow usage statistics and exception reports to be sent to the Atom team to help improve the product.',
-        title: 'Send Telemetry to the Atom Team',
-        type: 'string',
-        default: 'undecided',
-        enum: [
-          {
-            value: 'limited',
-            description:
-              'Allow limited anonymous usage stats, exception and crash reporting'
-          },
-          {
-            value: 'no',
-            description: 'Do not send any telemetry data'
-          },
-          {
-            value: 'undecided',
-            description:
-              'Undecided (Atom will ask again next time it is launched)'
-          }
-        ]
       },
       warnOnLargeFileLimit: {
         description:
@@ -377,14 +341,6 @@ const configSchema = {
           {
             value: 'native',
             description: 'Native operating system APIs'
-          },
-          {
-            value: 'experimental',
-            description: 'Experimental filesystem watching library'
-          },
-          {
-            value: 'poll',
-            description: 'Polling'
           },
           {
             value: 'atom',
@@ -657,14 +613,6 @@ if (process.platform === 'darwin') {
     default: false,
     description:
       'Use pre-Lion fullscreen on macOS. This does not create a new desktop space for the atom on fullscreen mode.'
-  };
-}
-
-if (process.platform === 'linux') {
-  configSchema.editor.properties.selectionClipboard = {
-    type: 'boolean',
-    default: true,
-    description: 'Enable pasting on middle mouse button click'
   };
 }
 

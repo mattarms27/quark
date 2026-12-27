@@ -552,6 +552,29 @@ h2 {
     });
   });
 
+  describe('the color scheme', () => {
+    it('follows the active UI theme', async () => {
+      const workspaceElement = atom.workspace.getElement();
+      jasmine.attachToDOM(workspaceElement);
+      const themesChanged = () =>
+        new Promise(resolve => {
+          const subscription = atom.themes.onDidChangeActiveThemes(() => {
+            subscription.dispose();
+            resolve();
+          });
+        });
+
+      atom.config.set('core.themes', ['one-dark-ui', 'one-dark-syntax']);
+      await atom.themes.activateThemes();
+      expect(workspaceElement.style.colorScheme).toBe('dark');
+
+      const changed = themesChanged();
+      atom.config.set('core.themes', ['one-light-ui', 'one-light-syntax']);
+      await changed;
+      expect(workspaceElement.style.colorScheme).toBe('light');
+    });
+  });
+
   describe('when a non-existent theme is present in the config', function() {
     beforeEach(function() {
       console.warn.reset();

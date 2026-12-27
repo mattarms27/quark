@@ -1,0 +1,14 @@
+'menu': [
+  {
+    'label': 'Packages'
+    'submenu': [
+      'label': 'Settings View'
+      'submenu': [
+        { 'label': 'Open', 'command': 'settings-view:open' }
+        { 'label': 'Show Keybindings', 'command': 'settings-view:show-keybindings' }
+        { 'label': 'Manage Packages', 'command': 'settings-view:uninstall-packages' }
+        { 'label': 'Manage Themes', 'command': 'settings-view:uninstall-themes' }
+      ]
+    ]
+  }
+]

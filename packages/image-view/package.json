@@ -1,0 +1,26 @@
+{
+  "name": "image-view",
+  "version": "0.64.0",
+  "description": "Open images in an editor",
+  "main": "./lib/main",
+  "repository": "https://github.com/atom/image-view",
+  "license": "MIT",
+  "engines": {
+    "atom": "*"
+  },
+  "dependencies": {
+    "bytes": "catalog:",
+    "etch": "catalog:",
+    "fs-plus": "catalog:"
+  },
+  "consumedServices": {
+    "status-bar": {
+      "versions": {
+        "^1.0.0": "consumeStatusBar"
+      }
+    }
+  },
+  "deserializers": {
+    "ImageEditor": "deserialize"
+  }
+}

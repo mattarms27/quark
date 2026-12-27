@@ -1,0 +1,15 @@
+diff --git a/src/binding.cc b/src/binding.cc
+index 90012a986d27d0bed42036a3722bad95cd31bfc6..a8c1ac8070e349d8f1e5ec92d5854eee94fbff3e 100644
+--- a/src/binding.cc
++++ b/src/binding.cc
+@@ -23,6 +23,8 @@ void Init(Local<Object> exports, Local<Object> module) {
+   Nan::Set(module, Nan::New("exports").ToLocalChecked(), instance);
+ }
+ 
+-NODE_MODULE(tree_sitter_python_binding, Init)
+-
+ }  // namespace
++
++NODE_MODULE_INIT() {
++  Init(exports, module.As<Object>());
++}

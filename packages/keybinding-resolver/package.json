@@ -1,0 +1,19 @@
+{
+  "name": "keybinding-resolver",
+  "main": "./lib/main",
+  "version": "0.39.1",
+  "description": "Show what commands a keybinding resolves to",
+  "license": "MIT",
+  "repository": "https://github.com/atom/keybinding-resolver",
+  "engines": {
+    "atom": ">=1.17.0"
+  },
+  "deserializers": {
+    "keybinding-resolver/KeyBindingResolverView": "deserializeKeyBindingResolverView"
+  },
+  "dependencies": {
+    "etch": "catalog:",
+    "fs-plus": "catalog:",
+    "temp": "catalog:"
+  }
+}

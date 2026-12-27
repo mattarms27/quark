@@ -97,10 +97,10 @@ describe('BufferedProcess', function() {
       let stdout = '';
       let stderr = '';
       const exitCallback = jasmine.createSpy('exit callback');
-      const apmProcess = new BufferedProcess({
+      const gitProcess = new BufferedProcess({
         autoStart: false,
-        command: atom.packages.getApmPath(),
-        args: ['-h'],
+        command: 'git',
+        args: ['not-a-command'],
         options: {},
         stdout(lines) {
           stdout += lines;
@@ -111,13 +111,13 @@ describe('BufferedProcess', function() {
         exit: exitCallback
       });
 
-      expect(apmProcess.started).not.toBe(true);
-      apmProcess.start();
-      expect(apmProcess.started).toBe(true);
+      expect(gitProcess.started).not.toBe(true);
+      gitProcess.start();
+      expect(gitProcess.started).toBe(true);
 
       waitsFor(() => exitCallback.callCount === 1);
       runs(function() {
-        expect(stderr).toContain('apm - Atom Package Manager');
+        expect(stderr).toContain('not a git command');
         expect(stdout).toEqual('');
       });
     }));
@@ -127,8 +127,8 @@ describe('BufferedProcess', function() {
     let stderr = '';
     const exitCallback = jasmine.createSpy('exit callback');
     new BufferedProcess({
-      command: atom.packages.getApmPath(),
-      args: ['-h'],
+      command: 'git',
+      args: ['not-a-command'],
       options: {},
       stdout(lines) {
         stdout += lines;
@@ -142,7 +142,7 @@ describe('BufferedProcess', function() {
     waitsFor(() => exitCallback.callCount === 1);
 
     runs(function() {
-      expect(stderr).toContain('apm - Atom Package Manager');
+      expect(stderr).toContain('not a git command');
       expect(stdout).toEqual('');
     });
   });
