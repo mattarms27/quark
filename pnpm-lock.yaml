@@ -169,6 +169,7 @@ overrides:
 patchedDependencies:
   fs-admin@0.19.0: 4c5b521c55d832308b63455d8e21ef54728a1fa1941c2913a2aee52d79f84a6d
   git-utils@5.7.1: 7c381644311c386545e459f65fd304974599e24d609aaf44af7a52767457e7cf
+  github@0.36.10: f13d9ed4a84e8a0de1d55dd60e59d10a15a327219f838bc0ea6aaa89f99fcdbd
   superstring@2.4.4: f51a9f2a125e5f632a3e1c3c01b56aeb4355a9fcc4d7671cbc9bc3459c8f1428
   tree-sitter@0.17.1: ef826f58522c537fad00b25c4672fafc63d9e0be596720fb12fa6bc4adb2ceee
 
@@ -305,9 +306,6 @@ importers:
       event-kit:
         specifier: ^2.5.3
         version: 2.5.3
-      exception-reporting:
-        specifier: workspace:*
-        version: link:packages/exception-reporting
       find-and-replace:
         specifier: git+https://github.com/atom/find-and-replace.git#61fe02539f2a444cf084ac6fb73f8635ec7a4a55
         version: https://codeload.github.com/atom/find-and-replace/tar.gz/61fe02539f2a444cf084ac6fb73f8635ec7a4a55
@@ -343,7 +341,7 @@ importers:
         version: 5.7.1(patch_hash=7c381644311c386545e459f65fd304974599e24d609aaf44af7a52767457e7cf)
       github:
         specifier: git+https://github.com/atom/github.git#2053290edf225d02789913dadfcec0995685ba28
-        version: https://codeload.github.com/atom/github/tar.gz/2053290edf225d02789913dadfcec0995685ba28(supports-color@7.2.0)
+        version: https://codeload.github.com/atom/github/tar.gz/2053290edf225d02789913dadfcec0995685ba28(patch_hash=f13d9ed4a84e8a0de1d55dd60e59d10a15a327219f838bc0ea6aaa89f99fcdbd)(supports-color@7.2.0)
       glob:
         specifier: ^7.1.1
         version: 7.2.3
@@ -497,9 +495,6 @@ importers:
       markdown-preview:
         specifier: git+https://github.com/atom/markdown-preview.git#c6df136f67f498223e0ab7f8172b716c273f7705
         version: https://codeload.github.com/atom/markdown-preview/tar.gz/c6df136f67f498223e0ab7f8172b716c273f7705
-      metrics:
-        specifier: git+https://github.com/atom/metrics.git#d35d0345cac84b47529ebdfdbbbd374dba20e719
-        version: https://codeload.github.com/atom/metrics/tar.gz/d35d0345cac84b47529ebdfdbbbd374dba20e719
       minimatch:
         specifier: ^3.0.3
         version: 3.1.2
@@ -635,9 +630,6 @@ importers:
       vscode-ripgrep:
         specifier: 1.9.0
         version: 1.9.0(supports-color@7.2.0)
-      welcome:
-        specifier: workspace:*
-        version: link:packages/welcome
       whitespace:
         specifier: git+https://github.com/atom/whitespace.git#53d5ba9728e1f39ddb78f8a4ecb32b31155f6c25
         version: https://codeload.github.com/atom/whitespace/tar.gz/53d5ba9728e1f39ddb78f8a4ecb32b31155f6c25
@@ -744,25 +736,6 @@ importers:
         specifier: ^10.0.3
         version: 10.0.3(supports-color@7.2.0)
 
-  packages/exception-reporting:
-    dependencies:
-      fs-plus:
-        specifier: ^3.0.0
-        version: 3.1.1
-      node-uuid:
-        specifier: ~1.4.7
-        version: 1.4.8
-      stack-trace:
-        specifier: 0.0.9
-        version: 0.0.9
-      underscore-plus:
-        specifier: ^1.7.0
-        version: 1.7.0
-    devDependencies:
-      semver:
-        specifier: ^5.3.0
-        version: 5.7.1
-
   packages/git-diff:
     dependencies:
       atom-select-list:
@@ -852,19 +825,6 @@ importers:
       standard:
         specifier: ^10.0.3
         version: 10.0.3(supports-color@7.2.0)
-
-  packages/welcome:
-    dependencies:
-      etch:
-        specifier: 0.9.0
-        version: 0.9.0
-    devDependencies:
-      atom-mocha-test-runner:
-        specifier: ^1.0.0
-        version: 1.2.0
-      standard:
-        specifier: ^8.6.0
-        version: 8.6.0(supports-color@7.2.0)
 
 packages:
 
@@ -3619,9 +3579,6 @@ packages:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
     engines: {node: '>=0.10.0'}
 
-  idb@4.0.5:
-    resolution: {integrity: sha512-P+Fk9HT2h1DhXoE1YNK183SY+CRh2GHNh28de94sGwhe0bUA75JJeVJWt3SenE5p0BXK7maflIq29dl6UZHrFw==}
-
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
@@ -4370,9 +4327,6 @@ packages:
     resolution: {integrity: sha512-KA0W9ffgNBLDj6fZCq/lRbgR6ABAodRIDHrZnS48vOtfKa4PzWImb0Md1lmGCdO3n3sbCm/n1/WmrNlZ8kCI3Q==}
     engines: {node: '>=8.0'}
 
-  lokijs@1.5.12:
-    resolution: {integrity: sha512-Q5ALD6JiS6xAUWCwX3taQmgwxyveCtIIuL08+ml0nHwT3k0S/GIFJN+Hd38b1qYIMaE5X++iqsqWVksz7SYW+Q==}
-
   longest@1.0.1:
     resolution: {integrity: sha512-k+yt5n3l48JU4k8ftnKG6V7u32wyH2NfKzeMto9F/QRE0amxy/LayxwlvjjkZEIzqR+19IrtFO8p5kB9QaYUFg==}
     engines: {node: '>=0.10.0'}
@@ -4456,11 +4410,6 @@ packages:
 
   md5@2.3.0:
     resolution: {integrity: sha512-T1GITYmFaKuO91vxyoQMFETst+O71VUPEU3ze5GNzDm0OWdP8v1ziTaAEPUr/3kLsY3Sftgz242A1SetQiDL7g==}
-
-  metrics@https://codeload.github.com/atom/metrics/tar.gz/d35d0345cac84b47529ebdfdbbbd374dba20e719:
-    resolution: {gitHosted: true, integrity: sha512-lMtW3nrfmCUv8yjGGD+eFaS6tB4uv+BuIMNOq+fPhgdOept240ZAXULckIKqICCL1G2WRVAj4dUalFovgvHxNQ==, tarball: https://codeload.github.com/atom/metrics/tar.gz/d35d0345cac84b47529ebdfdbbbd374dba20e719}
-    version: 1.8.1
-    engines: {atom: '>0.50.0'}
 
   mime-db@1.52.0:
     resolution: {integrity: sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==}
@@ -4699,11 +4648,6 @@ packages:
 
   node-releases@2.0.6:
     resolution: {integrity: sha512-PiVXnNuFm5+iYkLBNeq5211hvO38y63T0i2KKh2KnUs3RpzJ+JtODFjkD8yjLwnDkTYF1eKXheUwdssR+NRZdg==}
-
-  node-uuid@1.4.8:
-    resolution: {integrity: sha512-TkCET/3rr9mUuRp+CpO7qfgT++aAxfDRaalQhwPFzI9BY/2rCDn6OfpZOVggi1AXfTPpfkTrg5f5WQx5G1uLxA==}
-    deprecated: Use uuid module instead
-    hasBin: true
 
   noop-logger@0.1.1:
     resolution: {integrity: sha512-6kM8CLXvuW5crTxsAtva2YLrRrDaiTIkIePWs9moLHqbFWT94WpNFjwS/5dfLfECg5i/lkmw3aoqVidxt23TEQ==}
@@ -5724,9 +5668,6 @@ packages:
     resolution: {integrity: sha512-ji9qxRnOVfcuLDySj9qzhGSEFVobyt1kIOSkj1qZzYLzq7Tos/oUUWvotUPQLlrsidqsK6tBH89Bc9kL5zHA6w==}
     deprecated: 'Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility'
 
-  stack-trace@0.0.9:
-    resolution: {integrity: sha512-vjUc6sfgtgY0dxCdnc40mK6Oftjo9+2K8H/NG81TMhgL392FtiPA9tn9RLyTxXmTLPJPjF3VyzFp6bsWFLisMQ==}
-
   stacktrace-parser@0.1.10:
     resolution: {integrity: sha512-KJP1OCML99+8fhOHxwwzyWrlUuVX5GQ0ZpJTd1DFXhdkrvg1szxfHhawXUZ3g9TkXORQd4/WG68jMlQZ2p8wlg==}
     engines: {node: '>=6'}
@@ -5979,9 +5920,6 @@ packages:
   tar@7.5.24:
     resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
-
-  telemetry-github@0.1.1:
-    resolution: {integrity: sha512-UUtkNKKHpUthL4FsAJDqKg+TiW0DBI636XAOAA3qcu86m20DhLhn3qhxl12joGdPBtk0tbv/Dx47pj28ZhuF+g==}
 
   temp@0.8.4:
     resolution: {integrity: sha512-s0ZZzd0BzYv5tLSptZooSjK8oj6C+c19p7Vqta9+6NPOf7r+fxq0cJe6/oN4LTC79sy5NY8ucOJNgwsKCSbfqg==}
@@ -9640,7 +9578,7 @@ snapshots:
 
   github-from-package@0.0.0: {}
 
-  github@https://codeload.github.com/atom/github/tar.gz/2053290edf225d02789913dadfcec0995685ba28(supports-color@7.2.0):
+  github@https://codeload.github.com/atom/github/tar.gz/2053290edf225d02789913dadfcec0995685ba28(patch_hash=f13d9ed4a84e8a0de1d55dd60e59d10a15a327219f838bc0ea6aaa89f99fcdbd)(supports-color@7.2.0):
     dependencies:
       '@atom/babel-plugin-chai-assert-async': 1.0.0(@babel/core@7.12.9(supports-color@7.2.0))
       '@atom/babel7-transpiler': 1.0.0-1(supports-color@7.2.0)
@@ -9956,8 +9894,6 @@ snapshots:
   iconv-lite@0.6.3:
     dependencies:
       safer-buffer: 2.1.2
-
-  idb@4.0.5: {}
 
   ieee754@1.2.1: {}
 
@@ -10742,8 +10678,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  lokijs@1.5.12: {}
-
   longest@1.0.1: {}
 
   loophole@1.1.0: {}
@@ -10814,12 +10748,6 @@ snapshots:
       charenc: 0.0.2
       crypt: 0.0.2
       is-buffer: 1.1.6
-
-  metrics@https://codeload.github.com/atom/metrics/tar.gz/d35d0345cac84b47529ebdfdbbbd374dba20e719:
-    dependencies:
-      fs-plus: 3.1.1
-      grim: 2.0.3
-      telemetry-github: 0.1.1
 
   mime-db@1.52.0: {}
 
@@ -11093,8 +11021,6 @@ snapshots:
       which: 6.0.1
 
   node-releases@2.0.6: {}
-
-  node-uuid@1.4.8: {}
 
   noop-logger@0.1.1: {}
 
@@ -12381,8 +12307,6 @@ snapshots:
 
   stable@0.1.8: {}
 
-  stack-trace@0.0.9: {}
-
   stacktrace-parser@0.1.10:
     dependencies:
       type-fest: 0.7.1
@@ -12770,12 +12694,6 @@ snapshots:
       minipass: 7.1.3
       minizlib: 3.1.0
       yallist: 5.0.0
-
-  telemetry-github@0.1.1:
-    dependencies:
-      idb: 4.0.5
-      lokijs: 1.5.12
-      uuid: 3.4.0
 
   temp@0.8.4:
     dependencies:

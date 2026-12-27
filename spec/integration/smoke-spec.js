@@ -16,9 +16,7 @@ describe('Smoke Test', () => {
     jasmine.useRealClock();
     season.writeFileSync(path.join(atomHome, 'config.cson'), {
       '*': {
-        welcome: { showOnStartup: false },
         core: {
-          telemetryConsent: 'no',
           disabledPackages: ['github']
         }
       }

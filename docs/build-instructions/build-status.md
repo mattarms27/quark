@@ -17,7 +17,6 @@
 > - [autoflow](https://github.com/atom/atom/tree/master/packages/autoflow)
 > - [deprecation-cop](https://github.com/atom/atom/tree/master/packages/deprecation-cop)
 > - [dev-live-reload](https://github.com/atom/atom/tree/master/packages/dev-live-reload)
-> - [exception-reporting](https://github.com/atom/atom/tree/master/packages/exception-reporting)
 > - [git-diff](https://github.com/atom/atom/tree/master/packages/git-diff)
 > - [go-to-line](https://github.com/atom/atom/tree/master/packages/go-to-line)
 > - [grammar-selector](https://github.com/atom/atom/tree/master/packages/grammar-selector)
@@ -25,7 +24,6 @@
 > - [link](https://github.com/atom/atom/tree/master/packages/link)
 > - [ruby-on-rails](https://github.com/atom/atom/tree/master/packages/ruby-on-rails)
 > - [update-package-dependencies](https://github.com/atom/atom/tree/master/packages/update-package-dependencies)
-> - [welcome](https://github.com/atom/atom/tree/master/packages/welcome)
 >
 > The dependency badges might be irrelevant, so take them with a grain of salt (e.g. not very seriously).
 
@@ -49,7 +47,6 @@
 | [Deprecation Cop](https://github.com/atom/atom/tree/master/packages/deprecation-cop) |  | [![Dependency Status](https://david-dm.org/atom/deprecation-cop.svg)](https://david-dm.org/atom/deprecation-cop) |
 | [Dev Live Reload](https://github.com/atom/atom/tree/master/packages/dev-live-reload) |  | [![Dependency Status](https://david-dm.org/atom/dev-live-reload.svg)](https://david-dm.org/atom/dev-live-reload) |
 | [Encoding Selector](https://github.com/atom/encoding-selector) | [![build](https://github.com/atom/encoding-selector/workflows/CI/badge.svg)](https://github.com/atom/encoding-selector/actions) | [![Dependency Status](https://david-dm.org/atom/encoding-selector.svg)](https://david-dm.org/atom/encoding-selector) |
-| [Exception Reporting](https://github.com/atom/atom/tree/master/packages/exception-reporting) |  | [![Dependency Status](https://david-dm.org/atom/exception-reporting.svg)](https://david-dm.org/atom/exception-reporting) |
 | [Find and Replace](https://github.com/atom/find-and-replace) | [![build](https://github.com/atom/find-and-replace/workflows/CI/badge.svg)](https://github.com/atom/find-and-replace/actions) | [![Dependency Status](https://david-dm.org/atom/find-and-replace.svg)](https://david-dm.org/atom/find-and-replace) |
 | [Fuzzy Finder](https://github.com/atom/fuzzy-finder) | [![build](https://github.com/atom/fuzzy-finder/workflows/CI/badge.svg)](https://github.com/atom/fuzzy-finder/actions) | [![Dependency Status](https://david-dm.org/atom/fuzzy-finder.svg)](https://david-dm.org/atom/fuzzy-finder) |
 | [GitHub](https://github.com/atom/github) | [![Build Status](https://github.com/atom/github/workflows/ci/badge.svg)](https://github.com/atom/github/actions?query=workflow%3Aci+branch%3Amaster) | [![Dependency Status](https://david-dm.org/atom/github.svg)](https://david-dm.org/atom/github) |
@@ -62,7 +59,6 @@
 | [Line Ending Selector](https://github.com/atom/atom/tree/master/packages/line-ending-selector) |  | [![Dependency Status](https://david-dm.org/atom/line-ending-selector.svg)](https://david-dm.org/atom/line-ending-selector) |
 | [Link](https://github.com/atom/atom/tree/master/packages/link) |  | [![Dependency Status](https://david-dm.org/atom/link.svg)](https://david-dm.org/atom/link) |
 | [Markdown Preview](https://github.com/atom/markdown-preview) | [![build](https://github.com/atom/markdown-preview/workflows/CI/badge.svg)](https://github.com/atom/markdown-preview/actions) | [![Dependency Status](https://david-dm.org/atom/markdown-preview.svg)](https://david-dm.org/atom/markdown-preview) |
-| [Metrics](https://github.com/atom/metrics) | [![build](https://github.com/atom/metrics/workflows/CI/badge.svg)](https://github.com/atom/metrics/actions) | [![Dependency Status](https://david-dm.org/atom/metrics.svg)](https://david-dm.org/atom/metrics) |
 | [Notifications](https://github.com/atom/notifications) | [![build](https://github.com/atom/notifications/workflows/CI/badge.svg)](https://github.com/atom/notifications/actions) | [![Dependency Status](https://david-dm.org/atom/notifications.svg)](https://david-dm.org/atom/notifications) |
 | [Open on GitHub](https://github.com/atom/open-on-github) | [![build](https://github.com/atom/open-on-github/workflows/CI/badge.svg)](https://github.com/atom/open-on-github/actions) | [![Dependency Status](https://david-dm.org/atom/open-on-github.svg)](https://david-dm.org/atom/open-on-github) |
 | [Package Generator](https://github.com/atom/package-generator) | [![build](https://github.com/atom/package-generator/workflows/CI/badge.svg)](https://github.com/atom/package-generator/actions) | [![Dependency Status](https://david-dm.org/atom/package-generator.svg)](https://david-dm.org/atom/package-generator) |
@@ -76,7 +72,6 @@
 | [Timecop](https://github.com/atom/timecop) | [![build](https://github.com/atom/timecop/workflows/CI/badge.svg)](https://github.com/atom/timecop/actions) | [![Dependency Status](https://david-dm.org/atom/timecop.svg)](https://david-dm.org/atom/timecop) |
 | [Tree View](https://github.com/atom/tree-view) | [![build](https://github.com/atom/tree-view/workflows/CI/badge.svg)](https://github.com/atom/tree-view/actions) | [![Dependency Status](https://david-dm.org/atom/tree-view.svg)](https://david-dm.org/atom/tree-view) |
 | [Update Package Dependencies](https://github.com/atom/atom/tree/master/packages/update-package-dependencies) |  | [![Dependency Status](https://david-dm.org/atom/update-package-dependencies.svg)](https://david-dm.org/atom/update-package-dependencies) |
-| [Welcome](https://github.com/atom/atom/tree/master/packages/welcome) |  | [![Dependency Status](https://david-dm.org/atom/welcome.svg)](https://david-dm.org/atom/welcome) |
 | [Whitespace](https://github.com/atom/whitespace) | [![build](https://github.com/atom/whitespace/workflows/CI/badge.svg)](https://github.com/atom/whitespace/actions) | [![Dependency Status](https://david-dm.org/atom/whitespace.svg)](https://david-dm.org/atom/whitespace) |
 | [Wrap Guide](https://github.com/atom/wrap-guide) | [![build](https://github.com/atom/wrap-guide/workflows/CI/badge.svg)](https://github.com/atom/wrap-guide/actions) | [![Dependency Status](https://david-dm.org/atom/wrap-guide.svg)](https://david-dm.org/atom/wrap-guide) |
 

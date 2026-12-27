@@ -26,7 +26,6 @@ if (global.isGeneratingSnapshot) {
   require('deprecation-cop');
   require('dev-live-reload');
   require('encoding-selector');
-  require('exception-reporting');
   require('dalek');
   require('find-and-replace');
   require('fuzzy-finder');
@@ -46,7 +45,6 @@ if (global.isGeneratingSnapshot) {
   require('line-ending-selector');
   require('link');
   require('markdown-preview');
-  require('metrics');
   require('notifications');
   require('open-on-github');
   require('package-generator');
@@ -60,7 +58,6 @@ if (global.isGeneratingSnapshot) {
   require('timecop');
   require('tree-view');
   require('update-package-dependencies');
-  require('welcome');
   require('whitespace');
   require('wrap-guide');
 }
