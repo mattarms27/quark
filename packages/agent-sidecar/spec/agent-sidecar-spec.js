@@ -198,28 +198,16 @@ describe('Agent sidecar', () => {
         expect(views[0].destroy).not.toHaveBeenCalled();
       });
 
-      it('can be answered with the keyboard', () => {
-        const press = key =>
-          atom.keymaps.handleKeyboardEvent(
-            atom.keymaps.constructor.buildKeydownEvent(key, {
-              target: document.activeElement
-            })
-          );
-
+      it('is cancelled by pressing escape', () => {
         openFromMenu(0);
         kill();
-        press('escape');
-        expect(confirmation()).not.toExist();
-
-        kill();
-        press('enter');
+        atom.keymaps.handleKeyboardEvent(
+          atom.keymaps.constructor.buildKeydownEvent('escape', {
+            target: document.activeElement
+          })
+        );
         expect(confirmation()).not.toExist();
         expect(views[0].destroy).not.toHaveBeenCalled();
-
-        kill();
-        confirmationButton('Kill Session').focus();
-        press('enter');
-        expect(views[0].destroy).toHaveBeenCalled();
       });
 
       it('asks only once', () => {

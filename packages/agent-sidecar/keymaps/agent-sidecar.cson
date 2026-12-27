@@ -1,4 +1,12 @@
-# Panels at the side of the window have other bindings for these.
+# Let buttons and other controls work as usual.
+'.agent-sidecar button, .agent-sidecar select, .agent-sidecar input[type="checkbox"], .agent-sidecar summary':
+  'enter': 'native!'
+  'space': 'native!'
+  'up': 'native!'
+  'down': 'native!'
+  'tab': 'native!'
+  'shift-tab': 'native!'
+
+# Panels at the side of the window have another binding for this.
 '.agent-sidecar-confirmation':
-  'enter': 'core:confirm'
   'escape': 'core:cancel'

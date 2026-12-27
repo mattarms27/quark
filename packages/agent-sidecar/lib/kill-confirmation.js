@@ -35,12 +35,6 @@ module.exports = class KillConfirmation {
         'core:cancel': event => {
           event.stopPropagation();
           onCancel();
-        },
-        'core:confirm': event => {
-          event.stopPropagation();
-          if (buttons.contains(document.activeElement)) {
-            document.activeElement.click();
-          }
         }
       })
     );
