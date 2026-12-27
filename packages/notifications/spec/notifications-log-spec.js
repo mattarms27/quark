@@ -1,8 +1,7 @@
 const { Notification } = require('atom');
 const NotificationElement = require('../lib/notification-element');
-const NotificationIssue = require('../lib/notification-issue');
 const NotificationsLog = require('../lib/notifications-log');
-const { generateFakeFetchResponses, generateException } = require('./helper');
+const { generateException } = require('./helper');
 
 describe('Notifications Log', function () {
   let workspaceElement = null;
@@ -76,8 +75,6 @@ describe('Notifications Log', function () {
         '.notifications-log-items',
       );
       jasmine.attachToDOM(workspaceElement);
-
-      return generateFakeFetchResponses();
     });
 
     it('adds an .notifications-log-item element to the container with a class corresponding to the type', function () {
@@ -162,94 +159,6 @@ describe('Notifications Log', function () {
 
         return expect(clicked).toEqual(['two', 'one']);
       }));
-
-    describe('when an exception is thrown', function () {
-      let fatalError = null;
-
-      describe('when the there is an error searching for the issue', function () {
-        beforeEach(function () {
-          spyOn(atom, 'inDevMode').andReturn(false);
-          generateFakeFetchResponses({ issuesErrorResponse: '403' });
-          generateException();
-          fatalError = notificationsLogContainer.querySelector(
-            '.notifications-log-item.fatal',
-          );
-          return waitsForPromise(() => fatalError.getRenderPromise());
-        });
-
-        return it('asks the user to create an issue', function () {
-          const button = fatalError.querySelector('.btn');
-          const copyReport = fatalError.querySelector('.btn-copy-report');
-          expect(button).toBeDefined();
-          expect(button.textContent).toContain('Create issue');
-          return expect(copyReport).toBeDefined();
-        });
-      });
-
-      describe('when the package is out of date', function () {
-        beforeEach(function () {
-          const installedVersion = '0.9.0';
-          const UserUtilities = require('../lib/user-utilities');
-          spyOn(UserUtilities, 'getPackageVersion').andCallFake(
-            () => installedVersion,
-          );
-          spyOn(atom, 'inDevMode').andReturn(false);
-          generateFakeFetchResponses({
-            packageResponse: {
-              repository: { url: 'https://github.com/someguy/somepackage' },
-              releases: { latest: '0.10.0' },
-            },
-          });
-          spyOn(NotificationIssue.prototype, 'getPackageName').andCallFake(
-            () => 'somepackage',
-          );
-          spyOn(NotificationIssue.prototype, 'getRepoUrl').andCallFake(
-            () => 'https://github.com/someguy/somepackage',
-          );
-          generateException();
-          fatalError = notificationsLogContainer.querySelector(
-            '.notifications-log-item.fatal',
-          );
-          return waitsForPromise(() => fatalError.getRenderPromise());
-        });
-
-        return it('asks the user to update their packages', function () {
-          const button = fatalError.querySelector('.btn');
-
-          expect(button.textContent).toContain('Check for package updates');
-          return expect(button.getAttribute('href')).toBe('#');
-        });
-      });
-
-      return describe('when the error has been reported', function () {
-        beforeEach(function () {
-          spyOn(atom, 'inDevMode').andReturn(false);
-          generateFakeFetchResponses({
-            issuesResponse: {
-              items: [
-                {
-                  title:
-                    'ReferenceError: a is not defined in $ATOM_HOME/somewhere',
-                  html_url: 'http://url.com/ok',
-                  state: 'open',
-                },
-              ],
-            },
-          });
-          generateException();
-          fatalError = notificationsLogContainer.querySelector(
-            '.notifications-log-item.fatal',
-          );
-          return waitsForPromise(() => fatalError.getRenderPromise());
-        });
-
-        return it('shows the user a view issue button', function () {
-          const button = fatalError.querySelector('.btn');
-          expect(button.textContent).toContain('View Issue');
-          return expect(button.getAttribute('href')).toBe('http://url.com/ok');
-        });
-      });
-    });
 
     return describe('when a log item is clicked', function () {
       let [notification, notificationView, logItem] = Array.from([]);

@@ -31,6 +31,16 @@ module.exports = class PackageManager {
     return schema != null && schema.type !== 'any';
   }
 
+  loadMetadata(pack) {
+    try {
+      return atom.packages.loadPackageMetadata(pack);
+    } catch (error) {
+      // One broken package should not hide all the others.
+      console.error(`Error reading the metadata of ${pack.name}`, error);
+      return null;
+    }
+  }
+
   // Resolves with the metadata of every installed package and theme, including
   // disabled ones, by where it comes from.
   async getInstalled() {
@@ -42,7 +52,7 @@ module.exports = class PackageManager {
     );
 
     for (const pack of atom.packages.getAvailablePackages()) {
-      const metadata = atom.packages.loadPackageMetadata(pack);
+      const metadata = this.loadMetadata(pack);
       if (!metadata) continue;
 
       let type = 'user';

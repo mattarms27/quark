@@ -50,16 +50,6 @@ module.exports = NotificationsLogItem = (function () {
         }
       });
 
-      this.element.getRenderPromise = () => notificationView.getRenderPromise();
-      if (this.notification.getType() === 'fatal') {
-        notificationView.getRenderPromise().then(() => {
-          return this.element.replaceChild(
-            this.renderNotification(notificationView),
-            notificationElement,
-          );
-        });
-      }
-
       return this.subscriptions.add(
         new Disposable(() => this.element.remove()),
       );

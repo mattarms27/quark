@@ -14,12 +14,6 @@ describe('InstalledPackagesPanel', function () {
       this.installed = JSON.parse(
         fs.readFileSync(path.join(__dirname, 'fixtures', 'installed.json')),
       );
-      spyOn(this.packageManager, 'getOutdated').andReturn(
-        new Promise(function () {}),
-      );
-      spyOn(this.packageManager, 'loadCompatiblePackageVersion').andCallFake(
-        function () {},
-      );
       spyOn(this.packageManager, 'getInstalled').andReturn(
         Promise.resolve(this.installed),
       );
@@ -76,12 +70,6 @@ describe('InstalledPackagesPanel', function () {
       this.packageManager = new PackageManager();
       this.installed = JSON.parse(
         fs.readFileSync(path.join(__dirname, 'fixtures', 'installed.json')),
-      );
-      spyOn(this.packageManager, 'getOutdated').andReturn(
-        new Promise(function () {}),
-      );
-      spyOn(this.packageManager, 'loadCompatiblePackageVersion').andCallFake(
-        function () {},
       );
       spyOn(this.packageManager, 'getInstalled').andReturn(
         Promise.resolve(this.installed),
@@ -163,126 +151,19 @@ describe('InstalledPackagesPanel', function () {
       ).toBe(0);
     });
 
-    it('adds newly installed packages to the list', function () {
-      let [installCallback] = Array.from([]);
-      spyOn(this.packageManager, 'runCommand').andCallFake(
-        function (args, callback) {
-          installCallback = callback;
-          return { onWillThrowError() {} };
-        },
-      );
-      spyOn(atom.packages, 'activatePackage').andCallFake((name) => {
-        return this.installed.user.push({ name });
-      });
+  });
 
-      expect(this.panel.refs.communityCount.textContent.trim()).toBe('1');
-      expect(
-        this.panel.refs.communityPackages.querySelectorAll(
-          '.package-card:not(.hidden)',
-        ).length,
-      ).toBe(1);
+  it('reloads the list when a package is uninstalled', function () {
+    const packageManager = new PackageManager();
+    const getInstalled = spyOn(packageManager, 'getInstalled').andReturn(
+      Promise.resolve({ core: [], dev: [], git: [], user: [] }),
+    );
+    new InstalledPackagesPanel(new SettingsView(), packageManager);
+    expect(getInstalled.callCount).toBe(1);
 
-      this.packageManager.install({ name: 'another-user-package' });
-      installCallback(0, '', '');
-
-      advanceClock(InstalledPackagesPanel.loadPackagesDelay());
-      waits(1);
-      return runs(function () {
-        expect(this.panel.refs.communityCount.textContent.trim()).toBe('2');
-        return expect(
-          this.panel.refs.communityPackages.querySelectorAll(
-            '.package-card:not(.hidden)',
-          ).length,
-        ).toBe(2);
-      });
-    });
-
-    it('removes uninstalled packages from the list', function () {
-      let [uninstallCallback] = Array.from([]);
-      spyOn(this.packageManager, 'runCommand').andCallFake(
-        function (args, callback) {
-          uninstallCallback = callback;
-          return { onWillThrowError() {} };
-        },
-      );
-      spyOn(this.packageManager, 'unload').andCallFake((name) => {
-        return (this.installed.user = []);
-      });
-
-      expect(this.panel.refs.communityCount.textContent.trim()).toBe('1');
-      expect(
-        this.panel.refs.communityPackages.querySelectorAll(
-          '.package-card:not(.hidden)',
-        ).length,
-      ).toBe(1);
-
-      this.packageManager.uninstall({ name: 'user-package' });
-      uninstallCallback(0, '', '');
-
-      advanceClock(InstalledPackagesPanel.loadPackagesDelay());
-      waits(1);
-      return runs(function () {
-        expect(this.panel.refs.communityCount.textContent.trim()).toBe('0');
-        return expect(
-          this.panel.refs.communityPackages.querySelectorAll(
-            '.package-card:not(.hidden)',
-          ).length,
-        ).toBe(0);
-      });
-    });
-
-    return it('correctly handles deprecated packages', function () {
-      let resolve = null;
-      const promise = new Promise((r) => (resolve = r));
-      jasmine.unspy(this.packageManager, 'getOutdated');
-      spyOn(this.packageManager, 'getOutdated').andReturn(promise);
-      jasmine.attachToDOM(this.panel.element);
-
-      let [updateCallback] = Array.from([]);
-      spyOn(atom.packages, 'isDeprecatedPackage').andCallFake(() => {
-        if (this.installed.user[0].version === '1.0.0') {
-          return true;
-        }
-        return false;
-      });
-      spyOn(this.packageManager, 'runCommand').andCallFake(
-        function (args, callback) {
-          updateCallback = callback;
-          return {
-            onWillThrowError() {
-              return atom.packages.activatePackage;
-            },
-          };
-        },
-      );
-      spyOn(atom.packages, 'activatePackage').andCallFake((name) => {
-        return (this.installed.user[0].version = '1.1.0');
-      });
-
-      expect(this.panel.refs.deprecatedSection).not.toBeVisible();
-      this.panel.loadPackages();
-
-      waits(1);
-      runs(function () {
-        expect(this.panel.refs.deprecatedSection).toBeVisible();
-        expect(this.panel.refs.deprecatedCount.textContent.trim()).toBe('1');
-        expect(
-          this.panel.refs.deprecatedPackages.querySelectorAll(
-            '.package-card:not(.hidden)',
-          ).length,
-        ).toBe(1);
-
-        spyOn(PackageCard.prototype, 'displayAvailableUpdate');
-        return resolve([{ name: 'user-package', latestVersion: '1.1.0' }]);
-      });
-
-      waits(1);
-      return runs(() =>
-        expect(
-          PackageCard.prototype.displayAvailableUpdate,
-        ).toHaveBeenCalledWith('1.1.0'),
-      );
-    });
+    packageManager.emitPackageEvent('uninstalled', { name: 'user-package' });
+    advanceClock(InstalledPackagesPanel.loadPackagesDelay());
+    expect(getInstalled.callCount).toBe(2);
   });
 
   describe('expanding and collapsing sub-sections', function () {
@@ -291,12 +172,6 @@ describe('InstalledPackagesPanel', function () {
       this.packageManager = new PackageManager();
       this.installed = JSON.parse(
         fs.readFileSync(path.join(__dirname, 'fixtures', 'installed.json')),
-      );
-      spyOn(this.packageManager, 'getOutdated').andReturn(
-        new Promise(function () {}),
-      );
-      spyOn(this.packageManager, 'loadCompatiblePackageVersion').andCallFake(
-        function () {},
       );
       spyOn(this.packageManager, 'getInstalled').andReturn(
         Promise.resolve(this.installed),
@@ -417,12 +292,6 @@ describe('InstalledPackagesPanel', function () {
         user: [],
         core: [],
       };
-      spyOn(this.packageManager, 'getOutdated').andReturn(
-        new Promise(function () {}),
-      );
-      spyOn(this.packageManager, 'loadCompatiblePackageVersion').andCallFake(
-        function () {},
-      );
       spyOn(this.packageManager, 'getInstalled').andReturn(
         Promise.resolve(this.installed),
       );

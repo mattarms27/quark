@@ -122,7 +122,7 @@ export default class PackageDetailView {
       this.completeInitialization()
     } else {
       const available = atom.packages.getAvailablePackages().find(({name}) => name === this.pack.name)
-      const metadata = available && atom.packages.loadPackageMetadata(available)
+      const metadata = available && this.packageManager.loadMetadata(available)
       if (metadata) {
         this.pack = {name: this.pack.name, path: available.path, metadata}
         this.completeInitialization()

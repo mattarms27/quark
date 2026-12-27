@@ -25,13 +25,7 @@ describe('ThemesPanel', function () {
 
     return runs(function () {
       packageManager = new PackageManager();
-      const themeMetadata = CSON.readFileSync(
-        path.join(__dirname, 'fixtures', 'a-theme', 'package.json'),
-      );
-      spyOn(packageManager, 'getFeatured').andCallFake((callback) =>
-        Promise.resolve([themeMetadata]),
-      );
-      panel = new ThemesPanel(settingsView, packageManager);
+            panel = new ThemesPanel(settingsView, packageManager);
 
       // Make updates synchronous
       return spyOn(panel, 'scheduleUpdateThemeConfig').andCallFake(function () {
@@ -109,9 +103,6 @@ describe('ThemesPanel', function () {
       installed = JSON.parse(
         fs.readFileSync(path.join(__dirname, 'fixtures', 'installed.json')),
       );
-      spyOn(packageManager, 'loadCompatiblePackageVersion').andCallFake(
-        function () {},
-      );
       spyOn(packageManager, 'getInstalled').andReturn(
         Promise.resolve(installed),
       );
@@ -168,40 +159,6 @@ describe('ThemesPanel', function () {
         panel.refs.devPackages.querySelectorAll('.package-card:not(.hidden)')
           .length,
       ).toBe(0);
-    });
-
-    it('adds newly installed themes to the list', function () {
-      let [installCallback] = Array.from([]);
-      spyOn(packageManager, 'runCommand').andCallFake(
-        function (args, callback) {
-          installCallback = callback;
-          return { onWillThrowError() {} };
-        },
-      );
-      spyOn(atom.packages, 'loadPackage').andCallFake((name) =>
-        installed.user.push({ name, theme: 'ui' }),
-      );
-
-      expect(panel.refs.communityCount.textContent.trim()).toBe('1');
-      expect(
-        panel.refs.communityPackages.querySelectorAll(
-          '.package-card:not(.hidden)',
-        ).length,
-      ).toBe(1);
-
-      packageManager.install({ name: 'another-user-theme', theme: 'ui' });
-      installCallback(0, '', '');
-
-      advanceClock(ThemesPanel.loadPackagesDelay());
-      waits(1);
-      return runs(function () {
-        expect(panel.refs.communityCount.textContent.trim()).toBe('2');
-        return expect(
-          panel.refs.communityPackages.querySelectorAll(
-            '.package-card:not(.hidden)',
-          ).length,
-        ).toBe(2);
-      });
     });
 
     it('collapses/expands a sub-section if its header is clicked', function () {
@@ -292,10 +249,6 @@ describe('ThemesPanel', function () {
         user: [],
         core: [],
       };
-
-      spyOn(packageManager, 'loadCompatiblePackageVersion').andCallFake(
-        function () {},
-      );
       spyOn(packageManager, 'getInstalled').andReturn(
         Promise.resolve(installed),
       );
@@ -313,7 +266,7 @@ describe('ThemesPanel', function () {
     ); // Ensure works on promise and non-promise versions
 
     it('has a count of zero in all headings', function () {
-      for (var heading of panel.element.querySelector(
+      for (var heading of panel.element.querySelectorAll(
         '.section-heading-count',
       )) {
         expect(heading.textContent).toMatch(/^0+$/);
@@ -350,7 +303,7 @@ describe('ThemesPanel', function () {
         panel.refs.filterEditor.getBuffer().stoppedChangingDelay,
       );
 
-      for (var heading of panel.element.querySelector(
+      for (var heading of panel.element.querySelectorAll(
         '.section-heading-count',
       )) {
         expect(heading.textContent).toMatch(/^(0\/0)+$/);

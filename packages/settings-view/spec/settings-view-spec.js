@@ -321,27 +321,6 @@ describe('SettingsView', function () {
           );
         }));
 
-      describe('settings-view:install-packages-and-themes', () =>
-        it('opens the settings view to the install page', function () {
-          openWithCommand('settings-view:install-packages-and-themes');
-          return runs(() =>
-            expect(atom.workspace.getActivePaneItem().activePanel).toEqual({
-              name: 'Install',
-              options: { uri: 'atom://config/install' },
-            }),
-          );
-        }));
-
-      return describe('settings-view:check-for-package-updates', () =>
-        it('opens the settings view to the install page', function () {
-          openWithCommand('settings-view:check-for-package-updates');
-          return runs(() =>
-            expect(atom.workspace.getActivePaneItem().activePanel).toEqual({
-              name: 'Updates',
-              options: { uri: 'atom://config/updates' },
-            }),
-          );
-        }));
     });
 
     describe('when atom.workspace.open() is used with a config URI', function () {
@@ -446,37 +425,9 @@ describe('SettingsView', function () {
           return expectActivePanelToBeKeyboardScrollable();
         });
 
-        waitsForPromise(() =>
-          atom.workspace
-            .open('atom://config/updates')
-            .then((s) => (settingsView = s)),
-        );
-
-        waits(1);
-        runs(function () {
-          expect(settingsView.activePanel).toEqual({
-            name: 'Updates',
-            options: { uri: 'atom://config/updates' },
-          });
-          expect(focusIsWithinActivePanel()).toBe(true);
-          return expectActivePanelToBeKeyboardScrollable();
-        });
-
-        waitsForPromise(() =>
-          atom.workspace
-            .open('atom://config/install')
-            .then((s) => (settingsView = s)),
-        );
-
         let hasSystemPanel = false;
         waits(1);
         runs(function () {
-          expect(settingsView.activePanel).toEqual({
-            name: 'Install',
-            options: { uri: 'atom://config/install' },
-          });
-          expect(focusIsWithinActivePanel()).toBe(true);
-          expectActivePanelToBeKeyboardScrollable();
           return (hasSystemPanel = settingsView.panelsByName['System'] != null);
         });
 
@@ -589,12 +540,12 @@ describe('SettingsView', function () {
       });
 
       it("passes the URI to a pane's beforeShow() method on settings view initialization", function () {
-        const InstallPanel = require('../lib/install-panel');
-        spyOn(InstallPanel.prototype, 'beforeShow');
+        const KeybindingsPanel = require('../lib/keybindings-panel');
+        KeybindingsPanel.prototype.beforeShow = jasmine.createSpy('beforeShow');
 
         waitsForPromise(() =>
           atom.workspace
-            .open('atom://config/install/package:something')
+            .open('atom://config/keybindings/something')
             .then((s) => (settingsView = s)),
         );
 
@@ -606,18 +557,18 @@ describe('SettingsView', function () {
 
         return runs(function () {
           expect(settingsView.activePanel).toEqual({
-            name: 'Install',
-            options: { uri: 'atom://config/install/package:something' },
+            name: 'Keybindings',
+            options: { uri: 'atom://config/keybindings/something' },
           });
-          return expect(InstallPanel.prototype.beforeShow).toHaveBeenCalledWith(
-            { uri: 'atom://config/install/package:something' },
+          return expect(KeybindingsPanel.prototype.beforeShow).toHaveBeenCalledWith(
+            { uri: 'atom://config/keybindings/something' },
           );
         });
       });
 
       return it("passes the URI to a pane's beforeShow() method after initialization", function () {
-        const InstallPanel = require('../lib/install-panel');
-        spyOn(InstallPanel.prototype, 'beforeShow');
+        const KeybindingsPanel = require('../lib/keybindings-panel');
+        KeybindingsPanel.prototype.beforeShow = jasmine.createSpy('beforeShow');
 
         waitsForPromise(() =>
           atom.workspace.open('atom://config').then((s) => (settingsView = s)),
@@ -634,18 +585,18 @@ describe('SettingsView', function () {
 
         waitsForPromise(() =>
           atom.workspace
-            .open('atom://config/install/package:something')
+            .open('atom://config/keybindings/something')
             .then((s) => (settingsView = s)),
         );
 
         waits(1);
         return runs(function () {
           expect(settingsView.activePanel).toEqual({
-            name: 'Install',
-            options: { uri: 'atom://config/install/package:something' },
+            name: 'Keybindings',
+            options: { uri: 'atom://config/keybindings/something' },
           });
-          return expect(InstallPanel.prototype.beforeShow).toHaveBeenCalledWith(
-            { uri: 'atom://config/install/package:something' },
+          return expect(KeybindingsPanel.prototype.beforeShow).toHaveBeenCalledWith(
+            { uri: 'atom://config/keybindings/something' },
           );
         });
       });
@@ -668,8 +619,6 @@ describe('SettingsView', function () {
             settingsView.getOrCreatePanel('Keybindings'),
             settingsView.getOrCreatePanel('Packages'),
             settingsView.getOrCreatePanel('Themes'),
-            settingsView.getOrCreatePanel('Updates'),
-            settingsView.getOrCreatePanel('Install'),
           ];
           const systemPanel = settingsView.getOrCreatePanel('System');
           if (systemPanel != null) {
@@ -700,39 +649,6 @@ describe('SettingsView', function () {
       });
     });
   });
-
-  describe('when an installed package is clicked from the Install panel', () =>
-    it('displays the package details', function () {
-      waitsFor(() => atom.packages.activatePackage('settings-view'));
-
-      runs(function () {
-        settingsView.packageManager.getClient();
-        spyOn(
-          settingsView.packageManager.client,
-          'featuredPackages',
-        ).andCallFake((callback) =>
-          callback(null, [{ name: 'settings-view' }]),
-        );
-        return settingsView.showPanel('Install');
-      });
-
-      waitsFor(
-        () =>
-          settingsView.element.querySelectorAll('.package-card:not(.hidden)')
-            .length > 0,
-      );
-
-      return runs(function () {
-        settingsView.element
-          .querySelectorAll('.package-card:not(.hidden)')[0]
-          .click();
-
-        const packageDetail = settingsView.element.querySelector(
-          '.package-detail .active',
-        );
-        return expect(packageDetail.textContent).toBe('Settings View');
-      });
-    }));
 
   return describe('when the active theme has settings', function () {
     let panel = null;

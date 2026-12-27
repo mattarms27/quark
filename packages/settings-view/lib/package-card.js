@@ -178,7 +178,14 @@ export default class PackageCard {
     this.refs.settingsButton.disabled = true
     this.refs.packageMessage.classList.add('text-warning')
 
-    const message = this.getDeprecationMessage()
+    const info = atom.packages.getDeprecatedPackageMetadata(this.pack.name)
+    if (info && info.hasAlternative) {
+      // All that is left to do is uninstalling it.
+      this.refs.settingsButton.remove()
+      this.refs.enablementButton.remove()
+    }
+
+    const message = this.getDeprecationMessage(info)
     if (message) {
       this.refs.packageMessage.innerHTML = createDOMPurify().sanitize(
         marked.parse(message, {breaks: true})
@@ -186,8 +193,7 @@ export default class PackageCard {
     }
   }
 
-  getDeprecationMessage () {
-    const info = atom.packages.getDeprecatedPackageMetadata(this.pack.name)
+  getDeprecationMessage (info) {
     if (!info) return
 
     if (info.hasDeprecations) {

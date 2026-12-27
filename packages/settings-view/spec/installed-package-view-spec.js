@@ -12,12 +12,6 @@ let SnippetsProvider = {
 };
 
 describe('InstalledPackageView', function () {
-  beforeEach(() =>
-    spyOn(PackageManager.prototype, 'loadCompatiblePackageVersion').andCallFake(
-      function () {},
-    ),
-  );
-
   it('displays the grammars registered by the package', function () {
     let settingsPanels = null;
 
