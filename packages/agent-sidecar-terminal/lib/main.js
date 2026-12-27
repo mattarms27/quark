@@ -21,6 +21,8 @@ module.exports = {
       id: 'terminal',
       name: 'Terminal',
       icon: 'terminal',
+      killWarning:
+        'Any active processes running in the terminal will be terminated.',
       createView: ({ endSession }) => new TerminalView({ endSession })
     });
     this.subscriptions.add(tool);

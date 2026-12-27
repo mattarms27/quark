@@ -116,6 +116,53 @@ atom-pane > .tab-bar:has(~ .agent-sidecar-tool-bar) {
   }
 }
 
+// Kill confirmation ----------------------
+
+.agent-sidecar-confirmation {
+  position: absolute;
+  inset: 0;
+  z-index: 10; // above the tool, below the resize handle
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, .4);
+}
+
+.agent-sidecar-dialog {
+  width: 100%;
+  max-width: 320px;
+  padding: 16px;
+  border: 1px solid @overlay-border-color;
+  border-radius: @component-border-radius;
+  background-color: @overlay-background-color;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .3);
+  color: @text-color;
+
+  p {
+    margin: 8px 0 16px;
+    line-height: 1.5;
+  }
+}
+
+.agent-sidecar-dialog-title {
+  color: @text-color-highlight;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+.agent-sidecar-dialog-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+
+  .btn:focus-visible {
+    outline: 2px solid @text-color-info;
+    outline-offset: 1px;
+  }
+}
+
 // Menu ----------------------
 
 .agent-sidecar-menu {

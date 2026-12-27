@@ -1,0 +1,4 @@
+# Panels at the side of the window have other bindings for these.
+'.agent-sidecar-confirmation':
+  'enter': 'core:confirm'
+  'escape': 'core:cancel'

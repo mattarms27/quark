@@ -116,6 +116,14 @@ describe('Agent sidecar terminal', () => {
     expect(isRunning()).toBe(true);
 
     atom.commands.dispatch(workspaceElement, 'agent-sidecar:kill-session');
+    const confirmation = workspaceElement.querySelector(
+      '.agent-sidecar-confirmation'
+    );
+    expect(confirmation.textContent).toContain(
+      'Any active processes running in the terminal will be terminated.'
+    );
+    expect(isRunning()).toBe(true);
+    confirmation.querySelector('.btn-error').click();
     await until('still running', () => !isRunning());
   });
 

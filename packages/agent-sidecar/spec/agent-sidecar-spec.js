@@ -8,6 +8,11 @@ describe('Agent sidecar', () => {
   const menuItems = () => [
     ...workspaceElement.querySelectorAll('.agent-sidecar-menu-item')
   ];
+  const confirmation = () => find('.agent-sidecar-confirmation');
+  const confirmationButton = label =>
+    [...confirmation().querySelectorAll('button')].find(
+      button => button.textContent === label
+    );
   const isOpen = () => find('.agent-sidecar').offsetWidth > 0;
   const paneElementWithToolBar = () => toolBar().closest('atom-pane');
 
@@ -147,12 +152,107 @@ describe('Agent sidecar', () => {
       expect(labels[0]).toBe('Kill Session');
       expect(labels).not.toContain('Close Tab');
 
-      atom.commands.dispatch(closeButton(), 'agent-sidecar:kill-session');
-      expect(views[0].destroy).toHaveBeenCalled();
-      expect(isOpen()).toBe(false);
+    });
 
-      openFromMenu(0);
-      expect(views.length).toBe(2);
+    describe('with the command', () => {
+      const kill = () =>
+        atom.commands.dispatch(closeButton(), 'agent-sidecar:kill-session');
+
+      it('asks for confirmation first', () => {
+        openFromMenu(0);
+        kill();
+        expect(views[0].destroy).not.toHaveBeenCalled();
+        expect(confirmation().closest('.agent-sidecar-viewport')).toExist();
+        expect(confirmation().textContent).toContain('Tool one will be closed.');
+        expect(views[0].element.inert).toBe(true);
+
+        confirmationButton('Kill Session').click();
+        expect(confirmation()).not.toExist();
+        expect(views[0].destroy).toHaveBeenCalled();
+        expect(isOpen()).toBe(false);
+
+        openFromMenu(0);
+        expect(views.length).toBe(2);
+      });
+
+      it('shows the warning of the tool', () => {
+        const tool = buildTool('three', 'Tool three');
+        sidecar.addTool({ ...tool, killWarning: 'Work will be lost.' });
+        openFromMenu(2);
+        kill();
+        expect(confirmation().textContent).toContain('Work will be lost.');
+      });
+
+      it('goes back to the tool when it is cancelled', () => {
+        openFromMenu(0);
+        kill();
+        expect(document.activeElement).toBe(confirmationButton('Cancel'));
+        confirmationButton('Cancel').click();
+        expect(confirmation()).not.toExist();
+        expect(document.activeElement).toBe(views[0].element);
+
+        kill();
+        atom.commands.dispatch(document.activeElement, 'core:cancel');
+        expect(confirmation()).not.toExist();
+        expect(document.activeElement).toBe(views[0].element);
+        expect(views[0].destroy).not.toHaveBeenCalled();
+      });
+
+      it('can be answered with the keyboard', () => {
+        const press = key =>
+          atom.keymaps.handleKeyboardEvent(
+            atom.keymaps.constructor.buildKeydownEvent(key, {
+              target: document.activeElement
+            })
+          );
+
+        openFromMenu(0);
+        kill();
+        press('escape');
+        expect(confirmation()).not.toExist();
+
+        kill();
+        press('enter');
+        expect(confirmation()).not.toExist();
+        expect(views[0].destroy).not.toHaveBeenCalled();
+
+        kill();
+        confirmationButton('Kill Session').focus();
+        press('enter');
+        expect(views[0].destroy).toHaveBeenCalled();
+      });
+
+      it('asks only once', () => {
+        openFromMenu(0);
+        kill();
+        kill();
+        expect(
+          workspaceElement.querySelectorAll('.agent-sidecar-confirmation').length
+        ).toBe(1);
+      });
+
+      it('stops asking when the tool is closed, replaced or ends', () => {
+        openFromMenu(0);
+        kill();
+        closeButton().click();
+        openFromMenu(0);
+        expect(confirmation()).not.toExist();
+        expect(views[0].element.inert).toBe(false);
+
+        kill();
+        openFromMenu(1);
+        expect(confirmation()).not.toExist();
+
+        kill();
+        views[1].endSession();
+        expect(confirmation()).not.toExist();
+        expect(views[0].destroy).not.toHaveBeenCalled();
+      });
+
+      it('does nothing when no tool is open', () => {
+        kill();
+        expect(confirmation()).not.toExist();
+      });
     });
 
     it('happens when the tool says so', () => {

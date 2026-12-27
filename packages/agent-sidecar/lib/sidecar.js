@@ -1,4 +1,5 @@
 const { CompositeDisposable, Disposable } = require('atom');
+const KillConfirmation = require('./kill-confirmation');
 const ToolBar = require('./tool-bar');
 
 const MINIMUM_WIDTH = 240;
@@ -38,7 +39,7 @@ module.exports = class Sidecar {
       atom.commands.add('atom-workspace', {
         'agent-sidecar:show-tools': () => this.toolBar.showMenu(),
         'agent-sidecar:close': () => this.close(),
-        'agent-sidecar:kill-session': () => this.endSession(this.activeTool)
+        'agent-sidecar:kill-session': () => this.confirmKill()
       }),
       atom.commands.add(this.element, {
         'core:close': event => {
@@ -53,6 +54,7 @@ module.exports = class Sidecar {
 
   destroy() {
     this.destroyed = true;
+    this.dismissConfirmation();
     this.subscriptions.dispose();
     for (const view of this.views.values()) view.destroy();
     this.views.clear();
@@ -107,6 +109,7 @@ module.exports = class Sidecar {
 
   open(tool, { focus = true } = {}) {
     this.toolToRestore = null;
+    this.dismissConfirmation();
 
     let view = this.views.get(tool.id);
     if (!view) {
@@ -130,12 +133,42 @@ module.exports = class Sidecar {
     if (!this.activeTool) return;
 
     const hadFocus = this.element.contains(document.activeElement);
+    this.dismissConfirmation();
     this.activeTool = null;
     this.panel.hide();
     this.placeToolBar();
     if (hadFocus || document.activeElement === document.body) {
       atom.workspace.getCenter().activate();
     }
+  }
+
+  // Ask before ending the session of the active tool.
+  confirmKill() {
+    if (!this.activeTool) return;
+
+    if (!this.confirmation) {
+      const tool = this.activeTool;
+      const view = this.views.get(tool.id);
+      this.confirmation = new KillConfirmation({
+        message: tool.killWarning || `${tool.name} will be closed.`,
+        onConfirm: () => this.endSession(tool),
+        onCancel: () => {
+          this.dismissConfirmation();
+          view.focus();
+        }
+      });
+      // Keep the focus out of the tool behind the confirmation.
+      view.element.inert = true;
+      this.viewport.append(this.confirmation.element);
+    }
+    this.confirmation.focus();
+  }
+
+  dismissConfirmation() {
+    if (!this.confirmation) return;
+    this.confirmation.destroy();
+    this.confirmation = null;
+    for (const view of this.views.values()) view.element.inert = false;
   }
 
   // End a tool's session and, if it is the one being shown, close the sidecar.
