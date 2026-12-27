@@ -14,7 +14,7 @@ const TextEditor = require('../src/text-editor');
 const TextEditorElement = require('../src/text-editor-element');
 const TextMateLanguageMode = require('../src/text-mate-language-mode');
 const TreeSitterLanguageMode = require('../src/tree-sitter-language-mode');
-const { clipboard } = require('electron');
+const { clipboard } = require('@electron/remote');
 
 const jasmineStyle = document.createElement('style');
 jasmineStyle.textContent = atom.themes.loadStylesheet(

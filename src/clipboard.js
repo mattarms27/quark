@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { clipboard } = require('electron');
+const { clipboard } = require('@electron/remote');
 
 // Extended: Represents the clipboard used for copying and pasting in Atom.
 //
