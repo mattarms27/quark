@@ -12,8 +12,6 @@ const Notifications = {
 
   activate(state) {
     let notification;
-    const CommandLogger = require('./command-logger');
-    CommandLogger.start();
     this.subscriptions = new CompositeDisposable();
 
     for (notification of atom.notifications.getNotifications()) {
@@ -45,7 +43,7 @@ const Notifications = {
           message = `\
 '${match[1]}' could not be spawned.
 Is it installed and on your path?
-If so please open an issue on the package spawning the process.\
+\
 `;
           return atom.notifications.addError(message, { dismissable: true });
         } else if (

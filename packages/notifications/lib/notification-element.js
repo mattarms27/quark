@@ -3,11 +3,9 @@ const createDOMPurify = require('dompurify');
 const fs = require('fs-plus');
 const path = require('path');
 const { marked } = require('marked');
-const { shell } = require('electron');
 
-const NotificationIssue = require('./notification-issue');
+const ErrorReport = require('./error-report');
 const TemplateHelper = require('./template-helper');
-const UserUtilities = require('./user-utilities');
 
 let DOMPurify = null;
 
@@ -28,8 +26,7 @@ const NotificationTemplate = `\
 const FatalMetaNotificationTemplate = `\
 <div class="description fatal-notification"></div>
 <div class="btn-toolbar">
-  <a href="#" class="btn-issue btn btn-error"></a>
-  <a href="#" class="btn-copy-report icon icon-clippy" title="Copy error report to clipboard"></a>
+  <a href="#" class="btn-copy-report btn btn-error icon icon-clippy">Copy error report</a>
 </div>\
 `;
 
@@ -62,13 +59,7 @@ module.exports = NotificationElement = (function () {
       this.buttonTemplate = TemplateHelper.create(ButtonTemplate);
 
       this.element = document.createElement('atom-notification');
-      if (this.model.getType() === 'fatal') {
-        this.issue = new NotificationIssue(this.model);
-      }
-      this.renderPromise = this.render().catch(function (e) {
-        console.error(e.message);
-        return console.error(e.stack);
-      });
+      this.render();
 
       this.model.onDidDismiss(() => this.removeNotification());
 
@@ -81,16 +72,10 @@ module.exports = NotificationElement = (function () {
         );
       }
 
-      this.element.issue = this.issue;
-      this.element.getRenderPromise = this.getRenderPromise.bind(this);
     }
 
     getModel() {
       return this.model;
-    }
-
-    getRenderPromise() {
-      return this.renderPromise;
     }
 
     render() {
@@ -203,138 +188,27 @@ module.exports = NotificationElement = (function () {
       );
 
       if (this.model.getType() === 'fatal') {
-        return this.renderFatalError();
-      } else {
-        return Promise.resolve();
+        this.renderFatalError();
       }
     }
 
     renderFatalError() {
-      const repoUrl = this.issue.getRepoUrl();
-      const packageName = this.issue.getPackageName();
+      const report = new ErrorReport(this.model);
+      const packageName = report.getPackageName();
 
       const fatalContainer = this.element.querySelector('.meta');
       fatalContainer.appendChild(TemplateHelper.render(this.fatalTemplate));
-      const fatalNotification = this.element.querySelector(
-        '.fatal-notification',
-      );
+      this.element.querySelector('.fatal-notification').textContent =
+        packageName != null
+          ? `The error was thrown from the ${packageName} package.`
+          : 'This is likely a bug in the editor.';
 
-      const issueButton = fatalContainer.querySelector('.btn-issue');
-
-      const copyReportButton = fatalContainer.querySelector('.btn-copy-report');
-      atom.tooltips.add(copyReportButton, {
-        title: copyReportButton.getAttribute('title'),
-      });
-      copyReportButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        return this.issue
-          .getIssueBody()
-          .then((issueBody) => atom.clipboard.write(issueBody));
-      });
-
-      if (packageName != null && repoUrl != null) {
-        fatalNotification.innerHTML = `The error was thrown from the <a href=\"${repoUrl}\">${packageName} package</a>. `;
-      } else if (packageName != null) {
-        issueButton.remove();
-        fatalNotification.textContent = `The error was thrown from the ${packageName} package. `;
-      } else {
-        fatalNotification.textContent = 'This is likely a bug in Atom. ';
-      }
-
-      // We only show the create issue button if it's clearly in atom core or in a package with a repo url
-      if (issueButton.parentNode != null) {
-        if (packageName != null && repoUrl != null) {
-          issueButton.textContent = `Create issue on the ${packageName} package`;
-        } else {
-          issueButton.textContent = 'Create issue on atom/atom';
-        }
-
-        const promises = [];
-        promises.push(this.issue.findSimilarIssues());
-        promises.push(UserUtilities.checkAtomUpToDate());
-        if (packageName != null) {
-          promises.push(UserUtilities.checkPackageUpToDate(packageName));
-        }
-
-        return Promise.all(promises).then((allData) => {
-          let issue;
-          const [issues, atomCheck, packageCheck] = Array.from(allData);
-
-          if (issues?.open || issues?.closed) {
-            issue = issues.open || issues.closed;
-            issueButton.setAttribute('href', issue.html_url);
-            issueButton.textContent = 'View Issue';
-            fatalNotification.innerHTML +=
-              ' This issue has already been reported.';
-          } else if (
-            packageCheck != null &&
-            !packageCheck.upToDate &&
-            !packageCheck.isCore
-          ) {
-            issueButton.setAttribute('href', '#');
-            issueButton.textContent = 'Check for package updates';
-            issueButton.addEventListener('click', function (e) {
-              e.preventDefault();
-              const command = 'settings-view:check-for-package-updates';
-              return atom.commands.dispatch(
-                atom.views.getView(atom.workspace),
-                command,
-              );
-            });
-
-            fatalNotification.innerHTML += `\
-<code>${packageName}</code> is out of date: ${packageCheck.installedVersion} installed;
-${packageCheck.latestVersion} latest.
-Upgrading to the latest version may fix this issue.\
-`;
-          } else if (
-            packageCheck != null &&
-            !packageCheck.upToDate &&
-            packageCheck.isCore
-          ) {
-            issueButton.remove();
-
-            fatalNotification.innerHTML += `\
-<br><br>
-Locally installed core Atom package <code>${packageName}</code> is out of date: ${packageCheck.installedVersion} installed locally;
-${packageCheck.versionShippedWithAtom} included with the version of Atom you're running.
-Removing the locally installed version may fix this issue.\
-`;
-
-            const packagePath =
-              atom.packages.getLoadedPackage(packageName)?.path;
-            if (fs.isSymbolicLinkSync(packagePath)) {
-              fatalNotification.innerHTML += `\
-<br><br>
-Use: <code>apm unlink ${packagePath}</code>\
-`;
-            }
-          } else if (atomCheck != null && !atomCheck.upToDate) {
-            issueButton.remove();
-
-            fatalNotification.innerHTML += `\
-Atom is out of date: ${atomCheck.installedVersion} installed;
-${atomCheck.latestVersion} latest.
-Upgrading to the <a href='https://github.com/atom/atom/releases/tag/v${atomCheck.latestVersion}'>latest version</a> may fix this issue.\
-`;
-          } else {
-            fatalNotification.innerHTML +=
-              ' You can help by creating an issue. Please explain what actions triggered this error.';
-            issueButton.addEventListener('click', (e) => {
-              e.preventDefault();
-              issueButton.classList.add('opening');
-              return this.issue
-                .getIssueUrlForSystem()
-                .then(function (issueUrl) {
-                  shell.openExternal(issueUrl);
-                  return issueButton.classList.remove('opening');
-                });
-            });
-          }
+      fatalContainer
+        .querySelector('.btn-copy-report')
+        .addEventListener('click', (e) => {
+          e.preventDefault();
+          atom.clipboard.write(report.getText());
         });
-      } else {
-        return Promise.resolve();
-      }
     }
 
     makeDismissable() {
