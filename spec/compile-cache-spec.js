@@ -1,8 +1,7 @@
 const path = require('path');
 const temp = require('temp').track();
-const Babel = require('babel-core');
-const CoffeeScript = require('coffee-script');
-const { TypeScriptSimple } = require('typescript-simple');
+const CoffeeScript = require('coffeescript');
+const Sucrase = require('../src/sucrase');
 const CSON = require('season');
 const CompileCache = require('../src/compile-cache');
 
@@ -16,11 +15,8 @@ describe('CompileCache', function () {
     CSON.setCacheDir(null);
     CompileCache.resetCacheStats();
 
-    spyOn(Babel, 'transform').andReturn({ code: 'the-babel-code' });
+    spyOn(Sucrase, 'compile').andReturn('the-sucrase-code');
     spyOn(CoffeeScript, 'compile').andReturn('the-coffee-code');
-    return spyOn(TypeScriptSimple.prototype, 'compile').andReturn(
-      'the-typescript-code',
-    );
   });
 
   afterEach(function () {
@@ -51,7 +47,7 @@ describe('CompileCache', function () {
           hits: 0,
           misses: 1,
         });
-        expect(Babel.transform.callCount).toBe(1);
+        expect(Sucrase.compile.callCount).toBe(1);
 
         CompileCache.addPathToCache(
           path.join(fixtures, 'babel', 'babel-comment.js'),
@@ -61,7 +57,7 @@ describe('CompileCache', function () {
           hits: 1,
           misses: 1,
         });
-        return expect(Babel.transform.callCount).toBe(1);
+        return expect(Sucrase.compile.callCount).toBe(1);
       }));
 
     describe('when the given file is coffee-script', () =>
@@ -97,7 +93,7 @@ describe('CompileCache', function () {
           hits: 0,
           misses: 1,
         });
-        expect(TypeScriptSimple.prototype.compile.callCount).toBe(1);
+        expect(Sucrase.compile.callCount).toBe(1);
 
         CompileCache.addPathToCache(
           path.join(fixtures, 'typescript', 'valid.ts'),
@@ -107,7 +103,7 @@ describe('CompileCache', function () {
           hits: 1,
           misses: 1,
         });
-        return expect(TypeScriptSimple.prototype.compile.callCount).toBe(1);
+        return expect(Sucrase.compile.callCount).toBe(1);
       }));
 
     return describe('when the given file is CSON', () =>
