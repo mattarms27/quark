@@ -11,15 +11,7 @@
     "atom": ">=1.7 <2.0.0"
   },
   "dependencies": {
-    "etch": "catalog:",
-    "semver": "catalog:"
-  },
-  "consumedServices": {
-    "status-bar": {
-      "versions": {
-        "^1.0.0": "consumeStatusBar"
-      }
-    }
+    "etch": "catalog:"
   },
   "deserializers": {
     "AboutView": "deserializeAboutView"

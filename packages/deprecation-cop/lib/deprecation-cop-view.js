@@ -80,20 +80,6 @@ export default class DeprecationCopView {
         tabIndex="-1"
       >
         <div className="panel">
-          <div className="padded deprecation-overview">
-            <div className="pull-right btn-group">
-              <button
-                className="btn btn-primary check-for-update"
-                onclick={event => {
-                  event.preventDefault();
-                  this.checkForUpdates();
-                }}
-              >
-                Check for Updates
-              </button>
-            </div>
-          </div>
-
           <div className="panel-heading">
             <span>Deprecated calls</span>
           </div>
@@ -245,15 +231,6 @@ export default class DeprecationCopView {
       return (
         <div className="padded">
           <div className="btn-group">
-            <button
-              className="btn check-for-update"
-              onclick={event => {
-                event.preventDefault();
-                this.checkForUpdates();
-              }}
-            >
-              Check for Update
-            </button>
             <button
               className="btn disable-package"
               data-package-name={packageName}
@@ -530,10 +507,6 @@ export default class DeprecationCopView {
       }
       return this.packagePathsByPackageName;
     }
-  }
-
-  checkForUpdates() {
-    atom.workspace.open('atom://config/updates');
   }
 
   disablePackage(packageName) {

@@ -1,7 +1,6 @@
 const AtomWindow = require('./atom-window');
 const ApplicationMenu = require('./application-menu');
 const AtomProtocolHandler = require('./atom-protocol-handler');
-const AutoUpdateManager = require('./auto-update-manager');
 const StorageFolder = require('../storage-folder');
 const Config = require('../config');
 const ConfigFile = require('../config-file');
@@ -196,7 +195,6 @@ module.exports = class AtomApplication extends EventEmitter {
 
     super();
     this.quitting = false;
-    this.quittingForUpdate = false;
     this.getAllWindows = this.getAllWindows.bind(this);
     this.getLastFocusedWindow = this.getLastFocusedWindow.bind(this);
     this.resourcePath = options.resourcePath;
@@ -235,11 +233,6 @@ module.exports = class AtomApplication extends EventEmitter {
       path.join(process.env.ATOM_HOME, 'recovery')
     );
     this.storageFolder = new StorageFolder(process.env.ATOM_HOME);
-    this.autoUpdateManager = new AutoUpdateManager(
-      this.version,
-      options.test || options.benchmark || options.benchmarkTest,
-      this.config
-    );
 
     this.disposable = new CompositeDisposable();
     this.handleEvents();
@@ -256,10 +249,7 @@ module.exports = class AtomApplication extends EventEmitter {
 
     global.atomApplication = this;
 
-    this.applicationMenu = new ApplicationMenu(
-      this.version,
-      this.autoUpdateManager
-    );
+    this.applicationMenu = new ApplicationMenu(this.version);
     this.atomProtocolHandler = new AtomProtocolHandler(
       this.resourcePath,
       this.safeMode
@@ -276,7 +266,6 @@ module.exports = class AtomApplication extends EventEmitter {
     this.setupDockMenu();
 
     const result = await this.launch(options);
-    this.autoUpdateManager.initialize();
 
     StartupTime.addMarker('main-process:atom-application:initialize:end');
 
@@ -449,11 +438,6 @@ module.exports = class AtomApplication extends EventEmitter {
     if (this.applicationMenu)
       this.applicationMenu.addWindow(window.browserWindow);
 
-    window.once('window:loaded', () => {
-      this.autoUpdateManager &&
-        this.autoUpdateManager.emitUpdateAvailableEvent(window);
-    });
-
     if (!window.isSpec) {
       const focusHandler = () => this.windowStack.touch(window);
       const blurHandler = () => this.saveCurrentWindowOptions(false);
@@ -583,37 +567,6 @@ module.exports = class AtomApplication extends EventEmitter {
       if (atomWindow) atomWindow.browserWindow.inspectElement(x, y);
     });
 
-    this.on('application:open-documentation', () =>
-      shell.openExternal('http://flight-manual.atom.io')
-    );
-    this.on('application:open-discussions', () =>
-      shell.openExternal('https://github.com/atom/atom/discussions')
-    );
-    this.on('application:open-faq', () =>
-      shell.openExternal('https://atom.io/faq')
-    );
-    this.on('application:open-terms-of-use', () =>
-      shell.openExternal('https://atom.io/terms')
-    );
-    this.on('application:report-issue', () =>
-      shell.openExternal(
-        'https://github.com/atom/atom/blob/master/CONTRIBUTING.md#reporting-bugs'
-      )
-    );
-    this.on('application:search-issues', () =>
-      shell.openExternal('https://github.com/search?q=+is%3Aissue+user%3Aatom')
-    );
-
-    this.on('application:install-update', () => {
-      this.quitting = true;
-      this.quittingForUpdate = true;
-      this.autoUpdateManager.install();
-    });
-
-    this.on('application:check-for-update', () =>
-      this.autoUpdateManager.check()
-    );
-
     if (process.platform === 'darwin') {
       this.on('application:reopen-project', ({ paths }) => {
         const focusedWindow = this.focusedWindow();
@@ -694,7 +647,7 @@ module.exports = class AtomApplication extends EventEmitter {
     );
     this.openPathOnEvent(
       'application:open-license',
-      path.join(process.resourcesPath, 'LICENSE.md')
+      path.join(this.resourcePath, 'LICENSE.md')
     );
 
     this.configFile.onDidChange(settings => {
@@ -1033,18 +986,6 @@ module.exports = class AtomApplication extends EventEmitter {
           event.sender.devToolsWebContents &&
           event.sender.devToolsWebContents.executeJavaScript(code)
       )
-    );
-
-    this.disposable.add(
-      ipcHelpers.on(ipcMain, 'get-auto-update-manager-state', event => {
-        event.returnValue = this.autoUpdateManager.getState();
-      })
-    );
-
-    this.disposable.add(
-      ipcHelpers.on(ipcMain, 'get-auto-update-manager-error', event => {
-        event.returnValue = this.autoUpdateManager.getErrorMessage();
-      })
     );
 
     this.disposable.add(

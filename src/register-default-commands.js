@@ -92,9 +92,6 @@ module.exports = function ({
           'application:hide-other-applications',
         );
       },
-      'application:install-update'() {
-        return ipcRenderer.send('command', 'application:install-update');
-      },
       'application:unhide-all-applications'() {
         return ipcRenderer.send(
           'command',
