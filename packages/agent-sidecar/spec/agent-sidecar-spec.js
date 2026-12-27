@@ -1,0 +1,242 @@
+describe('Agent sidecar', () => {
+  let workspaceElement, mainModule, sidecar, views;
+
+  const find = selector => workspaceElement.querySelector(selector);
+  const toolBar = () => find('.agent-sidecar-tool-bar');
+  const menuButton = () => find('.agent-sidecar-menu-button');
+  const closeButton = () => find('.agent-sidecar-close');
+  const menuItems = () => [
+    ...workspaceElement.querySelectorAll('.agent-sidecar-menu-item')
+  ];
+  const isOpen = () => find('.agent-sidecar').offsetWidth > 0;
+  const paneElementWithToolBar = () => toolBar().closest('atom-pane');
+
+  const buildTool = (id, name) => ({
+    id,
+    name,
+    icon: 'terminal',
+    createView: ({ endSession }) => {
+      const element = document.createElement('input');
+      const view = {
+        element,
+        endSession,
+        focus: () => element.focus(),
+        destroy: jasmine.createSpy('destroy')
+      };
+      views.push(view);
+      return view;
+    }
+  });
+  const openFromMenu = index => {
+    menuButton().click();
+    menuItems()[index].click();
+  };
+
+  beforeEach(async () => {
+    views = [];
+    workspaceElement = atom.workspace.getElement();
+    jasmine.attachToDOM(workspaceElement);
+    await atom.packages.activatePackage('tabs');
+    ({ mainModule } = await atom.packages.activatePackage('agent-sidecar'));
+    sidecar = mainModule.provideSidecar();
+    sidecar.addTool(buildTool('one', 'Tool one'));
+    sidecar.addTool(buildTool('two', 'Tool two'));
+  });
+
+  describe('the menu', () => {
+    it('is opened from a button in the editor and lists the tools', () => {
+      expect(menuButton().textContent).toBe('Tools');
+      expect(menuButton().querySelector('.icon-tools')).toExist();
+      expect(menuButton().querySelector('.icon-chevron-down')).toExist();
+      expect(closeButton().hidden).toBe(true);
+      expect(isOpen()).toBe(false);
+
+      menuButton().click();
+      expect(menuItems().map(item => item.textContent)).toEqual([
+        'Tool one',
+        'Tool two'
+      ]);
+
+      menuButton().click();
+      expect(find('.agent-sidecar-menu')).not.toExist();
+    });
+
+    it('can be used with the keyboard', () => {
+      atom.commands.dispatch(workspaceElement, 'agent-sidecar:show-tools');
+      expect(document.activeElement).toBe(menuItems()[0]);
+      atom.commands.dispatch(document.activeElement, 'core:move-down');
+      expect(document.activeElement).toBe(menuItems()[1]);
+      atom.commands.dispatch(document.activeElement, 'core:move-down');
+      expect(document.activeElement).toBe(menuItems()[0]);
+      atom.commands.dispatch(document.activeElement, 'core:move-up');
+      atom.commands.dispatch(document.activeElement, 'core:confirm');
+
+      expect(menuButton().textContent).toBe('Tool two');
+      expect(document.activeElement).toBe(views[0].element);
+    });
+
+    it('closes on escape and when something else is clicked', () => {
+      menuButton().click();
+      atom.commands.dispatch(document.activeElement, 'core:cancel');
+      expect(find('.agent-sidecar-menu')).not.toExist();
+
+      menuButton().click();
+      workspaceElement.dispatchEvent(
+        new MouseEvent('mousedown', { bubbles: true })
+      );
+      expect(find('.agent-sidecar-menu')).not.toExist();
+    });
+  });
+
+  describe('opening and closing a tool', () => {
+    it('shows the name of the tool and a close button', () => {
+      openFromMenu(0);
+      expect(isOpen()).toBe(true);
+      expect(menuButton().textContent).toBe('Tool one');
+      expect(closeButton().hidden).toBe(false);
+      expect(toolBar().closest('.agent-sidecar')).toExist();
+      expect(document.activeElement).toBe(views[0].element);
+
+      closeButton().click();
+      expect(isOpen()).toBe(false);
+      expect(menuButton().textContent).toBe('Tools');
+      expect(closeButton().hidden).toBe(true);
+      expect(paneElementWithToolBar()).toExist();
+    });
+
+    it('keeps the session when a tool is closed', () => {
+      openFromMenu(0);
+      closeButton().click();
+      expect(views[0].destroy).not.toHaveBeenCalled();
+
+      menuButton().click();
+      expect(menuItems()[0].textContent).toContain('Running');
+      expect(menuItems()[1].textContent).not.toContain('Running');
+      menuItems()[0].click();
+      expect(views.length).toBe(1);
+      expect(document.activeElement).toBe(views[0].element);
+    });
+
+    it('shows one tool at a time', () => {
+      openFromMenu(0);
+      openFromMenu(1);
+      expect(menuButton().textContent).toBe('Tool two');
+      expect(views[0].element.hidden).toBe(true);
+      expect(views[1].element.hidden).toBe(false);
+      expect(views[0].destroy).not.toHaveBeenCalled();
+    });
+
+    it('can be done with commands', async () => {
+      const editor = await atom.workspace.open();
+      atom.commands.dispatch(workspaceElement, 'agent-sidecar:open-two');
+      expect(menuButton().textContent).toBe('Tool two');
+
+      atom.commands.dispatch(document.activeElement, 'core:close');
+      expect(isOpen()).toBe(false);
+      expect(atom.workspace.getActiveTextEditor()).toBe(editor);
+      expect(editor.getElement()).toHaveFocus();
+    });
+  });
+
+  describe('ending a session', () => {
+    it('is offered in the context menu of the close button', () => {
+      openFromMenu(0);
+      const labels = atom.contextMenu
+        .templateForElement(closeButton())
+        .map(({ label }) => label);
+      expect(labels[0]).toBe('Kill Session');
+      expect(labels).not.toContain('Close Tab');
+
+      atom.commands.dispatch(closeButton(), 'agent-sidecar:kill-session');
+      expect(views[0].destroy).toHaveBeenCalled();
+      expect(isOpen()).toBe(false);
+
+      openFromMenu(0);
+      expect(views.length).toBe(2);
+    });
+
+    it('happens when the tool says so', () => {
+      openFromMenu(0);
+      openFromMenu(1);
+      views[0].endSession();
+      expect(views[0].destroy).toHaveBeenCalled();
+      expect(menuButton().textContent).toBe('Tool two');
+
+      views[1].endSession();
+      expect(isOpen()).toBe(false);
+    });
+
+    it('does not affect a newer session of the same tool', () => {
+      openFromMenu(0);
+      views[0].endSession();
+      openFromMenu(0);
+      views[0].endSession();
+      expect(views[1].destroy).not.toHaveBeenCalled();
+      expect(isOpen()).toBe(true);
+    });
+
+    it('happens when the tool is removed', () => {
+      const disposable = sidecar.addTool(buildTool('three', 'Tool three'));
+      openFromMenu(2);
+      disposable.dispose();
+      expect(views[0].destroy).toHaveBeenCalled();
+      expect(isOpen()).toBe(false);
+      menuButton().click();
+      expect(menuItems().length).toBe(2);
+    });
+  });
+
+  it('refuses two tools with the same id', () => {
+    expect(() => sidecar.addTool(buildTool('one', 'Other'))).toThrow();
+  });
+
+  it('keeps the button in the top right pane', async () => {
+    const center = atom.workspace.getCenter();
+    const left = center.getActivePane();
+    expect(paneElementWithToolBar()).toBe(left.getElement());
+
+    const right = left.splitRight();
+    await Promise.resolve();
+    expect(paneElementWithToolBar()).toBe(right.getElement());
+
+    right.splitDown();
+    await Promise.resolve();
+    expect(paneElementWithToolBar()).toBe(right.getElement());
+
+    const top = right.splitUp();
+    await Promise.resolve();
+    expect(paneElementWithToolBar()).toBe(top.getElement());
+
+    top.destroy();
+    await Promise.resolve();
+    expect(paneElementWithToolBar()).toBe(right.getElement());
+  });
+
+  it('can be resized', () => {
+    openFromMenu(0);
+    const element = find('.agent-sidecar');
+    mainModule.sidecar.setWidth(300);
+    expect(element.offsetWidth).toBe(300);
+    mainModule.sidecar.setWidth(10);
+    expect(element.offsetWidth).toBe(240);
+  });
+
+  it('restores the open tool and the width', async () => {
+    openFromMenu(1);
+    mainModule.sidecar.setWidth(300);
+
+    await atom.packages.deactivatePackage('agent-sidecar');
+    expect(views[0].destroy).toHaveBeenCalled();
+    expect(find('.agent-sidecar')).not.toExist();
+    expect(toolBar()).not.toExist();
+
+    ({ mainModule } = await atom.packages.activatePackage('agent-sidecar'));
+    expect(isOpen()).toBe(false);
+    sidecar = mainModule.provideSidecar();
+    sidecar.addTool(buildTool('one', 'Tool one'));
+    expect(isOpen()).toBe(false);
+    sidecar.addTool(buildTool('two', 'Tool two'));
+    expect(menuButton().textContent).toBe('Tool two');
+    expect(find('.agent-sidecar').offsetWidth).toBe(300);
+  });
+});

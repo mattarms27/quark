@@ -496,6 +496,9 @@ importers:
       about:
         specifier: workspace:*
         version: link:packages/about
+      agent-sidecar:
+        specifier: workspace:*
+        version: link:packages/agent-sidecar
       archive-view:
         specifier: workspace:*
         version: link:packages/archive-view
@@ -911,6 +914,8 @@ importers:
       etch:
         specifier: 'catalog:'
         version: 0.14.1
+
+  packages/agent-sidecar: {}
 
   packages/archive-view:
     dependencies:

@@ -1,0 +1,44 @@
+# Agent sidecar
+
+A panel to the right of the editor that shows one development tool at a time. Tools are opened from the **Tools** menu at the end of the tab bar.
+
+Closing a tool hides it and keeps its session running. To end the session, right-click the close button and choose **Kill Session**.
+
+## Adding a tool
+
+Every tool is a package of its own that consumes the `agent-sidecar` service. `packages/agent-sidecar-terminal` is an example.
+
+In `package.json`:
+
+```json
+"consumedServices": {
+  "agent-sidecar": {
+    "versions": { "^1.0.0": "consumeSidecar" }
+  }
+}
+```
+
+In the main module:
+
+```js
+consumeSidecar(sidecar) {
+  return sidecar.addTool({
+    id: 'terminal',
+    name: 'Terminal',
+    icon: 'terminal',
+    createView: ({ endSession }) => new TerminalView({ endSession })
+  });
+}
+```
+
+- `id` identifies the tool. It also names the command that opens it, `agent-sidecar:open-<id>`.
+- `name` is shown in the menu, and on the button while the tool is open.
+- `icon` is the name of one of the icons in `static/variables/octicon-utf-codes.less`.
+- `createView` is called when a new session starts. It returns an object with
+  - `element`, which fills the panel,
+  - `focus()`, called when the tool is opened, and
+  - `destroy()`, called when the session ends.
+
+A view calls `endSession()` when it ends by itself, for example because a process exited.
+
+New packages in `packages/` must also be listed under `dependencies` and `packageDependencies` in the `package.json` of the editor.

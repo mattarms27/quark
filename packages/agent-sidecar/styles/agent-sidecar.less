@@ -1,0 +1,161 @@
+@import "ui-variables";
+
+// Room for the "Tools" button at the end of the tab bar.
+@agent-sidecar-button-width: 8em;
+
+.agent-sidecar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 40vw;
+  min-width: 240px;
+  max-width: 75vw;
+  background-color: @tool-panel-background-color;
+}
+
+.agent-sidecar-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.agent-sidecar-tool {
+  position: absolute;
+  inset: 0;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.agent-sidecar-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  z-index: 11; // same as the resize handles of docks
+  width: 5px;
+  cursor: col-resize;
+}
+
+// Tool bar ----------------------
+
+.agent-sidecar-tool-bar {
+  position: relative;
+  flex: none;
+
+  atom-pane > & {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: @agent-sidecar-button-width;
+  }
+
+  // Show only the buttons if the pane has no tab bar either.
+  atom-pane > .tab-bar:empty ~ & .tab-bar,
+  atom-pane > .tab-bar.hidden ~ & .tab-bar {
+    visibility: hidden;
+  }
+}
+
+atom-pane > .tab-bar:has(~ .agent-sidecar-tool-bar) {
+  margin-right: @agent-sidecar-button-width;
+}
+
+.agent-sidecar-buttons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-right: 6px;
+
+  button {
+    display: flex;
+    align-items: center;
+    height: 2em;
+    padding: 0 .6em;
+    border: none;
+    border-radius: @component-border-radius;
+    background: none;
+    color: @text-color;
+    white-space: nowrap;
+    cursor: default;
+
+    &:hover,
+    &[aria-expanded="true"] {
+      color: @text-color-highlight;
+      background-color: @background-color-highlight;
+    }
+
+    &:focus-visible {
+      outline: 1px solid @text-color-info;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .icon::before {
+    width: auto;
+    height: auto;
+    margin-right: .4em;
+    font-size: 1.1em;
+  }
+
+  .icon-chevron-down::before,
+  .agent-sidecar-close::before {
+    margin-right: 0;
+  }
+
+  .icon-chevron-down {
+    margin-left: .5em;
+    font-size: .8em;
+  }
+}
+
+// Menu ----------------------
+
+.agent-sidecar-menu {
+  position: absolute;
+  z-index: 12; // above the resize handles
+  min-width: 160px;
+  padding: 4px;
+  border: 1px solid @overlay-border-color;
+  border-radius: @component-border-radius;
+  background-color: @overlay-background-color;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+  outline: none;
+}
+
+.agent-sidecar-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  width: 100%;
+  padding: .5em .75em;
+  border: none;
+  border-radius: @component-border-radius;
+  background: none;
+  color: @text-color;
+  text-align: left;
+  cursor: default;
+
+  &:focus {
+    outline: none;
+    color: @text-color-highlight;
+    background-color: @background-color-highlight;
+  }
+
+  &.active {
+    color: @text-color-highlight;
+  }
+}
+
+.agent-sidecar-running {
+  color: @text-color-success;
+  font-size: .9em;
+}
