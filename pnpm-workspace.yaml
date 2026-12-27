@@ -64,5 +64,6 @@ allowBuilds:
 patchedDependencies:
   fs-admin@0.19.0: patches/fs-admin@0.19.0.patch
   git-utils@5.7.1: patches/git-utils@5.7.1.patch
+  github@0.36.10: patches/github@0.36.10.patch
   superstring@2.4.4: patches/superstring@2.4.4.patch
   tree-sitter@0.17.1: patches/tree-sitter@0.17.1.patch
