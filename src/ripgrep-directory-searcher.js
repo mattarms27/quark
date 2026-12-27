@@ -219,9 +219,8 @@ module.exports = class RipgrepDirectorySearcher {
   }
 
   searchInDirectory(directory, regexp, options, numPathsFound) {
-    // Delay the require of vscode-ripgrep to not mess with the snapshot creation.
     if (!this.rgPath) {
-      this.rgPath = require('vscode-ripgrep').rgPath.replace(
+      this.rgPath = require('@vscode/ripgrep').rgPath.replace(
         /\bapp\.asar\b/,
         'app.asar.unpacked'
       );

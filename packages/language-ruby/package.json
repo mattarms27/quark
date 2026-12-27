@@ -13,6 +13,6 @@
   "license": "MIT",
   "repository": "https://github.com/atom/language-ruby",
   "dependencies": {
-    "tree-sitter-ruby": "^0.17.0"
+    "tree-sitter-ruby": "catalog:"
   }
 }

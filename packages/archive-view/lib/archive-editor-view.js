@@ -3,7 +3,7 @@
 
 import fs from 'fs-plus'
 import humanize from 'humanize-plus'
-import archive from 'ls-archive'
+import * as archive from './ls-archive'
 import {CompositeDisposable, Disposable, Emitter, File} from 'atom'
 import etch from 'etch'
 
@@ -100,7 +100,7 @@ export default class ArchiveEditorView {
     }
 
     const originalPath = this.path
-    archive.list(this.path, {tree: true}, (error, entries) => {
+    archive.list(this.path, (error, entries) => {
       if (originalPath !== this.path) {
         return
       }

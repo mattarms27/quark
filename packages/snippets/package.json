@@ -9,15 +9,12 @@
     "atom": "*"
   },
   "dependencies": {
-    "async": "~0.2.6",
-    "atom-select-list": "^0.7.0",
-    "fs-plus": "^3.0.0",
-    "loophole": "^1",
-    "pegjs": "~0.8.0",
-    "scoped-property-store": "^0.17.0",
-    "season": "^6.0.2",
-    "temp": "~0.8.0",
-    "underscore-plus": "^1.0.0"
+    "async": "catalog:",
+    "atom-select-list": "catalog:",
+    "fs-plus": "catalog:",
+    "scoped-property-store": "catalog:",
+    "season": "catalog:",
+    "underscore-plus": "catalog:"
   },
   "providedServices": {
     "snippets": {

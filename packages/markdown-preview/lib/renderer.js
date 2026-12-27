@@ -50,27 +50,34 @@ exports.toHTML = async function (text, filePath, grammar) {
 
 var render = function (text, filePath) {
   if (marked == null || yamlFrontMatter == null || cheerio == null) {
-    marked = require('marked')
+    marked = require('marked').marked
     yamlFrontMatter = require('yaml-front-matter')
     cheerio = require('cheerio')
 
     renderer = new marked.Renderer()
-    renderer.listitem = function (text, isTask) {
-      const listAttributes = isTask ? ' class="task-list-item"' : ''
-
-      return `<li ${listAttributes}>${text}</li>\n`
+    renderer.listitem = function (item) {
+      const html = marked.Renderer.prototype.listitem.call(this, item)
+      return item.task
+        ? html.replace('<li>', '<li class="task-list-item">')
+        : html
+    }
+    renderer.heading = function ({ tokens, depth, text }) {
+      const id = text
+        .toLowerCase()
+        .trim()
+        .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+        .replace(/\s/g, '-')
+      const contents = this.parser.parseInline(tokens)
+      return `<h${depth} id="${id}">${contents}</h${depth}>\n`
     }
   }
 
-  marked.setOptions({
-    sanitize: false,
+  const { __content, ...vars } = yamlFrontMatter.loadFront(text)
+
+  let html = marked.parse(renderYamlTable(vars) + __content, {
     breaks: atom.config.get('markdown-preview.breakOnSingleNewline'),
     renderer
   })
-
-  const { __content, ...vars } = yamlFrontMatter.loadFront(text)
-
-  let html = marked(renderYamlTable(vars) + __content)
 
   // emoji-images is too aggressive, so replace images in monospace tags with the actual emoji text.
   const $ = cheerio.load(emoji(html, emojiFolder, 20))

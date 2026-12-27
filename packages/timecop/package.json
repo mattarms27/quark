@@ -12,8 +12,8 @@
     "TimecopView": "createTimecopView"
   },
   "dependencies": {
-    "dedent": "^0.7.0",
-    "etch": "^0.12.6",
-    "underscore-plus": "^1.0.0"
+    "dedent": "catalog:",
+    "etch": "catalog:",
+    "underscore-plus": "catalog:"
   }
 }

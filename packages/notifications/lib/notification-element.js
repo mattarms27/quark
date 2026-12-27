@@ -2,7 +2,7 @@ let NotificationElement;
 const createDOMPurify = require('dompurify');
 const fs = require('fs-plus');
 const path = require('path');
-const marked = require('marked');
+const { marked } = require('marked');
 const { shell } = require('electron');
 
 const NotificationIssue = require('./notification-issue');
@@ -124,7 +124,7 @@ module.exports = NotificationElement = (function () {
         DOMPurify = createDOMPurify();
       }
       notificationContainer.innerHTML = DOMPurify.sanitize(
-        marked(this.model.getMessage()),
+        marked.parse(this.model.getMessage()),
       );
 
       if ((detail = this.model.getDetail())) {
@@ -155,7 +155,9 @@ module.exports = NotificationElement = (function () {
         metaContainer = this.element.querySelector('.meta');
         metaContainer.appendChild(TemplateHelper.render(this.metaTemplate));
         const description = this.element.querySelector('.description');
-        description.innerHTML = marked(metaContent);
+        description.innerHTML = DOMPurify.sanitize(
+          marked.parse(metaContent),
+        );
       }
 
       if (options.buttons && options.buttons.length > 0) {

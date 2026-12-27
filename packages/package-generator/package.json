@@ -12,9 +12,8 @@
     ]
   },
   "dependencies": {
-    "fs-plus": "^3.0.0",
-    "temp": "^0.8.1",
-    "underscore-plus": "^1.0.0"
+    "fs-plus": "catalog:",
+    "underscore-plus": "catalog:"
   },
   "repository": "https://github.com/atom/package-generator",
   "engines": {

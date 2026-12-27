@@ -19,6 +19,6 @@
     "url": "https://github.com/atom/language-shellscript/issues"
   },
   "dependencies": {
-    "tree-sitter-bash": "^0.16.1"
+    "tree-sitter-bash": "catalog:"
   }
 }

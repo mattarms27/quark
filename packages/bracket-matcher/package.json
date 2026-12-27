@@ -9,8 +9,8 @@
     "atom": "*"
   },
   "dependencies": {
-    "first-mate": "^7.4.1",
-    "underscore-plus": "1.x"
+    "first-mate": "catalog:",
+    "underscore-plus": "catalog:"
   },
   "configSchema": {
     "autocompleteCharacters": {

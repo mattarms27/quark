@@ -9,13 +9,13 @@
     "atom": "*"
   },
   "dependencies": {
-    "cheerio": "^1.0.0-rc.3",
-    "dompurify": "^1.0.2",
-    "emoji-images": "^0.1.1",
-    "fs-plus": "^3.0.0",
-    "marked": "^0.6.2",
-    "underscore-plus": "^1.0.0",
-    "yaml-front-matter": "^4.0.0"
+    "cheerio": "catalog:",
+    "dompurify": "catalog:",
+    "emoji-images": "catalog:",
+    "fs-plus": "catalog:",
+    "marked": "catalog:",
+    "underscore-plus": "catalog:",
+    "yaml-front-matter": "catalog:"
   },
   "deserializers": {
     "MarkdownPreviewView": "createMarkdownPreviewView"

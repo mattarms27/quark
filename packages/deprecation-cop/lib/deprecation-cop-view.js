@@ -6,9 +6,13 @@ import { CompositeDisposable } from 'atom';
 import etch from 'etch';
 import fs from 'fs-plus';
 import Grim from 'grim';
+import createDOMPurify from 'dompurify';
 import { marked } from 'marked';
 import path from 'path';
 import { shell } from 'electron';
+
+const renderMarkdown = text =>
+  createDOMPurify().sanitize(marked.parse(text));
 
 export default class DeprecationCopView {
   constructor({ uri }) {
@@ -137,7 +141,7 @@ export default class DeprecationCopView {
                   <span className="text-warning icon icon-alert" />
                   <div
                     className="list-item deprecation-message"
-                    innerHTML={marked(deprecation.getMessage())}
+                    innerHTML={renderMarkdown(deprecation.getMessage())}
                   />
                   {this.renderIssueURLIfNeeded(
                     packageName,
@@ -217,7 +221,7 @@ export default class DeprecationCopView {
                         <span className="text-warning icon icon-alert" />
                         <div
                           className="list-item deprecation-message"
-                          innerHTML={marked(deprecation.message)}
+                          innerHTML={renderMarkdown(deprecation.message)}
                         />
                         {this.renderSelectorIssueURLIfNeeded(
                           packageName,

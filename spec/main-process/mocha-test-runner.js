@@ -5,23 +5,7 @@ const { assert } = require('chai');
 module.exports = function(testPaths) {
   global.assert = assert;
 
-  let reporterOptions = {
-    reporterEnabled: 'list'
-  };
-
-  if (process.env.TEST_JUNIT_XML_PATH) {
-    reporterOptions = {
-      reporterEnabled: 'list, mocha-junit-reporter',
-      mochaJunitReporterReporterOptions: {
-        mochaFile: process.env.TEST_JUNIT_XML_PATH
-      }
-    };
-  }
-
-  const mocha = new Mocha({
-    reporter: 'mocha-multi-reporters',
-    reporterOptions
-  });
+  const mocha = new Mocha({ reporter: 'list' });
 
   for (let testPath of testPaths) {
     if (fs.isDirectorySync(testPath)) {

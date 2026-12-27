@@ -6,18 +6,17 @@
   "repository": "https://github.com/atom/fuzzy-finder",
   "license": "MIT",
   "dependencies": {
-    "async": "0.2.6",
-    "atom-select-list": "^0.7.0",
-    "fs-plus": "^3.0.0",
-    "fuzzaldrin": "^2.0",
-    "fuzzaldrin-plus": "^0.6.0",
-    "@atom/fuzzy-native": "^1.1.2",
-    "humanize-plus": "~1.8.2",
-    "minimatch": "~3.0.3",
-    "temp": "~0.8.1",
-    "underscore-plus": "^1.7.0",
-    "vscode-ripgrep": "^1.2.5",
-    "wrench": "^1.5"
+    "@atom/fuzzy-native": "catalog:",
+    "@vscode/ripgrep": "catalog:",
+    "async": "catalog:",
+    "atom-select-list": "catalog:",
+    "etch": "catalog:",
+    "fs-plus": "catalog:",
+    "fuzzaldrin": "catalog:",
+    "fuzzaldrin-plus": "catalog:",
+    "humanize-plus": "catalog:",
+    "minimatch": "catalog:",
+    "underscore-plus": "catalog:"
   },
   "engines": {
     "atom": "*"

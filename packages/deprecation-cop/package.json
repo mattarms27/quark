@@ -9,11 +9,12 @@
     "atom": ">0.50.0"
   },
   "dependencies": {
-    "etch": "0.9.0",
-    "fs-plus": "^3.0.0",
-    "grim": "^2.0.1",
-    "marked": "^4.0.10",
-    "underscore-plus": "^1.7.0"
+    "dompurify": "catalog:",
+    "etch": "catalog:",
+    "fs-plus": "catalog:",
+    "grim": "catalog:",
+    "marked": "catalog:",
+    "underscore-plus": "catalog:"
   },
   "consumedServices": {
     "status-bar": {

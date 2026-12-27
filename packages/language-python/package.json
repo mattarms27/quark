@@ -19,7 +19,6 @@
     "url": "https://github.com/atom/language-python/issues"
   },
   "dependencies": {
-    "atom-grammar-test": "^0.6.4",
-    "tree-sitter-python": "^0.17.0"
+    "tree-sitter-python": "catalog:"
   }
 }

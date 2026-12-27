@@ -9,9 +9,8 @@
     "atom": ">=1.17.0"
   },
   "dependencies": {
-    "fs-plus": "^3.0.0",
-    "temp": "~0.8.1",
-    "underscore-plus": "1.x"
+    "fs-plus": "catalog:",
+    "underscore-plus": "catalog:"
   },
   "consumedServices": {
     "atom.file-icons": {

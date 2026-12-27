@@ -20,7 +20,7 @@
     "node": "*"
   },
   "dependencies": {
-    "tree-sitter-c": "^0.15.3",
-    "tree-sitter-cpp": "^0.15.1"
+    "tree-sitter-c": "catalog:",
+    "tree-sitter-cpp": "catalog:"
   }
 }

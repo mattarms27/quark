@@ -6,9 +6,9 @@
   "repository": "https://github.com/atom/styleguide",
   "license": "MIT",
   "dependencies": {
-    "atom-select-list": "^0.7.0",
-    "dedent": "^0.7.0",
-    "etch": "0.9.0"
+    "atom-select-list": "catalog:",
+    "dedent": "catalog:",
+    "etch": "catalog:"
   },
   "deserializers": {
     "StyleguideView": "createStyleguideView"

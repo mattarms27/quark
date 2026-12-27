@@ -6,7 +6,6 @@ const fs = require('fs-plus')
 const os = require('os')
 const sinon = require('sinon')
 const temp = require('temp')
-const wrench = require('wrench')
 
 const fuzzyFinderPackage = require('..')
 const PathLoader = require('../lib/path-loader')
@@ -47,17 +46,13 @@ describe('FuzzyFinder', () => {
 
     fixturesPath = atom.project.getPaths()[0]
 
-    wrench.copyDirSyncRecursive(
+    fs.cpSync(
       path.join(fixturesPath, 'root-dir1'),
-      rootDir1,
-      {forceDelete: true}
-    )
+      rootDir1, {recursive: true})
 
-    wrench.copyDirSyncRecursive(
+    fs.cpSync(
       path.join(fixturesPath, 'root-dir2'),
-      rootDir2,
-      {forceDelete: true}
-    )
+      rootDir2, {recursive: true})
 
     atom.project.setPaths([rootDir1, rootDir2])
 
@@ -97,7 +92,7 @@ describe('FuzzyFinder', () => {
 
   function eachFilePath (dirPaths, fn) {
     for (let dirPath of dirPaths) {
-      wrench.readdirSyncRecursive(dirPath).filter((filePath) => {
+      fs.readdirSync(dirPath, {recursive: true}).filter((filePath) => {
         const fullPath = path.join(dirPath, filePath)
         if (fs.isFileSync(fullPath)) {
           fn(filePath)

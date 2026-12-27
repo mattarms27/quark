@@ -19,6 +19,6 @@
     "url": "https://github.com/atom/language-go/issues"
   },
   "dependencies": {
-    "tree-sitter-go": "^0.15.1"
+    "tree-sitter-go": "catalog:"
   }
 }

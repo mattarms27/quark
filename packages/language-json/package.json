@@ -16,6 +16,6 @@
     "url": "https://github.com/atom/language-json/issues"
   },
   "dependencies": {
-    "tree-sitter-json": "^0.15.1"
+    "tree-sitter-json": "catalog:"
   }
 }

@@ -20,8 +20,8 @@
     "tree-sitter"
   ],
   "dependencies": {
-    "tree-sitter-javascript": "^0.15.2",
-    "tree-sitter-jsdoc": "^0.15.2",
-    "tree-sitter-regex": "^0.15.1"
+    "tree-sitter-javascript": "catalog:",
+    "tree-sitter-jsdoc": "catalog:",
+    "tree-sitter-regex": "catalog:"
   }
 }
