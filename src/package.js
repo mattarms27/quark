@@ -1237,9 +1237,18 @@ module.exports = class Package {
     let stderr = '';
     let stdout = '';
     return new BufferedProcess({
-      command: this.packageManager.getApmPath(),
+      command: process.platform === 'win32' ? 'npm.cmd' : 'npm',
       args: ['rebuild', '--no-color'],
-      options: { cwd: this.path },
+      options: {
+        cwd: this.path,
+        env: {
+          ...process.env,
+          npm_config_runtime: 'electron',
+          npm_config_target: process.versions.electron,
+          npm_config_disturl: 'https://electronjs.org/headers',
+          npm_config_build_from_source: 'true'
+        }
+      },
       stderr(output) {
         stderr += output;
       },

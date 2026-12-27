@@ -7,7 +7,6 @@ const fs = require('fs-plus');
 const { Disposable } = require('atom');
 const { buildKeydownEvent } = require('../src/keymap-extensions');
 const { mockLocalStorage } = require('./spec-helper');
-const ModuleCache = require('../src/module-cache');
 
 describe('PackageManager', () => {
   function createTestElement(className) {
@@ -17,7 +16,6 @@ describe('PackageManager', () => {
   }
 
   beforeEach(() => {
-    spyOn(ModuleCache, 'add');
   });
 
   describe('initialize', () => {
@@ -46,30 +44,6 @@ describe('PackageManager', () => {
       expect(packageManger.packageDirPaths).toContain(
         path.join(resourcePath, 'packages')
       );
-    });
-  });
-
-  describe('::getApmPath()', () => {
-    it('returns the path to the apm command', () => {
-      let apmPath = path.join(
-        process.resourcesPath,
-        'app',
-        'apm',
-        'bin',
-        'apm'
-      );
-      if (process.platform === 'win32') {
-        apmPath += '.cmd';
-      }
-      expect(atom.packages.getApmPath()).toBe(apmPath);
-    });
-
-    describe('when the core.apmPath setting is set', () => {
-      beforeEach(() => atom.config.set('core.apmPath', '/path/to/apm'));
-
-      it('returns the value of the core.apmPath config setting', () => {
-        expect(atom.packages.getApmPath()).toBe('/path/to/apm');
-      });
     });
   });
 
@@ -355,7 +329,7 @@ describe('PackageManager', () => {
 
   describe('::loadAvailablePackage(availablePackage)', () => {
     describe('if the package was preloaded', () => {
-      it('adds the package path to the module cache', () => {
+      it('loads the package', () => {
         const availablePackage = atom.packages
           .getAvailablePackages()
           .find(p => p.name === 'spell-check');
@@ -377,10 +351,6 @@ describe('PackageManager', () => {
         });
         atom.packages.loadAvailablePackage(availablePackage);
         expect(atom.packages.isPackageLoaded(availablePackage.name)).toBe(true);
-        expect(ModuleCache.add).toHaveBeenCalledWith(
-          availablePackage.path,
-          metadata
-        );
       });
 
       it('deactivates it if it had been disabled', () => {
@@ -459,17 +429,13 @@ describe('PackageManager', () => {
     });
 
     describe('if the package was not preloaded', () => {
-      it('adds the package path to the module cache', () => {
+      it('loads the package', () => {
         const availablePackage = atom.packages
           .getAvailablePackages()
           .find(p => p.name === 'spell-check');
         availablePackage.isBundled = true;
-        const metadata = atom.packages.loadPackageMetadata(availablePackage);
         atom.packages.loadAvailablePackage(availablePackage);
-        expect(ModuleCache.add).toHaveBeenCalledWith(
-          availablePackage.path,
-          metadata
-        );
+        expect(atom.packages.isPackageLoaded(availablePackage.name)).toBe(true);
       });
     });
   });

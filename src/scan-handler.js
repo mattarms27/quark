@@ -54,7 +54,7 @@ module.exports = function (
 };
 
 var processPaths = function (rootPath, paths) {
-  if (paths?.length <= 0) {
+  if (!(paths?.length > 0)) {
     return paths;
   }
   const rootPathBase = path.basename(rootPath);

@@ -54,17 +54,6 @@ describe('CommandInstaller on #darwin', () => {
     });
 
     appDelegate.confirm.reset();
-    installer.installAtomCommand.andCallFake((__, callback) => callback());
-    spyOn(installer, 'installApmCommand').andCallFake((__, callback) =>
-      callback(new Error('another error'))
-    );
-
-    installer.installShellCommandsInteractively();
-
-    expect(appDelegate.confirm.mostRecentCall.args[0]).toEqual({
-      message: 'Failed to install shell commands',
-      detail: 'another error'
-    });
   });
 
   it('shows a success dialog when installing commands interactively succeeds', () => {
@@ -74,15 +63,12 @@ describe('CommandInstaller on #darwin', () => {
     spyOn(installer, 'installAtomCommand').andCallFake((__, callback) =>
       callback(undefined, 'atom')
     );
-    spyOn(installer, 'installApmCommand').andCallFake((__, callback) =>
-      callback(undefined, 'apm')
-    );
 
     installer.installShellCommandsInteractively();
 
     expect(appDelegate.confirm.mostRecentCall.args[0]).toEqual({
-      message: 'Commands installed.',
-      detail: 'The shell commands `atom` and `apm` are installed.'
+      message: 'Command installed.',
+      detail: 'The shell command `atom` is installed.'
     });
   });
 
@@ -104,25 +90,6 @@ describe('CommandInstaller on #darwin', () => {
           );
           expect(fs.isExecutableSync(installedAtomPath)).toBe(true);
           expect(fs.isFileSync(path.join(installationPath, 'atom-beta'))).toBe(
-            false
-          );
-          done();
-        });
-      });
-    });
-
-    it("symlinks the apm command as 'apm'", () => {
-      const installedApmPath = path.join(installationPath, 'apm');
-      expect(fs.isFileSync(installedApmPath)).toBeFalsy();
-
-      waitsFor(done => {
-        installer.installApmCommand(false, error => {
-          expect(error).toBeNull();
-          expect(fs.realpathSync(installedApmPath)).toBe(
-            fs.realpathSync(apmBinPath)
-          );
-          expect(fs.isExecutableSync(installedApmPath)).toBeTruthy();
-          expect(fs.isFileSync(path.join(installationPath, 'apm-beta'))).toBe(
             false
           );
           done();
@@ -155,23 +122,6 @@ describe('CommandInstaller on #darwin', () => {
         });
       });
     });
-
-    it("symlinks the apm command as 'apm-beta'", () => {
-      const installedApmPath = path.join(installationPath, 'apm-beta');
-      expect(fs.isFileSync(installedApmPath)).toBeFalsy();
-
-      waitsFor(done => {
-        installer.installApmCommand(false, error => {
-          expect(error).toBeNull();
-          expect(fs.realpathSync(installedApmPath)).toBe(
-            fs.realpathSync(apmBinPath)
-          );
-          expect(fs.isExecutableSync(installedApmPath)).toBeTruthy();
-          expect(fs.isFileSync(path.join(installationPath, 'apm'))).toBe(false);
-          done();
-        });
-      });
-    });
   });
 
   describe('when using a nightly version of atom', () => {
@@ -192,25 +142,6 @@ describe('CommandInstaller on #darwin', () => {
           );
           expect(fs.isExecutableSync(installedAtomPath)).toBe(true);
           expect(fs.isFileSync(path.join(installationPath, 'atom'))).toBe(
-            false
-          );
-          done();
-        });
-      });
-    });
-
-    it("symlinks the apm command as 'apm-nightly'", () => {
-      const installedApmPath = path.join(installationPath, 'apm-nightly');
-      expect(fs.isFileSync(installedApmPath)).toBeFalsy();
-
-      waitsFor(done => {
-        installer.installApmCommand(false, error => {
-          expect(error).toBeNull();
-          expect(fs.realpathSync(installedApmPath)).toBe(
-            fs.realpathSync(apmBinPath)
-          );
-          expect(fs.isExecutableSync(installedApmPath)).toBeTruthy();
-          expect(fs.isFileSync(path.join(installationPath, 'nightly'))).toBe(
             false
           );
           done();

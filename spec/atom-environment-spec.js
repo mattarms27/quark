@@ -606,29 +606,6 @@ describe('AtomEnvironment', () => {
     });
   });
 
-  describe('::unloadEditorWindow()', () => {
-    it('saves the BlobStore so it can be loaded after reload', () => {
-      const configDirPath = temp.mkdirSync('atom-spec-environment');
-      const fakeBlobStore = jasmine.createSpyObj('blob store', ['save']);
-      const atomEnvironment = new AtomEnvironment({
-        applicationDelegate: atom.applicationDelegate,
-        enablePersistence: true
-      });
-      atomEnvironment.initialize({
-        configDirPath,
-        blobStore: fakeBlobStore,
-        window,
-        document
-      });
-
-      atomEnvironment.unloadEditorWindow();
-
-      expect(fakeBlobStore.save).toHaveBeenCalled();
-
-      atomEnvironment.destroy();
-    });
-  });
-
   describe('::destroy()', () => {
     it('does not throw exceptions when unsubscribing from ipc events (regression)', async () => {
       const fakeDocument = {

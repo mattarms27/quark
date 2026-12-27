@@ -31,7 +31,7 @@ module.exports = class AtomProtocolHandler {
 
   // Creates the 'atom' custom protocol handler.
   registerAtomProtocol() {
-    protocol.handle('atom', request => {
+    protocol.handle('atom', async request => {
       const relativePath = path.normalize(
         decodeURIComponent(request.url.substr(7).replace(/[?#].*$/, ''))
       );
@@ -54,9 +54,17 @@ module.exports = class AtomProtocolHandler {
         }
       }
 
-      return filePath
-        ? net.fetch(pathToFileURL(filePath).href)
-        : new Response(null, { status: 404 });
+      if (!filePath) return new Response(null, { status: 404 });
+
+      const { body, headers } = await net.fetch(pathToFileURL(filePath).href);
+      // Windows are loaded from file:// URLs, which are always another origin.
+      return new Response(body, {
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Content-Type':
+            headers.get('Content-Type') || 'application/octet-stream'
+        }
+      });
     });
   }
 };

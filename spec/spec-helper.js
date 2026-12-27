@@ -100,7 +100,16 @@ beforeEach(function () {
   atom.project.setPaths([specProjectPath]);
 
   window.resetTimeouts();
-  spyOn(_._, 'now').andCallFake(() => window.now);
+  // Underscore reads the time in a way that can't be faked.
+  spyOn(_, 'debounce').andCallFake((callback, wait) => {
+    let timeout;
+    const debounced = function (...args) {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => callback.apply(this, args), wait);
+    };
+    debounced.cancel = () => clearTimeout(timeout);
+    return debounced;
+  });
   spyOn(Date, 'now').andCallFake(() => window.now);
   spyOn(window, 'setTimeout').andCallFake(window.fakeSetTimeout);
   spyOn(window, 'clearTimeout').andCallFake(window.fakeClearTimeout);
@@ -289,7 +298,7 @@ jasmine.restoreDeprecationsSnapshot = function () {
 jasmine.useRealClock = function () {
   jasmine.unspy(window, 'setTimeout');
   jasmine.unspy(window, 'clearTimeout');
-  jasmine.unspy(_._, 'now');
+  jasmine.unspy(_, 'debounce');
   return jasmine.unspy(Date, 'now');
 };
 

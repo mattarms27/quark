@@ -2683,6 +2683,14 @@ module.exports = class TextEditorComponent {
     }
   }
 
+  // The scroll position is rounded to physical pixels but lines can have a
+  // fractional height, so when scrolled to the top of a row it may be up to half
+  // a physical pixel above it.
+  rowForScrollTop() {
+    const roundingError = 0.5 / window.devicePixelRatio;
+    return this.rowForPixelPosition(this.getScrollTop() + roundingError);
+  }
+
   rowForPixelPosition(pixelPosition) {
     return Math.max(0, this.lineTopIndex.rowForPixelPosition(pixelPosition));
   }
@@ -3148,9 +3156,7 @@ module.exports = class TextEditorComponent {
 
   getFirstVisibleRow() {
     if (this.derivedDimensionsCache.firstVisibleRow == null) {
-      this.derivedDimensionsCache.firstVisibleRow = this.rowForPixelPosition(
-        this.getScrollTop()
-      );
+      this.derivedDimensionsCache.firstVisibleRow = this.rowForScrollTop();
     }
 
     return this.derivedDimensionsCache.firstVisibleRow;
@@ -3282,7 +3288,7 @@ module.exports = class TextEditorComponent {
 
   getScrollTopRow() {
     if (this.hasInitialMeasurements) {
-      return this.rowForPixelPosition(this.getScrollTop());
+      return this.rowForScrollTop();
     } else {
       return this.pendingScrollTopRow || 0;
     }

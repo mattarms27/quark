@@ -5122,7 +5122,9 @@ module.exports = class TextEditor {
     if (this.component) {
       const clientHeight = this.component.getScrollContainerClientHeight();
       const lineHeight = this.component.getLineHeight();
-      return Math.max(1, Math.ceil(clientHeight / lineHeight));
+      // The browser reports heights as whole pixels, so don't count a row for
+      // which there is less than a pixel.
+      return Math.max(1, Math.ceil((clientHeight - 1) / lineHeight));
     } else {
       return 1;
     }

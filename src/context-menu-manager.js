@@ -279,7 +279,7 @@ module.exports = ContextMenuManager = class ContextMenuManager {
     this.activeElement = event.target;
     const menuTemplate = this.templateForEvent(event);
 
-    if (menuTemplate?.length <= 0) {
+    if (!(menuTemplate?.length > 0)) {
       return;
     }
     remote.getCurrentWindow().emit('context-menu', menuTemplate);

@@ -999,7 +999,7 @@ module.exports = TreeView = class TreeView {
       selectedEntries = [this.entryForPath(activePath)];
     }
 
-    if (selectedPaths?.length <= 0) {
+    if (!(selectedPaths?.length > 0)) {
       return;
     }
 
