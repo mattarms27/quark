@@ -1,6 +1,6 @@
 let instance;
 const spellchecker = require('spellchecker');
-const pathspec = require('atom-pathspec');
+const pathspec = require('./path-spec');
 const env = require('./checker-env');
 
 // Initialize the global spell checker which can take some time. We also force

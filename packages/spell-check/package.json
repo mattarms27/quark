@@ -4,7 +4,6 @@
   "main": "./lib/main",
   "description": "Highlights misspelled words and shows possible corrections.",
   "dependencies": {
-    "atom-pathspec": "catalog:",
     "atom-select-list": "catalog:",
     "debug": "catalog:",
     "multi-integer-range": "catalog:",

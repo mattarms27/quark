@@ -1,5 +1,5 @@
 const spellchecker = require('spellchecker');
-const pathspec = require('atom-pathspec');
+const pathspec = require('./path-spec');
 const env = require('./checker-env');
 
 // The locale checker is a checker that takes a locale string (`en-US`) and
