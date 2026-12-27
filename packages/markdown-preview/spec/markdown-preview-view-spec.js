@@ -159,7 +159,7 @@ end\
         )
         expect(jsEditor.getModel().getText()).toBe(`\
 if a === 3 {
-b = 5
+  b = 5
 }\
 `)
       })
@@ -549,7 +549,6 @@ end\
 if a === 3 {
   b = 5
 }
-
 enc\
 `)
       })

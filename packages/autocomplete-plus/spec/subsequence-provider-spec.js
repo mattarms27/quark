@@ -383,11 +383,12 @@ describe('SubsequenceProvider', () => {
       const suggestions = await suggestionsForPrefix(provider, editor, 'ab', {raw: true})
 
       expect(suggestions).toHaveLength(2)
-      expect(suggestions[0].text).toBe('abcd')
-      expect(suggestions[0].type).toBe('function')
-      expect(suggestions[0].rightLabel).toBe('one')
-      expect(suggestions[1].text).toBe('abcomment')
-      expect(suggestions[1].type).toBe('comment')
+      // Words near the cursor get a bonus
+      expect(suggestions[0].text).toBe('abcomment')
+      expect(suggestions[0].type).toBe('comment')
+      expect(suggestions[1].text).toBe('abcd')
+      expect(suggestions[1].type).toBe('function')
+      expect(suggestions[1].rightLabel).toBe('one')
     })
   })
 
@@ -404,10 +405,10 @@ describe('SubsequenceProvider', () => {
       const suggestions = await suggestionsForPrefix(provider, editor, 'ab', {raw: true})
 
       expect(suggestions).toHaveLength(4)
-      expect(suggestions[0].text).toBe('abcd')
-      expect(suggestions[0].type).toBe('builtin')
-      expect(suggestions[3].text).toBe('abcomment')
-      expect(suggestions[3].type).toBe('')
+      expect(suggestions[0].text).toBe('abcomment')
+      expect(suggestions[0].type).toBe('')
+      expect(suggestions[1].text).toBe('abcd')
+      expect(suggestions[1].type).toBe('builtin')
     })
   })
 

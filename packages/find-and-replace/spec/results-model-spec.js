@@ -53,7 +53,7 @@ describe("ResultsModel", () => {
       expect(resultAddedSpy.callCount).toBe(1);
       expect(resultSetSpy.callCount).toBe(1);
 
-      let result = resultsModel.getResult(editor.getPath());
+      result = resultsModel.getResult(editor.getPath());
       expect(result.matches.length).toBe(1);
       expect(resultsModel.getPathCount()).toBe(1);
       expect(resultsModel.getMatchCount()).toBe(1);
@@ -68,7 +68,7 @@ describe("ResultsModel", () => {
       expect(resultSetSpy.callCount).toBe(1);
       expect(resultRemovedSpy.callCount).toBe(1);
 
-      let result = resultsModel.getResult(editor.getPath());
+      result = resultsModel.getResult(editor.getPath());
       expect(result).not.toBeDefined();
       expect(resultsModel.getPathCount()).toBe(0);
       expect(resultsModel.getMatchCount()).toBe(0);

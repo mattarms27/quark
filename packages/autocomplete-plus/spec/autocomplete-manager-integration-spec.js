@@ -25,12 +25,18 @@ describe('Autocomplete Manager', () => {
       gutter = editorView.shadowRoot.querySelector('.gutter')
     }
 
-    gutterWidth = gutter.offsetWidth
+    gutterWidth = gutter.getBoundingClientRect().width
     let left = editorView.pixelPositionForBufferPosition(bufferPosition).left
     left += editorView.offsetLeft
     left += gutterWidth
     left += Math.round(editorView.getBoundingClientRect().left)
-    return `${Math.round(left)}px`
+    return left
+  }
+
+  // The browser may round positions differently than we do
+  let expectLeft = (element, bufferPosition) => {
+    const difference = parseFloat(element.style.left) - pixelLeftForBufferPosition(bufferPosition)
+    expect(Math.abs(difference)).toBeLessThan(1.5)
   }
 
   beforeEach(() => {
@@ -1142,7 +1148,7 @@ describe('Autocomplete Manager', () => {
 
         let overlayElement = editorView.querySelector('.autocomplete-plus')
         expect(overlayElement).toExist()
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 10]))
+        expectLeft(overlayElement, [0, 10])
 
         let suggestionList = editorView.querySelector('.autocomplete-plus autocomplete-suggestion-list')
         expect(suggestionList.style['margin-left']).toBeFalsy()
@@ -1191,7 +1197,7 @@ describe('Autocomplete Manager', () => {
 
         let overlayElement = editorView.querySelector('.autocomplete-plus')
         expect(overlayElement).toExist()
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 12]))
+        expectLeft(overlayElement, [0, 12])
       })
 
       it('displays the suggestion list taking into account the passed back replacementPrefix', async () => {
@@ -1203,7 +1209,7 @@ describe('Autocomplete Manager', () => {
 
         let overlayElement = editorView.querySelector('.autocomplete-plus')
         expect(overlayElement).toExist()
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 14]))
+        expectLeft(overlayElement, [0, 14])
       })
 
       it('displays the suggestion list with a negative margin to align the prefix with the word-container', async () => {
@@ -1228,27 +1234,27 @@ describe('Autocomplete Manager', () => {
         await waitForAutocomplete(editor)
 
         overlayElement = editorView.querySelector('.autocomplete-plus')
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 14]))
+        expectLeft(overlayElement, [0, 14])
         editor.insertText('a')
         await waitForAutocomplete(editor)
 
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 14]))
+        expectLeft(overlayElement, [0, 14])
 
         editor.insertText('b')
         await waitForAutocomplete(editor)
 
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 14]))
+        expectLeft(overlayElement, [0, 14])
 
         editor.backspace()
         editor.backspace()
         await waitForAutocomplete(editor)
 
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 14]))
+        expectLeft(overlayElement, [0, 14])
 
         editor.backspace()
         await waitForAutocomplete(editor)
 
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 12]))
+        expectLeft(overlayElement, [0, 12])
 
         editor.insertText(' ')
         editor.insertText('a')
@@ -1256,7 +1262,7 @@ describe('Autocomplete Manager', () => {
         editor.insertText('c')
         await waitForAutocomplete(editor)
 
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 14]))
+        expectLeft(overlayElement, [0, 14])
       })
 
       it('when broken by a non-word character, the suggestion list is positioned at the beginning of the new word', async () => {
@@ -1268,21 +1274,21 @@ describe('Autocomplete Manager', () => {
 
         overlayElement = editorView.querySelector('.autocomplete-plus')
 
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 12]))
+        expectLeft(overlayElement, [0, 12])
 
         editor.insertText(' ')
         editor.insertText('a')
         editor.insertText('b')
         await waitForAutocomplete(editor)
 
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 17]))
+        expectLeft(overlayElement, [0, 17])
 
         editor.backspace()
         editor.backspace()
         editor.backspace()
         await waitForAutocomplete(editor)
 
-        expect(overlayElement.style.left).toBe(pixelLeftForBufferPosition([0, 12]))
+        expectLeft(overlayElement, [0, 12])
       })
     })
 

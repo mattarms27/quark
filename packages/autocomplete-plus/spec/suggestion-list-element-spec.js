@@ -73,14 +73,14 @@ describe('Suggestion List Element', () => {
       suggestionListElement.model = {items: [newSuggestion]}
       suggestionListElement.selectedIndex = 0
       suggestionListElement.renderItem(suggestion, 0)
-      expect(suggestionListElement.element.querySelector('.right-label').innerText).toBe('')
+      expect(suggestionListElement.element.querySelector('.right-label').textContent).toBe('')
 
       suggestionListElement.itemChanged({suggestion: newSuggestion, index: 0})
 
-      expect(suggestionListElement.element.querySelector('.right-label').innerText)
+      expect(suggestionListElement.element.querySelector('.right-label').textContent)
         .toBe('foo')
 
-      expect(suggestionListElement.element.querySelector('.suggestion-description-content').innerText)
+      expect(suggestionListElement.element.querySelector('.suggestion-description-content').textContent)
         .toBe('foobar')
     })
   })
