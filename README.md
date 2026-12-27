@@ -70,11 +70,23 @@ sudo apt install git libasound2 libcurl4 libgbm1 libgcrypt20 libgtk-3-0 libnotif
 The Linux version does not currently automatically update so you will need to
 repeat these steps to upgrade to future releases.
 
-## Building
+## Development
 
-* [Linux](https://flight-manual.atom.io/hacking-atom/sections/hacking-on-atom-core/#platform-linux)
-* [macOS](https://flight-manual.atom.io/hacking-atom/sections/hacking-on-atom-core/#platform-mac)
-* [Windows](https://flight-manual.atom.io/hacking-atom/sections/hacking-on-atom-core/#platform-windows)
+You need [pnpm](https://pnpm.io), a current Node.js, Python 3 and a C++ toolchain (on macOS, the Xcode Command Line Tools). Nothing is packaged: Electron runs the source in this checkout directly. So far this has only been tested on Apple Silicon Macs.
+
+```sh
+pnpm install
+pnpm start                # or: pnpm start ~/some/project
+```
+
+The first start compiles the native modules. Later starts only rebuild what is missing; `pnpm rebuild:native` recompiles everything.
+
+- After changing `src/`, `static/` or `packages/`, reload the window (`ctrl-alt-cmd-l`). After changing `src/main-process/`, restart.
+- Development state lives in `~/.quark-dev`. Set `ATOM_HOME` to use another directory.
+- Fixes to third-party packages live in `patches/`; the reasons for the install settings are in `pnpm-workspace.yaml`.
+- Run one spec file with `pnpm exec electron . --test spec/config-spec.js`.
+
+The original packaging scripts (`script/bootstrap`, `script/build`, `script/test`) expect npm and Node 12 and do not work with this setup.
 
 ## Discussion
 

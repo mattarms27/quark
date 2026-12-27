@@ -1,0 +1,13 @@
+diff --git a/binding.gyp b/binding.gyp
+index 130ee595d99d669d9fcbcf738dbd7d67a9423dfd..721598fdeb9294ae677afb0cc3d03dae5d70beb6 100644
+--- a/binding.gyp
++++ b/binding.gyp
+@@ -31,7 +31,7 @@
+         "-std=c++0x",
+       ],
+       'xcode_settings': {
+-        'CLANG_CXX_LANGUAGE_STANDARD': 'c++11',
++        'CLANG_CXX_LANGUAGE_STANDARD': 'c++14',
+       },
+     },
+     {

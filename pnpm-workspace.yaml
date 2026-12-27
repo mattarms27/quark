@@ -1,0 +1,68 @@
+packages:
+  - 'packages/*'
+
+# Atom looks packages up by path (node_modules/<name>), so it needs a flat
+# node_modules rather than pnpm's default symlinked layout.
+nodeLinker: hoisted
+
+# Only package.json + this file decide versions; don't pull in peers on our own.
+autoInstallPeers: false
+strictPeerDependencies: false
+
+overrides:
+  # jasmine-focused (via jasmine-tagged) pulls this in from git, which blockExoticSubdeps
+  # (rightly) rejects. It is a direct, commit-pinned dependency in package.json
+  # instead, so that protection stays on; the flat node_modules resolves it.
+  'jasmine-focused>jasmine-node': '-'
+  # yauzl 2 silently stops partway through an archive on current Node versions,
+  # which leaves a truncated Electron.app behind and still exits 0.
+  yauzl: ^3.4.0
+
+# Install scripts are denied by default. Native modules must be compiled
+# against Electron's headers rather than the host Node's, so none of them build
+# on install; `pnpm rebuild:native` does that.
+allowBuilds:
+  electron: true
+  vscode-ripgrep: true
+  '@atom/fuzzy-native': false
+  '@atom/nsfw': false
+  '@atom/watcher': false
+  'ctags': false
+  'fs-admin': false
+  'git-utils': false
+  'keyboard-layout': false
+  'keytar': false
+  'nslog': false
+  'oniguruma': false
+  'pathwatcher': false
+  'scrollbar-style': false
+  'spellchecker': false
+  'superstring': false
+  'tree-sitter': false
+  'tree-sitter-bash': false
+  'tree-sitter-c': false
+  'tree-sitter-cpp': false
+  'tree-sitter-css': false
+  'tree-sitter-embedded-template': false
+  'tree-sitter-go': false
+  'tree-sitter-html': false
+  'tree-sitter-java-dev': false
+  'tree-sitter-javascript': false
+  'tree-sitter-jsdoc': false
+  'tree-sitter-json': false
+  'tree-sitter-python': false
+  'tree-sitter-regex': false
+  'tree-sitter-ruby': false
+  'tree-sitter-rust': false
+  'tree-sitter-typescript': false
+  'core-js': false
+  'dugite': false
+  'es5-ext': false
+  'github': false
+  'highlight.js': false
+  'spawn-sync': false
+patchedDependencies:
+  fs-admin@0.19.0: patches/fs-admin@0.19.0.patch
+  git-utils@5.7.1: patches/git-utils@5.7.1.patch
+  superstring@2.4.4: patches/superstring@2.4.4.patch
+  tree-sitter@0.17.1: patches/tree-sitter@0.17.1.patch

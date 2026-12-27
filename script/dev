@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+
+'use strict';
+
+// Runs the editor straight from this checkout, with no packaging step.
+// Arguments are passed on, e.g. `pnpm start ~/some/project`.
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawn, spawnSync } = require('child_process');
+
+const root = path.resolve(__dirname, '..');
+
+const env = {
+  // Keep development state apart from any installed copy of Atom (~/.atom).
+  ATOM_HOME: path.join(os.homedir(), '.quark-dev'),
+  ELECTRON_ENABLE_LOGGING: '1',
+  // We are started from a terminal, so its environment is already right (atom.sh
+  // does the same).
+  ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT: 'true',
+  ...process.env,
+  ATOM_DEV_RESOURCE_PATH: root
+};
+delete env.ELECTRON_RUN_AS_NODE;
+
+// Electron's own data (window state, local storage) goes to a directory shared
+// with installed copies of Atom unless this one exists.
+fs.mkdirSync(path.join(env.ATOM_HOME, 'electronUserData'), { recursive: true });
+
+// The github package runs Git through dugite, which bundles its own copy but has
+// none for Apple Silicon. Use the installed Git when its layout is compatible.
+if (!env.LOCAL_GIT_DIRECTORY) {
+  const { stdout } = spawnSync('git', ['--exec-path'], { encoding: 'utf8' });
+  const gitDir = path.resolve((stdout || '').trim(), '..', '..');
+  if (
+    fs.existsSync(path.join(gitDir, 'bin', 'git')) &&
+    fs.existsSync(path.join(gitDir, 'libexec', 'git-core'))
+  ) {
+    env.LOCAL_GIT_DIRECTORY = gitDir;
+  }
+}
+
+// pnpm drops compiled files when it relinks a package (e.g. after `pnpm add`), so
+// build whatever is missing before launching.
+const rebuild = spawnSync(
+  process.execPath,
+  [path.join(__dirname, 'rebuild-native')],
+  { stdio: 'inherit' }
+);
+if (rebuild.status !== 0) process.exit(rebuild.status || 1);
+
+const child = spawn(
+  require('electron'),
+  [root, '--dev', '--foreground', ...process.argv.slice(2)],
+  { stdio: 'inherit', env }
+);
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, () => child.kill(signal));
+}
+child.on('error', error => {
+  throw error;
+});
+child.on('exit', code => process.exit(code === null ? 1 : code));
