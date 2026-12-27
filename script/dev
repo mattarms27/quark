@@ -28,19 +28,6 @@ delete env.ELECTRON_RUN_AS_NODE;
 // with installed copies of Atom unless this one exists.
 fs.mkdirSync(path.join(env.ATOM_HOME, 'electronUserData'), { recursive: true });
 
-// The github package runs Git through dugite, which bundles its own copy but has
-// none for Apple Silicon. Use the installed Git when its layout is compatible.
-if (!env.LOCAL_GIT_DIRECTORY) {
-  const { stdout } = spawnSync('git', ['--exec-path'], { encoding: 'utf8' });
-  const gitDir = path.resolve((stdout || '').trim(), '..', '..');
-  if (
-    fs.existsSync(path.join(gitDir, 'bin', 'git')) &&
-    fs.existsSync(path.join(gitDir, 'libexec', 'git-core'))
-  ) {
-    env.LOCAL_GIT_DIRECTORY = gitDir;
-  }
-}
-
 // pnpm drops compiled files when it relinks a package (e.g. after `pnpm add`), so
 // build whatever is missing before launching.
 const rebuild = spawnSync(
