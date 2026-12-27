@@ -96,15 +96,15 @@ export default {
           }
           if (err) {
             foundErr = err;
-            doneDetect(false);
+            doneDetect(null, false);
           } else if (tags.length) {
             for (const tag of Array.from(tags)) {
               tag.directory = projectPath;
             }
             foundTags = tags;
-            doneDetect(true);
+            doneDetect(null, true);
           } else {
-            doneDetect(false);
+            doneDetect(null, false);
           }
         });
       }, detectCallback);

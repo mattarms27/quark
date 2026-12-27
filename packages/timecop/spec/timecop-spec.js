@@ -14,7 +14,7 @@ describe('Timecop', () => {
 
     spyOn(CSON, 'getCacheMisses').andReturn(10)
 
-    atom.themes.lessCache.cache.stats.misses = 12
+    atom.themes.lessCache.stats.misses = 12
 
     await atom.packages.activatePackage('timecop')
   })

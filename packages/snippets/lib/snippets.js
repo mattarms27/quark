@@ -217,9 +217,13 @@ module.exports = {
 
   loadPackageSnippets (callback) {
     const disabledPackageNames = atom.config.get('core.packagesWithSnippetsDisabled') || []
-    const packages = atom.packages.getLoadedPackages().sort((pack, _) => {
-      return /\/node_modules\//.test(pack.path) ? -1 : 1
-    })
+    // Bundled packages go first so that others can override their snippets.
+    const isBundled = pack => atom.packages.isBundledPackage(pack.name)
+    const loadedPackages = atom.packages.getLoadedPackages()
+    const packages = [
+      ...loadedPackages.filter(isBundled),
+      ...loadedPackages.filter(pack => !isBundled(pack))
+    ]
 
     const snippetsDirPaths = []
     for (const pack of packages) {

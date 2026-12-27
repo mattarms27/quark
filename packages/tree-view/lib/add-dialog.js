@@ -7,18 +7,14 @@ const { repoForPath } = require('./helpers');
 module.exports = AddDialog = class AddDialog extends Dialog {
   constructor(initialPath, isCreatingFile) {
     let directoryPath;
-    this.isCreatingFile = isCreatingFile;
-
     if (fs.isFileSync(initialPath)) {
       directoryPath = path.dirname(initialPath);
     } else {
       directoryPath = initialPath;
     }
 
-    let relativeDirectoryPath = directoryPath;
-    [this.rootProjectPath, relativeDirectoryPath] = Array.from(
-      atom.project.relativizePath(directoryPath),
-    );
+    let [rootProjectPath, relativeDirectoryPath] =
+      atom.project.relativizePath(directoryPath);
     if (relativeDirectoryPath.length > 0) {
       relativeDirectoryPath += path.sep;
     }
@@ -32,6 +28,9 @@ module.exports = AddDialog = class AddDialog extends Dialog {
         ? 'icon-file-add'
         : 'icon-file-directory-create',
     });
+
+    this.isCreatingFile = isCreatingFile;
+    this.rootProjectPath = rootProjectPath;
   }
 
   onDidCreateFile(callback) {

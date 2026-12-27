@@ -1293,7 +1293,7 @@ describe('Python grammar', function () {
     it('tokenizes them', function () {
       let lines = grammar.tokenizeLines(`\
 """
-Bla bla bla "wow" what's this?
+  Bla bla bla "wow" what's this?
 """\
 `);
 
@@ -1320,7 +1320,7 @@ Bla bla bla "wow" what's this?
 
       lines = grammar.tokenizeLines(`\
 '''
-Bla bla bla "wow" what's this?
+  Bla bla bla "wow" what's this?
 '''\
 `);
 
@@ -2408,11 +2408,10 @@ FROM foo`,
               'keyword.other.DML.sql',
             ],
           });
-          expect(tokens[2][1]).toEqual(
-            value(' foo', {
-              scopes: ['source.python', scope, 'meta.embedded.sql'],
-            }),
-          );
+          expect(tokens[2][1]).toEqual({
+            value: ' foo',
+            scopes: ['source.python', scope, 'meta.embedded.sql'],
+          });
           result.push(
             expect(tokens[3][0]).toEqual({
               value: delim,

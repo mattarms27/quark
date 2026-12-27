@@ -1020,7 +1020,7 @@ describe('TreeView', function () {
 
         const children = root1.querySelectorAll('.directory');
         expect(children.length).toBeGreaterThan(0);
-        return children.map((child) => expect(child).toHaveClass('expanded'));
+        return Array.from(children).map((child) => expect(child).toHaveClass('expanded'));
       }));
 
     return describe('when the directory is expanded', function () {
@@ -1031,7 +1031,7 @@ describe('TreeView', function () {
         parent = root1.querySelectorAll('.entries > .directory')[2];
         parent.expand();
         children = parent.querySelectorAll('.expanded.directory');
-        return children.map((child) => child.expand());
+        return Array.from(children).map((child) => child.expand());
       });
 
       return it('recursively collapses the directory', function () {
@@ -1568,7 +1568,7 @@ describe('TreeView', function () {
 
           const children = root1.querySelectorAll('.directory');
           expect(children.length).toBeGreaterThan(0);
-          return children.map((child) => expect(child).toHaveClass('expanded'));
+          return Array.from(children).map((child) => expect(child).toHaveClass('expanded'));
         }));
 
       return describe('when a file is selected and ordered to recursively expand', () =>
@@ -1681,7 +1681,7 @@ describe('TreeView', function () {
         parent = root1.querySelectorAll('.entries > .directory')[2];
         parent.expand();
         children = parent.querySelectorAll('.expanded.directory');
-        return children.map((child) => child.expand());
+        return Array.from(children).map((child) => child.expand());
       });
 
       return describe('when an expanded directory is recursively collapsed', () =>

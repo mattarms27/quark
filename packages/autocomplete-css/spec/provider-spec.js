@@ -132,7 +132,7 @@ body {
       it('autocompletes property names with a prefix', function () {
         editor.setText(`\
 body {
-d
+  d
 }\
 `);
         editor.setCursorBufferPosition([1, 3]);
@@ -150,7 +150,7 @@ d
 
         editor.setText(`\
 body {
-D
+  D
 }\
 `);
         editor.setCursorBufferPosition([1, 3]);
@@ -162,7 +162,7 @@ D
 
         editor.setText(`\
 body {
-d:
+  d:
 }\
 `);
         editor.setCursorBufferPosition([1, 3]);
@@ -172,7 +172,7 @@ d:
 
         editor.setText(`\
 body {
-bord
+  bord
 }\
 `);
         editor.setCursorBufferPosition([1, 6]);
@@ -185,7 +185,7 @@ bord
       it('does not autocomplete when at a terminator', function () {
         editor.setText(`\
 body {
-.somemixin();
+  .somemixin();
 }\
 `);
         editor.setCursorBufferPosition([1, 15]);
@@ -285,7 +285,7 @@ body { }\
         let completion;
         editor.setText(`\
 body {
-display:
+  display:
 }\
 `);
         editor.setCursorBufferPosition([1, 10]);
@@ -299,7 +299,7 @@ display:
 
         editor.setText(`\
 body {
-display:
+  display:
 
 }\
 `);
@@ -318,7 +318,7 @@ display:
       it('autocompletes property values with a prefix', function () {
         editor.setText(`\
 body {
-display: i
+  display: i
 }\
 `);
         editor.setCursorBufferPosition([1, 12]);
@@ -334,7 +334,7 @@ display: i
 
         editor.setText(`\
 body {
-display: I
+  display: I
 }\
 `);
         editor.setCursorBufferPosition([1, 12]);
@@ -349,8 +349,8 @@ display: I
 
         editor.setText(`\
 body {
-display:
-  i
+  display:
+    i
 }\
 `);
         editor.setCursorBufferPosition([2, 5]);
@@ -364,7 +364,7 @@ display:
 
         editor.setText(`\
 body {
-text-align:
+  text-align:
 }\
 `);
         editor.setCursorBufferPosition([1, 13]);
@@ -378,7 +378,7 @@ text-align:
 
         editor.setText(`\
 body {
-text-align: c
+  text-align: c
 }\
 `);
         editor.setCursorBufferPosition([1, 15]);
@@ -390,7 +390,7 @@ text-align: c
       it('does not complete property values after percentage signs', function () {
         editor.setText(`\
 body {
-width: 100%
+  width: 100%
 }\
 `);
         editor.setCursorBufferPosition([1, 13]);
@@ -401,7 +401,7 @@ width: 100%
       it("it doesn't add semicolon after a property if one is already present", function () {
         editor.setText(`\
 body {
-display: i;
+  display: i;
 }\
 `);
         editor.setCursorBufferPosition([1, 12]);
@@ -420,7 +420,7 @@ display: i;
 
         editor.setText(`\
 body {
-display: block; float:
+  display: block; float:
 }\
 `);
         editor.setCursorBufferPosition([1, 24]);
@@ -483,7 +483,7 @@ display: block; float:
       it('autocompletes !important in property-value scope', function () {
         editor.setText(`\
 body {
-display: inherit !im
+  display: inherit !im
 }\
 `);
         editor.setCursorBufferPosition([1, 22]);
@@ -502,7 +502,7 @@ display: inherit !im
       it('does not autocomplete !important in property-name scope', function () {
         editor.setText(`\
 body {
-!im
+  !im
 }\
 `);
         editor.setCursorBufferPosition([1, 5]);

@@ -80,7 +80,7 @@ describe('SettingsPanel', function () {
 
     it('presents enum options with their descriptions', function () {
       const select = settingsPanel.element.querySelector('#foo\\.enum');
-      const pairs = select.children.map((opt) => [opt.value, opt.innerText]);
+      const pairs = Array.from(select.children).map((opt) => [opt.value, opt.innerText]);
       return expect(pairs).toEqual([
         ['one', 'One'],
         ['Two', 'Two'],

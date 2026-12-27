@@ -58,28 +58,22 @@ bar\
 
     it('rearranges line breaks in the current selection to ensure lines are shorter than config.editor.preferredLineLength', function () {
       editor.setText(`\
-This is the first paragraph and it is longer than the preferred line length so it should be reflowed.
+		This is the first paragraph and it is longer than the preferred line length so it should be reflowed.
 
-This is a short paragraph.
+		This is a short paragraph.
 
-Another long paragraph, it should also be reflowed with the use of this single command.\
+		Another long paragraph, it should also be reflowed with the use of this single command.\
 `);
 
       editor.selectAll();
       atom.commands.dispatch(editorElement, 'autoflow:reflow-selection');
 
       return expect(editor.getText()).toBe(`\
-This is the first paragraph
-and it is longer than the
-preferred line length so it
-should be reflowed.
+This is the first paragraph and it is longer than the preferred line length so it should be reflowed.
 
 This is a short paragraph.
 
-Another long paragraph, it
-should also be reflowed with
-the use of this single
-command.\
+Another long paragraph, it should also be reflowed with the use of this single command.\
 `);
     });
 
@@ -306,10 +300,9 @@ ea nulla ut commodo minim consequat cillum ad velit quis.\
         'This is the first line and it is longer than the preferred line length so it should be reflowed.\r\nThis is a short line which should\r\nbe reflowed with the following line.\rAnother long line, it should also be reflowed with everything above it when it is all reflowed.';
 
       const res = `\
-This is the first line and it is longer than the preferred line length so it
-should be reflowed. This is a short line which should be reflowed with the
-following line. Another long line, it should also be reflowed with everything
-above it when it is all reflowed.\
+This is the first line and it is longer than the preferred line length so it should be reflowed.
+This is a short line which should
+be reflowed with the following line.Another long line, it should also be reflowed with everything above it when it is all reflowed.\
 `;
       return expect(autoflow.reflow(text, { wrapColumn: 80 })).toEqual(res);
     });

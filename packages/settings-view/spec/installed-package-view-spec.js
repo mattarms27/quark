@@ -275,10 +275,12 @@ describe('InstalledPackageView', function () {
             )
             .click();
           return expect(atom.clipboard.read()).toBe(`\
-\n'.b.source':
-'BAR':
-  'prefix': 'b'
-  'body': 'bar?\\nline two'\n\
+
+'.b.source':
+  'BAR':
+    'prefix': 'b'
+    'body': 'bar?\\nline two'
+\
 `);
         }));
 
@@ -293,12 +295,14 @@ describe('InstalledPackageView', function () {
             )
             .click();
           return expect(atom.clipboard.read()).toBe(`\
-\n  ".b.source": {
-  "BAR": {
-    "prefix": "b",
-    "body": "bar?\\nline two"
+
+  ".b.source": {
+    "BAR": {
+      "prefix": "b",
+      "body": "bar?\\nline two"
+    }
   }
-}\n\
+\
 `);
         }));
     });
@@ -477,7 +481,7 @@ describe('InstalledPackageView', function () {
         card.element.querySelector('.copy-icon').click();
         return expect(atom.clipboard.read()).toBe(`\
 'test':
-'cmd-g': 'language-test:run'\
+  'cmd-g': 'language-test:run'\
 `);
       }));
 
@@ -487,7 +491,7 @@ describe('InstalledPackageView', function () {
         card.element.querySelector('.copy-icon').click();
         return expect(atom.clipboard.read()).toBe(`\
 "test": {
-"cmd-g": "language-test:run"
+  "cmd-g": "language-test:run"
 }\
 `);
       }));

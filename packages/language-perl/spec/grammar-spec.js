@@ -2535,32 +2535,32 @@ $name,              $login,  $office,$uid,$gid, $home
       });
 
       lines = grammar.tokenizeLines(`format STDOUT_TOP =
-                    Bug Reports
+                      Bug Reports
 @<<<<<<<<<<<<<<<<<<<<<<<     @|||         @>>>>>>>>>>>>>>>>>>>>>>>
 $system,                      $%,         $date
 ------------------------------------------------------------------
 .
 format STDOUT =
 Subject: @<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
- $subject
+   $subject
 Index: @<<<<<<<<<<<<<<<<<<<<<<<<<<<< ^<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-$index,                       $description
+ $index,                       $description
 Priority: @<<<<<<<<<< Date: @<<<<<<< ^<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-  $priority,        $date,   $description
+    $priority,        $date,   $description
 From: @<<<<<<<<<<<<<<<<<<<<<<<<<<<<< ^<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 $from,                         $description
 Assigned to: @<<<<<<<<<<<<<<<<<<<<<< ^<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-     $programmer,            $description
+       $programmer,            $description
 ~                                    ^<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             $description
+                               $description
 ~                                    ^<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             $description
+                               $description
 ~                                    ^<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             $description
+                               $description
 ~                                    ^<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-                             $description
+                               $description
 ~                                    ^<<<<<<<<<<<<<<<<<<<<<<<...
-                             $description
+                               $description
 .`);
       expect(lines[0][0]).toEqual({
         value: 'format',

@@ -91,6 +91,8 @@ if ((specDirectory = FindParentDir.sync(testPaths[0], 'fixtures'))) {
   specProjectPath = require('os').tmpdir();
 }
 
+const realDebounce = _.debounce;
+
 beforeEach(function () {
   // Do not clobber recent project history
   spyOn(Object.getPrototypeOf(atom.history), 'saveState').andReturn(
@@ -101,7 +103,7 @@ beforeEach(function () {
 
   window.resetTimeouts();
   // Underscore reads the time in a way that can't be faked.
-  spyOn(_, 'debounce').andCallFake((callback, wait) => {
+  _.debounce = (callback, wait) => {
     let timeout;
     const debounced = function (...args) {
       clearTimeout(timeout);
@@ -109,7 +111,7 @@ beforeEach(function () {
     };
     debounced.cancel = () => clearTimeout(timeout);
     return debounced;
-  });
+  };
   spyOn(Date, 'now').andCallFake(() => window.now);
   spyOn(window, 'setTimeout').andCallFake(window.fakeSetTimeout);
   spyOn(window, 'clearTimeout').andCallFake(window.fakeClearTimeout);
@@ -298,7 +300,7 @@ jasmine.restoreDeprecationsSnapshot = function () {
 jasmine.useRealClock = function () {
   jasmine.unspy(window, 'setTimeout');
   jasmine.unspy(window, 'clearTimeout');
-  jasmine.unspy(_, 'debounce');
+  _.debounce = realDebounce;
   return jasmine.unspy(Date, 'now');
 };
 
@@ -306,8 +308,8 @@ jasmine.useRealClock = function () {
 // and clearTimeout are included. This method will also include setInterval. We
 // would do this everywhere if didn't cause us to break a bunch of package tests.
 jasmine.useMockClock = function () {
-  spyOn(window, 'setInterval').andCallFake(fakeSetInterval);
-  return spyOn(window, 'clearInterval').andCallFake(fakeClearInterval);
+  spyOn(window, 'setInterval').andCallFake(window.fakeSetInterval);
+  return spyOn(window, 'clearInterval').andCallFake(window.fakeClearInterval);
 };
 
 var addCustomMatchers = function (spec) {

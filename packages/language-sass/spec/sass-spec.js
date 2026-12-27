@@ -20,7 +20,7 @@ describe('Sass grammar', function () {
     it('tokenizes them as properties', function () {
       const tokens = grammar.tokenizeLines(`\
 .something
--webkit-mask-repeat: no-repeat\
+  -webkit-mask-repeat: no-repeat\
 `);
       return expect(tokens[1][1]).toEqual({
         value: '-webkit-mask-repeat',

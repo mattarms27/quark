@@ -1,6 +1,4 @@
-const fs = require('fs')
 const path = require('path')
-const zlib = require('zlib')
 
 const ZIP_EXTENSIONS = new Set([
   '.egg', '.epub', '.jar', '.love', '.nupkg', '.war', '.whl', '.xpi', '.zip'
@@ -47,9 +45,8 @@ exports.readFile = (archivePath, filePath, callback) => {
 function readEntries (archivePath, onEntry) {
   const extension = path.extname(archivePath)
   if (ZIP_EXTENSIONS.has(extension)) return readZip(archivePath, onEntry)
-  if (extension === '.tar') return readTar(archivePath, false, onEntry)
-  if (extension === '.tgz' || path.extname(path.basename(archivePath, '.gz')) === '.tar') {
-    return readTar(archivePath, true, onEntry)
+  if (extension === '.tar' || extension === '.tgz' || path.extname(path.basename(archivePath, '.gz')) === '.tar') {
+    return readTar(archivePath, onEntry)
   }
   return Promise.reject(new Error(`'${extension}' files are not supported`))
 }
@@ -96,28 +93,16 @@ const TAR_TYPES = {
   SymbolicLink: 'symlink'
 }
 
-async function readTar (archivePath, isGzipped, onEntry) {
-  const {Parser} = require('tar')
+async function readTar (archivePath, onEntry) {
   const pending = []
-
-  await new Promise((resolve, reject) => {
-    const parser = new Parser({
-      strict: true,
-      onReadEntry: tarEntry => {
-        const entry = new ArchiveEntry(normalizePath(tarEntry.path), TAR_TYPES[tarEntry.type])
-        pending.push(onEntry(entry, () => collect(tarEntry)))
-        // Skips the contents if `onEntry` has not started reading them.
-        if (!tarEntry.flowing) tarEntry.resume()
-      }
-    })
-    parser.on('error', reject)
-    parser.on('end', resolve)
-
-    const file = fs.createReadStream(archivePath).on('error', reject)
-    const input = isGzipped ? file.pipe(zlib.createGunzip()).on('error', reject) : file
-    input.pipe(parser)
+  await require('tar').list({
+    file: archivePath,
+    strict: true,
+    onReadEntry: tarEntry => {
+      const entry = new ArchiveEntry(normalizePath(tarEntry.path), TAR_TYPES[tarEntry.type])
+      pending.push(onEntry(entry, async () => Buffer.from(await tarEntry.arrayBuffer())))
+    }
   })
-
   await Promise.all(pending)
 }
 

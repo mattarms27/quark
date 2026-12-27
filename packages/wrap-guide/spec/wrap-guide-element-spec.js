@@ -108,7 +108,7 @@ describe('WrapGuideElement', function () {
         expect(positions.length).toBe(columnCount);
         expect(wrapGuide.children.length).toBe(columnCount);
 
-        for (var i of columnCount - 1) {
+        for (let i = 0; i < columnCount; i++) {
           var width = editor.getDefaultCharWidth() * columns[i];
           expect(width).toBeGreaterThan(0);
           expect(

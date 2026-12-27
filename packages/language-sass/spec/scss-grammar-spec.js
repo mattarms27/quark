@@ -1031,7 +1031,7 @@ describe('SCSS grammar', function () {
     it('tokenizes it correctly', function () {
       let tokens = grammar.tokenizeLines(`\
 @page {
-text-align: center;
+  text-align: center;
 }\
 `);
 
@@ -1089,7 +1089,7 @@ text-align: center;
 
       tokens = grammar.tokenizeLines(`\
 @page :left {
-text-align: center;
+  text-align: center;
 }\
 `);
 
@@ -1159,7 +1159,7 @@ text-align: center;
 
       tokens = grammar.tokenizeLines(`\
 @page:left {
-text-align: center;
+  text-align: center;
 }\
 `);
 
@@ -1813,7 +1813,7 @@ another-one { display: none; }\
     it('does not confuse them with properties', function () {
       let tokens = grammar.tokenizeLines(`\
 text {
-text-align: center;
+  text-align: center;
 }\
 `);
 
@@ -1858,7 +1858,7 @@ text-align: center;
 
       tokens = grammar.tokenizeLines(`\
 table {
-table-layout: fixed;
+  table-layout: fixed;
 }\
 `);
 

@@ -8960,68 +8960,68 @@ switch (foo())
       expectPreservedIndentation(`\
 if (true)
 {
-for (;;)
-{
-  while (true)
+  for (;;)
   {
-    x();
+    while (true)
+    {
+      x();
+    }
   }
-}
 }
 else
 {
-do
-{
-  y();
-} while (true);
+  do
+  {
+    y();
+  } while (true);
 }\
 `));
 
     it('indents non-allman-style curly braces', () =>
       expectPreservedIndentation(`\
 if (true) {
-for (;;) { // "
-  while (true) {
-    x();
+  for (;;) { // "
+    while (true) {
+      x();
+    }
   }
-}
 } else {
-do {
-  y();
-} while (true);
+  do {
+    y();
+  } while (true);
 }\
 `));
 
     it("doesn't indent case statements, because it wouldn't know when to outdent", () =>
       expectPreservedIndentation(`\
 switch (e) {
-case 5:
-something();
-case 6:
-somethingElse();
+  case 5:
+  something();
+  case 6:
+  somethingElse();
 }\
 `));
 
     it('indents collection literals', () =>
       expectPreservedIndentation(`\
 [ // "
-{
-  a: b,
-  c: d
-},
-e,
-f
+  {
+    a: b,
+    c: d
+  },
+  e,
+  f
 ]\
 `));
 
     return it('indents function arguments', () =>
       expectPreservedIndentation(`\
 f(
-g( // "
-  h,
-  i
-),
-j
+  g( // "
+    h,
+    i
+  ),
+  j
 );\
 `));
   });

@@ -1,9 +1,9 @@
-const buildMouseEvent = (type, target, {which, ctrlKey, relatedTarget} = {}) => {
+const buildMouseEvent = (type, target, {button, ctrlKey, relatedTarget} = {}) => {
   const event = new MouseEvent(type, {bubbles: true, cancelable: true})
-  if (which != null) {
-    Object.defineProperty(event, 'which', {
+  if (button != null) {
+    Object.defineProperty(event, 'button', {
       get () {
-        return which
+        return button
       }
     })
   }
@@ -40,8 +40,8 @@ const buildMouseEvent = (type, target, {which, ctrlKey, relatedTarget} = {}) => 
   return event
 }
 
-module.exports.triggerMouseEvent = (type, target, {which, ctrlKey} = {}) => {
-  const event = buildMouseEvent(type, target, {which, ctrlKey})
+module.exports.triggerMouseEvent = (type, target, options) => {
+  const event = buildMouseEvent(type, target, options)
   target.dispatchEvent(event)
   return event
 }

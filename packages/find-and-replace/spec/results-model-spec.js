@@ -53,7 +53,7 @@ describe("ResultsModel", () => {
       expect(resultAddedSpy.callCount).toBe(1);
       expect(resultSetSpy.callCount).toBe(1);
 
-      result = resultsModel.getResult(editor.getPath());
+      let result = resultsModel.getResult(editor.getPath());
       expect(result.matches.length).toBe(1);
       expect(resultsModel.getPathCount()).toBe(1);
       expect(resultsModel.getMatchCount()).toBe(1);
@@ -68,7 +68,7 @@ describe("ResultsModel", () => {
       expect(resultSetSpy.callCount).toBe(1);
       expect(resultRemovedSpy.callCount).toBe(1);
 
-      result = resultsModel.getResult(editor.getPath());
+      let result = resultsModel.getResult(editor.getPath());
       expect(result).not.toBeDefined();
       expect(resultsModel.getPathCount()).toBe(0);
       expect(resultsModel.getMatchCount()).toBe(0);
@@ -98,7 +98,7 @@ describe("ResultsModel", () => {
 
       advanceClock(editor.buffer.stoppedChangingDelay)
       editor.getBuffer().destroy()
-      result = resultsModel.getResult(editor.getPath())
+      let result = resultsModel.getResult(editor.getPath())
       expect(result.matches[0].lineText).toBe("  var sort = function(items) {")
     });
   });
@@ -137,7 +137,7 @@ describe("ResultsModel", () => {
 
       advanceClock(editor.buffer.stoppedChangingDelay)
       editor.getBuffer().destroy()
-      result = resultsModel.getResult(editor.getPath())
+      let result = resultsModel.getResult(editor.getPath())
 
       expect(Number.isInteger(reporterSpy.sendSearchEvent.calls[0].args[0])).toBeTruthy()
       expect(reporterSpy.sendSearchEvent.calls[0].args[1]).toBe(6)

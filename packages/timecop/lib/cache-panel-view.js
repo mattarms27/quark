@@ -90,11 +90,7 @@ export default class CachePanelView {
   }
 
   getLessCompiles () {
-    const lessCache = atom.themes.lessCache
-    if (lessCache && lessCache.cache && lessCache.cache.stats && lessCache.cache.stats.misses) {
-      return lessCache.cache.stats.misses || 0
-    } else {
-      return 0
-    }
+    const { lessCache } = atom.themes
+    return lessCache ? lessCache.stats.misses : 0
   }
 }

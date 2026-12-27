@@ -1,7 +1,7 @@
 const { CompositeDisposable } = require('atom');
 
 let Bookmarks = null;
-const ReactBookmarks = null;
+let bookmarksView = null;
 const BookmarksView = require('./bookmarks-view');
 let editorsBookmarks = null;
 let disposables = null;
@@ -10,7 +10,6 @@ module.exports = {
   activate(bookmarksByEditorId) {
     editorsBookmarks = [];
     const watchedEditors = new WeakSet();
-    let bookmarksView = null;
     disposables = new CompositeDisposable();
 
     atom.commands.add('atom-workspace', 'bookmarks:view-all', function () {
@@ -51,6 +50,7 @@ module.exports = {
 
   deactivate() {
     bookmarksView?.destroy();
+    bookmarksView = null;
     for (var bookmarks of editorsBookmarks) {
       bookmarks.deactivate();
     }

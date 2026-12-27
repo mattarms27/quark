@@ -1144,11 +1144,11 @@ ${delim}\
     it('indents semicolon-style conditional', () =>
       expectPreservedIndentation(`\
 if [ $? -eq 0 ]; then
-echo "0"
+  echo "0"
 elif [ $? -eq 1 ]; then
-echo "1"
+  echo "1"
 else
-echo "other"
+  echo "other"
 fi\
 `));
 
@@ -1156,19 +1156,19 @@ fi\
       expectPreservedIndentation(`\
 if [ $? -eq 0 ]
 then
-echo "0"
+  echo "0"
 elif [ $? -eq 1 ]
 then
-echo "1"
+  echo "1"
 else
-echo "other"
+  echo "other"
 fi\
 `));
 
     it('indents semicolon-style while loop', () =>
       expectPreservedIndentation(`\
 while [ $x -gt 0 ]; do
-x=$(($x-1))
+  x=$(($x-1))
 done\
 `));
 
@@ -1176,7 +1176,7 @@ done\
       expectPreservedIndentation(`\
 while [ $x -gt 0 ]
 do
-x=$(($x-1))
+  x=$(($x-1))
 done\
 `));
   });

@@ -12052,11 +12052,11 @@ winners-list\
         it('correctly tokenises @document rules', function () {
           const lines = grammar.tokenizeLines(`\
 @document url(http://www.w3.org/),
-url-prefix(http://www.w3.org/Style/), /* Comment */
-domain(/**/mozilla.org),
-regexp("https:.*") {
-  body{ color: #f00; }
-}\
+  url-prefix(http://www.w3.org/Style/), /* Comment */
+  domain(/**/mozilla.org),
+  regexp("https:.*") {
+    body{ color: #f00; }
+  }\
 `);
           expect(lines[0][0]).toEqual({
             value: '@',
@@ -22137,8 +22137,8 @@ aaaa; color: red;
     it('does not confuse animation names with predefined keywords', function () {
       const tokens = grammar.tokenizeLines(`\
 .animated {
-animation-name: orphan-black;
-animation-name: line-scale;
+  animation-name: orphan-black;
+  animation-name: line-scale;
 }\
 `);
       expect(tokens[1][4]).toEqual({
@@ -22163,8 +22163,8 @@ animation-name: line-scale;
     it('tokenizes transform functions', function () {
       const tokens = grammar.tokenizeLines(`\
 .transformed {
-transform: matrix(0, 1.5, -1.5, 0, 0, 100px);
-transform: rotate(90deg) translateX(100px) scale(1.5);
+  transform: matrix(0, 1.5, -1.5, 0, 0, 100px);
+  transform: rotate(90deg) translateX(100px) scale(1.5);
 }\
 `);
       expect(tokens[1][1]).toEqual({
