@@ -9,8 +9,8 @@ function cloneObject(object) {
   return clone;
 }
 
-module.exports = async function({ blobStore }) {
-  const { remote } = require('electron');
+module.exports = async function() {
+  const remote = require('@electron/remote');
   const getWindowLoadSettings = require('./get-window-load-settings');
 
   const exitWithStatusCode = function(status) {
@@ -27,7 +27,6 @@ module.exports = async function({ blobStore }) {
     const Clipboard = require('../src/clipboard');
     const TextEditor = require('../src/text-editor');
     const { updateProcessEnv } = require('./update-process-env');
-    require('./electron-shims');
 
     ipcRenderer.on('environment', (event, env) => updateProcessEnv(env));
 
@@ -87,15 +86,9 @@ module.exports = async function({ blobStore }) {
 
     window.addEventListener('keydown', handleKeydown, { capture: true });
 
-    // Add 'exports' to module search path.
-    const exportsPath = path.join(
-      getWindowLoadSettings().resourcePath,
-      'exports'
-    );
-    require('module').globalPaths.push(exportsPath);
-    process.env.NODE_PATH = exportsPath; // Set NODE_PATH env variable since tasks may need it.
-
+    const { NODE_PATH } = process.env;
     updateProcessEnv(env);
+    process.env.NODE_PATH = NODE_PATH; // Tasks need it to find `atom`.
 
     // Set up optional transpilation for packages under test if any
     const FindParentDir = require('find-parent-dir');
@@ -125,9 +118,6 @@ module.exports = async function({ blobStore }) {
       params = cloneObject(params);
       if (!params.hasOwnProperty('clipboard')) {
         params.clipboard = clipboard;
-      }
-      if (!params.hasOwnProperty('blobStore')) {
-        params.blobStore = blobStore;
       }
       if (!params.hasOwnProperty('onlyLoadBaseStyleSheets')) {
         params.onlyLoadBaseStyleSheets = true;

@@ -3,7 +3,8 @@ const fs = require('fs-plus');
 const path = require('path');
 const temp = require('temp').track();
 const os = require('os');
-const { remote, shell } = require('electron');
+const { shell } = require('electron');
+const remote = require('@electron/remote');
 const Directory = require('../lib/directory');
 const eventHelpers = require('./event-helpers');
 
@@ -4089,7 +4090,9 @@ describe('TreeView', function () {
         );
         treeView.focus();
 
-        spyOn(shell, 'moveItemToTrash').andReturn(false);
+        spyOn(shell, 'trashItem').andCallFake(() =>
+          Promise.reject(new Error('nope')),
+        );
         spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
 
         atom.commands.dispatch(treeView.element, 'tree-view:remove');

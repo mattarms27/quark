@@ -1,4 +1,5 @@
-const { protocol } = require('electron');
+const { net, protocol } = require('electron');
+const { pathToFileURL } = require('url');
 const fs = require('fs-plus');
 const path = require('path');
 
@@ -30,10 +31,12 @@ module.exports = class AtomProtocolHandler {
 
   // Creates the 'atom' custom protocol handler.
   registerAtomProtocol() {
-    protocol.registerFileProtocol('atom', (request, callback) => {
-      const relativePath = path.normalize(request.url.substr(7));
+    protocol.handle('atom', request => {
+      const relativePath = path.normalize(
+        decodeURIComponent(request.url.substr(7).replace(/[?#].*$/, ''))
+      );
 
-      let filePath;
+      let filePath = null;
       if (relativePath.indexOf('assets/') === 0) {
         const assetsPath = path.join(process.env.ATOM_HOME, relativePath);
         const stat = fs.statSyncNoException(assetsPath);
@@ -42,13 +45,18 @@ module.exports = class AtomProtocolHandler {
 
       if (!filePath) {
         for (let loadPath of this.loadPaths) {
-          filePath = path.join(loadPath, relativePath);
-          const stat = fs.statSyncNoException(filePath);
-          if (stat && stat.isFile()) break;
+          const candidatePath = path.join(loadPath, relativePath);
+          const stat = fs.statSyncNoException(candidatePath);
+          if (stat && stat.isFile()) {
+            filePath = candidatePath;
+            break;
+          }
         }
       }
 
-      callback(filePath);
+      return filePath
+        ? net.fetch(pathToFileURL(filePath).href)
+        : new Response(null, { status: 404 });
     });
   }
 };

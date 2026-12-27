@@ -754,7 +754,7 @@ module.exports = TabBarView = class TabBarView {
 
   browserWindowForId(id) {
     if (BrowserWindow == null) {
-      ({ BrowserWindow } = require('electron').remote);
+      ({ BrowserWindow } = require('@electron/remote'));
     }
 
     return BrowserWindow.fromId(id);

@@ -5,6 +5,7 @@ const {
   ipcMain,
   nativeImage
 } = require('electron');
+const remote = require('@electron/remote/main');
 const getAppName = require('../get-app-name');
 const path = require('path');
 const url = require('url');
@@ -54,13 +55,10 @@ module.exports = class AtomWindow extends EventEmitter {
         // response to a middle-click.
         // (Ref: https://github.com/atom/atom/pull/12696#issuecomment-290496960)
         disableBlinkFeatures: 'Auxclick',
+        // Packages run in the window and expect full access to Node and the DOM.
         nodeIntegration: true,
-        webviewTag: true,
-
-        // TodoElectronIssue: remote module is deprecated https://www.electronjs.org/docs/breaking-changes#default-changed-enableremotemodule-defaults-to-false
-        enableRemoteModule: true,
-        // node support in threads
-        nodeIntegrationInWorker: true
+        contextIsolation: false,
+        sandbox: false
       },
       simpleFullscreen: this.getSimpleFullscreen()
     };
@@ -77,6 +75,7 @@ module.exports = class AtomWindow extends EventEmitter {
     const BrowserWindowConstructor =
       settings.browserWindowConstructor || BrowserWindow;
     this.browserWindow = new BrowserWindowConstructor(options);
+    remote.enable(this.browserWindow.webContents);
 
     Object.defineProperty(this.browserWindow, 'loadSettingsJSON', {
       get: () =>

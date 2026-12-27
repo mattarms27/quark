@@ -1,6 +1,6 @@
 let TreeView;
 const path = require('path');
-const { shell } = require('electron');
+const { shell, webUtils } = require('electron');
 
 const _ = require('underscore-plus');
 const { BufferedProcess, CompositeDisposable, Emitter } = require('atom');
@@ -1018,7 +1018,7 @@ module.exports = TreeView = class TreeView {
         detailedMessage: `You are deleting:\n${selectedPaths.join('\n')}`,
         buttons: ['Move to Trash', 'Cancel'],
       },
-      (response) => {
+      async (response) => {
         if (response === 0) {
           // Move to Trash
           let firstSelectedEntry;
@@ -1036,11 +1036,12 @@ module.exports = TreeView = class TreeView {
             this.emitter.emit('will-delete-entry', {
               pathToDelete: selectedPath,
             });
-            if (shell.moveItemToTrash(selectedPath)) {
+            try {
+              await shell.trashItem(selectedPath);
               this.emitter.emit('entry-deleted', {
                 pathToDelete: selectedPath,
               });
-            } else {
+            } catch (error) {
               this.emitter.emit('delete-entry-failed', {
                 pathToDelete: selectedPath,
               });
@@ -1249,7 +1250,7 @@ module.exports = TreeView = class TreeView {
   }
 
   getSelectedEntries() {
-    return this.list.querySelectorAll('.selected');
+    return Array.from(this.list.querySelectorAll('.selected'));
   }
 
   deselect(elementsToDeselect = this.getSelectedEntries()) {
@@ -1841,9 +1842,9 @@ module.exports = TreeView = class TreeView {
           const result1 = [];
           for (var file of e.dataTransfer.files) {
             if ((process.platform === 'darwin' && e.metaKey) || e.ctrlKey) {
-              result1.push(this.copyEntry(file.path, newDirectoryPath));
+              result1.push(this.copyEntry(webUtils.getPathForFile(file), newDirectoryPath));
             } else {
-              if (!this.moveEntry(file.path, newDirectoryPath)) {
+              if (!this.moveEntry(webUtils.getPathForFile(file), newDirectoryPath)) {
                 break;
               } else {
                 result1.push(undefined);
@@ -1858,7 +1859,7 @@ module.exports = TreeView = class TreeView {
       return (() => {
         const result2 = [];
         for (entry of e.dataTransfer.files) {
-          result2.push(atom.project.addPath(entry.path));
+          result2.push(atom.project.addPath(webUtils.getPathForFile(entry)));
         }
         return result2;
       })();

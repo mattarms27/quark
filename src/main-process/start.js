@@ -1,5 +1,5 @@
 const { app } = require('electron');
-const nslog = require('nslog');
+const remote = require('@electron/remote/main');
 const path = require('path');
 const temp = require('temp');
 const parseCommandLine = require('./parse-command-line');
@@ -36,19 +36,11 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
     }
   });
 
-  // TodoElectronIssue this should be set to true before Electron 12 - https://github.com/electron/electron/issues/18397
-  app.allowRendererProcessReuse = false;
-
-  app.commandLine.appendSwitch('enable-experimental-web-platform-features');
+  remote.initialize();
 
   // When launched as `electron <repo>` rather than from a packaged app, argv also
   // contains the path to the app, which must not be opened as a project.
   const args = parseCommandLine(process.argv.slice(process.defaultApp ? 2 : 1));
-
-  // This must happen after parseCommandLine() because yargs uses console.log
-  // to display the usage message.
-  const previousConsoleLog = console.log;
-  console.log = nslog;
 
   args.resourcePath = normalizeDriveLetterName(resourcePath);
   args.devResourcePath = normalizeDriveLetterName(devResourcePath);
@@ -69,7 +61,6 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
       'userData',
       temp.mkdirSync('atom-user-data-dir-for-main-process-tests')
     );
-    console.log = previousConsoleLog;
     app.on('ready', function() {
       const testRunner = require(path.join(
         args.resourcePath,
