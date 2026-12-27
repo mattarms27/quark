@@ -1,11 +1,13 @@
 /** @babel */
 
-import marked from 'marked'
+import {marked} from 'marked'
 import createDOMPurify from 'dompurify'
 
 function sanitize (html, readmeSrc) {
   const temporaryContainer = document.createElement('div')
-  temporaryContainer.innerHTML = html
+  temporaryContainer.appendChild(
+    createDOMPurify().sanitize(html, {RETURN_DOM_FRAGMENT: true})
+  )
 
   for (const checkbox of temporaryContainer.querySelectorAll('input[type="checkbox"]')) {
     checkbox.setAttribute('disabled', '')
@@ -45,7 +47,7 @@ function sanitize (html, readmeSrc) {
     }
   }
 
-  return createDOMPurify().sanitize(temporaryContainer.innerHTML)
+  return temporaryContainer.innerHTML
 }
 
 // Displays the readme for a package, if it has one
@@ -69,13 +71,8 @@ export default class PackageReadmeView {
     container.appendChild(this.packageReadme)
     this.element.appendChild(container)
 
-    marked(readme || '### No README.', {breaks: false}, (err, content) => {
-      if (err) {
-        this.packageReadme.innerHTML = '<h3>Error parsing README</h3>'
-      } else {
-        this.packageReadme.innerHTML = sanitize(content, readmeSrc)
-      }
-    })
+    const html = marked.parse(readme || '### No README.')
+    this.packageReadme.innerHTML = sanitize(html, readmeSrc)
   }
 
   destroy () {

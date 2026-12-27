@@ -559,10 +559,15 @@ module.exports = TreeView = class TreeView {
           if (!stats) {
             continue;
           }
-          stats = _.pick(stats, ...Array.from(_.keys(stats)));
-          for (var key of ['atime', 'birthtime', 'ctime', 'mtime']) {
-            stats[key] = stats[key].getTime();
-          }
+          // The dates are getters, which `_.pick` skips.
+          const { atime, birthtime, ctime, mtime } = stats;
+          stats = {
+            ..._.pick(stats, ..._.keys(stats)),
+            atime: atime.getTime(),
+            birthtime: birthtime.getTime(),
+            ctime: ctime.getTime(),
+            mtime: mtime.getTime(),
+          };
 
           var directory = new Directory({
             name: path.basename(projectPath),

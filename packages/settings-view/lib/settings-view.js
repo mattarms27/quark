@@ -10,10 +10,8 @@ import GeneralPanel from './general-panel'
 import EditorPanel from './editor-panel'
 import PackageDetailView from './package-detail-view'
 import KeybindingsPanel from './keybindings-panel'
-import InstallPanel from './install-panel'
 import ThemesPanel from './themes-panel'
 import InstalledPackagesPanel from './installed-packages-panel'
-import UpdatesPanel from './updates-panel'
 import UriHandlerPanel from './uri-handler-panel'
 
 export default class SettingsView {
@@ -133,8 +131,6 @@ export default class SettingsView {
     this.addCorePanel('Keybindings', 'keyboard', () => new KeybindingsPanel())
     this.addCorePanel('Packages', 'package', () => new InstalledPackagesPanel(this, this.packageManager))
     this.addCorePanel('Themes', 'paintcan', () => new ThemesPanel(this, this.packageManager))
-    this.addCorePanel('Updates', 'cloud-download', () => new UpdatesPanel(this, this.packageManager))
-    this.addCorePanel('Install', 'plus', () => new InstallPanel(this, this.packageManager))
 
     this.showDeferredPanel()
 

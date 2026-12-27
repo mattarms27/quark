@@ -43,14 +43,14 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
       this.refs.filterEditor.onDidStopChanging(() => { this.matchPackages() })
     )
     this.subscriptions.add(
-      this.packageManager.on('package-install-failed theme-install-failed package-uninstall-failed theme-uninstall-failed package-update-failed theme-update-failed', ({pack, error}) => {
+      this.packageManager.on('package-uninstall-failed theme-uninstall-failed', ({pack, error}) => {
         this.refs.updateErrors.appendChild(new ErrorView(this.packageManager, error).element)
       })
     )
 
     let loadPackagesTimeout
     this.subscriptions.add(
-      this.packageManager.on('package-updated package-installed package-uninstalled package-installed-alternative', () => {
+      this.packageManager.on('package-uninstalled', () => {
         clearTimeout(loadPackagesTimeout)
         loadPackagesTimeout = setTimeout(this.loadPackages.bind(this), InstalledPackagesPanel.loadPackagesDelay())
       })
@@ -104,7 +104,7 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
                 Deprecated Packages
                 <span ref='deprecatedCount' className='section-heading-count badge badge-flexible'>…</span>
               </h3>
-              <p>Atom does not load deprecated packages. These packages may have updates available.</p>
+              <p>Atom does not load deprecated packages.</p>
               <div ref='deprecatedPackages' className='container package-container'>
                 <div ref='deprecatedLoadingArea' className='alert alert-info loading-area icon icon-hourglass'>Loading packages…</div>
               </div>
@@ -187,14 +187,6 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
   }
 
   loadPackages () {
-    const packagesWithUpdates = {}
-    this.packageManager.getOutdated().then((packages) => {
-      for (let {name, latestVersion} of packages) {
-        packagesWithUpdates[name] = latestVersion
-      }
-      this.displayPackageUpdates(packagesWithUpdates)
-    })
-
     this.packageManager.getInstalled().then((packages) => {
       this.packages = this.sortPackages(this.filterPackages(packages))
       this.refs.devLoadingArea.remove()
@@ -220,23 +212,10 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
       // TODO show empty mesage per section
 
       this.updateSectionCounts()
-      this.displayPackageUpdates(packagesWithUpdates)
-
       this.matchPackages()
     }).catch((error) => {
       console.error(error.message, error.stack)
     })
-  }
-
-  displayPackageUpdates (packagesWithUpdates) {
-    for (const packageType of ['dev', 'core', 'user', 'git', 'deprecated']) {
-      for (const packageCard of this.itemViews[packageType].getViews()) {
-        const newVersion = packagesWithUpdates[packageCard.pack.name]
-        if (newVersion) {
-          packageCard.displayAvailableUpdate(newVersion)
-        }
-      }
-    }
   }
 
   createPackageCard (pack) {

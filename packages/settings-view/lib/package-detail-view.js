@@ -89,13 +89,6 @@ export default class PackageDetailView {
     this.refs.openButton.addEventListener('click', openButtonClickHandler)
     this.disposables.add(new Disposable(() => { this.refs.openButton.removeEventListener('click', openButtonClickHandler) }))
 
-    const learnMoreButtonClickHandler = (event) => {
-      event.preventDefault()
-      shell.openExternal(`https://atom.io/packages/${this.pack.name}`)
-    }
-    this.refs.learnMoreButton.addEventListener('click', learnMoreButtonClickHandler)
-    this.disposables.add(new Disposable(() => { this.refs.learnMoreButton.removeEventListener('click', learnMoreButtonClickHandler) }))
-
     const breadcrumbClickHandler = (event) => {
       event.preventDefault()
       this.settingsView.showPanel(this.breadcrumbBackPanel)
@@ -107,7 +100,7 @@ export default class PackageDetailView {
   completeInitialization () {
     if (this.refs.packageCard) {
       this.packageCard = this.refs.packageCard.packageCard
-    } else if (!this.packageCard) { // Had to load this from the network
+    } else if (!this.packageCard) {
       this.packageCard = new PackageCard(this.pack.metadata, this.settingsView, this.packageManager, {onSettingsView: true})
       this.refs.packageCardParent.replaceChild(this.packageCard.element, this.refs.loadingMessage)
     }
@@ -128,45 +121,16 @@ export default class PackageDetailView {
       this.pack = loadedPackage
       this.completeInitialization()
     } else {
-      // If the package metadata in `@pack` isn't complete, hit the network.
-      if (!this.pack.metadata || !this.pack.metadata.owner) {
-        this.fetchPackage()
-      } else {
+      const available = atom.packages.getAvailablePackages().find(({name}) => name === this.pack.name)
+      const metadata = available && atom.packages.loadPackageMetadata(available)
+      if (metadata) {
+        this.pack = {name: this.pack.name, path: available.path, metadata}
         this.completeInitialization()
+      } else {
+        this.refs.loadingMessage.classList.add('hidden')
+        this.refs.errorMessage.classList.remove('hidden')
       }
     }
-  }
-
-  fetchPackage () {
-    this.showLoadingMessage()
-    this.packageManager.getClient().package(this.pack.name, (err, packageData) => {
-      if (err || !packageData || !packageData.name) {
-        this.hideLoadingMessage()
-        this.showErrorMessage()
-      } else {
-        this.pack = packageData
-        // TODO: this should match Package.loadMetadata from core, but this is
-        // an acceptable hacky workaround
-        this.pack.metadata = _.extend(this.pack.metadata != null ? this.pack.metadata : {}, this.pack)
-        this.completeInitialization()
-      }
-    })
-  }
-
-  showLoadingMessage () {
-    this.refs.loadingMessage.classList.remove('hidden')
-  }
-
-  hideLoadingMessage () {
-    this.refs.loadingMessage.classList.add('hidden')
-  }
-
-  showErrorMessage () {
-    this.refs.errorMessage.classList.remove('hidden')
-  }
-
-  hideErrorMessage () {
-    this.refs.errorMessage.classList.add('hidden')
   }
 
   activateConfig () {
@@ -215,7 +179,7 @@ export default class PackageDetailView {
 
   beforeShow (opts) {
     if (opts.back == null) {
-      opts.back = 'Install'
+      opts.back = 'Packages'
     }
 
     this.breadcrumbBackPanel = opts.back
@@ -247,7 +211,7 @@ export default class PackageDetailView {
       packageCardView = (
         <div ref='packageCardParent' className='row'>
           <div ref='loadingMessage' className='alert alert-info icon icon-hourglass'>{`Loading ${this.pack.name}\u2026`}</div>
-          <div ref='errorMessage' className='alert alert-danger icon icon-hourglass hidden'>Failed to load {this.pack.name} - try again later.</div>
+          <div ref='errorMessage' className='alert alert-danger icon icon-hourglass hidden'>{this.pack.name} is not installed.</div>
         </div>
       )
     }
@@ -273,7 +237,6 @@ export default class PackageDetailView {
               <p ref='startupTime' className='text icon icon-dashboard hidden' tabIndex='-1' />
 
               <div ref='buttons' className='btn-wrap-group hidden'>
-                <button ref='learnMoreButton' className='btn btn-default icon icon-link'>View on Atom.io</button>
                 <button ref='issueButton' className='btn btn-default icon icon-bug'>Report Issue</button>
                 <button ref='changelogButton' className='btn btn-default icon icon-squirrel'>CHANGELOG</button>
                 <button ref='licenseButton' className='btn btn-default icon icon-law'>LICENSE</button>
@@ -405,24 +368,9 @@ export default class PackageDetailView {
   }
 
   subscribeToPackageManager () {
-    this.disposables.add(this.packageManager.on('theme-installed package-installed', ({pack}) => {
-      if (this.pack.name === pack.name) {
-        this.loadPackage()
-        this.updateInstalledState()
-      }
-    }))
-
     this.disposables.add(this.packageManager.on('theme-uninstalled package-uninstalled', ({pack}) => {
       if (this.pack.name === pack.name) {
         return this.updateInstalledState()
-      }
-    }))
-
-    this.disposables.add(this.packageManager.on('theme-updated package-updated', ({pack}) => {
-      if (this.pack.name === pack.name) {
-        this.loadPackage()
-        this.updateFileButtons()
-        this.populate()
       }
     }))
   }

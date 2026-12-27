@@ -40,7 +40,7 @@ export default class ThemesPanel extends CollapsibleSectionPanel {
 
     this.disposables = new CompositeDisposable()
     this.disposables.add(
-      this.packageManager.on('theme-install-failed theme-uninstall-failed', ({pack, error}) => {
+      this.packageManager.on('theme-uninstall-failed', ({pack, error}) => {
         this.refs.themeErrors.appendChild(new ErrorView(this.packageManager, error).element)
       })
     )
@@ -56,7 +56,7 @@ export default class ThemesPanel extends CollapsibleSectionPanel {
     this.loadPackages()
 
     this.disposables.add(
-      this.packageManager.on('theme-installed theme-uninstalled', () => {
+      this.packageManager.on('theme-uninstalled', () => {
         let loadPackagesTimeout
         clearTimeout(loadPackagesTimeout)
         loadPackagesTimeout = setTimeout(() => {

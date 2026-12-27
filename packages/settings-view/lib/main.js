@@ -1,8 +1,6 @@
 let SettingsView = null
 let settingsView = null
 
-let statusView = null
-
 const PackageManager = require('./package-manager')
 let packageManager = null
 
@@ -44,12 +42,10 @@ module.exports = {
       'settings-view:editor' () { atom.workspace.open(`${CONFIG_URI}/editor`) },
       'settings-view:show-keybindings' () { atom.workspace.open(`${CONFIG_URI}/keybindings`) },
       'settings-view:change-themes' () { atom.workspace.open(`${CONFIG_URI}/themes`) },
-      'settings-view:install-packages-and-themes' () { atom.workspace.open(`${CONFIG_URI}/install`) },
       'settings-view:view-installed-themes' () { atom.workspace.open(`${CONFIG_URI}/themes`) },
       'settings-view:uninstall-themes' () { atom.workspace.open(`${CONFIG_URI}/themes`) },
       'settings-view:view-installed-packages' () { atom.workspace.open(`${CONFIG_URI}/packages`) },
-      'settings-view:uninstall-packages' () { atom.workspace.open(`${CONFIG_URI}/packages`) },
-      'settings-view:check-for-package-updates' () { atom.workspace.open(`${CONFIG_URI}/updates`) }
+      'settings-view:uninstall-packages' () { atom.workspace.open(`${CONFIG_URI}/packages`) }
     })
 
     if (process.platform === 'win32' && require('atom').WinShell != null) {
@@ -66,21 +62,8 @@ module.exports = {
 
   deactivate () {
     if (settingsView) settingsView.destroy()
-    if (statusView) statusView.destroy()
     settingsView = null
     packageManager = null
-    statusView = null
-  },
-
-  consumeStatusBar (statusBar) {
-    if (packageManager == null) packageManager = new PackageManager()
-    packageManager.getOutdated().then(updates => {
-      if (packageManager) {
-        const PackageUpdatesStatusView = require('./package-updates-status-view')
-        statusView = new PackageUpdatesStatusView()
-        statusView.initialize(statusBar, packageManager, updates)
-      }
-    })
   },
 
   consumeSnippets (snippets) {

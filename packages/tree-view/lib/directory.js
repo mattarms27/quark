@@ -293,7 +293,7 @@ class Directory {
 
       const statFlat = _.pick(stat, _.keys(stat))
       for (let key of ['atime', 'birthtime', 'ctime', 'mtime']) {
-        statFlat[key] = statFlat[key] && statFlat[key].getTime()
+        statFlat[key] = stat[key] && stat[key].getTime()
       }
 
       if (typeof stat.isDirectory === 'function' && stat.isDirectory()) {

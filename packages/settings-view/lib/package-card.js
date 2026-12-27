@@ -2,12 +2,11 @@
 /** @jsx etch.dom */
 
 import {CompositeDisposable, Disposable} from 'atom'
-import {shell} from 'electron'
+import createDOMPurify from 'dompurify'
 import etch from 'etch'
+import {marked} from 'marked'
 
 import {ownerFromRepository} from './utils'
-
-let marked = null
 
 export default class PackageCard {
   constructor (pack, settingsView, packageManager, options = {}) {
@@ -16,36 +15,14 @@ export default class PackageCard {
     this.packageManager = packageManager
     this.disposables = new CompositeDisposable()
 
-    // It might be useful to either wrap this.pack in a class that has a
-    // ::validate method, or add a method here. At the moment I think all cases
-    // of malformed package metadata are handled here and in ::content but belt
-    // and suspenders, you know
-    this.client = this.packageManager.getClient()
     this.type = this.pack.theme ? 'theme' : 'package'
     this.name = this.pack.name
     this.onSettingsView = options.onSettingsView
 
-    if (this.pack.latestVersion !== this.pack.version) {
-      this.newVersion = this.pack.latestVersion
-    }
-
-    if (this.pack.apmInstallSource && this.pack.apmInstallSource.type === 'git') {
-      if (this.pack.apmInstallSource.sha !== this.pack.latestSha) {
-        this.newSha = this.pack.latestSha
-      }
-    }
-
-    // Default to displaying the download count
-    if (!options.stats) {
-      options.stats = {downloads: true}
-    }
-
     etch.initialize(this)
 
-    this.displayStats(options)
     this.handlePackageEvents()
     this.handleButtonEvents(options)
-    this.loadCachedMetadata()
 
     // themes have no status and cannot be dis/enabled
     if (this.type === 'theme') {
@@ -54,69 +31,36 @@ export default class PackageCard {
     }
 
     if (atom.packages.isBundledPackage(this.pack.name)) {
-      this.refs.installButtonGroup.remove()
       this.refs.uninstallButton.remove()
     }
 
-    if (!this.newVersion && !this.newSha) {
-      this.refs.updateButtonGroup.style.display = 'none'
-    }
-
-    this.hasCompatibleVersion = true
     this.updateInterfaceState()
   }
 
   render () {
-    const displayName = (this.pack.gitUrlInfo ? this.pack.gitUrlInfo.project : this.pack.name) || ''
     const owner = ownerFromRepository(this.pack.repository)
-    const description = this.pack.description || ''
 
     return (
       <div className='package-card col-lg-8'>
-        <div ref='statsContainer' className='stats pull-right'>
-          <span ref='packageStars' className='stats-item'>
-            <span ref='stargazerIcon' className='icon icon-star' />
-            <span ref='stargazerCount' className='value' />
-          </span>
-
-          <span ref='packageDownloads' className='stats-item'>
-            <span ref='downloadIcon' className='icon icon-cloud-download' />
-            <span ref='downloadCount' className='value' />
-          </span>
-        </div>
-
         <div className='body'>
           <h4 className='card-name'>
-            <a className='package-name' ref='packageName'>{displayName}</a>
+            <a className='package-name' ref='packageName'>{this.pack.name || ''}</a>
             <span className='package-version'>
               <span ref='versionValue' className='value'>{String(this.pack.version)}</span>
             </span>
 
             <span className='deprecation-badge highlight-warning inline-block'>Deprecated</span>
           </h4>
-          <span ref='packageDescription' className='package-description'>{description}</span>
+          <span ref='packageDescription' className='package-description'>{this.pack.description || ''}</span>
           <div ref='packageMessage' className='package-message' />
         </div>
 
         <div className='meta'>
           <div ref='metaUserContainer' className='meta-user'>
-            <a ref='avatarLink' href={`https://atom.io/users/${owner}`}>
-              {/* A transparent gif so there is no "broken border" */}
-              <img ref='avatar' className='avatar' src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' />
-            </a>
-            <a ref='loginLink' className='author' href={`https://atom.io/users/${owner}`}>{owner}</a>
+            <a ref='loginLink' className='author' href={`https://github.com/${owner}`}>{owner}</a>
           </div>
           <div className='meta-controls'>
             <div className='btn-toolbar'>
-              <div ref='updateButtonGroup' className='btn-group'>
-                <button type='button' className='btn btn-info icon icon-cloud-download install-button' ref='updateButton'>Update</button>
-              </div>
-              <div ref='installAlternativeButtonGroup' className='btn-group'>
-                <button type='button' className='btn btn-info icon icon-cloud-download install-button' ref='installAlternativeButton'>Install Alternative</button>
-              </div>
-              <div ref='installButtonGroup' className='btn-group'>
-                <button type='button' className='btn btn-info icon icon-cloud-download install-button' ref='installButton'>Install</button>
-              </div>
               <div ref='packageActionButtonGroup' className='btn-group'>
                 <button type='button' className='btn icon icon-gear settings' ref='settingsButton'>Settings</button>
                 <button type='button' className='btn icon icon-trashcan uninstall-button' ref='uninstallButton'>Uninstall</button>
@@ -132,124 +76,36 @@ export default class PackageCard {
     )
   }
 
-  locateCompatiblePackageVersion (callback) {
-    this.packageManager.loadCompatiblePackageVersion(this.pack.name, (err, pack) => {
-      if (err != null) {
-        console.error(err)
-      }
+  update () {}
 
-      const packageVersion = pack.version
+  destroy () {
+    this.disposables.dispose()
+    return etch.destroy(this)
+  }
 
-      // A compatible version exist, we activate the install button and
-      // set this.installablePack so that the install action installs the
-      // compatible version of the package.
-      if (packageVersion) {
-        this.refs.versionValue.textContent = packageVersion
-        if (packageVersion !== this.pack.version) {
-          this.refs.versionValue.classList.add('text-warning')
-          this.refs.packageMessage.classList.add('text-warning')
-          this.refs.packageMessage.textContent = `Version ${packageVersion} is not the latest version available for this package, but it's the latest that is compatible with your version of Atom.`
-        }
-
-        this.installablePack = pack
-        this.hasCompatibleVersion = true
-      } else {
-        this.hasCompatibleVersion = false
-        this.refs.versionValue.classList.add('text-error')
-        this.refs.packageMessage.classList.add('text-error')
-        this.refs.packageMessage.insertAdjacentText(
-          'beforeend',
-          `There's no version of this package that is compatible with your Atom version. The version must satisfy ${this.pack.engines.atom}.`
-        )
-        console.error(`No available version compatible with the installed Atom version: ${atom.getVersion()}`)
-      }
-
-      callback()
-    })
+  listen (element, handler) {
+    element.addEventListener('click', handler)
+    this.disposables.add(new Disposable(() => { element.removeEventListener('click', handler) }))
   }
 
   handleButtonEvents (options) {
-    if (options && options.onSettingsView) {
+    if (options.onSettingsView) {
       this.refs.settingsButton.style.display = 'none'
     } else {
-      const clickHandler = (event) => {
+      const showSettings = (event) => {
         event.stopPropagation()
-        this.settingsView.showPanel(this.pack.name, {back: options ? options.back : null, pack: this.pack})
+        this.settingsView.showPanel(this.pack.name, {back: options.back, pack: this.pack})
       }
-
-      this.element.addEventListener('click', clickHandler)
-      this.disposables.add(new Disposable(() => { this.element.removeEventListener('click', clickHandler) }))
-
-      this.refs.settingsButton.addEventListener('click', clickHandler)
-      this.disposables.add(new Disposable(() => { this.refs.settingsButton.removeEventListener('click', clickHandler) }))
+      this.listen(this.element, showSettings)
+      this.listen(this.refs.settingsButton, showSettings)
     }
 
-    const installButtonClickHandler = (event) => {
-      event.stopPropagation()
-      this.install()
-    }
-    this.refs.installButton.addEventListener('click', installButtonClickHandler)
-    this.disposables.add(new Disposable(() => { this.refs.installButton.removeEventListener('click', installButtonClickHandler) }))
-
-    const uninstallButtonClickHandler = (event) => {
+    this.listen(this.refs.uninstallButton, (event) => {
       event.stopPropagation()
       this.uninstall()
-    }
-    this.refs.uninstallButton.addEventListener('click', uninstallButtonClickHandler)
-    this.disposables.add(new Disposable(() => { this.refs.uninstallButton.removeEventListener('click', uninstallButtonClickHandler) }))
+    })
 
-    const installAlternativeButtonClickHandler = (event) => {
-      event.stopPropagation()
-      this.installAlternative()
-    }
-    this.refs.installAlternativeButton.addEventListener('click', installAlternativeButtonClickHandler)
-    this.disposables.add(new Disposable(() => { this.refs.installAlternativeButton.removeEventListener('click', installAlternativeButtonClickHandler) }))
-
-    const updateButtonClickHandler = (event) => {
-      event.stopPropagation()
-      this.update().then(() => {
-        let oldVersion = ''
-        let newVersion = ''
-
-        if (this.pack.apmInstallSource && this.pack.apmInstallSource.type === 'git') {
-          oldVersion = this.pack.apmInstallSource.sha.substr(0, 8)
-          newVersion = `${this.pack.latestSha.substr(0, 8)}`
-        } else if (this.pack.version && this.pack.latestVersion) {
-          oldVersion = this.pack.version
-          newVersion = this.pack.latestVersion
-        }
-
-        let detail = ''
-        if (oldVersion && newVersion) {
-          detail = `${oldVersion} -> ${newVersion}`
-        }
-
-        const notification = atom.notifications.addSuccess(`Restart Atom to complete the update of \`${this.pack.name}\`.`, {
-          dismissable: true,
-          buttons: [{
-            text: 'Restart now',
-            onDidClick () { return atom.restartApplication() }
-          },
-          {
-            text: 'I\'ll do it later',
-            onDidClick () { notification.dismiss() }
-          }],
-          detail
-        })
-      })
-    }
-    this.refs.updateButton.addEventListener('click', updateButtonClickHandler)
-    this.disposables.add(new Disposable(() => { this.refs.updateButton.removeEventListener('click', updateButtonClickHandler) }))
-
-    const packageNameClickHandler = (event) => {
-      event.stopPropagation()
-      const packageType = this.pack.theme ? 'themes' : 'packages'
-      shell.openExternal(`https://atom.io/${packageType}/${this.pack.name}`)
-    }
-    this.refs.packageName.addEventListener('click', packageNameClickHandler)
-    this.disposables.add(new Disposable(() => { this.refs.packageName.removeEventListener('click', packageNameClickHandler) }))
-
-    const enablementButtonClickHandler = (event) => {
+    this.listen(this.refs.enablementButton, (event) => {
       event.stopPropagation()
       event.preventDefault()
       if (this.isDisabled()) {
@@ -257,62 +113,11 @@ export default class PackageCard {
       } else {
         atom.packages.disablePackage(this.pack.name)
       }
-    }
-    this.refs.enablementButton.addEventListener('click', enablementButtonClickHandler)
-    this.disposables.add(new Disposable(() => { this.refs.enablementButton.removeEventListener('click', enablementButtonClickHandler) }))
-
-    const packageMessageClickHandler = (event) => {
-      const target = event.target.closest('a')
-      if (target) {
-        event.stopPropagation()
-        event.preventDefault()
-        if (target.href && target.href.startsWith('atom:')) {
-          atom.workspace.open(target.href)
-        }
-      }
-    }
-    this.refs.packageMessage.addEventListener('click', packageMessageClickHandler)
-    this.disposables.add(new Disposable(() => { this.refs.packageMessage.removeEventListener('click', packageMessageClickHandler) }))
-  }
-
-  destroy () {
-    this.disposables.dispose()
-    return etch.destroy(this)
-  }
-
-  loadCachedMetadata () {
-    this.client.avatar(ownerFromRepository(this.pack.repository), (err, avatarPath) => {
-      if (!err && avatarPath) {
-        this.refs.avatar.src = `file://${avatarPath}`
-      }
-    })
-
-    this.client.package(this.pack.name, (err, data) => {
-      // We don't need to actually handle the error here, we can just skip
-      // showing the download count if there's a problem.
-      if (!err) {
-        if (data == null) {
-          data = {}
-        }
-
-        if (this.pack.apmInstallSource && this.pack.apmInstallSource.type === 'git') {
-          this.refs.downloadIcon.classList.remove('icon-cloud-download')
-          this.refs.downloadIcon.classList.add('icon-git-branch')
-          this.refs.downloadCount.textContent = this.pack.apmInstallSource.sha.substr(0, 8)
-        } else {
-          this.refs.stargazerCount.textContent = data.stargazers_count ? data.stargazers_count.toLocaleString() : ''
-          this.refs.downloadCount.textContent = data.downloads ? data.downloads.toLocaleString() : ''
-        }
-      }
     })
   }
 
   updateInterfaceState () {
-    this.refs.versionValue.textContent = (this.installablePack ? this.installablePack.version : null) || this.pack.version
-    if (this.pack.apmInstallSource && this.pack.apmInstallSource.type === 'git') {
-      this.refs.downloadCount.textContent = this.pack.apmInstallSource.sha.substr(0, 8)
-    }
-
+    this.refs.versionValue.textContent = this.pack.version
     this.updateSettingsState()
     this.updateInstalledState()
     this.updateDisabledState()
@@ -320,14 +125,15 @@ export default class PackageCard {
   }
 
   updateSettingsState () {
-    if (this.hasSettings() && !this.onSettingsView) {
-      this.refs.settingsButton.style.display = ''
-    } else {
-      this.refs.settingsButton.style.display = 'none'
-    }
+    const isVisible = this.hasSettings() && !this.onSettingsView
+    this.refs.settingsButton.style.display = isVisible ? '' : 'none'
   }
 
-  // Section: disabled state updates
+  updateInstalledState () {
+    const display = this.isInstalled() ? '' : 'none'
+    this.refs.packageActionButtonGroup.style.display = display
+    this.refs.uninstallButton.style.display = display
+  }
 
   updateDisabledState () {
     if (this.isDisabled()) {
@@ -354,219 +160,55 @@ export default class PackageCard {
     this.refs.enablementButton.classList.add('icon-playback-play')
     this.refs.enablementButton.classList.remove('icon-playback-pause')
     this.refs.statusIndicator.classList.add('is-disabled')
-    if (this.isDeprecated()) {
-      this.refs.enablementButton.disabled = true
-    } else {
-      this.refs.enablementButton.disabled = false
-    }
+    this.refs.enablementButton.disabled = this.isDeprecated()
   }
-
-  // Section: installed state updates
-
-  updateInstalledState () {
-    if (this.isInstalled()) {
-      this.displayInstalledState()
-    } else {
-      this.displayNotInstalledState()
-    }
-  }
-
-  displayInstalledState () {
-    if (this.newVersion || this.newSha) {
-      this.refs.updateButtonGroup.style.display = ''
-      if (this.newVersion) {
-        this.refs.updateButton.textContent = `Update to ${this.newVersion}`
-      } else if (this.newSha) {
-        this.refs.updateButton.textContent = `Update to ${this.newSha.substr(0, 8)}`
-      }
-    } else {
-      this.refs.updateButtonGroup.style.display = 'none'
-    }
-
-    this.refs.installButtonGroup.style.display = 'none'
-    this.refs.installAlternativeButtonGroup.style.display = 'none'
-    this.refs.packageActionButtonGroup.style.display = ''
-    this.refs.uninstallButton.style.display = ''
-  }
-
-  displayNotInstalledState () {
-    this.refs.uninstallButton.style.display = 'none'
-    const atomVersion = this.packageManager.normalizeVersion(atom.getVersion())
-    if (!this.packageManager.satisfiesVersion(atomVersion, this.pack)) {
-      this.hasCompatibleVersion = false
-      this.setNotInstalledStateButtons()
-      this.locateCompatiblePackageVersion(() => { this.setNotInstalledStateButtons() })
-    } else {
-      this.setNotInstalledStateButtons()
-    }
-  }
-
-  setNotInstalledStateButtons () {
-    if (!this.hasCompatibleVersion) {
-      this.refs.installButtonGroup.style.display = 'none'
-      this.refs.updateButtonGroup.style.display = 'none'
-    } else if (this.newVersion || this.newSha) {
-      this.refs.updateButtonGroup.style.display = ''
-      this.refs.installButtonGroup.style.display = 'none'
-    } else {
-      this.refs.updateButtonGroup.style.display = 'none'
-      this.refs.installButtonGroup.style.display = ''
-    }
-    this.refs.installAlternativeButtonGroup.style.display = 'none'
-    this.refs.packageActionButtonGroup.style.display = 'none'
-  }
-
-  // Section: deprecated state updates
 
   updateDeprecatedState () {
     if (this.isDeprecated()) {
       this.displayDeprecatedState()
     } else if (this.element.classList.contains('deprecated')) {
-      this.displayUndeprecatedState()
+      this.element.classList.remove('deprecated')
+      this.refs.packageMessage.classList.remove('text-warning')
+      this.refs.packageMessage.textContent = ''
     }
-  }
-
-  displayStats (options) {
-    if (options && options.stats && options.stats.downloads) {
-      this.refs.packageDownloads.style.display = ''
-    } else {
-      this.refs.packageDownloads.style.display = 'none'
-    }
-
-    if (options && options.stats && options.stats.stars) {
-      this.refs.packageStars.style.display = ''
-    } else {
-      this.refs.packageStars.style.display = 'none'
-    }
-  }
-
-  displayUndeprecatedState () {
-    this.element.classList.remove('deprecated')
-    this.refs.packageMessage.classList.remove('text-warning')
-    this.refs.packageMessage.textContent = ''
   }
 
   displayDeprecatedState () {
     this.element.classList.add('deprecated')
     this.refs.settingsButton.disabled = true
-
-    const info = this.getDeprecatedPackageMetadata()
     this.refs.packageMessage.classList.add('text-warning')
 
-    let message = null
-    if (info && info.hasDeprecations) {
-      message = this.getDeprecationMessage(this.newVersion)
-    } else if (info && info.hasAlternative && info.alternative === 'core') {
-      message = info.message != null ? info.message : `The features in \`${this.pack.name}\` have been added to core.`
-      message += ' Please uninstall this package.'
-      this.refs.settingsButton.remove()
-      this.refs.enablementButton.remove()
-    } else if (info && info.hasAlternative && info.alternative) {
-      const alt = info.alternative
-      const isInstalled = this.isInstalled()
-      if (isInstalled && this.packageManager.isPackageInstalled(alt)) {
-        message = `\`${this.pack.name}\` has been replaced by \`${alt}\` which is already installed. Please uninstall this package.`
-        this.refs.settingsButton.remove()
-        this.refs.enablementButton.remove()
-      } else if (isInstalled) {
-        message = `\`${this.pack.name}\` has been replaced by [\`${alt}\`](atom://config/install/package:${alt}).`
-        this.refs.installAlternativeButton.textContent = `Install ${alt}`
-        this.refs.installAlternativeButtonGroup.style.display = ''
-        this.refs.packageActionButtonGroup.style.display = ''
-        this.refs.settingsButton.remove()
-        this.refs.enablementButton.remove()
-      } else {
-        message = `\`${this.pack.name}\` has been replaced by [\`${alt}\`](atom://config/install/package:${alt}).`
-        this.refs.installButtonGroup.style.display = 'none'
-        this.refs.installAlternativeButtonGroup.style.display = 'none'
-        this.refs.packageActionButtonGroup.style.display = 'none'
-      }
-    }
-
-    if (message != null) {
-      if (marked == null) {
-        marked = require('marked')
-      }
-
-      this.refs.packageMessage.innerHTML = marked(message, {breaks: true})
+    const message = this.getDeprecationMessage()
+    if (message) {
+      this.refs.packageMessage.innerHTML = createDOMPurify().sanitize(
+        marked.parse(message, {breaks: true})
+      )
     }
   }
 
-  displayGitPackageInstallInformation () {
-    this.refs.metaUserContainer.remove()
-    this.refs.statsContainer.remove()
-    const {gitUrlInfo} = this.pack
-    if (gitUrlInfo.default === 'shortcut') {
-      this.refs.packageDescription.textContent = gitUrlInfo.https()
-    } else {
-      this.refs.packageDescription.textContent = gitUrlInfo.toString()
-    }
-    this.refs.installButton.classList.remove('icon-cloud-download')
-    this.refs.installButton.classList.add('icon-git-commit')
-    this.refs.updateButton.classList.remove('icon-cloud-download')
-    this.refs.updateButton.classList.add('icon-git-commit')
-  }
+  getDeprecationMessage () {
+    const info = atom.packages.getDeprecatedPackageMetadata(this.pack.name)
+    if (!info) return
 
-  displayAvailableUpdate (newVersion) {
-    this.newVersion = newVersion
-    this.updateInterfaceState()
-  }
-
-  getDeprecationMessage (newVersion) {
-    const info = this.getDeprecatedPackageMetadata()
-    if (!info || !info.hasDeprecations) {
-      return
-    }
-
-    if (newVersion) {
-      if (this.isDeprecated(newVersion)) {
-        return `An update to \`v${newVersion}\` is available but still contains deprecations.`
-      } else {
-        return `An update to \`v${newVersion}\` is available without deprecations.`
-      }
-    } else {
-      if (this.isInstalled()) {
-        return info.message != null ? info.message : 'This package has not been loaded due to using deprecated APIs. There is no update available.'
-      } else {
-        return 'This package has deprecations and is not installable.'
-      }
+    if (info.hasDeprecations) {
+      return info.message || 'This package has not been loaded due to using deprecated APIs.'
+    } else if (info.hasAlternative && info.alternative === 'core') {
+      const message = info.message || `The features in \`${this.pack.name}\` have been added to core.`
+      return `${message} Please uninstall this package.`
+    } else if (info.hasAlternative && info.alternative) {
+      return `\`${this.pack.name}\` has been replaced by \`${info.alternative}\`. Please uninstall this package.`
     }
   }
 
   handlePackageEvents () {
-    this.disposables.add(atom.packages.onDidDeactivatePackage((pack) => {
-      if (pack.name === this.pack.name) {
-        this.updateDisabledState()
-      }
-    }))
-
-    this.disposables.add(atom.packages.onDidActivatePackage((pack) => {
-      if (pack.name === this.pack.name) {
-        this.updateDisabledState()
-      }
-    }))
-
-    this.disposables.add(atom.config.onDidChange('core.disabledPackages', () => {
-      this.updateDisabledState()
-    }))
-
-    this.subscribeToPackageEvent('package-installing theme-installing', () => {
-      this.updateInterfaceState()
-      this.refs.installButton.disabled = true
-      this.refs.installButton.classList.add('is-installing')
-    })
-
-    this.subscribeToPackageEvent('package-updating theme-updating', () => {
-      this.updateInterfaceState()
-      this.refs.updateButton.disabled = true
-      this.refs.updateButton.classList.add('is-installing')
-    })
-
-    this.subscribeToPackageEvent('package-installing-alternative', () => {
-      this.updateInterfaceState()
-      this.refs.installAlternativeButton.disabled = true
-      this.refs.installAlternativeButton.classList.add('is-installing')
-    })
+    const updateDisabledState = (pack) => {
+      if (pack.name === this.pack.name) this.updateDisabledState()
+    }
+    this.disposables.add(
+      atom.packages.onDidDeactivatePackage(updateDisabledState),
+      atom.packages.onDidActivatePackage(updateDisabledState),
+      atom.config.onDidChange('core.disabledPackages', () => { this.updateDisabledState() })
+    )
 
     this.subscribeToPackageEvent('package-uninstalling theme-uninstalling', () => {
       this.updateInterfaceState()
@@ -575,55 +217,18 @@ export default class PackageCard {
       this.refs.uninstallButton.classList.add('is-uninstalling')
     })
 
-    this.subscribeToPackageEvent('package-installed package-install-failed theme-installed theme-install-failed', () => {
-      const loadedPack = atom.packages.getLoadedPackage(this.pack.name)
-      const version = loadedPack && loadedPack.metadata ? loadedPack.metadata.version : null
-      if (version) {
-        this.pack.version = version
-      }
-      this.refs.installButton.disabled = false
-      this.refs.installButton.classList.remove('is-installing')
-      this.updateInterfaceState()
-    })
-
-    this.subscribeToPackageEvent('package-updated theme-updated', () => {
-      const loadedPack = atom.packages.getLoadedPackage(this.pack.name)
-      const metadata = loadedPack ? loadedPack.metadata : null
-      if (metadata && metadata.version) {
-        this.pack.version = metadata.version
-      }
-
-      if (metadata && metadata.apmInstallSource) {
-        this.pack.apmInstallSource = metadata.apmInstallSource
-      }
-
-      this.newVersion = null
-      this.newSha = null
-      this.refs.updateButton.disabled = false
-      this.refs.updateButton.classList.remove('is-installing')
-      this.updateInterfaceState()
-    })
-
-    this.subscribeToPackageEvent('package-update-failed theme-update-failed', () => {
-      this.refs.updateButton.disabled = false
-      this.refs.updateButton.classList.remove('is-installing')
-      this.updateInterfaceState()
-    })
-
     this.subscribeToPackageEvent('package-uninstalled package-uninstall-failed theme-uninstalled theme-uninstall-failed', () => {
-      this.newVersion = null
-      this.newSha = null
       this.refs.enablementButton.disabled = false
       this.refs.uninstallButton.disabled = false
       this.refs.uninstallButton.classList.remove('is-uninstalling')
       this.updateInterfaceState()
     })
+  }
 
-    this.subscribeToPackageEvent('package-installed-alternative package-install-alternative-failed', () => {
-      this.refs.installAlternativeButton.disabled = false
-      this.refs.installAlternativeButton.classList.remove('is-installing')
-      this.updateInterfaceState()
-    })
+  subscribeToPackageEvent (event, callback) {
+    this.disposables.add(this.packageManager.on(event, ({pack, error}) => {
+      if (pack.name === this.pack.name) callback(pack, error)
+    }))
   }
 
   isInstalled () {
@@ -634,97 +239,17 @@ export default class PackageCard {
     return atom.packages.isPackageDisabled(this.pack.name)
   }
 
-  isDeprecated (version) {
-    const packVersion = version != null ? version : this.pack.version
-    return atom.packages.isDeprecatedPackage(this.pack.name, packVersion)
-  }
-
-  getDeprecatedPackageMetadata () {
-    return atom.packages.getDeprecatedPackageMetadata(this.pack.name)
+  isDeprecated () {
+    return atom.packages.isDeprecatedPackage(this.pack.name, this.pack.version)
   }
 
   hasSettings () {
     return this.packageManager.packageHasSettings(this.pack.name)
   }
 
-  subscribeToPackageEvent (event, callback) {
-    this.disposables.add(this.packageManager.on(event, ({pack, error}) => {
-      if (pack.pack != null) {
-        pack = pack.pack
-      }
-
-      const packageName = pack.name
-      if (packageName === this.pack.name) {
-        callback(pack, error)
-      }
-    }))
-  }
-
-  /*
-  Section: Methods that should be on a Package model
-  */
-
-  install () {
-    this.packageManager.install(this.installablePack != null ? this.installablePack : this.pack, (error) => {
-      if (error != null) {
-        console.error(`Installing ${this.type} ${this.pack.name} failed`, error.stack != null ? error.stack : error, error.stderr)
-      } else {
-        // if a package was disabled before installing it, re-enable it
-        if (this.isDisabled()) {
-          atom.packages.enablePackage(this.pack.name)
-        }
-      }
-    })
-  }
-
-  update () {
-    if (!this.newVersion && !this.newSha) {
-      return Promise.resolve()
-    }
-
-    const pack = this.installablePack != null ? this.installablePack : this.pack
-    const version = this.newVersion ? `v${this.newVersion}` : `#${this.newSha.substr(0, 8)}`
-    return new Promise((resolve, reject) => {
-      this.packageManager.update(pack, this.newVersion, error => {
-        if (error != null) {
-          atom.assert(false, 'Package update failed', assertionError => {
-            assertionError.metadata = {
-              type: this.type,
-              name: pack.name,
-              version,
-              errorMessage: error.message,
-              errorStack: error.stack,
-              errorStderr: error.stderr
-            }
-          })
-          console.error(`Updating ${this.type} ${pack.name} to ${version} failed:\n`, error, error.stderr != null ? error.stderr : '')
-          reject(error)
-        } else {
-          resolve()
-        }
-      })
-    })
-  }
-
   uninstall () {
-    this.packageManager.uninstall(this.pack, (error) => {
-      if (error != null) {
-        console.error(`Uninstalling ${this.type} ${this.pack.name} failed`, error.stack != null ? error.stack : error, error.stderr)
-      }
-    })
-  }
-
-  installAlternative () {
-    const metadata = this.getDeprecatedPackageMetadata()
-    const loadedPack = atom.packages.getLoadedPackage(metadata ? metadata.alternative : null)
-    if (!metadata || !metadata.hasAlternative || metadata.alternative === 'core' || loadedPack) {
-      return
-    }
-
-    this.packageManager.installAlternative(this.pack, metadata.alternative, (error, {pack, alternative}) => {
-      if (error != null) {
-        console.error(`Installing alternative \`${alternative}\` ${this.type} for ${this.pack.name} failed`, error.stack != null ? error.stack : error, error.stderr)
-      }
+    return this.packageManager.uninstall(this.pack).catch((error) => {
+      console.error(error.message, error.stderr)
     })
   }
 }
