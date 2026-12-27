@@ -953,11 +953,16 @@ module.exports = class AtomApplication extends EventEmitter {
     );
 
     this.disposable.add(
-      ipcHelpers.on(
-        ipcMain,
-        'write-text-to-selection-clipboard',
-        (event, text) => clipboard.writeText(text, 'selection')
-      )
+      ipcHelpers.on(ipcMain, 'clipboard:read-text', async event => {
+        event.returnValue = await clipboard.readText().catch(() => '');
+      })
+    );
+
+    this.disposable.add(
+      ipcHelpers.on(ipcMain, 'clipboard:write-text', async (event, text) => {
+        await clipboard.writeText(text).catch(() => {});
+        event.returnValue = null;
+      })
     );
 
     this.disposable.add(

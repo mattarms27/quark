@@ -6,7 +6,6 @@ const LineTopIndex = require('line-top-index');
 const TextEditor = require('./text-editor');
 const { isPairedCharacter } = require('./text-utils');
 const electron = require('electron');
-const { clipboard } = require('@electron/remote');
 const $ = etch.dom;
 
 let TextEditorElement;
@@ -1957,16 +1956,6 @@ module.exports = class TextEditorComponent {
 
     if (button === 1) {
       model.setCursorScreenPosition(screenPosition, { autoscroll: false });
-
-      // On Linux, pasting happens on middle click. A textInput event with the
-      // contents of the selection clipboard will be dispatched by the browser
-      // automatically on mouseup if editor.selectionClipboard is set to true.
-      if (
-        platform === 'linux' &&
-        this.isInputEnabled() &&
-        atom.config.get('editor.selectionClipboard')
-      )
-        model.insertText(clipboard.readText('selection'));
       return;
     }
 
@@ -2683,12 +2672,11 @@ module.exports = class TextEditorComponent {
     }
   }
 
-  // The scroll position is rounded to physical pixels but lines can have a
-  // fractional height, so when scrolled to the top of a row it may be up to half
-  // a physical pixel above it.
+  // Lines can have a fractional height, but the browser rounds the height of the
+  // editor and we round the scroll position. When scrolled to the top of a row it
+  // may therefore be just less than a pixel above it.
   rowForScrollTop() {
-    const roundingError = 0.5 / window.devicePixelRatio;
-    return this.rowForPixelPosition(this.getScrollTop() + roundingError);
+    return this.rowForPixelPosition(this.getScrollTop() + 0.99);
   }
 
   rowForPixelPosition(pixelPosition) {
@@ -2835,33 +2823,6 @@ module.exports = class TextEditorComponent {
     }
 
     this.scheduleUpdate();
-  }
-
-  didChangeSelectionRange() {
-    const { model } = this.props;
-
-    if (this.getPlatform() === 'linux') {
-      if (this.selectionClipboardImmediateId) {
-        clearImmediate(this.selectionClipboardImmediateId);
-      }
-
-      this.selectionClipboardImmediateId = setImmediate(() => {
-        this.selectionClipboardImmediateId = null;
-
-        if (model.isDestroyed()) return;
-
-        const selectedText = model.getSelectedText();
-        if (selectedText) {
-          // This uses ipcRenderer.send instead of clipboard.writeText because
-          // clipboard.writeText is a sync ipcRenderer call on Linux and that
-          // will slow down selections.
-          electron.ipcRenderer.send(
-            'write-text-to-selection-clipboard',
-            selectedText
-          );
-        }
-      });
-    }
   }
 
   observeBlockDecorations() {

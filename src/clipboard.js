@@ -1,5 +1,9 @@
 const crypto = require('crypto');
-const { clipboard } = require('@electron/remote');
+const nativeClipboard = require('./native-clipboard');
+
+// Electron no longer gives access to the macOS find pasteboard, so text that is
+// searched for is only shared within a window.
+let findText = '';
 
 // Extended: Represents the clipboard used for copying and pasting in Atom.
 //
@@ -46,26 +50,26 @@ module.exports = class Clipboard {
 
     this.signatureForMetadata = this.md5(text);
     this.metadata = metadata;
-    clipboard.writeText(text);
+    nativeClipboard.writeText(text);
   }
 
   // Public: Read the text from the clipboard.
   //
   // Returns a {String}.
   read() {
-    return clipboard.readText();
+    return nativeClipboard.readText();
   }
 
-  // Public: Write the given text to the macOS find pasteboard
+  // Public: Remember the given text as the text to find.
   writeFindText(text) {
-    clipboard.writeFindText(text);
+    findText = text;
   }
 
-  // Public: Read the text from the macOS find pasteboard.
+  // Public: Read the text to find.
   //
   // Returns a {String}.
   readFindText() {
-    return clipboard.readFindText();
+    return findText;
   }
 
   // Public: Read the text from the clipboard and return both the text and the

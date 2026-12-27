@@ -2,7 +2,6 @@ const fs = require('fs');
 const path = require('path');
 const temp = require('temp').track();
 const dedent = require('dedent');
-const { clipboard } = require('@electron/remote');
 const os = require('os');
 const TextEditor = require('../src/text-editor');
 const TextBuffer = require('text-buffer');
@@ -5052,7 +5051,7 @@ describe('TextEditor', () => {
           editor.cutSelectedText();
           expect(buffer.lineForRow(0)).toBe('var  = function () {');
           expect(buffer.lineForRow(1)).toBe('  var  = function(items) {');
-          expect(clipboard.readText()).toBe(['quicksort', 'sort'].join(os.EOL));
+          expect(atom.clipboard.read()).toBe(['quicksort', 'sort'].join(os.EOL));
         });
 
         describe('when no text is selected', () => {
@@ -5194,7 +5193,7 @@ describe('TextEditor', () => {
           expect(buffer.lineForRow(2)).toBe(
             '    if (items.length <= 1) return items;'
           );
-          expect(clipboard.readText()).toBe(
+          expect(atom.clipboard.read()).toBe(
             ['quicksort', 'sort', 'items'].join(os.EOL)
           );
           expect(atom.clipboard.read()).toEqual(
@@ -5255,7 +5254,7 @@ describe('TextEditor', () => {
             expect(buffer.lineForRow(2)).toBe(
               '    if (items.length <= 1) return items;'
             );
-            expect(clipboard.readText()).toBe(
+            expect(atom.clipboard.read()).toBe(
               ['quicksort', 'sort', 'items'].join(os.EOL)
             );
             expect(atom.clipboard.read()).toEqual(

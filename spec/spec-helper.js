@@ -14,7 +14,7 @@ const TextEditor = require('../src/text-editor');
 const TextEditorElement = require('../src/text-editor-element');
 const TextMateLanguageMode = require('../src/text-mate-language-mode');
 const TreeSitterLanguageMode = require('../src/tree-sitter-language-mode');
-const { clipboard } = require('@electron/remote');
+const nativeClipboard = require('../src/native-clipboard');
 
 const jasmineStyle = document.createElement('style');
 jasmineStyle.textContent = atom.themes.loadStylesheet(
@@ -179,10 +179,10 @@ beforeEach(function () {
   });
 
   let clipboardContent = 'initial clipboard content';
-  spyOn(clipboard, 'writeText').andCallFake(
+  spyOn(nativeClipboard, 'writeText').andCallFake(
     (text) => (clipboardContent = text),
   );
-  spyOn(clipboard, 'readText').andCallFake(() => clipboardContent);
+  spyOn(nativeClipboard, 'readText').andCallFake(() => clipboardContent);
 
   return addCustomMatchers(this);
 });

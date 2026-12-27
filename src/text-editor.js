@@ -4113,7 +4113,6 @@ module.exports = class TextEditor {
 
   // Called by the selection
   selectionRangeChanged(event) {
-    if (this.component) this.component.didChangeSelectionRange();
     this.emitter.emit('did-change-selection-range', event);
   }
 
