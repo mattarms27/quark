@@ -70,9 +70,13 @@ describe('TreeView', function () {
     workspaceElement,
   ] = Array.from([]);
 
-  beforeEach(() =>
-    spyOn(webUtils, 'getPathForFile').andCallFake(({ path }) => path),
-  );
+  beforeEach(() => {
+    spyOn(webUtils, 'getPathForFile').andCallFake(({ path }) => path);
+    // Don't fill up the trash of whoever runs the specs
+    spyOn(shell, 'trashItem').andCallFake(async (path) =>
+      fs.removeSync(path),
+    );
+  });
 
   const selectEntry = (pathToSelect) =>
     treeView.selectEntryForPath(
@@ -4094,9 +4098,7 @@ describe('TreeView', function () {
         );
         treeView.focus();
 
-        spyOn(shell, 'trashItem').andCallFake(() =>
-          Promise.reject(new Error('nope')),
-        );
+        shell.trashItem.andCallFake(() => Promise.reject(new Error('nope')));
         spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
 
         atom.commands.dispatch(treeView.element, 'tree-view:remove');

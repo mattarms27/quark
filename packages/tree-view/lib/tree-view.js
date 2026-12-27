@@ -1026,7 +1026,10 @@ module.exports = TreeView = class TreeView {
       async (response) => {
         if (response === 0) {
           // Move to Trash
-          let firstSelectedEntry;
+          // Look this up now because deleted entries disappear from the list.
+          const firstParent = selectedEntries[0]?.closest(
+            '.directory:not(.selected)',
+          );
           const failedDeletions = [];
           for (var selectedPath of selectedPaths) {
             // Don't delete entries which no longer exist. This can happen, for example, when:
@@ -1070,10 +1073,8 @@ module.exports = TreeView = class TreeView {
           }
 
           // Focus the first parent folder
-          if ((firstSelectedEntry = selectedEntries[0])) {
-            this.selectEntry(
-              firstSelectedEntry.closest('.directory:not(.selected)'),
-            );
+          if (firstParent) {
+            this.selectEntry(firstParent);
           }
           if (atom.config.get('tree-view.squashDirectoryNames')) {
             return this.updateRoots();

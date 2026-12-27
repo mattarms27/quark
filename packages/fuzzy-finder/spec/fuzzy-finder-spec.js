@@ -326,7 +326,7 @@ describe('FuzzyFinder', () => {
 
             beforeEach(() => new Promise((resolve, reject) => {
               socketServer = net.createServer(() => {})
-              socketPath = path.join(rootDir1, 'some.sock')
+              socketPath = path.join(rootDir1, 'a.sock')
               socketServer.on('listening', resolve)
               socketServer.on('error', reject)
               socketServer.listen(socketPath)
@@ -339,7 +339,7 @@ describe('FuzzyFinder', () => {
 
               await waitForPathsToDisplay(projectView)
               expect(Array.from(projectView.element.querySelectorAll('li')).find(a => a.textContent.includes('a'))).toBeDefined()
-              expect(Array.from(projectView.element.querySelectorAll('li')).find(a => a.textContent.includes('some.sock'))).not.toBeDefined()
+              expect(Array.from(projectView.element.querySelectorAll('li')).find(a => a.textContent.includes('a.sock'))).not.toBeDefined()
             })
           })
 
