@@ -4,7 +4,7 @@ const { ipcRenderer } = require('electron');
 const path = require('path');
 const fs = require('fs-plus');
 const { CompositeDisposable, Disposable } = require('event-kit');
-const scrollbarStyle = require('scrollbar-style');
+const scrollbarStyle = require('./scrollbar-style');
 const _ = require('underscore-plus');
 
 class WorkspaceElement extends HTMLElement {

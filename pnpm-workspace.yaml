@@ -74,7 +74,6 @@ catalog:
   resolve: ^1.22.14
   scandal: ^3.2.0
   scoped-property-store: ^0.17.0
-  scrollbar-style: 4.0.1
   season: ^6.0.2
   selector-kit: ^0.1.0
   semver: ^7.8.6
@@ -118,9 +117,11 @@ overrides:
   'jasmine-focused>jasmine-node': '-'
   # Older versions don't compile against current versions of V8.
   nan: ^2.30.0
-  'scrollbar-style>node-addon-api': ^8.9.2
   'text-buffer>fs-admin': 0.20.0
   'season>cson-parser': ^4.0.9
+  # Security fixes that the ranges of unmaintained packages exclude.
+  'scandal>minimatch': ^3.1.5
+  'text-buffer>diff': ^3.5.1
 
 # Install scripts are denied by default. Native modules must be compiled
 # against Electron's headers rather than the host Node's, so none of them build
@@ -136,7 +137,6 @@ allowBuilds:
   nsfw: false
   oniguruma: false
   pathwatcher: false
-  scrollbar-style: false
   spellchecker: false
   superstring: false
   tree-sitter: false
@@ -167,7 +167,6 @@ patchedDependencies:
   '@atom/fuzzy-native@1.2.1': patches/@atom__fuzzy-native@1.2.1.patch
   tree-sitter@0.17.1: patches/tree-sitter@0.17.1.patch
   fs-admin@0.20.0: patches/fs-admin@0.20.0.patch
-  scrollbar-style@4.0.1: patches/scrollbar-style@4.0.1.patch
   tree-sitter-bash@0.16.1: patches/tree-sitter-bash@0.16.1.patch
   tree-sitter-c@0.15.3: patches/tree-sitter-c@0.15.3.patch
   tree-sitter-cpp@0.15.1: patches/tree-sitter-cpp@0.15.1.patch

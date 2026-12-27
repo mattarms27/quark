@@ -338,9 +338,6 @@ catalogs:
     scoped-property-store:
       specifier: ^0.17.0
       version: 0.17.0
-    scrollbar-style:
-      specifier: 4.0.1
-      version: 4.0.1
     season:
       specifier: ^6.0.2
       version: 6.0.2
@@ -450,9 +447,10 @@ catalogs:
 overrides:
   jasmine-focused>jasmine-node: '-'
   nan: ^2.30.0
-  scrollbar-style>node-addon-api: ^8.9.2
   text-buffer>fs-admin: 0.20.0
   season>cson-parser: ^4.0.9
+  scandal>minimatch: ^3.1.5
+  text-buffer>diff: ^3.5.1
 
 patchedDependencies:
   '@atom/fuzzy-native@1.2.1': 52f4bb50fa28ecccb12a38f690e24c074a36954b78beefcf4d9ea6c84f6c852b
@@ -462,7 +460,6 @@ patchedDependencies:
   keyboard-layout@2.0.17: c1c656da1146de7cee1b07494ba83410343b3acd6fd2bab95ccb2eeff4e0e91b
   oniguruma@7.2.3: 345811de08cc5f68974ab810434a914b7e39b99ddbc581b999244d9b9252838c
   pathwatcher@8.1.2: 5de62822d5c4ab4979a3a2b2c5b0d683090beccd06b1daf2f5d4c713d5b75386
-  scrollbar-style@4.0.1: 31542b35ef6c8ee8fe32c86304592ab022b475131343c29d1c99747f669f1bc8
   spellchecker@3.7.1: e1fb725b70a86d8b18a1a2e4804fdc1b5902f208ef796b295cca82d88786ef32
   superstring@2.4.4: 3a85d160fdf0b18b3f8af35f58447860a03ffa4c46df4f83d616a665af41c327
   tree-sitter-bash@0.16.1: 826ad14259b1c2c74ece0c44475254999e86f354fc775fdc50ca39414a367ba3
@@ -805,9 +802,6 @@ importers:
       scoped-property-store:
         specifier: 'catalog:'
         version: 0.17.0
-      scrollbar-style:
-        specifier: 'catalog:'
-        version: 4.0.1(patch_hash=31542b35ef6c8ee8fe32c86304592ab022b475131343c29d1c99747f669f1bc8)
       season:
         specifier: 'catalog:'
         version: 6.0.2
@@ -1976,8 +1970,8 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
-  diff@2.2.3:
-    resolution: {integrity: sha512-9wfm3RLzMp/PyTFWuw9liEzdlxsdGixCW0ZTU1XDmtlAkvpVXTPGF8KnfSs0hm3BPbg19OrUPPsRkHXoREpP1g==}
+  diff@3.5.1:
+    resolution: {integrity: sha512-Z3u54A8qGyqFOSr2pk0ijYs8mOE9Qz8kTvtKeBI+upoG9j04Sq+oI7W8zAJiQybDcESET8/uIdHzs0p3k4fZlw==}
     engines: {node: '>=0.3.1'}
 
   diff@9.0.0:
@@ -2455,10 +2449,6 @@ packages:
     resolution: {integrity: sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==}
     engines: {node: 20 || >=22}
 
-  minimatch@2.0.10:
-    resolution: {integrity: sha512-jQo6o1qSVLEWaw3l+bwYA2X0uLuK2KjNh2wjgO7Q/9UJnXr1Q3yQKR8BI0/Bt/rPg75e6SMW4hW/6cBHVTZUjA==}
-    deprecated: Please update to minimatch 3.0.2 or higher to avoid a RegExp DoS issue
-
   minimatch@3.1.5:
     resolution: {integrity: sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==}
 
@@ -2780,9 +2770,6 @@ packages:
 
   scoped-property-store@0.17.0:
     resolution: {integrity: sha512-QuvS5/Gggx7hah1cStD4FpQc3PhRlV2jr4/Npgw9ikg2IXgYicMSw0NiEH7TplmcfDcVmb7FhgakEBr801/IMw==}
-
-  scrollbar-style@4.0.1:
-    resolution: {integrity: sha512-b47iGb2KLY/NgxDUpNYiep3Uca1vOdO+T+194b0IC70rkzZJMmdNIgePGSOVE04Rn77fnqeZgsw5jyFg8FDoEQ==}
 
   season@6.0.2:
     resolution: {integrity: sha512-5eq1ZKvsIUTkefE/R6PhJyiDDaalPjmdhUPVMuOFh4Yz2n5pBl1COkzNlxQyI8BXEBEIu1nJeJqJPVD0c3vycQ==}
@@ -3616,7 +3603,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  diff@2.2.3: {}
+  diff@3.5.1: {}
 
   diff@9.0.0: {}
 
@@ -4116,10 +4103,6 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.13
       brace-expansion: 5.1.6
 
-  minimatch@2.0.10:
-    dependencies:
-      brace-expansion: 1.1.22
-
   minimatch@3.1.5:
     dependencies:
       brace-expansion: 1.1.22
@@ -4486,7 +4469,7 @@ snapshots:
       argparse: 1.0.10
       git-utils: 5.7.3(patch_hash=fb7f52e0cae21667332c66342305b4d46bbe1e346bd7017f1011ab19138a7703)
       isbinaryfile: 2.0.4
-      minimatch: 2.0.10
+      minimatch: 3.1.5
       split: 1.0.1
       temp: 0.8.4
 
@@ -4497,11 +4480,6 @@ snapshots:
       grim: 1.5.0
       key-path-helpers: 0.1.0
       underscore-plus: 1.7.0
-
-  scrollbar-style@4.0.1(patch_hash=31542b35ef6c8ee8fe32c86304592ab022b475131343c29d1c99747f669f1bc8):
-    dependencies:
-      event-kit: 2.5.3
-      node-addon-api: 8.9.2
 
   season@6.0.2:
     dependencies:
@@ -4733,7 +4711,7 @@ snapshots:
   text-buffer@13.18.6:
     dependencies:
       delegato: 1.0.0
-      diff: 2.2.3
+      diff: 3.5.1
       emissary: 1.3.3
       event-kit: 2.5.3
       fs-admin: 0.20.0(patch_hash=3ca9a75137e990b7dc05d28437236ca9f64c0ce93b1545313c47bd130196042f)
