@@ -42,7 +42,9 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
 
   app.commandLine.appendSwitch('enable-experimental-web-platform-features');
 
-  const args = parseCommandLine(process.argv.slice(1));
+  // When launched as `electron <repo>` rather than from a packaged app, argv also
+  // contains the path to the app, which must not be opened as a project.
+  const args = parseCommandLine(process.argv.slice(process.defaultApp ? 2 : 1));
 
   // This must happen after parseCommandLine() because yargs uses console.log
   // to display the usage message.

@@ -1,0 +1,22 @@
+diff --git a/src/core/encoding-conversion.cc b/src/core/encoding-conversion.cc
+index 7259d40d60de2c425d3b352b733360f7324df282..1e9078a18b5e8b65d412f3962351a697a27e3cfe 100644
+--- a/src/core/encoding-conversion.cc
++++ b/src/core/encoding-conversion.cc
+@@ -61,7 +61,7 @@ EncodingConversion::EncodingConversion(int mode, void *data) :
+   data{data}, mode{mode} {}
+ 
+ EncodingConversion::~EncodingConversion() {
+-  if (data) iconv_close(data);
++  if (data) iconv_close(static_cast<iconv_t>(data));
+ }
+ 
+ int EncodingConversion::convert(
+@@ -114,7 +114,7 @@ int EncodingConversion::convert(
+     }
+ 
+     default: {
+-      auto converter = static_cast<iconv_t *>(data);
++      auto converter = static_cast<iconv_t>(data);
+       size_t input_length = input_end - *input;
+       size_t output_length = output_end - *output;
+       auto conversion_result = iconv(

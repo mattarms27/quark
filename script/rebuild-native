@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+
+'use strict';
+
+// Compiles native modules against Electron's headers, using whatever Node,
+// Python and C++ toolchain is installed on the host. Modules that are already
+// built are skipped unless --force is given. Extra arguments are passed on, e.g.
+// `pnpm rebuild:native --only superstring`.
+
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const root = path.resolve(__dirname, '..');
+const { electronVersion } = require('../package.json');
+
+const gypDefines = [
+  process.env.GYP_DEFINES,
+  // Electron 11's common.gypi reads this, but newer versions of Node no longer
+  // define it.
+  'openssl_fips='
+];
+
+const { status, error } = spawnSync(
+  process.execPath,
+  [
+    path.join(root, 'node_modules', '@electron', 'rebuild', 'lib', 'cli.js'),
+    '--build-from-source',
+    '--version',
+    electronVersion,
+    '--module-dir',
+    root,
+    '--jobs',
+    String(Math.max(1, os.cpus().length - 2)),
+    ...process.argv.slice(2)
+  ],
+  {
+    cwd: root,
+    stdio: 'inherit',
+    env: { ...process.env, GYP_DEFINES: gypDefines.filter(Boolean).join(' ') }
+  }
+);
+
+if (error) throw error;
+process.exit(status === null ? 1 : status);
