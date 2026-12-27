@@ -3,7 +3,7 @@ const [compileCachePath, taskPath] = process.argv.slice(2);
 
 const CompileCache = require('./compile-cache');
 CompileCache.setCacheDirectory(compileCachePath);
-CompileCache.install(`${process.resourcesPath}`, require);
+CompileCache.install(require);
 
 const setupGlobals = function() {
   global.attachEvent = function() {};

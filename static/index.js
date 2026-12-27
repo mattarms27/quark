@@ -3,16 +3,14 @@
   // window:start marker.
   const startWindowTime = Date.now();
 
-  const electron = require('electron');
   const path = require('path');
   const Module = require('module');
+  const { ipcRenderer } = require('electron');
+  const { getCurrentWindow } = require('@electron/remote');
   const getWindowLoadSettings = require('../src/get-window-load-settings');
   const StartupTime = require('../src/startup-time');
-  const entryPointDirPath = __dirname;
-  let blobStore = null;
-  let useSnapshot = false;
 
-  const startupMarkers = electron.remote.getCurrentWindow().startupMarkers;
+  const startupMarkers = getCurrentWindow().startupMarkers;
 
   if (startupMarkers) {
     StartupTime.importData(startupMarkers);
@@ -36,67 +34,9 @@
       process.resourcesPath = path.normalize(process.resourcesPath);
 
       setupAtomHome();
-      const devMode =
-        getWindowLoadSettings().devMode ||
-        !getWindowLoadSettings().resourcePath.startsWith(
-          process.resourcesPath + path.sep
-        );
-      useSnapshot = !devMode && typeof snapshotResult !== 'undefined';
-
-      if (devMode) {
-        const metadata = require('../package.json');
-        if (!metadata._deprecatedPackages) {
-          try {
-            metadata._deprecatedPackages = require('../script/deprecated-packages.json');
-          } catch (requireError) {
-            console.error(
-              'Failed to setup deprecated packages list',
-              requireError.stack
-            );
-          }
-        }
-      } else if (useSnapshot) {
-        Module.prototype.require = function(module) {
-          const absoluteFilePath = Module._resolveFilename(module, this, false);
-          let relativeFilePath = path.relative(
-            entryPointDirPath,
-            absoluteFilePath
-          );
-          if (process.platform === 'win32') {
-            relativeFilePath = relativeFilePath.replace(/\\/g, '/');
-          }
-          let cachedModule =
-            snapshotResult.customRequire.cache[relativeFilePath];
-          if (!cachedModule) {
-            cachedModule = { exports: Module._load(module, this, false) };
-            snapshotResult.customRequire.cache[relativeFilePath] = cachedModule;
-          }
-          return cachedModule.exports;
-        };
-
-        snapshotResult.setGlobals(
-          global,
-          process,
-          window,
-          document,
-          console,
-          require
-        );
-      }
-
-      const FileSystemBlobStore = useSnapshot
-        ? snapshotResult.customRequire('../src/file-system-blob-store.js')
-        : require('../src/file-system-blob-store');
-      blobStore = FileSystemBlobStore.load(
-        path.join(process.env.ATOM_HOME, 'blob-store')
+      Module.enableCompileCache(
+        path.join(process.env.ATOM_HOME, 'compile-cache', 'v8')
       );
-
-      const NativeCompileCache = useSnapshot
-        ? snapshotResult.customRequire('../src/native-compile-cache.js')
-        : require('../src/native-compile-cache');
-      NativeCompileCache.setCacheStore(blobStore);
-      NativeCompileCache.setV8Version(process.versions.v8);
-      NativeCompileCache.install();
 
       if (getWindowLoadSettings().profileStartup) {
         profileStartup(Date.now() - startTime);
@@ -104,7 +44,7 @@
         StartupTime.addMarker('window:setup-window:start');
         setupWindow().then(() => {
           StartupTime.addMarker('window:setup-window:end');
-        });
+        }, handleSetupError);
         setLoadTime(Date.now() - startTime);
       }
     } catch (error) {
@@ -120,7 +60,7 @@
   }
 
   function handleSetupError(error) {
-    const currentWindow = electron.remote.getCurrentWindow();
+    const currentWindow = getCurrentWindow();
     currentWindow.setSize(800, 600);
     currentWindow.center();
     currentWindow.show();
@@ -129,54 +69,26 @@
   }
 
   function setupWindow() {
-    const CompileCache = useSnapshot
-      ? snapshotResult.customRequire('../src/compile-cache.js')
-      : require('../src/compile-cache');
+    const { resourcePath, windowInitializationScript } = getWindowLoadSettings();
+
+    const CompileCache = require('../src/compile-cache');
     CompileCache.setAtomHomeDirectory(process.env.ATOM_HOME);
-    CompileCache.install(process.resourcesPath, require);
+    CompileCache.install(require);
 
-    const ModuleCache = useSnapshot
-      ? snapshotResult.customRequire('../src/module-cache.js')
-      : require('../src/module-cache');
-    ModuleCache.register(getWindowLoadSettings());
+    // Let packages, and the tasks they start, `require('atom')`.
+    process.env.NODE_PATH = path.join(resourcePath, 'exports');
+    Module._initPaths();
 
-    useSnapshot
-      ? snapshotResult.customRequire(
-          '../node_modules/document-register-element/build/document-register-element.node.js'
-        )
-      : require('document-register-element');
-
-    const Grim = useSnapshot
-      ? snapshotResult.customRequire('../node_modules/grim/lib/grim.js')
-      : require('grim');
-    const documentRegisterElement = document.registerElement;
-
-    document.registerElement = (type, options) => {
-      Grim.deprecate(
-        'Use `customElements.define` instead of `document.registerElement` see https://javascript.info/custom-elements'
-      );
-
-      return documentRegisterElement(type, options);
-    };
-
-    const CSON = useSnapshot
-      ? snapshotResult.customRequire('../node_modules/season/lib/cson.js')
-      : require('season');
+    const CSON = require('season');
     CSON.setCacheDir(path.join(CompileCache.getCacheDirectory(), 'cson'));
 
-    const initScriptPath = path.relative(
-      entryPointDirPath,
-      getWindowLoadSettings().windowInitializationScript
-    );
-    const initialize = useSnapshot
-      ? snapshotResult.customRequire(initScriptPath)
-      : require(initScriptPath);
+    const initialize = require(windowInitializationScript);
 
     StartupTime.addMarker('window:initialize:start');
 
-    return initialize({ blobStore: blobStore }).then(function() {
+    return initialize().then(function() {
       StartupTime.addMarker('window:initialize:end');
-      electron.ipcRenderer.send('window-command', 'window:loaded');
+      ipcRenderer.send('window-command', 'window:loaded');
     });
   }
 
@@ -193,7 +105,7 @@
       });
     }
 
-    const webContents = electron.remote.getCurrentWindow().webContents;
+    const webContents = getCurrentWindow().webContents;
     if (webContents.devToolsWebContents) {
       profile();
     } else {

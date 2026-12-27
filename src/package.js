@@ -6,7 +6,6 @@ const { Emitter, CompositeDisposable } = require('event-kit');
 const dedent = require('dedent');
 
 const CompileCache = require('./compile-cache');
-const ModuleCache = require('./module-cache');
 const BufferedProcess = require('./buffered-process');
 const { requireModule } = require('./module-utils');
 
@@ -114,8 +113,6 @@ module.exports = class Package {
   finishLoading() {
     this.measure('loadTime', () => {
       this.path = path.join(this.packageManager.resourcePath, this.path);
-      ModuleCache.add(this.path, this.metadata);
-
       this.loadStylesheets();
       // Unfortunately some packages are accessing `@mainModulePath`, so we need
       // to compute that variable eagerly also for preloaded packages.
@@ -126,8 +123,6 @@ module.exports = class Package {
   load() {
     this.measure('loadTime', () => {
       try {
-        ModuleCache.add(this.path, this.metadata);
-
         this.loadKeymaps();
         this.loadMenus();
         this.loadStylesheets();
@@ -1150,32 +1145,8 @@ module.exports = class Package {
   }
 
   // Get a Map of all the native modules => the `.node` files that this package depends on.
-  //
-  // First try to get this information from
-  // @metadata._atomModuleCache.extensions. If @metadata._atomModuleCache doesn't
-  // exist, recurse through all dependencies.
   getNativeModuleDependencyPathsMap() {
     const nativeModulePaths = new Map();
-
-    if (this.metadata._atomModuleCache) {
-      const nodeFilePaths = [];
-      const relativeNativeModuleBindingPaths =
-        (this.metadata._atomModuleCache.extensions &&
-          this.metadata._atomModuleCache.extensions['.node']) ||
-        [];
-      for (let relativeNativeModuleBindingPath of relativeNativeModuleBindingPaths) {
-        const nodeFilePath = path.join(
-          this.path,
-          relativeNativeModuleBindingPath,
-          '..',
-          '..',
-          '..'
-        );
-        nodeFilePaths.push(nodeFilePath);
-      }
-      nativeModulePaths.set(this.path, nodeFilePaths);
-      return nativeModulePaths;
-    }
 
     const traversePath = nodeModulesPath => {
       try {

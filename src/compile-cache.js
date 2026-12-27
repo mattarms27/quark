@@ -76,7 +76,7 @@ exports.addPathToCache = function(filePath, atomHome) {
   } else {
     const compiler = COMPILERS[extension];
     if (compiler) {
-      return compileFileAtPath(compiler, filePath, extension);
+      return compileFileAtPath(compiler, filePath, extension).code;
     }
   }
 };
@@ -106,9 +106,9 @@ function compileFileAtPath(compiler, filePath, extension) {
       compiledCode = compiler.compile(sourceCode, filePath);
       writeCachedJavaScript(cachePath, compiledCode);
     }
-    return compiledCode;
+    return { code: compiledCode, isCompiled: true };
   }
-  return sourceCode;
+  return { code: sourceCode, isCompiled: false };
 }
 
 function readCachedJavaScript(relativeCachePath) {
@@ -128,19 +128,7 @@ function writeCachedJavaScript(relativeCachePath, code) {
 
 const INLINE_SOURCE_MAP_REGEXP = /\/\/[#@]\s*sourceMappingURL=([^'"\n]+)\s*$/gm;
 
-exports.install = function(resourcesPath, nodeRequire) {
-  const snapshotSourceMapConsumer = {
-    originalPositionFor({ line, column }) {
-      const { relativePath, row } = snapshotResult.translateSnapshotRow(line);
-      return {
-        column,
-        line: row,
-        source: path.join(resourcesPath, 'app', 'static', relativePath),
-        name: null
-      };
-    }
-  };
-
+exports.install = function(nodeRequire) {
   sourceMapSupport.install({
     handleUncaughtExceptions: false,
 
@@ -148,10 +136,6 @@ exports.install = function(resourcesPath, nodeRequire) {
     // source-map-support module, but we've overridden it to read the javascript
     // code from our cache directory.
     retrieveSourceMap: function(filePath) {
-      if (filePath === '<embedded>') {
-        return { map: snapshotSourceMapConsumer };
-      }
-
       if (!cacheDirectory || !fs.isFileSync(filePath)) {
         return null;
       }
@@ -241,6 +225,8 @@ exports.install = function(resourcesPath, nodeRequire) {
     return this.rawStack;
   };
 
+  const loadJavaScript = nodeRequire.extensions['.js'];
+
   Object.keys(COMPILERS).forEach(function(extension) {
     const compiler = COMPILERS[extension];
 
@@ -248,7 +234,15 @@ exports.install = function(resourcesPath, nodeRequire) {
       enumerable: true,
       writable: false,
       value: function(module, filePath) {
-        const code = compileFileAtPath(compiler, filePath, extension);
+        const { code, isCompiled } = compileFileAtPath(
+          compiler,
+          filePath,
+          extension
+        );
+        if (!isCompiled && extension === '.js') {
+          // Leave plain JavaScript, including ES modules, to Node.
+          return loadJavaScript(module, filePath);
+        }
         return module._compile(code, filePath);
       }
     });

@@ -9,7 +9,7 @@ const CSON = require('season');
 const ServiceHub = require('service-hub');
 const Package = require('./package');
 const ThemePackage = require('./theme-package');
-const ModuleCache = require('./module-cache');
+const semver = require('semver');
 const packageJSON = require('../package.json');
 
 // Extended: Package manager for coordinating the lifecycle of Atom packages.
@@ -52,7 +52,7 @@ module.exports = class PackageManager {
       packageJSON.packageDependencies != null
         ? packageJSON.packageDependencies
         : {};
-    this.deprecatedPackages = packageJSON._deprecatedPackages || {};
+    this.deprecatedPackages = require('../static/deprecated-packages.json');
     this.deprecatedPackageRanges = {};
     this.initialPackagesLoaded = false;
     this.initialPackagesActivated = false;
@@ -260,7 +260,7 @@ module.exports = class PackageManager {
     let range = this.deprecatedPackageRanges[metadata.version];
     if (!range) {
       try {
-        range = new ModuleCache.Range(metadata.version);
+        range = new semver.Range(metadata.version);
       } catch (error) {
         range = NullVersionRange;
       }
