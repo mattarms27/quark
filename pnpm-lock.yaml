@@ -192,8 +192,8 @@ importers:
         specifier: workspace:*
         version: link:packages/about
       archive-view:
-        specifier: git+https://github.com/atom/archive-view.git#762c5b6b266704011a5672c87cf01c27920d9bd8
-        version: https://codeload.github.com/atom/archive-view/tar.gz/762c5b6b266704011a5672c87cf01c27920d9bd8
+        specifier: workspace:*
+        version: link:packages/archive-view
       async:
         specifier: 3.2.0
         version: 3.2.0
@@ -216,32 +216,32 @@ importers:
         specifier: ^0.8.1
         version: 0.8.1
       autocomplete-atom-api:
-        specifier: git+https://github.com/atom/autocomplete-atom-api.git#f772a3fa84ea8bd05aaaf5f6d9b0c3a2adb12bd0
-        version: https://codeload.github.com/atom/autocomplete-atom-api/tar.gz/f772a3fa84ea8bd05aaaf5f6d9b0c3a2adb12bd0
+        specifier: workspace:*
+        version: link:packages/autocomplete-atom-api
       autocomplete-css:
-        specifier: git+https://github.com/atom/autocomplete-css.git#53079283bfcd671c31e0b8e013b0c83279ff3608
-        version: https://codeload.github.com/atom/autocomplete-css/tar.gz/53079283bfcd671c31e0b8e013b0c83279ff3608
+        specifier: workspace:*
+        version: link:packages/autocomplete-css
       autocomplete-html:
-        specifier: git+https://github.com/atom/autocomplete-html.git#cee24674f32edfed7353ad66adb17e4354a75ef3
-        version: https://codeload.github.com/atom/autocomplete-html/tar.gz/cee24674f32edfed7353ad66adb17e4354a75ef3
+        specifier: workspace:*
+        version: link:packages/autocomplete-html
       autocomplete-plus:
-        specifier: git+https://github.com/atom/autocomplete-plus.git#3bdb3f2b4ade6d803196ccd28b17be12e5fee588
-        version: https://codeload.github.com/atom/autocomplete-plus/tar.gz/3bdb3f2b4ade6d803196ccd28b17be12e5fee588
+        specifier: workspace:*
+        version: link:packages/autocomplete-plus
       autocomplete-snippets:
-        specifier: git+https://github.com/atom/autocomplete-snippets.git#2da0e23f6b4e9f8e41828700b7f9a1e737a82952
-        version: https://codeload.github.com/atom/autocomplete-snippets/tar.gz/2da0e23f6b4e9f8e41828700b7f9a1e737a82952
+        specifier: workspace:*
+        version: link:packages/autocomplete-snippets
       autoflow:
         specifier: workspace:*
         version: link:packages/autoflow
       autosave:
-        specifier: git+https://github.com/atom/autosave.git#129cbb9285351966a0f1fef45df665a20e73707b
-        version: https://codeload.github.com/atom/autosave/tar.gz/129cbb9285351966a0f1fef45df665a20e73707b
+        specifier: workspace:*
+        version: link:packages/autosave
       babel-core:
         specifier: 5.8.38
         version: 5.8.38(supports-color@7.2.0)
       background-tips:
-        specifier: git+https://github.com/atom/background-tips.git#e54189c74d92553ddf53e45e043299855c61e1f4
-        version: https://codeload.github.com/atom/background-tips/tar.gz/e54189c74d92553ddf53e45e043299855c61e1f4
+        specifier: workspace:*
+        version: link:packages/background-tips
       base16-tomorrow-dark-theme:
         specifier: workspace:*
         version: link:packages/base16-tomorrow-dark-theme
@@ -249,11 +249,11 @@ importers:
         specifier: workspace:*
         version: link:packages/base16-tomorrow-light-theme
       bookmarks:
-        specifier: git+https://github.com/atom/bookmarks.git#35363fb3630798a0b9ac64b9443974ef662a754f
-        version: https://codeload.github.com/atom/bookmarks/tar.gz/35363fb3630798a0b9ac64b9443974ef662a754f
+        specifier: workspace:*
+        version: link:packages/bookmarks
       bracket-matcher:
-        specifier: git+https://github.com/atom/bracket-matcher.git#d07c17c6a00782665027ac49b8b41081ad87ee73
-        version: https://codeload.github.com/atom/bracket-matcher/tar.gz/d07c17c6a00782665027ac49b8b41081ad87ee73
+        specifier: workspace:*
+        version: link:packages/bracket-matcher
       chai:
         specifier: 4.3.4
         version: 4.3.4
@@ -270,8 +270,8 @@ importers:
         specifier: 3.1.3
         version: 3.1.3
       command-palette:
-        specifier: git+https://github.com/atom/command-palette.git#e8920c80c4e3011833669c2749cbe68369ae9f95
-        version: https://codeload.github.com/atom/command-palette/tar.gz/e8920c80c4e3011833669c2749cbe68369ae9f95
+        specifier: workspace:*
+        version: link:packages/command-palette
       dalek:
         specifier: workspace:*
         version: link:packages/dalek
@@ -297,8 +297,8 @@ importers:
         specifier: 0.5.0
         version: 0.5.0(supports-color@7.2.0)
       encoding-selector:
-        specifier: git+https://github.com/atom/encoding-selector.git#e445c690aeeec7e82642d9457b6f421977f43ef3
-        version: https://codeload.github.com/atom/encoding-selector/tar.gz/e445c690aeeec7e82642d9457b6f421977f43ef3
+        specifier: workspace:*
+        version: link:packages/encoding-selector
       etch:
         specifier: 0.14.1
         version: 0.14.1
@@ -306,8 +306,8 @@ importers:
         specifier: ^2.5.3
         version: 2.5.3
       find-and-replace:
-        specifier: git+https://github.com/atom/find-and-replace.git#61fe02539f2a444cf084ac6fb73f8635ec7a4a55
-        version: https://codeload.github.com/atom/find-and-replace/tar.gz/61fe02539f2a444cf084ac6fb73f8635ec7a4a55
+        specifier: workspace:*
+        version: link:packages/find-and-replace
       find-parent-dir:
         specifier: ^0.3.0
         version: 0.3.1
@@ -330,8 +330,8 @@ importers:
         specifier: ^2.1
         version: 2.1.0
       fuzzy-finder:
-        specifier: git+https://github.com/atom/fuzzy-finder.git#470978ca231ce17ab4ca664661b0b748c58d3230
-        version: https://codeload.github.com/atom/fuzzy-finder/tar.gz/470978ca231ce17ab4ca664661b0b748c58d3230(supports-color@7.2.0)
+        specifier: workspace:*
+        version: link:packages/fuzzy-finder
       git-diff:
         specifier: workspace:*
         version: link:packages/git-diff
@@ -351,8 +351,8 @@ importers:
         specifier: 2.0.3
         version: 2.0.3
       image-view:
-        specifier: git+https://github.com/atom/image-view.git#4b5eb1091853ee61ad582ffcffc94a570d0e667f
-        version: https://codeload.github.com/atom/image-view/tar.gz/4b5eb1091853ee61ad582ffcffc94a570d0e667f
+        specifier: workspace:*
+        version: link:packages/image-view
       incompatible-packages:
         specifier: workspace:*
         version: link:packages/incompatible-packages
@@ -372,110 +372,110 @@ importers:
         specifier: ^0.4.0
         version: 0.4.0
       keybinding-resolver:
-        specifier: git+https://github.com/atom/keybinding-resolver.git#c65b0fb34547e2b76ebf385df91807119d496ee7
-        version: https://codeload.github.com/atom/keybinding-resolver/tar.gz/c65b0fb34547e2b76ebf385df91807119d496ee7
+        specifier: workspace:*
+        version: link:packages/keybinding-resolver
       language-c:
-        specifier: git+https://github.com/atom/language-c.git#af1e7f5ec8a2db9337a7e0c86e5286d5cef47d3d
-        version: https://codeload.github.com/atom/language-c/tar.gz/af1e7f5ec8a2db9337a7e0c86e5286d5cef47d3d
+        specifier: workspace:*
+        version: link:packages/language-c
       language-clojure:
-        specifier: git+https://github.com/atom/language-clojure.git#54cde5069ea45b8c63a1000086031702e9d5f392
-        version: https://codeload.github.com/atom/language-clojure/tar.gz/54cde5069ea45b8c63a1000086031702e9d5f392
+        specifier: workspace:*
+        version: link:packages/language-clojure
       language-coffee-script:
-        specifier: git+https://github.com/atom/language-coffee-script.git#b76b47f7d3fc04c90303af7920af034272fe8e8f
-        version: https://codeload.github.com/atom/language-coffee-script/tar.gz/b76b47f7d3fc04c90303af7920af034272fe8e8f
+        specifier: workspace:*
+        version: link:packages/language-coffee-script
       language-csharp:
-        specifier: git+https://github.com/atom/language-csharp.git#c2fea34f343b699bc960616eca0f8dc0f7701845
-        version: https://codeload.github.com/atom/language-csharp/tar.gz/c2fea34f343b699bc960616eca0f8dc0f7701845
+        specifier: workspace:*
+        version: link:packages/language-csharp
       language-css:
-        specifier: git+https://github.com/atom/language-css.git#01cfa5a2e6dafb341e987bdd02675259950d3be7
-        version: https://codeload.github.com/atom/language-css/tar.gz/01cfa5a2e6dafb341e987bdd02675259950d3be7
+        specifier: workspace:*
+        version: link:packages/language-css
       language-gfm:
-        specifier: git+https://github.com/atom/language-gfm.git#ce39df9b892ae8d0aac5e1267244a5dc1e3bab01
-        version: https://codeload.github.com/atom/language-gfm/tar.gz/ce39df9b892ae8d0aac5e1267244a5dc1e3bab01
+        specifier: workspace:*
+        version: link:packages/language-gfm
       language-git:
-        specifier: git+https://github.com/atom/language-git.git#738a900314211d9f5bbcf0c3f35a34474844a81c
-        version: https://codeload.github.com/atom/language-git/tar.gz/738a900314211d9f5bbcf0c3f35a34474844a81c
+        specifier: workspace:*
+        version: link:packages/language-git
       language-go:
-        specifier: git+https://github.com/atom/language-go.git#16c8071aecf748303ef4cd4bbcffaff46db8d23d
-        version: https://codeload.github.com/atom/language-go/tar.gz/16c8071aecf748303ef4cd4bbcffaff46db8d23d
+        specifier: workspace:*
+        version: link:packages/language-go
       language-html:
-        specifier: git+https://github.com/atom/language-html.git#8ab471db6a9c2da9936dd9483bd4f05df24b0b2b
-        version: https://codeload.github.com/atom/language-html/tar.gz/8ab471db6a9c2da9936dd9483bd4f05df24b0b2b
+        specifier: workspace:*
+        version: link:packages/language-html
       language-hyperlink:
-        specifier: git+https://github.com/atom/language-hyperlink.git#96bda003585e8148aaa2a46c12a9409a9d3b58b2
-        version: https://codeload.github.com/atom/language-hyperlink/tar.gz/96bda003585e8148aaa2a46c12a9409a9d3b58b2
+        specifier: workspace:*
+        version: link:packages/language-hyperlink
       language-java:
-        specifier: git+https://github.com/atom/language-java.git#5f2f890609752c358d093efbfb1d8b0ce91af2f1
-        version: https://codeload.github.com/atom/language-java/tar.gz/5f2f890609752c358d093efbfb1d8b0ce91af2f1
+        specifier: workspace:*
+        version: link:packages/language-java
       language-javascript:
-        specifier: git+https://github.com/atom/language-javascript.git#c3443f016c074c362d174cc50ee8ff26b8e36851
-        version: https://codeload.github.com/atom/language-javascript/tar.gz/c3443f016c074c362d174cc50ee8ff26b8e36851
+        specifier: workspace:*
+        version: link:packages/language-javascript
       language-json:
-        specifier: git+https://github.com/atom/language-json.git#98bf51be7145dd65f2da1b1c7bf5b143028714dc
-        version: https://codeload.github.com/atom/language-json/tar.gz/98bf51be7145dd65f2da1b1c7bf5b143028714dc
+        specifier: workspace:*
+        version: link:packages/language-json
       language-less:
-        specifier: git+https://github.com/atom/language-less.git#4a1426a08d40512291946e697183c9290fc59f19
-        version: https://codeload.github.com/atom/language-less/tar.gz/4a1426a08d40512291946e697183c9290fc59f19
+        specifier: workspace:*
+        version: link:packages/language-less
       language-make:
-        specifier: git+https://github.com/atom/language-make.git#498cbe10cbb41d56c38c5205dea27beb19d0a2d5
-        version: https://codeload.github.com/atom/language-make/tar.gz/498cbe10cbb41d56c38c5205dea27beb19d0a2d5
+        specifier: workspace:*
+        version: link:packages/language-make
       language-mustache:
-        specifier: git+https://github.com/atom/language-mustache.git#ea735f51e3f7f1b7c8e99539e46d961e343b2345
-        version: https://codeload.github.com/atom/language-mustache/tar.gz/ea735f51e3f7f1b7c8e99539e46d961e343b2345
+        specifier: workspace:*
+        version: link:packages/language-mustache
       language-objective-c:
-        specifier: git+https://github.com/atom/language-objective-c.git#1c490d387602c74b1c1707a5849c983d8bb20cea
-        version: https://codeload.github.com/atom/language-objective-c/tar.gz/1c490d387602c74b1c1707a5849c983d8bb20cea
+        specifier: workspace:*
+        version: link:packages/language-objective-c
       language-perl:
-        specifier: git+https://github.com/atom/language-perl.git#c3f8900382f7167d9c09c993364abf1cc36b2e07
-        version: https://codeload.github.com/atom/language-perl/tar.gz/c3f8900382f7167d9c09c993364abf1cc36b2e07
+        specifier: workspace:*
+        version: link:packages/language-perl
       language-php:
-        specifier: git+https://github.com/atom/language-php.git#36a073b084befb421eb2d95438d0210fa9c77197
-        version: https://codeload.github.com/atom/language-php/tar.gz/36a073b084befb421eb2d95438d0210fa9c77197
+        specifier: workspace:*
+        version: link:packages/language-php
       language-property-list:
-        specifier: git+https://github.com/atom/language-property-list.git#d2abd7d9ada85b56a90bfaf5cfec1a6efaef1c57
-        version: https://codeload.github.com/atom/language-property-list/tar.gz/d2abd7d9ada85b56a90bfaf5cfec1a6efaef1c57
+        specifier: workspace:*
+        version: link:packages/language-property-list
       language-python:
-        specifier: git+https://github.com/atom/language-python.git#fd7182548b88405380ce05c1a52e712c20fabc47
-        version: https://codeload.github.com/atom/language-python/tar.gz/fd7182548b88405380ce05c1a52e712c20fabc47
+        specifier: workspace:*
+        version: link:packages/language-python
       language-ruby:
-        specifier: git+https://github.com/atom/language-ruby.git#a8df7251b30482e4c718cb18e9b4a9c5b3779c70
-        version: https://codeload.github.com/atom/language-ruby/tar.gz/a8df7251b30482e4c718cb18e9b4a9c5b3779c70
+        specifier: workspace:*
+        version: link:packages/language-ruby
       language-ruby-on-rails:
-        specifier: git+https://github.com/atom/language-ruby-on-rails.git#c51d37c2c14ee4fb950460c8f21bfd2d0eb95ee4
-        version: https://codeload.github.com/atom/language-ruby-on-rails/tar.gz/c51d37c2c14ee4fb950460c8f21bfd2d0eb95ee4
+        specifier: workspace:*
+        version: link:packages/language-ruby-on-rails
       language-rust-bundled:
         specifier: workspace:*
         version: link:packages/language-rust-bundled
       language-sass:
-        specifier: git+https://github.com/atom/language-sass.git#32ee25fa7828e277462737d1821b8fc5d84e14a2
-        version: https://codeload.github.com/atom/language-sass/tar.gz/32ee25fa7828e277462737d1821b8fc5d84e14a2
+        specifier: workspace:*
+        version: link:packages/language-sass
       language-shellscript:
-        specifier: git+https://github.com/atom/language-shellscript.git#b4e945380ecd130089e9514fe5adca7152c3b253
-        version: https://codeload.github.com/atom/language-shellscript/tar.gz/b4e945380ecd130089e9514fe5adca7152c3b253
+        specifier: workspace:*
+        version: link:packages/language-shellscript
       language-source:
-        specifier: git+https://github.com/atom/language-source.git#cb2798ff79ae31cdd46bab7e8e01a257dd94cbfa
-        version: https://codeload.github.com/atom/language-source/tar.gz/cb2798ff79ae31cdd46bab7e8e01a257dd94cbfa
+        specifier: workspace:*
+        version: link:packages/language-source
       language-sql:
-        specifier: git+https://github.com/atom/language-sql.git#8ad4e7508513fb81ee1a719e4749e58ab8c42e2c
-        version: https://codeload.github.com/atom/language-sql/tar.gz/8ad4e7508513fb81ee1a719e4749e58ab8c42e2c
+        specifier: workspace:*
+        version: link:packages/language-sql
       language-text:
-        specifier: git+https://github.com/atom/language-text.git#28e0690ebd5dc78a3442313b26fb3765998c26cf
-        version: https://codeload.github.com/atom/language-text/tar.gz/28e0690ebd5dc78a3442313b26fb3765998c26cf
+        specifier: workspace:*
+        version: link:packages/language-text
       language-todo:
-        specifier: git+https://github.com/atom/language-todo.git#18859d1201f743ec4e1590e5805d7493950cad9b
-        version: https://codeload.github.com/atom/language-todo/tar.gz/18859d1201f743ec4e1590e5805d7493950cad9b
+        specifier: workspace:*
+        version: link:packages/language-todo
       language-toml:
-        specifier: git+https://github.com/atom/language-toml.git#83510d0cd34aedefd62b3d743640cba66f60c09a
-        version: https://codeload.github.com/atom/language-toml/tar.gz/83510d0cd34aedefd62b3d743640cba66f60c09a
+        specifier: workspace:*
+        version: link:packages/language-toml
       language-typescript:
-        specifier: git+https://github.com/atom/language-typescript.git#08eb099674537e9837b0f06eea74e57d682ea89e
-        version: https://codeload.github.com/atom/language-typescript/tar.gz/08eb099674537e9837b0f06eea74e57d682ea89e
+        specifier: workspace:*
+        version: link:packages/language-typescript
       language-xml:
-        specifier: git+https://github.com/atom/language-xml.git#c5d2003b46131f6481bd4203e5b0260677888cab
-        version: https://codeload.github.com/atom/language-xml/tar.gz/c5d2003b46131f6481bd4203e5b0260677888cab
+        specifier: workspace:*
+        version: link:packages/language-xml
       language-yaml:
-        specifier: git+https://github.com/atom/language-yaml.git#f8d98ba7d651e3a8f15f8c5f13982e97c380835c
-        version: https://codeload.github.com/atom/language-yaml/tar.gz/f8d98ba7d651e3a8f15f8c5f13982e97c380835c
+        specifier: workspace:*
+        version: link:packages/language-yaml
       less-cache:
         specifier: 1.1.0
         version: 1.1.0
@@ -489,8 +489,8 @@ importers:
         specifier: workspace:*
         version: link:packages/link
       markdown-preview:
-        specifier: git+https://github.com/atom/markdown-preview.git#c6df136f67f498223e0ab7f8172b716c273f7705
-        version: https://codeload.github.com/atom/markdown-preview/tar.gz/c6df136f67f498223e0ab7f8172b716c273f7705
+        specifier: workspace:*
+        version: link:packages/markdown-preview
       minimatch:
         specifier: ^3.0.3
         version: 3.1.2
@@ -510,8 +510,8 @@ importers:
         specifier: 3.0.2
         version: 3.0.2
       notifications:
-        specifier: git+https://github.com/atom/notifications.git#47da1756c8ca5ea4805eabafcb90eba85fa26108
-        version: https://codeload.github.com/atom/notifications/tar.gz/47da1756c8ca5ea4805eabafcb90eba85fa26108
+        specifier: workspace:*
+        version: link:packages/notifications
       nslog:
         specifier: ^3.0.0
         version: 3.2.0
@@ -528,11 +528,11 @@ importers:
         specifier: workspace:*
         version: link:packages/one-light-ui
       open-on-github:
-        specifier: git+https://github.com/atom/open-on-github.git#c12ffbefcb79cdff4661de5954e0fa522bfadef7
-        version: https://codeload.github.com/atom/open-on-github/tar.gz/c12ffbefcb79cdff4661de5954e0fa522bfadef7
+        specifier: workspace:*
+        version: link:packages/open-on-github
       package-generator:
-        specifier: git+https://github.com/atom/package-generator.git#5c45f800715341de13804af6e8d08e581efb53b3
-        version: https://codeload.github.com/atom/package-generator/tar.gz/5c45f800715341de13804af6e8d08e581efb53b3
+        specifier: workspace:*
+        version: link:packages/package-generator
       pathwatcher:
         specifier: ^8.1.2
         version: 8.1.2
@@ -570,14 +570,14 @@ importers:
         specifier: ^0.7.4
         version: 0.7.4
       settings-view:
-        specifier: git+https://github.com/atom/settings-view.git#94418d66db1bbbd2f2d36fe90387506d13f65aab
-        version: https://codeload.github.com/atom/settings-view/tar.gz/94418d66db1bbbd2f2d36fe90387506d13f65aab
+        specifier: workspace:*
+        version: link:packages/settings-view
       sinon:
         specifier: 9.2.1
         version: 9.2.1
       snippets:
-        specifier: git+https://github.com/atom/snippets.git#e8e6b895a7af57775a5af08fd85315dd54ffd75b
-        version: https://codeload.github.com/atom/snippets/tar.gz/e8e6b895a7af57775a5af08fd85315dd54ffd75b
+        specifier: workspace:*
+        version: link:packages/snippets
       solarized-dark-syntax:
         specifier: workspace:*
         version: link:packages/solarized-dark-syntax
@@ -585,23 +585,23 @@ importers:
         specifier: workspace:*
         version: link:packages/solarized-light-syntax
       spell-check:
-        specifier: git+https://github.com/atom/spell-check.git#df4dfebdf55c85a3f90817ae0a1cf2e4c90e5842
-        version: https://codeload.github.com/atom/spell-check/tar.gz/df4dfebdf55c85a3f90817ae0a1cf2e4c90e5842(supports-color@7.2.0)
+        specifier: workspace:*
+        version: link:packages/spell-check
       status-bar:
-        specifier: git+https://github.com/atom/status-bar.git#4edfaa891b5ce2fdf6fbe4f6473c9a2503e6b5ed
-        version: https://codeload.github.com/atom/status-bar/tar.gz/4edfaa891b5ce2fdf6fbe4f6473c9a2503e6b5ed
+        specifier: workspace:*
+        version: link:packages/status-bar
       styleguide:
-        specifier: git+https://github.com/atom/styleguide.git#aa4f682f402f7bb754e8cb317ea651c2ca2f78b1
-        version: https://codeload.github.com/atom/styleguide/tar.gz/aa4f682f402f7bb754e8cb317ea651c2ca2f78b1
+        specifier: workspace:*
+        version: link:packages/styleguide
       superstring:
         specifier: ^2.4.4
         version: 2.4.4(patch_hash=f51a9f2a125e5f632a3e1c3c01b56aeb4355a9fcc4d7671cbc9bc3459c8f1428)
       symbols-view:
-        specifier: git+https://github.com/atom/symbols-view.git#36c4dd4c5a89adcfe8cbe01a80548147378c93c6
-        version: https://codeload.github.com/atom/symbols-view/tar.gz/36c4dd4c5a89adcfe8cbe01a80548147378c93c6
+        specifier: workspace:*
+        version: link:packages/symbols-view
       tabs:
-        specifier: git+https://github.com/atom/tabs.git#76535053c55808adf350d54e305e977fb415e3da
-        version: https://codeload.github.com/atom/tabs/tar.gz/76535053c55808adf350d54e305e977fb415e3da
+        specifier: workspace:*
+        version: link:packages/tabs
       temp:
         specifier: 0.9.2
         version: 0.9.2
@@ -609,14 +609,14 @@ importers:
         specifier: ^13.18.5
         version: 13.18.6
       timecop:
-        specifier: git+https://github.com/atom/timecop.git#f7d954391cf3fde794c23dda2748c8cf37d9dec7
-        version: https://codeload.github.com/atom/timecop/tar.gz/f7d954391cf3fde794c23dda2748c8cf37d9dec7
+        specifier: workspace:*
+        version: link:packages/timecop
       tree-sitter:
         specifier: 0.17.1
         version: 0.17.1(patch_hash=ef826f58522c537fad00b25c4672fafc63d9e0be596720fb12fa6bc4adb2ceee)
       tree-view:
-        specifier: git+https://github.com/atom/tree-view.git#bc42868def5e13521cedeb8337e40917631969f4
-        version: https://codeload.github.com/atom/tree-view/tar.gz/bc42868def5e13521cedeb8337e40917631969f4
+        specifier: workspace:*
+        version: link:packages/tree-view
       typescript-simple:
         specifier: 8.0.6
         version: 8.0.6
@@ -627,14 +627,14 @@ importers:
         specifier: 1.9.0
         version: 1.9.0(supports-color@7.2.0)
       whitespace:
-        specifier: git+https://github.com/atom/whitespace.git#53d5ba9728e1f39ddb78f8a4ecb32b31155f6c25
-        version: https://codeload.github.com/atom/whitespace/tar.gz/53d5ba9728e1f39ddb78f8a4ecb32b31155f6c25
+        specifier: workspace:*
+        version: link:packages/whitespace
       winreg:
         specifier: ^1.2.1
         version: 1.2.4
       wrap-guide:
-        specifier: git+https://github.com/atom/wrap-guide.git#6a4f577223ebb520cb1a25ccc50c4ed4973a477a
-        version: https://codeload.github.com/atom/wrap-guide/tar.gz/6a4f577223ebb520cb1a25ccc50c4ed4973a477a
+        specifier: workspace:*
+        version: link:packages/wrap-guide
       yargs:
         specifier: 16.1.0
         version: 16.1.0
@@ -662,6 +662,28 @@ importers:
         specifier: ^11.0.0
         version: 11.0.1(supports-color@7.2.0)
 
+  packages/archive-view:
+    dependencies:
+      etch:
+        specifier: 0.9.0
+        version: 0.9.0
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      humanize-plus:
+        specifier: ~1.8.2
+        version: 1.8.2
+      ls-archive:
+        specifier: 1.3.4
+        version: 1.3.4
+      temp:
+        specifier: ~0.8.1
+        version: 0.8.4
+    devDependencies:
+      standard:
+        specifier: ^11.0.1
+        version: 11.0.1(supports-color@7.2.0)
+
   packages/atom-dark-syntax: {}
 
   packages/atom-dark-ui: {}
@@ -669,6 +691,88 @@ importers:
   packages/atom-light-syntax: {}
 
   packages/atom-light-ui: {}
+
+  packages/autocomplete-atom-api:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.15.7
+        version: 1.16.2
+      request:
+        specifier: ^2.53.0
+        version: 2.88.2
+      temp:
+        specifier: ^0.8.1
+        version: 0.8.4
+
+  packages/autocomplete-css:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      request:
+        specifier: ^2.53.0
+        version: 2.88.2
+
+  packages/autocomplete-html:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      request:
+        specifier: ^2.53.0
+        version: 2.88.2
+
+  packages/autocomplete-plus:
+    dependencies:
+      atom-slick:
+        specifier: ^2.0.0
+        version: 2.0.0
+      dompurify:
+        specifier: ^2.0.7
+        version: 2.4.0
+      fuzzaldrin:
+        specifier: ^2.1.0
+        version: 2.1.0
+      fuzzaldrin-plus:
+        specifier: ^0.6.0
+        version: 0.6.0
+      grim:
+        specifier: ^2.0.1
+        version: 2.0.3
+      marked:
+        specifier: ^0.7.0
+        version: 0.7.0
+      minimatch:
+        specifier: ^3.0.3
+        version: 3.0.8
+      selector-kit:
+        specifier: ^0.1
+        version: 0.1.0
+      stable:
+        specifier: ^0.1.5
+        version: 0.1.8
+      underscore-plus:
+        specifier: ^1.6.6
+        version: 1.7.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      fs-plus:
+        specifier: '>=2.4.0'
+        version: 3.1.1
+      standard:
+        specifier: ^8.3.0
+        version: 8.6.0(supports-color@7.2.0)
+      temp:
+        specifier: '>=0.7.0'
+        version: 0.8.4
+
+  packages/autocomplete-snippets:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
 
   packages/autoflow:
     dependencies:
@@ -680,9 +784,79 @@ importers:
         specifier: ^1.9.7
         version: 1.16.2
 
+  packages/autosave:
+    dependencies:
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+    devDependencies:
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
+  packages/background-tips:
+    dependencies:
+      underscore-plus:
+        specifier: 1.x
+        version: 1.7.0
+    devDependencies:
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
   packages/base16-tomorrow-dark-theme: {}
 
   packages/base16-tomorrow-light-theme: {}
+
+  packages/bookmarks:
+    dependencies:
+      atom-select-list:
+        specifier: ^0.7.0
+        version: 0.7.2
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+
+  packages/bracket-matcher:
+    dependencies:
+      first-mate:
+        specifier: ^7.4.1
+        version: 7.4.3
+      underscore-plus:
+        specifier: 1.x
+        version: 1.7.0
+
+  packages/command-palette:
+    dependencies:
+      atom-select-list:
+        specifier: ^0.7.1
+        version: 0.7.2
+      fuzzaldrin:
+        specifier: ^2.1.0
+        version: 2.1.0
+      fuzzaldrin-plus:
+        specifier: ^0.6.0
+        version: 0.6.0
+      underscore-plus:
+        specifier: ^1.0.0
+        version: 1.7.0
+    devDependencies:
+      atom-mocha-test-runner:
+        specifier: ^0.3.0
+        version: 0.3.1
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      event-kit:
+        specifier: ^2.4.0
+        version: 2.5.3
+      semver:
+        specifier: ^5.4.1
+        version: 5.7.1
+      sinon:
+        specifier: ^3.2.1
+        version: 3.3.0
 
   packages/dalek:
     dependencies:
@@ -732,6 +906,93 @@ importers:
         specifier: ^10.0.3
         version: 10.0.3(supports-color@7.2.0)
 
+  packages/encoding-selector:
+    dependencies:
+      atom-select-list:
+        specifier: ^0.7.0
+        version: 0.7.2
+      iconv-lite:
+        specifier: ^0.4.4
+        version: 0.4.24
+      jschardet:
+        specifier: ^1.1.0
+        version: 1.6.0
+    devDependencies:
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
+  packages/find-and-replace:
+    dependencies:
+      binary-search:
+        specifier: ^1.3.3
+        version: 1.3.6
+      etch:
+        specifier: 0.9.3
+        version: 0.9.3
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      temp:
+        specifier: ^0.8.3
+        version: 0.8.4
+      underscore-plus:
+        specifier: 1.x
+        version: 1.7.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      dedent:
+        specifier: ^0.6.0
+        version: 0.6.0
+
+  packages/fuzzy-finder:
+    dependencies:
+      '@atom/fuzzy-native':
+        specifier: ^1.1.2
+        version: 1.2.1
+      async:
+        specifier: 0.2.6
+        version: 0.2.6
+      atom-select-list:
+        specifier: ^0.7.0
+        version: 0.7.2
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      fuzzaldrin:
+        specifier: ^2.0
+        version: 2.1.0
+      fuzzaldrin-plus:
+        specifier: ^0.6.0
+        version: 0.6.0
+      humanize-plus:
+        specifier: ~1.8.2
+        version: 1.8.2
+      minimatch:
+        specifier: ~3.0.3
+        version: 3.0.8
+      temp:
+        specifier: ~0.8.1
+        version: 0.8.4
+      underscore-plus:
+        specifier: ^1.7.0
+        version: 1.7.0
+      vscode-ripgrep:
+        specifier: ^1.2.5
+        version: 1.9.0(supports-color@7.2.0)
+      wrench:
+        specifier: ^1.5
+        version: 1.5.9
+    devDependencies:
+      sinon:
+        specifier: 9.0.3
+        version: 9.0.3
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
   packages/git-diff:
     dependencies:
       atom-select-list:
@@ -761,17 +1022,318 @@ importers:
         specifier: ^10.0.3
         version: 10.0.3(supports-color@7.2.0)
 
+  packages/image-view:
+    dependencies:
+      bytes:
+        specifier: ^3.0.0
+        version: 3.1.0
+      etch:
+        specifier: 0.9.0
+        version: 0.9.0
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+    devDependencies:
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
   packages/incompatible-packages:
     dependencies:
       etch:
         specifier: ^0.12.2
         version: 0.12.8
 
+  packages/keybinding-resolver:
+    dependencies:
+      etch:
+        specifier: 0.9.0
+        version: 0.9.0
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      temp:
+        specifier: ^0.9.0
+        version: 0.9.2
+    devDependencies:
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
+  packages/language-c:
+    dependencies:
+      tree-sitter-c:
+        specifier: ^0.15.3
+        version: 0.15.3
+      tree-sitter-cpp:
+        specifier: ^0.15.1
+        version: 0.15.1
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-clojure:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-coffee-script:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-csharp: {}
+
+  packages/language-css:
+    dependencies:
+      tree-sitter-css:
+        specifier: ^0.19.0
+        version: 0.19.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-gfm:
+    devDependencies:
+      coffee-script:
+        specifier: 1.7.0
+        version: 1.7.0
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-git:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-go:
+    dependencies:
+      tree-sitter-go:
+        specifier: ^0.15.1
+        version: 0.15.1
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-html:
+    dependencies:
+      atom-grammar-test:
+        specifier: ^0.6.3
+        version: 0.6.4
+      tree-sitter-embedded-template:
+        specifier: ^0.15.2
+        version: 0.15.2
+      tree-sitter-html:
+        specifier: ^0.15.0
+        version: 0.15.1
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+      dedent:
+        specifier: ^0.7.0
+        version: 0.7.0
+
+  packages/language-hyperlink:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-java:
+    dependencies:
+      tree-sitter-java-dev:
+        specifier: ^0.16.0-dev2
+        version: 0.16.0-dev2
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-javascript:
+    dependencies:
+      tree-sitter-javascript:
+        specifier: ^0.15.2
+        version: 0.15.2
+      tree-sitter-jsdoc:
+        specifier: ^0.15.2
+        version: 0.15.2
+      tree-sitter-regex:
+        specifier: ^0.15.1
+        version: 0.15.1
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-json:
+    dependencies:
+      tree-sitter-json:
+        specifier: ^0.15.1
+        version: 0.15.1
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-less:
+    devDependencies:
+      bluebird:
+        specifier: ^2.9.25
+        version: 2.11.0
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+      request:
+        specifier: ^2.53.0
+        version: 2.88.2
+      season:
+        specifier: ^6.0.2
+        version: 6.0.2
+
+  packages/language-make:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-mustache:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-objective-c:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-perl:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-php:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-property-list:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-python:
+    dependencies:
+      atom-grammar-test:
+        specifier: ^0.6.4
+        version: 0.6.4
+      tree-sitter-python:
+        specifier: ^0.17.0
+        version: 0.17.1
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-ruby:
+    dependencies:
+      tree-sitter-ruby:
+        specifier: ^0.17.0
+        version: 0.17.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+      dedent:
+        specifier: ^0.7.0
+        version: 0.7.0
+
+  packages/language-ruby-on-rails:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
   packages/language-rust-bundled:
     dependencies:
       tree-sitter-rust:
         specifier: ^0.17.0
         version: 0.17.0
+
+  packages/language-sass:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+      dedent:
+        specifier: ^0.7.0
+        version: 0.7.0
+
+  packages/language-shellscript:
+    dependencies:
+      tree-sitter-bash:
+        specifier: ^0.16.1
+        version: 0.16.1
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-source: {}
+
+  packages/language-sql:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-text:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-todo:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-toml:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-typescript:
+    dependencies:
+      tree-sitter-typescript:
+        specifier: ^0.16.1
+        version: 0.16.3
+
+  packages/language-xml:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
+
+  packages/language-yaml:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.10.1
+        version: 1.16.2
 
   packages/line-ending-selector:
     dependencies:
@@ -796,6 +1358,68 @@ importers:
         specifier: ^10.0.3
         version: 10.0.3(supports-color@7.2.0)
 
+  packages/markdown-preview:
+    dependencies:
+      cheerio:
+        specifier: ^1.0.0-rc.3
+        version: 1.0.0-rc.12
+      dompurify:
+        specifier: ^1.0.2
+        version: 1.0.11
+      emoji-images:
+        specifier: ^0.1.1
+        version: 0.1.1
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      marked:
+        specifier: ^0.6.2
+        version: 0.6.3
+      underscore-plus:
+        specifier: ^1.0.0
+        version: 1.7.0
+      yaml-front-matter:
+        specifier: ^4.0.0
+        version: 4.1.1
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+      temp:
+        specifier: ^0.8.1
+        version: 0.8.4
+
+  packages/notifications:
+    dependencies:
+      dompurify:
+        specifier: ^1.0.3
+        version: 1.0.11
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      marked:
+        specifier: ^0.3.6
+        version: 0.3.19
+      moment:
+        specifier: ^2.19.3
+        version: 2.29.4
+      semver:
+        specifier: ^4.3.2
+        version: 4.3.6
+      stacktrace-parser:
+        specifier: ^0.1.3
+        version: 0.1.10
+      temp:
+        specifier: ^0.8.1
+        version: 0.8.4
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+
   packages/one-dark-syntax: {}
 
   packages/one-dark-ui:
@@ -812,15 +1436,322 @@ importers:
         specifier: ^11.0.0
         version: 11.0.1(supports-color@7.2.0)
 
+  packages/open-on-github:
+    devDependencies:
+      fs-plus:
+        specifier: ^3.0.1
+        version: 3.1.1
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+      temp:
+        specifier: ^0.8.3
+        version: 0.8.4
+
+  packages/package-generator:
+    dependencies:
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      temp:
+        specifier: ^0.8.1
+        version: 0.8.4
+      underscore-plus:
+        specifier: ^1.0.0
+        version: 1.7.0
+    devDependencies:
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
+  packages/settings-view:
+    dependencies:
+      async:
+        specifier: ^3.2.0
+        version: 3.2.0
+      dompurify:
+        specifier: ^1.0.2
+        version: 1.0.11
+      etch:
+        specifier: 0.9.0
+        version: 0.9.0
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      fuzzaldrin:
+        specifier: ^2.1
+        version: 2.1.0
+      glob:
+        specifier: 4.3.1
+        version: 4.3.1
+      hosted-git-info:
+        specifier: ^2.1.4
+        version: 2.8.9
+      marked:
+        specifier: ^1.2.0
+        version: 1.2.9
+      request:
+        specifier: ^2.83.0
+        version: 2.88.2
+      season:
+        specifier: ^6.0.2
+        version: 6.0.2
+      semver:
+        specifier: ^5.3.0
+        version: 5.7.1
+      underscore-plus:
+        specifier: ^1.0.6
+        version: 1.7.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
+  packages/snippets:
+    dependencies:
+      async:
+        specifier: ~0.2.6
+        version: 0.2.6
+      atom-select-list:
+        specifier: ^0.7.0
+        version: 0.7.2
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      loophole:
+        specifier: ^1
+        version: 1.1.0
+      pegjs:
+        specifier: ~0.8.0
+        version: 0.8.0
+      scoped-property-store:
+        specifier: ^0.17.0
+        version: 0.17.0
+      season:
+        specifier: ^6.0.2
+        version: 6.0.2
+      temp:
+        specifier: ~0.8.0
+        version: 0.8.4
+      underscore-plus:
+        specifier: ^1.0.0
+        version: 1.7.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+
   packages/solarized-dark-syntax: {}
 
   packages/solarized-light-syntax: {}
+
+  packages/spell-check:
+    dependencies:
+      atom-pathspec:
+        specifier: ^0.0.0
+        version: 0.0.0
+      atom-select-list:
+        specifier: ^0.7.0
+        version: 0.7.2
+      debug:
+        specifier: ^4.1.1
+        version: 4.3.4(supports-color@7.2.0)
+      multi-integer-range:
+        specifier: ^2.0.0
+        version: 2.1.0
+      natural:
+        specifier: ^0.4.0
+        version: 0.4.0(supports-color@7.2.0)
+      spellchecker:
+        specifier: ^3.7.1
+        version: 3.7.1
+      spelling-manager:
+        specifier: ^1.1.0
+        version: 1.3.0
+      underscore-plus:
+        specifier: ^1
+        version: 1.7.0
+    devDependencies:
+      husky:
+        specifier: ^4.2.5
+        version: 4.3.8
+      prettier:
+        specifier: ^2.1.1
+        version: 2.8.8
+
+  packages/status-bar:
+    dependencies:
+      fs-plus:
+        specifier: ^3.0.1
+        version: 3.1.1
+      grim:
+        specifier: ^2.0.1
+        version: 2.0.3
+      underscore-plus:
+        specifier: ^1.0.0
+        version: 1.7.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+
+  packages/styleguide:
+    dependencies:
+      atom-select-list:
+        specifier: ^0.7.0
+        version: 0.7.2
+      dedent:
+        specifier: ^0.7.0
+        version: 0.7.0
+      etch:
+        specifier: 0.9.0
+        version: 0.9.0
+    devDependencies:
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
+  packages/symbols-view:
+    dependencies:
+      async:
+        specifier: ^0.2.6
+        version: 0.2.6
+      atom-select-list:
+        specifier: ^0.7.0
+        version: 0.7.2
+      ctags:
+        specifier: ^3.1.0
+        version: 3.1.0
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      fuzzaldrin:
+        specifier: ^2.1.0
+        version: 2.1.0
+      humanize-plus:
+        specifier: ^1.8.2
+        version: 1.8.2
+      temp:
+        specifier: ^0.8.3
+        version: 0.8.4
+      underscore-plus:
+        specifier: ^1.6.6
+        version: 1.7.0
+    devDependencies:
+      babel-eslint:
+        specifier: ^6.1.2
+        version: 6.1.2(supports-color@7.2.0)
+      eslint:
+        specifier: ^3.12.2
+        version: 3.19.0(supports-color@7.2.0)
+      eslint-config-fbjs:
+        specifier: ^1.1.1
+        version: 1.1.1(babel-eslint@6.1.2(supports-color@7.2.0))(eslint-plugin-babel@3.3.0(eslint@3.19.0(supports-color@7.2.0)))(eslint-plugin-flowtype@2.50.3(eslint@3.19.0(supports-color@7.2.0)))(eslint-plugin-react@5.2.2)(eslint@3.19.0(supports-color@7.2.0))
+      eslint-plugin-babel:
+        specifier: ^3.3.0
+        version: 3.3.0(eslint@3.19.0(supports-color@7.2.0))
+      eslint-plugin-flowtype:
+        specifier: ^2.29.1
+        version: 2.50.3(eslint@3.19.0(supports-color@7.2.0))
+      eslint-plugin-jasmine:
+        specifier: ^2.2.0
+        version: 2.10.1
+      eslint-plugin-prefer-object-spread:
+        specifier: ^1.1.0
+        version: 1.2.1(eslint@3.19.0(supports-color@7.2.0))
+      eslint-plugin-react:
+        specifier: ^5.2.2
+        version: 5.2.2
+
+  packages/tabs:
+    dependencies:
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      temp:
+        specifier: ~0.8.1
+        version: 0.8.4
+      underscore-plus:
+        specifier: 1.x
+        version: 1.7.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
+  packages/timecop:
+    dependencies:
+      dedent:
+        specifier: ^0.7.0
+        version: 0.7.0
+      etch:
+        specifier: ^0.12.6
+        version: 0.12.8
+      underscore-plus:
+        specifier: ^1.0.0
+        version: 1.7.0
+    devDependencies:
+      standard:
+        specifier: ^10.0.3
+        version: 10.0.3(supports-color@7.2.0)
+
+  packages/tree-view:
+    dependencies:
+      fs-plus:
+        specifier: ^3.0.0
+        version: 3.1.1
+      minimatch:
+        specifier: ~0.3.0
+        version: 0.3.0
+      pathwatcher:
+        specifier: ^8.1.0
+        version: 8.1.2
+      temp:
+        specifier: ~0.9.0
+        version: 0.9.2
+      underscore-plus:
+        specifier: ^1.0.0
+        version: 1.7.0
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      standard:
+        specifier: ^11.0.1
+        version: 11.0.1(supports-color@7.2.0)
 
   packages/update-package-dependencies:
     devDependencies:
       standard:
         specifier: ^10.0.3
         version: 10.0.3(supports-color@7.2.0)
+
+  packages/whitespace:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
+      fs-plus:
+        specifier: 2.x
+        version: 2.10.1
+      standard:
+        specifier: ^8.4.0
+        version: 8.6.0(supports-color@7.2.0)
+      temp:
+        specifier: ~0.8.1
+        version: 0.8.4
+
+  packages/wrap-guide:
+    devDependencies:
+      coffeelint:
+        specifier: ^1.9.7
+        version: 1.16.2
 
 packages:
 
@@ -836,6 +1767,25 @@ packages:
   '@atom/watcher@1.3.5':
     resolution: {integrity: sha512-QP95EnVtpQmlNVL3ravmVBbTDFteRi99CGvlP925d0+WvjPHSPOKYLxDUP3WyT+fCKqW0sboKrpPSwnbMZvCJw==}
     hasBin: true
+
+  '@babel/code-frame@7.29.20':
+    resolution: {integrity: sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/helper-validator-identifier@7.29.20':
+    resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
+    engines: {node: '>=6.9.0'}
+
+  '@colors/colors@1.6.0':
+    resolution: {integrity: sha512-Ir+AOibqzrIsL6ajt3Rz3LskB7OiMVHqltZmspbW/TJuTVuyOMirVqAkjfY6JISiLHgyNqicAC8AyHHGzNd/dA==}
+    engines: {node: '>=0.1.90'}
+
+  '@colors/colors@1.6.1':
+    resolution: {integrity: sha512-dTmUJzXSuayBK+hZydEaXd2mhx61qWQwkwaBBY6LyEOVx/L9aQU5ac8eFNEsd9nrD1+zb9zvDCphLSe8g1F4Qw==}
+    engines: {node: '>=0.1.90'}
+
+  '@dabh/diagnostics@2.0.9':
+    resolution: {integrity: sha512-R6siwR65Hm+3yfgP7o8DKhNvputQAwfoz9zTc3kyDudnomj2/BcLmD+uGQQPICjuFUp8ounPBU+jmKsocwVVAg==}
 
   '@electron/get@1.14.1':
     resolution: {integrity: sha512-BrZYyL/6m0ZXz/lDxy/nlVhQz+WF+iPS6qXolEU8atw7h6v1aYkjwJZ63m+bJMBTxDE66X+r2tPS4a/8C82sZw==}
@@ -876,8 +1826,14 @@ packages:
   '@sinonjs/fake-timers@6.0.1':
     resolution: {integrity: sha512-MZPUxrmFubI36XS1DI3qmI0YdN1gks62JtFZvxR67ljjSNCeK6U08Zx4msEWOXuofgqUt6zPHSi1H9fbjR/NRA==}
 
+  '@sinonjs/formatio@3.2.2':
+    resolution: {integrity: sha512-B8SEsgd8gArBLMD6zpRw3juQ2FVSsmdd7qlevyDqzS9WTCtvF55/gAL+h6gue8ZvPYcdiPdvueM/qm//9XzyTQ==}
+
   '@sinonjs/formatio@5.0.1':
     resolution: {integrity: sha512-KaiQ5pBf1MpS09MuA0kp6KBQt2JUOQycqVG1NZXvzeaXe5LGFqAKueIS0bw4w0P9r7KuBSVdUk5QjXsUdu2CxQ==}
+
+  '@sinonjs/samsam@3.3.3':
+    resolution: {integrity: sha512-bKCMKZvWIjYD0BLGnNrxVuw4dkWCYsLqFOUWw8VgKF/+5Y+mE7LfHWPIYoDXowH+3a9LsWDMo0uAP8YDosPvHQ==}
 
   '@sinonjs/samsam@5.3.1':
     resolution: {integrity: sha512-1Hc0b1TtyfBu8ixF/tpfSHTVWKwCBLY4QJbkgnE7HcwyvT2xArDxb4K7dMgqRm3szI+LJbzmW/s4xxEhv6hwDg==}
@@ -887,6 +1843,9 @@ packages:
     deprecated: |-
       Deprecated: no longer maintained and no longer used by Sinon packages. See
         https://github.com/sinonjs/nise/issues/243 for replacement details.
+
+  '@so-ric/colorspace@1.1.6':
+    resolution: {integrity: sha512-/KiKkpHNOBgkFJwu9sh48LkHSMYGyuTcSFK/qMBdnOAlrRJzRSXAOFB5qwzaVQuDl8wAvHVMkaASQDReTahxuw==}
 
   '@szmarczak/http-timer@1.1.2':
     resolution: {integrity: sha512-XIB2XbzHTN6ieIjfIMV9hlVcfPU26s2vafYWQcZHWXHOxiaRZYEDKEwdl129Zyg50+foYV2jCgtrqSA6qNuNSA==}
@@ -901,8 +1860,14 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
+  '@types/parse-json@4.0.2':
+    resolution: {integrity: sha512-dISoDXWWQwUquiKsyZ4Ng+HX2KsPL7LyHKHQwgGFEA3IaKac4Obd+h2a/a6waisAoepJlBcx9paWqjA8/HVjCw==}
+
   '@types/responselike@1.0.3':
     resolution: {integrity: sha512-H/+L+UkTV33uf49PH5pCAUBVPNj2nDBXTN+qS1dOwyyg24l3CcicicCA7ca+HMvJBZcFgl5r8e+RR6elsb4Lyw==}
+
+  '@types/triple-beam@1.3.5':
+    resolution: {integrity: sha512-6WaYesThRMCl19iryMYP7/x2OVgCtbIVflDGFpWnb9irXI3UjYE4AzmYuiUKY1AJstGijoY+MgUszMgRxIYTYw==}
 
   abbrev@2.0.0:
     resolution: {integrity: sha512-6/mh1E2u2YgEsCHdY0Yx5oW+61gZU+1vXaoiHHrpKeuRNNgFvS+/jrwHiQhB5apAf5oB7UB7E19ol2R2LKH8hQ==}
@@ -1031,10 +1996,6 @@ packages:
   aproba@1.2.0:
     resolution: {integrity: sha512-Y9J6ZjXtoYh8RnXVCMOU/ttDmk1aBjunq9vO0ta5x85WDQiQfUF9sIPBITdbiiIVcBo03Hi3jMxigBtsddlXRw==}
 
-  archive-view@https://codeload.github.com/atom/archive-view/tar.gz/762c5b6b266704011a5672c87cf01c27920d9bd8:
-    resolution: {gitHosted: true, integrity: sha512-Oo+OAxbmmKp6SfXRdoeWCrjoSN8LaBuK3qrctByDMynlwgDdIAN2vu4j6MQs/upYdT/J0QFp5lTcBNFGEoxwdA==, tarball: https://codeload.github.com/atom/archive-view/tar.gz/762c5b6b266704011a5672c87cf01c27920d9bd8}
-    version: 0.66.0
-
   are-we-there-yet@1.1.7:
     resolution: {integrity: sha512-nxwy40TuMiUGqMyRHgCSWZ9FM4VAoRP4xUYSTv5ImRog+h9yISPbVH7H8fASCIzYn9wlEv4zvFL7uKDMCFQm3g==}
     deprecated: This package is no longer supported.
@@ -1045,6 +2006,9 @@ packages:
   array-buffer-byte-length@1.0.2:
     resolution: {integrity: sha512-LHE+8BuR7RYGDKvnrmcuSq3tDcKv9OFEXQt/HpbZhY7V6h0zlUXutnAD82GiFx9rdieCMjkvtcsPqBwgUl1Iiw==}
     engines: {node: '>= 0.4'}
+
+  array-from@2.1.1:
+    resolution: {integrity: sha512-GQTc6Uupx1FCavi5mPzBvVT7nEOeWMmUA9P95wpfpW1XwMSKs+KaymD5C2Up7KAUKg/mYwbsUYzdZWcoajlNZg==}
 
   array-includes@3.2.1:
     resolution: {integrity: sha512-3/zQwkimM59S0dY6QQ+OUw+vrmarJifYz7gSXHY831R7WyWF7rJ4xvzuEL7cj2KEczv4vCtFQNZeThPDmAo02w==}
@@ -1110,6 +2074,9 @@ packages:
   async@3.2.0:
     resolution: {integrity: sha512-TR2mEZFVOj2pLStYxLht7TyfuRzaydfpxr3k9RpHIzMgw7A64dzsdqCxH1WJyQdoe8T10nDXd9wnEigmiuHIZw==}
 
+  async@3.2.6:
+    resolution: {integrity: sha512-htCUDlxyyCLMgaM3xXg0C0LW2xqfuQ6p05pCEIsXuyQ+a1koYKTuBMzRNwmybfLgvJDMd0r1LTn4+E0Ti6C2AA==}
+
   asynckit@0.4.0:
     resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
 
@@ -1123,6 +2090,9 @@ packages:
 
   atom-keymap@8.2.15:
     resolution: {integrity: sha512-oYDDhro613LsRRlk8gfgOu3/uWWrhQ2gEDm4DEK/B8Rrg6ajBBKmAeNWWVDSNzwr+dysatOEBBWbIAor84ijgg==}
+
+  atom-mocha-test-runner@0.3.1:
+    resolution: {integrity: sha512-dQjGGalIre2bt5bJo9m7huaDVq+MOx/JtUN/Aw9bQbvjjtIUJ71hYjXq1UlQrSX/T07UHppaBXfWMhEgwexLzg==}
 
   atom-mocha-test-runner@1.2.0:
     resolution: {integrity: sha512-HVbx7cAvySjVfVNKpb2go9RO890Xs6yigWWAwoISOz4l2X5oMTMs1rIw04geuEQeTTmW3ob3nj6YN1KWf2cBHg==}
@@ -1138,36 +2108,6 @@ packages:
 
   atom-slick@2.0.0:
     resolution: {integrity: sha512-yKl/4ZHeP3v6gtncnX6pAPFNv3gQNNYlXMk1QYP5gYB6xq2xqkFXbpwQo3IixGUZMf+DHilAmHOrS21QKLLi9g==}
-
-  autocomplete-atom-api@https://codeload.github.com/atom/autocomplete-atom-api/tar.gz/f772a3fa84ea8bd05aaaf5f6d9b0c3a2adb12bd0:
-    resolution: {gitHosted: true, integrity: sha512-Bm9kVL8vC6qMY3AL8MLVtSmsIiM0/1ZLCHcmosnpQaLWA3UJ6Lirit9R+3Ga2v592JjCCU7Kkg34hYzVVE2nXA==, tarball: https://codeload.github.com/atom/autocomplete-atom-api/tar.gz/f772a3fa84ea8bd05aaaf5f6d9b0c3a2adb12bd0}
-    version: 0.10.7
-    engines: {atom: '>=0.174.0 <2.0.0'}
-
-  autocomplete-css@https://codeload.github.com/atom/autocomplete-css/tar.gz/53079283bfcd671c31e0b8e013b0c83279ff3608:
-    resolution: {gitHosted: true, integrity: sha512-eRWHQQIKxCYiJ13i3221/DDzVui47Epc/c75xcUhSZ/RYKmU0ctxDw2DQHpBHhjfllgo8wNierRGUSA2XOurPQ==, tarball: https://codeload.github.com/atom/autocomplete-css/tar.gz/53079283bfcd671c31e0b8e013b0c83279ff3608}
-    version: 0.17.5
-    engines: {atom: '>=0.174.0 <2.0.0'}
-
-  autocomplete-html@https://codeload.github.com/atom/autocomplete-html/tar.gz/cee24674f32edfed7353ad66adb17e4354a75ef3:
-    resolution: {gitHosted: true, integrity: sha512-H7hEMfuZ+Yti04TIr9K7J7AayJ5wFIH1f7oqD+JKtwovuMfpu6+pZL1QF6DV+yE5ngyul2GANS+UPcGn64iUIA==, tarball: https://codeload.github.com/atom/autocomplete-html/tar.gz/cee24674f32edfed7353ad66adb17e4354a75ef3}
-    version: 0.8.8
-    engines: {atom: '>=0.174.0 <2.0.0'}
-
-  autocomplete-plus@https://codeload.github.com/atom/autocomplete-plus/tar.gz/3bdb3f2b4ade6d803196ccd28b17be12e5fee588:
-    resolution: {gitHosted: true, integrity: sha512-9zpuBJy0IrFsCYbFUh1gEaKkRehPCZlWISvMZOSEcJs7nkfh6ngi82ZkUUTLotFH541Ok9XNBmER5MhqqjwxrA==, tarball: https://codeload.github.com/atom/autocomplete-plus/tar.gz/3bdb3f2b4ade6d803196ccd28b17be12e5fee588}
-    version: 2.42.4
-    engines: {atom: '>=0.189.0 <2.0.0'}
-
-  autocomplete-snippets@https://codeload.github.com/atom/autocomplete-snippets/tar.gz/2da0e23f6b4e9f8e41828700b7f9a1e737a82952:
-    resolution: {gitHosted: true, integrity: sha512-4wV5xfzNJTFqR6nZkldrfJLReavMVUttmpWqmmcBXW3So5q/i9LsbN8Bj8jQO1oNljKRAnS26bE94qlnz+t2Bw==, tarball: https://codeload.github.com/atom/autocomplete-snippets/tar.gz/2da0e23f6b4e9f8e41828700b7f9a1e737a82952}
-    version: 1.12.1
-    engines: {atom: '>=0.174.0 <2.0.0'}
-
-  autosave@https://codeload.github.com/atom/autosave/tar.gz/129cbb9285351966a0f1fef45df665a20e73707b:
-    resolution: {gitHosted: true, integrity: sha512-hbQtGN7Dhl8hdd04NHMZzQFDrODl4pYxfqcyeu32aj+9aN7q7s/lS99TPBjRJiOZve7mIBDqhyzWTJVQ3+aJyA==, tarball: https://codeload.github.com/atom/autosave/tar.gz/129cbb9285351966a0f1fef45df665a20e73707b}
-    version: 0.24.6
-    engines: {atom: '>0.27.0'}
 
   available-typed-arrays@1.0.7:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
@@ -1187,6 +2127,10 @@ packages:
 
   babel-core@5.8.38:
     resolution: {integrity: sha512-aVoPuaEiJJ/vqFpYuGp3kHOrKeKciCkjDE/e9va3VoSPAe37Qc0+9AZ+gBgIMTu8V8reCt2lW809e8k1KJQdaQ==}
+
+  babel-eslint@6.1.2:
+    resolution: {integrity: sha512-BvFokAiUA0ZXeIzOr/v5m5Hu8IpTNc19ZBVEXn9ISBfRWddI2aUZ31kdlrzQXuXvPvq0wlyf7aw7KB85c9OcUw==}
+    deprecated: babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.
 
   babel-messages@6.23.0:
     resolution: {integrity: sha512-Bl3ZiA+LjqaMtNYopA9TYE9HP1tQ+E5dLxE0XrAzcIJeK2UqF0/EaqXwBn9esd4UmTfEab+P+UYQ1GnioFIb/w==}
@@ -1266,11 +2210,6 @@ packages:
     resolution: {integrity: sha512-q/UEjfGJ2Cm3oKV71DJz9d25TPnq5rhBVL2Q4fA5wcC3jcrdn7+SssEybFIxwAvvP+YCsCYNKughoF33GxgycQ==}
     hasBin: true
 
-  background-tips@https://codeload.github.com/atom/background-tips/tar.gz/e54189c74d92553ddf53e45e043299855c61e1f4:
-    resolution: {gitHosted: true, integrity: sha512-2rfGRiGc0VcZz8sYDDUiw0WvK9EazOB97QtqFXAWfbD0csoGqsJNaDQIHIlzLW1asUTvpXYy4qD+Jx+TRtRFmg==, tarball: https://codeload.github.com/atom/background-tips/tar.gz/e54189c74d92553ddf53e45e043299855c61e1f4}
-    version: 0.28.0
-    engines: {atom: '>0.42.0'}
-
   balanced-match@1.0.2:
     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
 
@@ -1296,10 +2235,6 @@ packages:
   bluebird@3.7.2:
     resolution: {integrity: sha512-XpNj6GDQzdfW+r2Wnn7xiSAd7TM3jzkxGXBGTtWKuSXv1xUV+azxAm8jdWZN06QTQk+2N2XB9jRDkvbmQmcRtg==}
 
-  bookmarks@https://codeload.github.com/atom/bookmarks/tar.gz/35363fb3630798a0b9ac64b9443974ef662a754f:
-    resolution: {gitHosted: true, integrity: sha512-Z4H9n1AkTF6WxMoD7XZ88VwEhhNjVZ7jEGlPRn6GwNln4UKw1xnB4kB+VH7Q9/yzMPfSO0KyNRTkrkoLGCCk6w==, tarball: https://codeload.github.com/atom/bookmarks/tar.gz/35363fb3630798a0b9ac64b9443974ef662a754f}
-    version: 0.46.0
-
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
 
@@ -1317,10 +2252,6 @@ packages:
 
   brace-expansion@2.1.8:
     resolution: {integrity: sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==}
-
-  bracket-matcher@https://codeload.github.com/atom/bracket-matcher/tar.gz/d07c17c6a00782665027ac49b8b41081ad87ee73:
-    resolution: {gitHosted: true, integrity: sha512-Jy8LIp+QyTDnKLRg+8p1GEJyV7v+aaOVVctMs74TU8qsRGBeXpFH3fr0ratPcS0WkQgiiZQL6PTWI3l8l6W7Lw==, tarball: https://codeload.github.com/atom/bracket-matcher/tar.gz/d07c17c6a00782665027ac49b8b41081ad87ee73}
-    version: 0.92.0
 
   breakable@1.0.0:
     resolution: {integrity: sha512-+ityJqcjhozQNrezzTd2dtH/lkIXmE52HL+FohK2TOLQDl3QURTNkim+2C0xcso4Zehq/HM4Wkumcdz7Ue+XmA==}
@@ -1348,6 +2279,10 @@ packages:
 
   buffer@5.7.1:
     resolution: {integrity: sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==}
+
+  build@0.1.4:
+    resolution: {integrity: sha512-KwbDJ/zrsU8KZRRMfoURG14cKIAStUlS8D5jBDvtrZbwO5FEkYqc3oB8HIhRiyD64A48w1lc+sOmQ+mmBw5U/Q==}
+    engines: {node: '>v0.4.12'}
 
   builtin-modules@1.1.1:
     resolution: {integrity: sha512-wxXCdllwGhI2kCC0MnvTGYTMvnVZTvqgypkiTI8Pa5tcz2i6VqsqwYGgqwXji+4RgCzms6EajE4IxiUH6HH8nQ==}
@@ -1384,6 +2319,10 @@ packages:
     resolution: {integrity: sha512-Zv4Dns9IbXXmPkgRRUjAaJQgfN4xX5p6+RQFhWUqscdvvK2xK/ZL8b3IXIJsj+4sD+f24NwnWy2BY8AJ82JB0A==}
     engines: {node: '>=0.10.0'}
 
+  callsites@3.1.0:
+    resolution: {integrity: sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ==}
+    engines: {node: '>=6'}
+
   camelcase@1.2.1:
     resolution: {integrity: sha512-wzLkDa4K/mzI1OSITC+DUyjgIl/ETNHE9QvYgy6J6Jvqyyz4C0Xfd+lQhb19sX2jMpZV4IssUn0VDVmglV+s4g==}
     engines: {node: '>=0.10.0'}
@@ -1417,6 +2356,10 @@ packages:
   chalk@2.4.2:
     resolution: {integrity: sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==}
     engines: {node: '>=4'}
+
+  chalk@4.1.2:
+    resolution: {integrity: sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA==}
+    engines: {node: '>=10'}
 
   chardet@0.4.2:
     resolution: {integrity: sha512-j/Toj7f1z98Hh2cYo2BVr85EpIRWqUi7rtRSGxh/cqUjqrnJe9l9UE7IUGd2vQ2p+kSHLkSzObQPZPLUC6TQwg==}
@@ -1452,6 +2395,9 @@ packages:
   chownr@3.0.0:
     resolution: {integrity: sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==}
     engines: {node: '>=18'}
+
+  ci-info@2.0.0:
+    resolution: {integrity: sha512-5tK7EtrZ0N+OLFMthtqOj4fI2Jeb88C4CAZPu25LDVUgXJ0A3Js4PMGqrn0JU1W0Mh1/Z8wZzYPxqUrXeBboCQ==}
 
   circular-json@0.3.3:
     resolution: {integrity: sha512-UZK3NBx2Mca+b5LsG7bY183pHWt5Y1xts4P3Pz7ENTwGVnJOUWbRb3ocjvX7hx9tq/yTAdclXm9sZ38gNuem4A==}
@@ -1513,6 +2459,12 @@ packages:
     deprecated: CoffeeScript on NPM has moved to "coffeescript" (no hyphen)
     hasBin: true
 
+  coffee-script@1.7.0:
+    resolution: {integrity: sha512-XbFPBAz+NkyJbvpku9BBj6iGP5PHIjuplSh0e9M9c+Ef28hKCHWlBDrDPjvAsZ2vDQRIVttHx9BONzwrWmUdWw==}
+    engines: {node: '>=0.8.0'}
+    deprecated: CoffeeScript on NPM has moved to "coffeescript" (no hyphen)
+    hasBin: true
+
   coffee-script@1.8.0:
     resolution: {integrity: sha512-EvLTMcu9vR6G1yfnz75yrISvhq1eBPC+pZbQhHzTiC5vXgpYIrArxQc5tB+SYfBi3souVdSZ4AZzYxI72oLXUw==}
     engines: {node: '>=0.8.0'}
@@ -1534,17 +2486,33 @@ packages:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
     engines: {node: '>=7.0.0'}
 
+  color-convert@3.1.3:
+    resolution: {integrity: sha512-fasDH2ont2GqF5HpyO4w0+BcewlhHEZOFn9c1ckZdHpJ56Qb7MHhH/IcJZbBGgvdtwdwNbLvxiBEdg336iA9Sg==}
+    engines: {node: '>=14.6'}
+
   color-name@1.1.3:
     resolution: {integrity: sha512-72fSenhMw2HZMTVHeCA9KCmpEIbzWiQsjN+BHcBbS9vr1mtt+vJjPdksIBNUmKAW8TFUDPJK5SUU3QhE9NEXDw==}
 
   color-name@1.1.4:
     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
 
+  color-name@2.1.1:
+    resolution: {integrity: sha512-p2FdgwVx1a9yWBHP2wI0VgShkDpgN4kZISkxdNipGBJWpa5G6b04OINlVWCyJj0JmfvcPrgqt95E9k8yvaOJFg==}
+    engines: {node: '>=12.20'}
+
   color-string@1.9.1:
     resolution: {integrity: sha512-shrVawQFojnZv6xM40anx4CkoDP+fZsw/ZerEMsW/pyzsRbElpsL/DBVW7q3ExxwusdNXI3lXpuhEZkzs8p5Eg==}
 
+  color-string@2.1.4:
+    resolution: {integrity: sha512-Bb6Cq8oq0IjDOe8wJmi4JeNn763Xs9cfrBcaylK1tPypWzyoy2G3l90v9k64kjphl/ZJjPIShFztenRomi8WTg==}
+    engines: {node: '>=18'}
+
   color@3.1.3:
     resolution: {integrity: sha512-xgXAcTHa2HeFCGLE9Xs/R82hujGtu9Jd9x4NW3T34+OMs7VoPsjwzRczKHvTAHeJwWFwX5j15+MgAppE8ztObQ==}
+
+  color@5.0.3:
+    resolution: {integrity: sha512-ezmVcLR3xAVp8kYOm4GS45ZLLgIE6SPAFoduLr6hTDajwb3KZ2F46gulK3XpcwRFb5KKGCSezCBAY4Dw4HsyXA==}
+    engines: {node: '>=18'}
 
   colorette@1.4.0:
     resolution: {integrity: sha512-Y2oEozpomLn7Q3HFP7dpww7AtMJplbM9lGZP6RDfHqmbeRjiwRg4n6VM6j4KLmRke85uWEI7JqF17f3pqdRA0g==}
@@ -1557,9 +2525,9 @@ packages:
     resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
     engines: {node: '>= 0.8'}
 
-  command-palette@https://codeload.github.com/atom/command-palette/tar.gz/e8920c80c4e3011833669c2749cbe68369ae9f95:
-    resolution: {gitHosted: true, integrity: sha512-LyMX31FVb9FH5ailBnxx7KtJVkVM4+Q4OULgp7ZKdKkdCzjoJpjmKIQmiKDOXK4xvno1Ar86G2ohn/GsOnsgmA==, tarball: https://codeload.github.com/atom/command-palette/tar.gz/e8920c80c4e3011833669c2749cbe68369ae9f95}
-    version: 0.43.5
+  commander@0.6.1:
+    resolution: {integrity: sha512-0fLycpl1UMTGX257hRsu/arL/cUbcvQM4zMKwvLvzXtfdezIV4yotPS2dYtknF+NmEfWSoCEF6+hj9XLm/6hEw==}
+    engines: {node: '>= 0.4.x'}
 
   commander@10.0.1:
     resolution: {integrity: sha512-y4Mg2tXshplEbSGzx7amzPwKKOCGuoSRP/CjEdwwk0FOGlUbq6lKuoyDZTNZkmxHdJtp54hdfY/JUrdL7Xfdug==}
@@ -1567,6 +2535,10 @@ packages:
 
   commander@2.20.3:
     resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
+
+  commander@2.3.0:
+    resolution: {integrity: sha512-CD452fnk0jQyk3NfnK+KkR/hUPoHt5pVaKHogtyyv3N0U4QfAal9W0/rXLOg/vVZgQKa7jdtXypKs1YAip11uQ==}
+    engines: {node: '>= 0.6.x'}
 
   commander@2.9.0:
     resolution: {integrity: sha512-bmkUukX8wAOjHdN26xj5c4ctEV22TQ7dQYhSmuckKhToXrkUn0iIaolHdIxYYqD55nhpSPA9zPQ1yP57GdXP2A==}
@@ -1584,6 +2556,9 @@ packages:
   compare-version@0.1.2:
     resolution: {integrity: sha512-pJDh5/4wrEnXX/VWRZvruAGHkzKdr46z11OlTPN+VrATlWWhSKewNCJ1futCO5C7eJB3nPMFZA1LeYtcFboZ2A==}
     engines: {node: '>=0.10.0'}
+
+  compare-versions@3.6.0:
+    resolution: {integrity: sha512-W6Af2Iw1z4CB7q4uU4hv646dW9GQuBM+YpC0UvUCWSD8w90SJjp+ujJuXaEMtAXBtSqGfMPuFOVn4/+FlaqfBA==}
 
   concat-map@0.0.1:
     resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
@@ -1618,6 +2593,10 @@ packages:
   core-util-is@1.0.3:
     resolution: {integrity: sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==}
 
+  cosmiconfig@7.1.0:
+    resolution: {integrity: sha512-AdmX6xUzdNASswsFtmwSt7Vj8po9IuqXm0UXz7QKPuEUmPB4XyjGfaAr2PSuELMwkRMVH1EpIkX5bTZGRB3eCA==}
+    engines: {node: '>=10'}
+
   cross-spawn@5.1.0:
     resolution: {integrity: sha512-pTgQJ5KC0d2hcY8eyL1IzlBPYjTkyH72XRZPnLyKus2mBfNjQs3klqbJU2VILqZryAZUt9JOb3h/mWMy23/f5A==}
 
@@ -1646,6 +2625,10 @@ packages:
   cssesc@3.0.0:
     resolution: {integrity: sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==}
     engines: {node: '>=4'}
+    hasBin: true
+
+  cssmin@0.3.2:
+    resolution: {integrity: sha512-bynxGIAJ8ybrnFobjsQotIjA8HFDDgPwbeUWNXXXfR+B4f9kkxdcUyagJoQCSUOfMV+ZZ6bMn8bvbozlCzUGwQ==}
     hasBin: true
 
   ctags@3.1.0:
@@ -1687,6 +2670,14 @@ packages:
 
   debug@0.7.4:
     resolution: {integrity: sha512-EohAb3+DSHSGx8carOSKJe8G0ayV5/i609OD0J2orCkuyae7SyZSz2aoLmQF2s0Pj5gITDebwPH7GFBlqOUQ1Q==}
+    peerDependencies:
+      supports-color: '*'
+    peerDependenciesMeta:
+      supports-color:
+        optional: true
+
+  debug@2.2.0:
+    resolution: {integrity: sha512-X0rGvJcskG1c3TgSCPqHJ0XJgwlcvOC7elJ5Y0hYuKBZoVqWpAMfLOeIh2UI/DCQ5ruodIjvsugZtjUYUw2pUw==}
     peerDependencies:
       supports-color: '*'
     peerDependenciesMeta:
@@ -1746,6 +2737,9 @@ packages:
   decompress-response@4.2.1:
     resolution: {integrity: sha512-jOSne2qbyE+/r8G1VU+G/82LBs2Fs4LAsTiLSHOCOMZQl2OKZ6i8i4IyHemTe+/yIXOtTcRQMzPcgyhoFlqPkw==}
     engines: {node: '>=8'}
+
+  dedent@0.6.0:
+    resolution: {integrity: sha512-cSfRWjXJtZQeRuZGVvDrJroCR5V2UvBNUMHsPCdNYzuAG8b9V8aAy3KUcdQrGQPXs17Y+ojbPh1aOCplg9YR9g==}
 
   dedent@0.7.0:
     resolution: {integrity: sha512-Q6fKUPqnAHAyhiUgFU7BUzLiv0kd8saH9al7tnu5Q/okj6dnupxyTgFIBjVzJATdfIAm9NAsvXNzjaKa+bxVyA==}
@@ -1939,14 +2933,12 @@ packages:
   emoji-regex@9.2.2:
     resolution: {integrity: sha512-L18DaJsXSUk2+42pv8mLs5jJT2hqFkFE4j21wOmgbUqsZ2hL72NsUU785g9RXgo3s0ZNgVl42TiHp3ZtOv/Vyg==}
 
+  enabled@2.0.0:
+    resolution: {integrity: sha512-AKrN98kuwOzMIdAizXGI86UFBoo26CL21UM763y1h/GMSJ4/OHU9k2YlsmBpyScFo/wbLzWQJBMCW4+IO3/+OQ==}
+
   encodeurl@1.0.4:
     resolution: {integrity: sha512-ImAQpWtQZKdkUxvj9CMNzB8M4IGg0DkRTZzmOHqgVFrf71JDmUacbt+iKljfIpD2yHcxI+HR76d8bwvdvtSvGA==}
     engines: {node: '>= 0.8'}
-
-  encoding-selector@https://codeload.github.com/atom/encoding-selector/tar.gz/e445c690aeeec7e82642d9457b6f421977f43ef3:
-    resolution: {gitHosted: true, integrity: sha512-bF0prrFdTP3WLhgOvd82S3VttpYSMT2wm3gFAFV6wL/Rc6VtC3D8QINDL3VfJfGwV4fVKR/brB2BkwbE59HS+g==, tarball: https://codeload.github.com/atom/encoding-selector/tar.gz/e445c690aeeec7e82642d9457b6f421977f43ef3}
-    version: 0.23.9
-    engines: {atom: '>=0.141.0'}
 
   end-of-stream@1.4.4:
     resolution: {integrity: sha512-+uw1inIHVPQoaVuHzRyXd21icM+cnt4CzD5rW+NC1wjOUSTOs+Te7FOv7AhN7vS9x/oIyhLP5PR1H+phQAHu5Q==}
@@ -2052,6 +3044,10 @@ packages:
     resolution: {integrity: sha512-k0er2gUkLf8O0zKJiAhmkTnJlTvINGv7ygDNPbeIsX/TJjGJZHuh9B2UxbsaEkmlEo9MfhrSzmhIlhRlI2GXnw==}
     engines: {node: '>=6'}
 
+  escape-string-regexp@1.0.2:
+    resolution: {integrity: sha512-cQpUid7bdTUnFin8S7BnNdOk+/eDqQmKgCANSyd/jAhrKEvxUvr9VQ8XZzXiOtest8NLfk3FSBZzwvemZNQ6Vg==}
+    engines: {node: '>=0.8.0'}
+
   escape-string-regexp@1.0.5:
     resolution: {integrity: sha512-vbRorB5FUQWvla16U8R/qgaFIya2qGzwDrNmCZuYKrbdSUMG6I1ZCGQRefkRVhuOkIGVne7BQ35DSfo1qvJqFg==}
     engines: {node: '>=0.8.0'}
@@ -2094,6 +3090,15 @@ packages:
   esformatter@0.8.2:
     resolution: {integrity: sha512-z88KwNQtHrqvxJxpy9rFT5biezZmBZTVL5C6ZxpgESlL5/b3JGIBhLdAdqUkJgGHWzB0bg2cmg8fcFhPpmjhjA==}
     hasBin: true
+
+  eslint-config-fbjs@1.1.1:
+    resolution: {integrity: sha512-GDqyEG5bJcMCwRRtal9eBwF0nSZ4/c3kZaMw2kzB5xxEwGofEijJVGqArZg6W+yaFkILkCHiUj5vrzvb2MZsVA==}
+    peerDependencies:
+      babel-eslint: ^6.1.2
+      eslint: ^3.0.0
+      eslint-plugin-babel: ^3.3.0
+      eslint-plugin-flowtype: ^2.15.0
+      eslint-plugin-react: ^5.2.2
 
   eslint-config-standard-jsx@3.2.0:
     resolution: {integrity: sha512-K8q9AFljE/JIwhYP0iklqU9J+oUB3Kcd7XwUKCBI4GgMUOP51FVqJhlenf51UPGAv+Q66L3LaqhE4BZDBhWDPQ==}
@@ -2175,6 +3180,17 @@ packages:
       eslint-import-resolver-webpack:
         optional: true
 
+  eslint-plugin-babel@3.3.0:
+    resolution: {integrity: sha512-Zg2ztRQF4LN5zjVAPJCwLT+661DEKQL/eXx29gMfZjLDtX/g03RUHTmdAGj7qnyfZPHnxyf6YryoKjthVhaN0g==}
+    peerDependencies:
+      eslint: '>=1.0.0'
+
+  eslint-plugin-flowtype@2.50.3:
+    resolution: {integrity: sha512-X+AoKVOr7Re0ko/yEXyM5SSZ0tazc6ffdIOocp2fFUlWoDt7DV0Bz99mngOkAFLOAWjqRA5jPwqUCbrx13XoxQ==}
+    engines: {node: '>=4'}
+    peerDependencies:
+      eslint: '>=2.0.0'
+
   eslint-plugin-import@2.2.0:
     resolution: {integrity: sha512-8HLeIYzOH4eltevxf+iC9Dtz/91yaeOqtlba5srcpQWLrv57F5NNG1RNLqAbpWJWDD4BxKuKjUveJY9W6Tbswg==}
     engines: {node: '>=4'}
@@ -2195,6 +3211,10 @@ packages:
       '@typescript-eslint/parser':
         optional: true
 
+  eslint-plugin-jasmine@2.10.1:
+    resolution: {integrity: sha512-dF2siVCguzZpEkqgRaJdR+dsBbXEQKog2tq7A0jYPHK+3qSD+E92f+Sb1jY5y4ua0j18FVIBzEm0yEBID/RdmQ==}
+    engines: {node: '>=4', npm: '>=2'}
+
   eslint-plugin-node@4.2.3:
     resolution: {integrity: sha512-vIUQPuwbVYdz/CYnlTLsJrRy7iXHQjdEe5wz0XhhdTym3IInM/zZLlPf9nZ2mThsH0QcsieCOWs2vOeCy/22LQ==}
     engines: {node: '>=4'}
@@ -2206,6 +3226,12 @@ packages:
     engines: {node: '>=4'}
     peerDependencies:
       eslint: '>=3.1.0'
+
+  eslint-plugin-prefer-object-spread@1.2.1:
+    resolution: {integrity: sha512-upA2W299LZNr49tGHmF0wUtFZw/fkQ+PkudsjZ0bP7dGFtRCFxItFtP39nDiet8u6rN/pOqhEYhBltW6T1OF5g==}
+    engines: {node: '>=4.0.0'}
+    peerDependencies:
+      eslint: '>=0.8.0'
 
   eslint-plugin-promise@3.4.2:
     resolution: {integrity: sha512-wyiQUH4buAhRZIz6ipgxVwvbFrGL+6v6z/TEt7Dw/O12l/BPnbEL3NNY9j4i0kKrIqyT7Ebow9kZYpSQ3HTeag==}
@@ -2221,6 +3247,9 @@ packages:
 
   eslint-plugin-react@3.16.1:
     resolution: {integrity: sha512-2dyANeb8Y+usNDY85hOAEoyWWK6+LRdtfPN3YDFow/OoJ3ADuJQo7uRMiLFPvKQok7ycppgpS9ICULP04V4cRg==}
+
+  eslint-plugin-react@5.2.2:
+    resolution: {integrity: sha512-IcgpRHuU2/hlJLKqN4s90H+V5TskobC3O78Y56PREE2deAUQJg5li5sKGKPHf4ovxrRJNUDK6CjTb6daVzmW+w==}
 
   eslint-plugin-react@6.10.3:
     resolution: {integrity: sha512-vFfMSxJynKlgOhIVjhlZyibVUg442Aiv3482XPkgdYV90T8nD2QvxGXILZGwZHYMQ/l+A/De14O9D0qjDelSrg==}
@@ -2358,6 +3387,9 @@ packages:
   etch@0.14.1:
     resolution: {integrity: sha512-+IwqSDBhaQFMUHJu4L/ir0dhDoW5IIihg4Z9lzsIxxne8V0PlSg0gnk2STaKWjGJQnDR4cxpA+a/dORX9kycTA==}
 
+  etch@0.6.3:
+    resolution: {integrity: sha512-/UMAkIpXWx6jXW3YA7HP7fzwiQ2Zw8yMcWoJ4prtdEvHKU/ujUO3GmMR9ugG/CN1NrdH6b0kFKRriCUD0VotKQ==}
+
   etch@0.8.0:
     resolution: {integrity: sha512-FjW3jR6mfL41Gmlac9eIyvEEzIdsjKhnRnLUclVrNBmZ6qMfCfHFHWXYve7skWzb9yQcyxbo6jU2r7npcCg3dw==}
 
@@ -2438,6 +3470,9 @@ packages:
       picomatch:
         optional: true
 
+  fecha@4.2.3:
+    resolution: {integrity: sha512-OP2IUU6HeYKJi3i0z4A19kHMQoLVs4Hc+DPqqxI2h/DPZHTm/vjsfC6P0b4jCMy14XizLBqvndQ+UilD7707Jw==}
+
   figures@1.7.0:
     resolution: {integrity: sha512-UxKlfCRuCBxSXU4C6t9scbDyWZ4VlaFFdojKtzJuSkuOBQ5CNFum+zZXFwHjo+CxBC1t6zlYPgHIgFjL8ggoEQ==}
     engines: {node: '>=0.10.0'}
@@ -2456,10 +3491,6 @@ packages:
 
   fileset@0.1.8:
     resolution: {integrity: sha512-Gg0/Iy/v4BfdGWZpbpVBPKIYcap7jMn2uT5lcIDZyMFZR35VDojrJnIAwWjCj7ZOqsGp3j+ExWKqnfGrz4q0fg==}
-
-  find-and-replace@https://codeload.github.com/atom/find-and-replace/tar.gz/61fe02539f2a444cf084ac6fb73f8635ec7a4a55:
-    resolution: {gitHosted: true, integrity: sha512-qUjRZiX2zhcZJ88I05Jr1QKW5UIqJMIyvsikX3zFSjjackn8QZXKluYDrYBYkfYgh0hP1mY1yt6Fa4jLZpbHZw==, tarball: https://codeload.github.com/atom/find-and-replace/tar.gz/61fe02539f2a444cf084ac6fb73f8635ec7a4a55}
-    version: 0.219.8
 
   find-parent-dir@0.3.1:
     resolution: {integrity: sha512-o4UcykWV/XN9wm+jMEtWLPlV8RXCZnMhQI6F6OdHeSez7iiJWePw8ijOlskJZMsaQoGR/b7dH6lO02HhaTN7+A==}
@@ -2482,6 +3513,14 @@ packages:
     resolution: {integrity: sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==}
     engines: {node: '>=6'}
 
+  find-up@5.0.0:
+    resolution: {integrity: sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng==}
+    engines: {node: '>=10'}
+
+  find-versions@4.0.0:
+    resolution: {integrity: sha512-wgpWy002tA+wgmO27buH/9KzyEOQnKsG/R0yrcjPT9BOFm0zRBVQbZ95nRGXWMywS8YR5knRbpohio0bcJABxQ==}
+    engines: {node: '>=10'}
+
   first-mate@7.4.3:
     resolution: {integrity: sha512-PtZUpaPmcV5KV4Rw5TfwczEnExN+X1o3Q/G82E4iRJ0tW91fm3Yi7pa5t4cBH8r3D6EyoBKvfpG2jKE+TZ0/nw==}
 
@@ -2495,6 +3534,9 @@ packages:
 
   flatted@3.2.7:
     resolution: {integrity: sha512-5nqDSxl8nn5BSNxyR3n4I6eDmbolI6WT+QqR547RwxQapgjQBmtktdP+HTBb/a/zLsbzERTONyUB5pefh5TtjQ==}
+
+  fn.name@1.1.0:
+    resolution: {integrity: sha512-GRnmB5gPyJpAhTQdSZTSp9uaPSvl09KoYcMQtsB9rQoOmzs9dH6ffeccH+Z+cv6P68Hu5bC6JjRh4Ah/mHSNRw==}
 
   focus-trap@6.3.0:
     resolution: {integrity: sha512-BBzvFfkPg5PqrVVCdQ1YOIVNKGvqG9YNVkiAUQFuDM66N8J9uADhs6mlYKrd30ofDJIzEniBnBKM7GO45iCzKQ==}
@@ -2520,6 +3562,10 @@ packages:
   form-data@2.3.3:
     resolution: {integrity: sha512-1lLKB2Mu3aGP1Q/2eCOx0fNbRMe7XdwktwOruhfqqd0rIJWwN4Dh+E3hrPSlDCXnSR7UtZ1N38rVXm+6+MEhJQ==}
     engines: {node: '>= 0.12'}
+
+  formatio@1.2.0:
+    resolution: {integrity: sha512-YAF05v8+XCxAyHOdiiAmHdgCVPrWO8X744fYIPtBciIorh5LndWfi1gjeJ16sTbJhzek9kd+j3YByhohtz5Wmg==}
+    deprecated: This package is unmaintained. Use @sinonjs/formatio instead
 
   fresh-falafel@1.2.0:
     resolution: {integrity: sha512-+YpLuSLPut+J/dIbkm1RpaFypWobc4XcjeksDqzO5gcnK9X++nnmxQm/QifdWA2OM6lHI26rxCoHDur9YJL0oA==}
@@ -2548,6 +3594,9 @@ packages:
   fs-extra@9.1.0:
     resolution: {integrity: sha512-hcg3ZmepS30/7BSFqRvoo3DOMQu7IjqxO5nCDt+zM9XWjb33Wg7ziNT+Qvqbuc3+gWpzO02JubVyk2G4Zvo1OQ==}
     engines: {node: '>=10'}
+
+  fs-plus@2.10.1:
+    resolution: {integrity: sha512-AaKbqqBM2p+Z5NSFhW/LU0sPD3cOnXwQ4kfM/JRX47ehwx+pxz0LuYYdpA/SeHV2i7lMQp+tA9OWBYBC/BYcfw==}
 
   fs-plus@3.1.1:
     resolution: {integrity: sha512-Se2PJdOWXqos1qVTkvqqjb0CSnfBnwwD+pq+z4ksT+e97mEShod/hrNg0TRCCsXPbJzcIq+NuzQhigunMWMJUA==}
@@ -2592,10 +3641,6 @@ packages:
 
   fuzzaldrin@2.1.0:
     resolution: {integrity: sha512-zgllBYwfHR5P3CncJiGbGVPpa3iFYW1yuPaIv8DiTVRrcg5/6uETNL5zvIoKflG1aifXVUZTlIroDehw4WygGA==}
-
-  fuzzy-finder@https://codeload.github.com/atom/fuzzy-finder/tar.gz/470978ca231ce17ab4ca664661b0b748c58d3230:
-    resolution: {gitHosted: true, integrity: sha512-JUCCXRGk8wus/FecGBotIFuTsuILm6RFHdiPJ4Jd5dD2/p0/nPxpjoxiMJY9CwzNHZRpAgz28aMNc08yiepyRg==, tarball: https://codeload.github.com/atom/fuzzy-finder/tar.gz/470978ca231ce17ab4ca664661b0b748c58d3230}
-    version: 1.14.3
 
   gauge@2.7.4:
     resolution: {integrity: sha512-14x4kjc6lkD3ltw589k0NrPD6cCNTD6CWoVUNpB85+DrtONoZn+Rug6xZU5RvSC4+TZPxA5AnBibQYAvZn41Hg==}
@@ -2899,6 +3944,11 @@ packages:
     resolution: {integrity: sha512-jaLeQyyzjjINGv7O9JJegjsaUcWjSj/1dcXvLEgU3pGdqCdP1PiC/uwr+saJXhTNBHZtmKnmpXyazgh+eceRxA==}
     engines: {node: '>= 0.8.0'}
 
+  husky@4.3.8:
+    resolution: {integrity: sha512-LCqqsB0PzJQ/AlCgfrfzRe3e3+NvmefAdKQhRYpxS4u6clblBoDdzzvHi8fmxKRzvMxPY/1WZWzomPZww0Anow==}
+    engines: {node: '>=10'}
+    hasBin: true
+
   iconv-lite@0.4.24:
     resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==}
     engines: {node: '>=0.10.0'}
@@ -2915,9 +3965,9 @@ packages:
     deprecated: Please migrate to image-size@2.x
     hasBin: true
 
-  image-view@https://codeload.github.com/atom/image-view/tar.gz/4b5eb1091853ee61ad582ffcffc94a570d0e667f:
-    resolution: {gitHosted: true, integrity: sha512-MJmXMs99L9vVS/8YOqgRvB7kzwXxpMkn7MlljnoZhsBCrrSldvYTAKmTeU0BaCj4dcrCnpPwkhaEY08OqVLA/Q==, tarball: https://codeload.github.com/atom/image-view/tar.gz/4b5eb1091853ee61ad582ffcffc94a570d0e667f}
-    version: 0.64.0
+  import-fresh@3.3.1:
+    resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
+    engines: {node: '>=6'}
 
   imurmurhash@0.1.4:
     resolution: {integrity: sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==}
@@ -3111,6 +4161,10 @@ packages:
     resolution: {integrity: sha512-ISWac8drv4ZGfwKl5slpHG9OwPNty4jOWPRIhBpxOoD+hqITiwuipOQ2bNthAzwA3B4fIjO4Nln74N0S9byq8A==}
     engines: {node: '>= 0.4'}
 
+  is-stream@2.0.1:
+    resolution: {integrity: sha512-hFoiJiTl63nn+kstHGBtewWSKnQLpyb155KHheA1l39uvtO9nWIop1p3udqPcUd/xbF1VLMO4n7OI6p7RbngDg==}
+    engines: {node: '>=8'}
+
   is-string@1.0.7:
     resolution: {integrity: sha512-tE2UXzivje6ofPW7l23cjDOMa09gb7xlAqG6jG5ej6uPV32TlWP3NKPigtaGeHNu9fohccRYvIiZMfOOnOYUtg==}
     engines: {node: '>= 0.4'}
@@ -3179,6 +4233,11 @@ packages:
   jackspeak@3.4.3:
     resolution: {integrity: sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw==}
 
+  jade@0.26.3:
+    resolution: {integrity: sha512-mkk3vzUHFjzKjpCXeu+IjXeZD+QOTjUUdubgmHtHTDwvAO2ZTkMTTVrapts5CWz3JvJryh/4KWZpjeZrCepZ3A==}
+    deprecated: Jade has been renamed to pug, please install the latest version of pug instead of jade
+    hasBin: true
+
   jasmine-focused@1.0.7:
     resolution: {integrity: sha512-FYJImuqPz3O0T1aOBrRfwgGNMfp/NAa2ywmqDkKWZ1hAxXZ4ZAzfFZ8AK+yKfWpCQSjXFqPuFaKoNTJyvS2sWw==}
     hasBin: true
@@ -3215,6 +4274,10 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
+  js-yaml@0.3.7:
+    resolution: {integrity: sha512-/7PsVDNP2tVe2Z1cF9kTEkjamIwz4aooDpRKmN1+g/9eePCgcxsv4QDvEbxO0EH+gdDD7MLyDoR6BASo3hH51g==}
+    engines: {node: '> 0.4.11'}
+
   js-yaml@3.13.1:
     resolution: {integrity: sha512-YfbcO7jXDdyj0DGxYVSlSeQNHbD7XPWvrVWeVUujrQEoZzWJIRrCPoyk6kL6IAjAG2IolMK4T0hNUe0HOUs5Jw==}
     hasBin: true
@@ -3234,11 +4297,19 @@ packages:
     resolution: {integrity: sha512-uZz5UnB7u4T9LvwmFqXii7pZSouaRPorGs5who1Ip7VO0wxanFvBL7GkM6dTHlgX+jhBApRetaWpnDabOeTcnA==}
     hasBin: true
 
+  jsmin@1.0.1:
+    resolution: {integrity: sha512-OPuL5X/bFKgVdMvEIX3hnpx3jbVpFCrEM8pKPXjFkZUqg521r41ijdyTz7vACOhW6o1neVlcLyd+wkbK5fNHRg==}
+    engines: {node: '>=0.1.93'}
+    hasBin: true
+
   json-buffer@3.0.0:
     resolution: {integrity: sha512-CuUqjv0FUZIdXkHPI8MezCnFCdaTAacej1TZYulLoAg1h/PhwkdXFN4V/gzY4g+fMBCOV2xF+rp7t2XD2ns/NQ==}
 
   json-parse-better-errors@1.0.2:
     resolution: {integrity: sha512-mrqyZKfX5EhL7hvqcV6WG1yYjnjeuYDzDhhcAAUrq8Po85NBQBJP+ZDUT75qZQ98IkUoBqdkExkukOU7Ts2wrw==}
+
+  json-parse-even-better-errors@2.3.1:
+    resolution: {integrity: sha512-xyFwyhro/JEof6Ghe2iz2NcXoj2sloNsWr/XsERDK/oiPCfaNhl5ONfp+jQdAZRQQ0IJWNzH9zIZF7li91kh2w==}
 
   json-schema-traverse@0.3.1:
     resolution: {integrity: sha512-4JD/Ivzg7PoW8NzdrBSr3UFwC9mHgvI7Z6z3QGBsSHgKaRTUDmyZAAKJo2UbG1kUVfS9WS8bi36N49U1xw43DA==}
@@ -3294,16 +4365,15 @@ packages:
   just-extend@4.2.1:
     resolution: {integrity: sha512-g3UB796vUFIY90VIv/WX3L2c8CS2MdWUww3CNrYmqza1Fg0DURc2K/O4YrnklBdQarSJ/y8JnJYDGc+1iumQjg==}
 
+  jxLoader@0.1.1:
+    resolution: {integrity: sha512-ClEvAj3K68y8uKhub3RgTmcRPo5DfIWvtxqrKQdDPyZ1UVHIIKvVvjrAsJFSVL5wjv0rt5iH9SMCZ0XRKNzeUA==}
+    engines: {node: '>v0.4.10'}
+
   key-path-helpers@0.1.0:
     resolution: {integrity: sha512-svCzHjMB0AvBZm1x6LvLFyDrkFdJG10ojGkJtim9Qfekpgugb6j6dlNb4kMPJVUJcWXrk6nZvQNH7ou/UyPoOw==}
 
   key-path-helpers@0.4.0:
     resolution: {integrity: sha512-WGl1FG6zjyXCU6YrOVrvanyN3iiLFPLr/UmZ/jGiEOd7CXQV83/Ng5aLGK/Erehtr1nxU8dOwnRjseQDGElMQw==}
-
-  keybinding-resolver@https://codeload.github.com/atom/keybinding-resolver/tar.gz/c65b0fb34547e2b76ebf385df91807119d496ee7:
-    resolution: {gitHosted: true, integrity: sha512-pnPv9yDc3Jd2u0zOKKGjpLo+8NOA5HWhJ/34+zHL+pef/0ef4eBU4drIK6LBJ6FNe1NWBQIuWjIWzFD5vTnUsQ==, tarball: https://codeload.github.com/atom/keybinding-resolver/tar.gz/c65b0fb34547e2b76ebf385df91807119d496ee7}
-    version: 0.39.1
-    engines: {atom: '>=1.17.0'}
 
   keyboard-layout@2.0.17:
     resolution: {integrity: sha512-W9LL+1e8CS9fi0s8ZHINDN1HZ6QpYjE4yLi4+faed7ozppNOAxINjv5w16zG9tJv8Jp5LJrCfO5PZ9aV1m5d4g==}
@@ -3315,139 +4385,8 @@ packages:
     resolution: {integrity: sha512-NOW9QQXMoZGg/oqnVNoNTTIFEIid1627WCffUBJEdMxYApq7mNE7CpzucIPc+ZQg25Phej7IJSmX3hO+oblOtQ==}
     engines: {node: '>=0.10.0'}
 
-  language-c@https://codeload.github.com/atom/language-c/tar.gz/af1e7f5ec8a2db9337a7e0c86e5286d5cef47d3d:
-    resolution: {gitHosted: true, integrity: sha512-/LvKOhfpZlS4kgJvrPg0pX48u5V4kRn4iCZxgoFciwPkdjf5dbXgwSAUjflareRzYLzpZq+aEj8S1WNwy+hUHA==, tarball: https://codeload.github.com/atom/language-c/tar.gz/af1e7f5ec8a2db9337a7e0c86e5286d5cef47d3d}
-    version: 0.60.19
-
-  language-clojure@https://codeload.github.com/atom/language-clojure/tar.gz/54cde5069ea45b8c63a1000086031702e9d5f392:
-    resolution: {gitHosted: true, integrity: sha512-8dlLhHM8JZOQBo1IzCn/uFYUgpETHerN828E0S5C46k3Shty+0gTwmJZrZcBtXzTxzZCGQgKdVYcc09Ah/mjFQ==, tarball: https://codeload.github.com/atom/language-clojure/tar.gz/54cde5069ea45b8c63a1000086031702e9d5f392}
-    version: 0.22.8
-
-  language-coffee-script@https://codeload.github.com/atom/language-coffee-script/tar.gz/b76b47f7d3fc04c90303af7920af034272fe8e8f:
-    resolution: {gitHosted: true, integrity: sha512-K2FbLr/j3HmpwVLYHC1QaDlsQdZMoWQ+4BQtunlVKcYeR8Ro5rTS0dq9OSkDxayrq+eX4hVuSLXB/o/h55K5Lw==, tarball: https://codeload.github.com/atom/language-coffee-script/tar.gz/b76b47f7d3fc04c90303af7920af034272fe8e8f}
-    version: 0.50.0
-
-  language-csharp@https://codeload.github.com/atom/language-csharp/tar.gz/c2fea34f343b699bc960616eca0f8dc0f7701845:
-    resolution: {gitHosted: true, integrity: sha512-yp24OomRafH+5vfLYTbuLwu0uBgOpZeGoaH/bVmZsAIiYkuvJ/lH5Stvdg2i1ZQSk4lRIDd55fKKqeTGAIwFiQ==, tarball: https://codeload.github.com/atom/language-csharp/tar.gz/c2fea34f343b699bc960616eca0f8dc0f7701845}
-    version: 1.1.0
-    engines: {atom: '>0.50.0'}
-
-  language-css@https://codeload.github.com/atom/language-css/tar.gz/01cfa5a2e6dafb341e987bdd02675259950d3be7:
-    resolution: {gitHosted: true, integrity: sha512-4mefYNnUsL+InqfnOAdEIAsOO1iwa99rlceMli5a7OVXmQ8RYe78d97VeWkXLtiiC4P2qchLSY6vPOiumRMCuw==, tarball: https://codeload.github.com/atom/language-css/tar.gz/01cfa5a2e6dafb341e987bdd02675259950d3be7}
-    version: 0.45.1
-
-  language-gfm@https://codeload.github.com/atom/language-gfm/tar.gz/ce39df9b892ae8d0aac5e1267244a5dc1e3bab01:
-    resolution: {gitHosted: true, integrity: sha512-TH9o9oCfIvpgtpVmH1cIUCTR0LSC6qKfwsZ/06Y2nHCQjBQdUprZxeUWSamx/ukN5cBxsfG+DMJQXK/z0/lCaA==, tarball: https://codeload.github.com/atom/language-gfm/tar.gz/ce39df9b892ae8d0aac5e1267244a5dc1e3bab01}
-    version: 0.90.8
-
-  language-git@https://codeload.github.com/atom/language-git/tar.gz/738a900314211d9f5bbcf0c3f35a34474844a81c:
-    resolution: {gitHosted: true, integrity: sha512-jhB7lRjRHWjooGx96Y11RnDkkDd8yPhjNtk655ZILsFm4fb01a0tFVWhLZcqEm7Sj5sbR/Dj2dWNqLcU+8EBsA==, tarball: https://codeload.github.com/atom/language-git/tar.gz/738a900314211d9f5bbcf0c3f35a34474844a81c}
-    version: 0.19.1
-
-  language-go@https://codeload.github.com/atom/language-go/tar.gz/16c8071aecf748303ef4cd4bbcffaff46db8d23d:
-    resolution: {gitHosted: true, integrity: sha512-adqBhUToke7n1G+TOtc4vW6azo6jmIUJo9F3lvj0WDhoWKmwxNwyYnh4wUXSTeqdld3PEaNSbB+0MRt9miNKAg==, tarball: https://codeload.github.com/atom/language-go/tar.gz/16c8071aecf748303ef4cd4bbcffaff46db8d23d}
-    version: 0.47.2
-
-  language-html@https://codeload.github.com/atom/language-html/tar.gz/8ab471db6a9c2da9936dd9483bd4f05df24b0b2b:
-    resolution: {gitHosted: true, integrity: sha512-w2fc8e9aocSHWJi2rjigqCS/sA8gKsPJ66QFLwoDlRJj67qInlYKo0g8/JGzHE0+NT+WSL0Yt73zQG7PA5C8gg==, tarball: https://codeload.github.com/atom/language-html/tar.gz/8ab471db6a9c2da9936dd9483bd4f05df24b0b2b}
-    version: 0.53.1
-
-  language-hyperlink@https://codeload.github.com/atom/language-hyperlink/tar.gz/96bda003585e8148aaa2a46c12a9409a9d3b58b2:
-    resolution: {gitHosted: true, integrity: sha512-kOWOb3Dy8Mc6F61/ZNxqVMCPiyqFHmyMO2OX08VMjdFn0DGjpXPkA2GqnppEbC+LYymoLzs2PDIRfYm12gH2QQ==, tarball: https://codeload.github.com/atom/language-hyperlink/tar.gz/96bda003585e8148aaa2a46c12a9409a9d3b58b2}
-    version: 0.17.1
-
-  language-java@https://codeload.github.com/atom/language-java/tar.gz/5f2f890609752c358d093efbfb1d8b0ce91af2f1:
-    resolution: {gitHosted: true, integrity: sha512-QGncTyyZDkQqYxJGT3+FO4l4fek+gVr2ymk+93ADRglzSCd8WzCnblvJl3RDwpCkOY6s0Slh9XLviOxcWdPqLA==, tarball: https://codeload.github.com/atom/language-java/tar.gz/5f2f890609752c358d093efbfb1d8b0ce91af2f1}
-    version: 0.32.1
-
-  language-javascript@https://codeload.github.com/atom/language-javascript/tar.gz/c3443f016c074c362d174cc50ee8ff26b8e36851:
-    resolution: {gitHosted: true, integrity: sha512-f4Zt0zhj3yah5WEYAsDM4FUi7SrvLvKzNd3WvM947S/Xh5ISjYTU0nZtaLhqcyzxql7o5+B4FkQ+r3d0qWnYXQ==, tarball: https://codeload.github.com/atom/language-javascript/tar.gz/c3443f016c074c362d174cc50ee8ff26b8e36851}
-    version: 0.134.1
-
-  language-json@https://codeload.github.com/atom/language-json/tar.gz/98bf51be7145dd65f2da1b1c7bf5b143028714dc:
-    resolution: {gitHosted: true, integrity: sha512-+A6PQUCVcLZmK3tNg+tUmlS2kf2HhQl2ULNZnF4fKxW+xpWVmjO9wwHwhzVtBfvBVzt3hGQXKZXUajdlI4C6xw==, tarball: https://codeload.github.com/atom/language-json/tar.gz/98bf51be7145dd65f2da1b1c7bf5b143028714dc}
-    version: 1.0.5
-
-  language-less@https://codeload.github.com/atom/language-less/tar.gz/4a1426a08d40512291946e697183c9290fc59f19:
-    resolution: {gitHosted: true, integrity: sha512-JgawgTsWfzLJdD8ecDQeDpHfDlUBqPtrftFmS2P9TDE105mgLdku3fxaoFUEQQmATuNBqghUGUCmcYdRO/rI6w==, tarball: https://codeload.github.com/atom/language-less/tar.gz/4a1426a08d40512291946e697183c9290fc59f19}
-    version: 0.34.3
-
-  language-make@https://codeload.github.com/atom/language-make/tar.gz/498cbe10cbb41d56c38c5205dea27beb19d0a2d5:
-    resolution: {gitHosted: true, integrity: sha512-fsP9ykVlcRcRTGWJ9bxyyHVFObpZ9QcKhNo+Cpg4xFfEkZLA2/g18/dn7BJ9t3e1Ql0tkamiB55loosXxQjzWg==, tarball: https://codeload.github.com/atom/language-make/tar.gz/498cbe10cbb41d56c38c5205dea27beb19d0a2d5}
-    version: 0.23.0
-
-  language-mustache@https://codeload.github.com/atom/language-mustache/tar.gz/ea735f51e3f7f1b7c8e99539e46d961e343b2345:
-    resolution: {gitHosted: true, integrity: sha512-xNRMhlA8JNVy/UOXUWRBvGtaUjOwmGR1m/gPqK+vnFpapfjHUmCQjWQ7aBTcvjPmecDw59SfGro/C33sqDjIAQ==, tarball: https://codeload.github.com/atom/language-mustache/tar.gz/ea735f51e3f7f1b7c8e99539e46d961e343b2345}
-    version: 0.14.5
-
-  language-objective-c@https://codeload.github.com/atom/language-objective-c/tar.gz/1c490d387602c74b1c1707a5849c983d8bb20cea:
-    resolution: {gitHosted: true, integrity: sha512-af+BoOE1QLZgHm4jWFAveyVdYpZ5lfW4EkczLBYLpJsNyZDyGJBEF4XursYkJTa7gCHkC1mPzV0m4AekNeHO5Q==, tarball: https://codeload.github.com/atom/language-objective-c/tar.gz/1c490d387602c74b1c1707a5849c983d8bb20cea}
-    version: 0.16.0
-
-  language-perl@https://codeload.github.com/atom/language-perl/tar.gz/c3f8900382f7167d9c09c993364abf1cc36b2e07:
-    resolution: {gitHosted: true, integrity: sha512-5qG1YmjaHFdrYW67IjY2iyHzP90TWsEIIzVBRpyOpLYH+msT2tII7hJS6XgUjUkN84jnuuVAUyFX8ILDp37sFQ==, tarball: https://codeload.github.com/atom/language-perl/tar.gz/c3f8900382f7167d9c09c993364abf1cc36b2e07}
-    version: 0.38.1
-
-  language-php@https://codeload.github.com/atom/language-php/tar.gz/36a073b084befb421eb2d95438d0210fa9c77197:
-    resolution: {gitHosted: true, integrity: sha512-F+5i+PyejI5QCYzR5pIXzNN9M2IpLSLQel/02uzR8Rci+C9x1iXF79+5dVBlo5U7bNTBSzme8rtOgQQbvtkOIQ==, tarball: https://codeload.github.com/atom/language-php/tar.gz/36a073b084befb421eb2d95438d0210fa9c77197}
-    version: 0.48.1
-
-  language-property-list@https://codeload.github.com/atom/language-property-list/tar.gz/d2abd7d9ada85b56a90bfaf5cfec1a6efaef1c57:
-    resolution: {gitHosted: true, integrity: sha512-Uc46yhWAyPMWuKNQ4BVdjdnBFKAf7qnNIb3aHEPFz/NooQqK7tmKHM85ITPZfwboCMvjMiwFqeD62uarqmRC+A==, tarball: https://codeload.github.com/atom/language-property-list/tar.gz/d2abd7d9ada85b56a90bfaf5cfec1a6efaef1c57}
-    version: 0.9.1
-
-  language-python@https://codeload.github.com/atom/language-python/tar.gz/fd7182548b88405380ce05c1a52e712c20fabc47:
-    resolution: {gitHosted: true, integrity: sha512-Pij3WY3JR+7GkxVYLclao8PFb0VtOC2NPOVJlELGqJ9pQaKVxKts/M5f0CxD9uigGqyNm1LRucDB2MsCS1lQGA==, tarball: https://codeload.github.com/atom/language-python/tar.gz/fd7182548b88405380ce05c1a52e712c20fabc47}
-    version: 0.53.6
-
-  language-ruby-on-rails@https://codeload.github.com/atom/language-ruby-on-rails/tar.gz/c51d37c2c14ee4fb950460c8f21bfd2d0eb95ee4:
-    resolution: {gitHosted: true, integrity: sha512-7kZl6dwSb31WZVu/LUVKGBYkjyp6xBYAIa/GgQHO1GV6DrFZfDO7G70vdXeQZjOJsbdJA2WXcKNEb4C3vUJEYg==, tarball: https://codeload.github.com/atom/language-ruby-on-rails/tar.gz/c51d37c2c14ee4fb950460c8f21bfd2d0eb95ee4}
-    version: 0.25.3
-
-  language-ruby@https://codeload.github.com/atom/language-ruby/tar.gz/a8df7251b30482e4c718cb18e9b4a9c5b3779c70:
-    resolution: {gitHosted: true, integrity: sha512-XlZnXzneHz7Mhd23n88hBALcvpjJ+XgceujkhuPPHkoOnei84oCurDGft5S0bYN+XJdbdQV63NxtEG43hQSNUA==, tarball: https://codeload.github.com/atom/language-ruby/tar.gz/a8df7251b30482e4c718cb18e9b4a9c5b3779c70}
-    version: 0.73.0
-
-  language-sass@https://codeload.github.com/atom/language-sass/tar.gz/32ee25fa7828e277462737d1821b8fc5d84e14a2:
-    resolution: {gitHosted: true, integrity: sha512-jOwh8REvaGfCSmTwqbnQlQ4nXizsNmdKjU9qHwRz+nmfD7leEMVo/a3p4KZpFr4SUbltlRd8ZoyNKdFgCAJ6Zw==, tarball: https://codeload.github.com/atom/language-sass/tar.gz/32ee25fa7828e277462737d1821b8fc5d84e14a2}
-    version: 0.62.1
-
-  language-shellscript@https://codeload.github.com/atom/language-shellscript/tar.gz/b4e945380ecd130089e9514fe5adca7152c3b253:
-    resolution: {gitHosted: true, integrity: sha512-y7sgZWI6tO68oERF13nCV/JkYwBjvA0iyvFO5lm4imKyt0J5zjhWkDip/DtEkmXtGRRZlQ97d2Wt+AtFae1adg==, tarball: https://codeload.github.com/atom/language-shellscript/tar.gz/b4e945380ecd130089e9514fe5adca7152c3b253}
-    version: 0.28.2
-
-  language-source@https://codeload.github.com/atom/language-source/tar.gz/cb2798ff79ae31cdd46bab7e8e01a257dd94cbfa:
-    resolution: {gitHosted: true, integrity: sha512-KxBJmpaDJIaSofGlpO+gPylKDJD8dlNGM9TshcijDNVgc3D9eSHYEnCoAk+TvwWpzMfZPelFmtMVTHpceVQedA==, tarball: https://codeload.github.com/atom/language-source/tar.gz/cb2798ff79ae31cdd46bab7e8e01a257dd94cbfa}
-    version: 0.9.0
-
-  language-sql@https://codeload.github.com/atom/language-sql/tar.gz/8ad4e7508513fb81ee1a719e4749e58ab8c42e2c:
-    resolution: {gitHosted: true, integrity: sha512-CKUpdxgcftMz9zQ0M6AQ5wiJACpjISL9zPwrjNSRSTLqv4QPgRhJu6YS8BXjBEpItTkMI5lSiKjLA79QoimyVA==, tarball: https://codeload.github.com/atom/language-sql/tar.gz/8ad4e7508513fb81ee1a719e4749e58ab8c42e2c}
-    version: 0.25.10
-
-  language-text@https://codeload.github.com/atom/language-text/tar.gz/28e0690ebd5dc78a3442313b26fb3765998c26cf:
-    resolution: {gitHosted: true, integrity: sha512-w1shujGCBbpnkqF7TMrw7HF3VnKL5DQ/USsw846U2OlbPU1oje77sSp2O3LzijDtrkSVQDHHI51dwI5iL/hsWw==, tarball: https://codeload.github.com/atom/language-text/tar.gz/28e0690ebd5dc78a3442313b26fb3765998c26cf}
-    version: 0.7.4
-
-  language-todo@https://codeload.github.com/atom/language-todo/tar.gz/18859d1201f743ec4e1590e5805d7493950cad9b:
-    resolution: {gitHosted: true, integrity: sha512-F5nQEeg9Z/U14yZP0JQz+OvbyFsxHD0kLBafns7JrkFDF7/YSlE7NP0XG56FbLZTP2mCbHxG/hS3mLeq79dEAQ==, tarball: https://codeload.github.com/atom/language-todo/tar.gz/18859d1201f743ec4e1590e5805d7493950cad9b}
-    version: 0.29.4
-
-  language-toml@https://codeload.github.com/atom/language-toml/tar.gz/83510d0cd34aedefd62b3d743640cba66f60c09a:
-    resolution: {gitHosted: true, integrity: sha512-ux6DtplR7zT3MXfq3EEJ19T49pXKmPnUuMEjuTSytt6NkZvZrsZOgqzYE7icmwL8ElEobSVAYCUgo5gcnhzUuQ==, tarball: https://codeload.github.com/atom/language-toml/tar.gz/83510d0cd34aedefd62b3d743640cba66f60c09a}
-    version: 0.20.0
-
-  language-typescript@https://codeload.github.com/atom/language-typescript/tar.gz/08eb099674537e9837b0f06eea74e57d682ea89e:
-    resolution: {gitHosted: true, integrity: sha512-DHAinLn648YSsHA+rtoYvXXzKzWJPZfBJ3sx1yO/0ALAhDBUp2AqDBqZntq4dWEv8U2RBof9Ph9L7YDBpi1ciw==, tarball: https://codeload.github.com/atom/language-typescript/tar.gz/08eb099674537e9837b0f06eea74e57d682ea89e}
-    version: 0.6.3
-    engines: {atom: '>=1.19.1'}
-
-  language-xml@https://codeload.github.com/atom/language-xml/tar.gz/c5d2003b46131f6481bd4203e5b0260677888cab:
-    resolution: {gitHosted: true, integrity: sha512-dI1QEYMQSSxq2DfqB6FaL5OVNN2Wv9gLfgmFwWKR0l1LaZxOa0D0g0rRLp0sQK0yzVtjOsUyoz5Pjv6fZuItzQ==, tarball: https://codeload.github.com/atom/language-xml/tar.gz/c5d2003b46131f6481bd4203e5b0260677888cab}
-    version: 0.35.3
-
-  language-yaml@https://codeload.github.com/atom/language-yaml/tar.gz/f8d98ba7d651e3a8f15f8c5f13982e97c380835c:
-    resolution: {gitHosted: true, integrity: sha512-TmcGaOYe15eyQ1s86Y3f2xBID2O495zMkOsh3uMw1DokaZWogKpTrpAZ+QgPwYMqPx/a9sTJvQijCvculUxSCw==, tarball: https://codeload.github.com/atom/language-yaml/tar.gz/f8d98ba7d651e3a8f15f8c5f13982e97c380835c}
-    version: 0.32.0
+  kuler@2.0.0:
+    resolution: {integrity: sha512-Xq9nH7KlWZmXAtodXDDRE7vs6DU1gTU8zYDHDiWLSip45Egwq3plLHzPn27NgvzL2r1LMPC1vdqh98sQxtqj4A==}
 
   lazy-cache@1.0.4:
     resolution: {integrity: sha512-RE2g0b5VGZsOCFOCgP7omTRYFqydmZkBwl5oNnQ1lDYC57uyO9KqNnNVxT7COSHTxrRCWVcAVOcbjk+tvh/rgQ==}
@@ -3481,6 +4420,9 @@ packages:
   line-top-index@0.3.1:
     resolution: {integrity: sha512-N2jwGBhwgfTvsKZLLZwDOmQRFkLTDJ2PE9d2OI9ib5XGuLdFJa/EzciGxUPjhVLncVjfw1R7VW9YlZXTl1732A==}
 
+  lines-and-columns@1.2.4:
+    resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
+
   load-json-file@2.0.0:
     resolution: {integrity: sha512-3p6ZOGNbiX4CdvEd1VcE6yi78UrGNpjHO33noGwHCnT/o2fyllJDepsm8+mFFv/DvtwFHht5HIHSyOy5a+ChVQ==}
     engines: {node: '>=4'}
@@ -3496,6 +4438,10 @@ packages:
   locate-path@3.0.0:
     resolution: {integrity: sha512-7AO748wWnIhNqAuaty2ZWHkQHRSNfPVIsPIfwEOWO22AmaoVrWavlOcMR5nzTLNYvp36X220/maaRsrec1G65A==}
     engines: {node: '>=6'}
+
+  locate-path@6.0.0:
+    resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==}
+    engines: {node: '>=10'}
 
   lodash._arraycopy@3.0.0:
     resolution: {integrity: sha512-RHShTDnPKP7aWxlvXKiDT6IX2jCs6YZLCtNhOru/OX2Q/tzX295vVBK5oX1ECtN+2r86S0Ogy8ykP1sgCZAN0A==}
@@ -3554,6 +4500,9 @@ packages:
   lodash._pickbycallback@3.0.0:
     resolution: {integrity: sha512-DVP27YmN0lB+j/Tgd/+gtxfmW/XihgWpQpHptBuwyp2fD9zEBRwwcnw6Qej16LUV8LRFuTqyoc0i6ON97d/C5w==}
 
+  lodash.assign@4.2.0:
+    resolution: {integrity: sha512-hFuH8TY+Yji7Eja3mGiuAxBqLagejScbG8GbG0j6o9vzn0YL14My+ktnqtZgFTosKymC9/44wP6s7xyuLfnClw==}
+
   lodash.clonedeep@3.0.2:
     resolution: {integrity: sha512-I8MpGh5z+6OixDAAb21teLSZDmqVPjlq02Q7ZFrbn2xnQHYYuJf6on/94SWpF/p0s3p/cEv/53ro4AhDOfCR0g==}
 
@@ -3592,6 +4541,9 @@ packages:
     resolution: {integrity: sha512-vC3fSzZDmPlwk+kCGYMQyUpPeRBgmOK/WrhmjlWVUjEch35gQR3iRbCV9rL7KgMHVeVhnq7A+TRrPvzvg67y9w==}
     deprecated: This package is deprecated. Use destructuring assignment syntax instead.
 
+  lodash.pickby@4.6.0:
+    resolution: {integrity: sha512-AZV+GsS/6ckvPOVQPXSiFFacKvKB4kOQu6ynt9wz0F3LO4R9Ij4K1ddYsIytDpSgLz88JHd9P+oaLeej5/Sl7Q==}
+
   lodash.restparam@3.6.1:
     resolution: {integrity: sha512-L4/arjjuq4noiUJpt3yS6KIKDtJwNe2fIYgMqyYYKoeIfV1iEqvPwhCx23o+R9dzouGihDAPN1dTIRWa7zk8tw==}
 
@@ -3611,6 +4563,16 @@ packages:
   log4js@6.7.0:
     resolution: {integrity: sha512-KA0W9ffgNBLDj6fZCq/lRbgR6ABAodRIDHrZnS48vOtfKa4PzWImb0Md1lmGCdO3n3sbCm/n1/WmrNlZ8kCI3Q==}
     engines: {node: '>=8.0'}
+
+  logform@2.7.0:
+    resolution: {integrity: sha512-TFYA4jnP7PVbmlBIfhlSe+WKxs9dklXMTEGcBCIvLhE/Tn3H6Gk1norupVW7m5Cnd4bLcr08AytbyV/xj7f/kQ==}
+    engines: {node: '>= 12.0.0'}
+
+  lolex@2.7.5:
+    resolution: {integrity: sha512-l9x0+1offnKKIzYVjyXU2SiwhXDLekRzKyhnbyldPHvC7BvLPVpdNUNR2KeMAiCN2D/kLNttZgQD5WjSxuBx3Q==}
+
+  lolex@5.1.2:
+    resolution: {integrity: sha512-h4hmjAvHTmd+25JSwrtTIuwbKdwg5NzZVRMLn9saij4SZaepCrTCxPr35H/3bjwfMJtN+t3CX8672UIkglz28A==}
 
   longest@1.0.1:
     resolution: {integrity: sha512-k+yt5n3l48JU4k8ftnKG6V7u32wyH2NfKzeMto9F/QRE0amxy/LayxwlvjjkZEIzqR+19IrtFO8p5kB9QaYUFg==}
@@ -3648,12 +4610,11 @@ packages:
     resolution: {integrity: sha512-7GmjZOckV+gzm4PM1/LcWIsZIRsSkAVmIchoEf5xjquNKU0Ti5KUvGQ3dl/7VsbZIduMOPwRDXrvpo3LVJ0Pmg==}
     hasBin: true
 
+  makeerror@1.0.12:
+    resolution: {integrity: sha512-JmqCvUhmt43madlpFzG4BQzG2Z3m6tvQDNKdClZnO3VbIudJYmxsT0FNJMeiB2+JTSlTQTSbU8QdesVmwJcmLg==}
+
   map-stream@0.1.0:
     resolution: {integrity: sha512-CkYQrPYZfWnu/DAmVCpTSX/xHpKZ80eKh2lAkyA6AJTef6bW+6JpbQZN5rofum7da+SyN1bi5ctTm+lTfcCW3g==}
-
-  markdown-preview@https://codeload.github.com/atom/markdown-preview/tar.gz/c6df136f67f498223e0ab7f8172b716c273f7705:
-    resolution: {gitHosted: true, integrity: sha512-j8kFfJGpmu/Jp5c7CuLXAwexwqpO7yIRi15Z2caPXiz9h69+bze/HgU8ViW8EmXvft1u8YP1tMyfwBeh6iWbhA==, tarball: https://codeload.github.com/atom/markdown-preview/tar.gz/c6df136f67f498223e0ab7f8172b716c273f7705}
-    version: 0.160.2
 
   marked@0.3.19:
     resolution: {integrity: sha512-ea2eGWOqNxPcXv8dyERdSr/6FmzvWwzjMxpfGB/sbMccXoct+xY+YukPD+QTUZwyvK7BZwcr4m21WBOW41pAkg==}
@@ -3770,6 +4731,10 @@ packages:
   mkdirp-classic@0.5.3:
     resolution: {integrity: sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==}
 
+  mkdirp@0.3.0:
+    resolution: {integrity: sha512-OHsdUcVAQ6pOtg5JYWpCBo9W/GySVuwvP9hueRMW7UqshC0tbfzLv8wjySTPm3tfUZ/21CE9E1pJagOA91Pxew==}
+    deprecated: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)
+
   mkdirp@0.3.5:
     resolution: {integrity: sha512-8OCq0De/h9ZxseqzCH8Kw/Filf5pF/vMI6+BH7Lu0jXz2pqYCjTAQRolSxRIi+Ax+oCCjlxoJMP0YQ4XlrQNHg==}
     deprecated: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)
@@ -3799,6 +4764,11 @@ packages:
     peerDependencies:
       mocha: '>=3.1.2'
 
+  mocha@2.5.3:
+    resolution: {integrity: sha512-jNt2iEk9FPmZLzL+sm4FNyOIDYXf2wUU6L4Cc8OIKK/kzgMHKPi4YhTZqG4bW4kQVdIv6wutDybRhXfdnujA1Q==}
+    engines: {node: '>= 0.8.x'}
+    hasBin: true
+
   mocha@3.5.3:
     resolution: {integrity: sha512-/6na001MJWEtYxHOV1WLfsmR4YIynkUEhBwzsb+fk2qmQ3iqsi258l/Q2MWHJMImAcNpZ8DEdYAK72NHoIQ9Eg==}
     engines: {node: '>= 0.10.x', npm: '>= 1.4.x'}
@@ -3815,11 +4785,18 @@ packages:
   moment@2.29.4:
     resolution: {integrity: sha512-5LC9SOxjSc2HF6vO2CyuTDNivEdoz2IvyJJGj6X8DJ0eFyfszE0QiEd+iXmBvUP3WHxSjFH/vIsA0EN00cgr8w==}
 
+  moo-server@1.3.0:
+    resolution: {integrity: sha512-9A8/eor2DXwpv1+a4pZAAydqLFVrWoKoO1fzdzqLUhYVXAO1Kgd1FR2gFZi7YdHzF0s4W8cDNwCfKJQrvLqxDw==}
+    engines: {node: '>v0.4.10'}
+
   mout@0.11.1:
     resolution: {integrity: sha512-pK9VNiLE3QgGBrC/3ICAscwOLU7oTNeK2l32uqNAioBYtB2tQAfSsGDNChUlk7CP23126mc5lUt6+na9FlN8JA==}
 
   mout@1.2.4:
     resolution: {integrity: sha512-mZb9uOruMWgn/fw28DG4/yE3Kehfk1zKCLhuDU2O3vlKdnBBr4XaOCqVTflJ5aODavGUPqFHZgrFX3NJVuxGhQ==}
+
+  ms@0.7.1:
+    resolution: {integrity: sha512-lRLiIR9fSNpnP6TC4v8+4OU7oStC01esuNowdQ34L+Gk8e5Puoc88IqJ+XAY/B3Mn2ZKis8l8HX90oU8ivzUHg==}
 
   ms@2.0.0:
     resolution: {integrity: sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A==}
@@ -3857,6 +4834,9 @@ packages:
   napi-build-utils@1.0.2:
     resolution: {integrity: sha512-ONmRUqK7zj7DWX0D9ADe03wbwOBZxNAfF20PlGfCWQcD3+/MakShIHrMqx9YwPTfxDdF1zLeL+RGZiR9kGMLdg==}
 
+  native-promise-only@0.8.1:
+    resolution: {integrity: sha512-zkVhZUA3y8mbz652WrL5x0fB0ehrBkulWT3TomAQ9iDtyXZvzKeEA6GPxAItBYeNYl5yngKRX612qHOhvMkDeg==}
+
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
@@ -3876,6 +4856,9 @@ packages:
 
   next-tick@1.1.0:
     resolution: {integrity: sha512-CXdUiJembsNjuToQvxayPZF9Vqht7hewsvy2sOWafLvi2awflj9mOC6bHIg50orX8IJvWKY9wYQ/zB2kogPslQ==}
+
+  nise@1.5.3:
+    resolution: {integrity: sha512-Ymbac/94xeIrMf59REBPOv0thr+CJVFMhrlAkW/gjCIE58BGQdCj0x7KRCb3yz+Ga2Rz3E9XXSvUyyxqqhjQAQ==}
 
   nise@4.1.0:
     resolution: {integrity: sha512-eQMEmGN/8arp0xsvGoQ+B1qvSkR73B1nWSCh7nOt5neMCtwcQVYQGdzQMhcNscktTsWB54xnlSQFzOAPJD8nXA==}
@@ -3931,11 +4914,6 @@ packages:
   normalize-url@4.5.1:
     resolution: {integrity: sha512-9UZCFRHQdNrfTpGg8+1INIg93B6zE0aXMVFkw1WFwvO4SlZywU6aLg5Of0Ap/PgcbSw4LNxvMWXMeugwMCX0AA==}
     engines: {node: '>=8'}
-
-  notifications@https://codeload.github.com/atom/notifications/tar.gz/47da1756c8ca5ea4805eabafcb90eba85fa26108:
-    resolution: {gitHosted: true, integrity: sha512-jjzwIpJsMxB3rvqHI2cKDzK2t9cSWwvHSROB2IpAFHe4ckZKxHM76FbLuz3m5z9g/dFiWQ6KECwzXqQxESEseg==, tarball: https://codeload.github.com/atom/notifications/tar.gz/47da1756c8ca5ea4805eabafcb90eba85fa26108}
-    version: 0.72.1
-    engines: {atom: '>0.50.0'}
 
   npm-conf@1.1.3:
     resolution: {integrity: sha512-Yic4bZHJOt9RCFbRP3GgpqhScOY4HH3V2P8yBj6CeYq118Qr+BLXqT2JvpJ00mryLESpgOxf5XlFv4ZjXxLScw==}
@@ -4011,6 +4989,9 @@ packages:
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
+  one-time@1.0.0:
+    resolution: {integrity: sha512-5DXOiRKwuSEcQ/l0kGCF6Q3jcADFv5tSmRaJck/OqkVFcOzutB134KRSfF0xDrL39MNnqxbHBbUUcjZIhTgb2g==}
+
   onetime@1.1.0:
     resolution: {integrity: sha512-GZ+g4jayMqzCRMgB2sol7GiCLjKfS1PINkjmx8spcKce1LiVqcbQreXwqs2YAFXC6R03VIG28ZS31t8M866v6A==}
     engines: {node: '>=0.10.0'}
@@ -4022,9 +5003,9 @@ packages:
   oniguruma@7.2.3:
     resolution: {integrity: sha512-PZZcE0yfg8Q1IvaJImh21RUTHl8ep0zwwyoE912KqlWVrsGByjjj29sdACcD1BFyX2bLkfuOJeP+POzAGVWtbA==}
 
-  open-on-github@https://codeload.github.com/atom/open-on-github/tar.gz/c12ffbefcb79cdff4661de5954e0fa522bfadef7:
-    resolution: {gitHosted: true, integrity: sha512-Mmqu7MFRt7Yoqfpj7CoEVr78UEDvIwWjdHsjmClkK2s1GGrpJd03tbCyUWxPO1WyFIOWR3BlPH5b+CzW2XoV/g==, tarball: https://codeload.github.com/atom/open-on-github/tar.gz/c12ffbefcb79cdff4661de5954e0fa522bfadef7}
-    version: 1.3.2
+  opencollective-postinstall@2.0.3:
+    resolution: {integrity: sha512-8AV/sCtuzUeTo8gQK5qDZzARrulB3egtLzFgteqB2tcT4Mw7B8Kt7JcDHmltjz6FOAHsvTevk70gZEbhM4ZS9Q==}
+    hasBin: true
 
   optimist@0.5.2:
     resolution: {integrity: sha512-r9M8ZpnM9SXV5Wii7TCqienfcaY3tAiJe9Jchof87icbmbruKgK0xKXngmrnowTDnEawmmI1Qbha59JEoBkBGA==}
@@ -4075,6 +5056,10 @@ packages:
     resolution: {integrity: sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w==}
     engines: {node: '>=6'}
 
+  p-limit@3.1.0:
+    resolution: {integrity: sha512-TYOanM3wGwNGsZN2cVTYPArw454xnXj5qmWF1bEoAc4+cU/ol7GVh7odevjp1FNHduHc3KZMcFduxU5Xc6uJRQ==}
+    engines: {node: '>=10'}
+
   p-locate@2.0.0:
     resolution: {integrity: sha512-nQja7m7gSKuewoVRen45CtVfODR3crN3goVQ0DDZ9N3yHxgpkuBhZqsaiotSQRrADUrne346peY7kT3TSACykg==}
     engines: {node: '>=4'}
@@ -4082,6 +5067,10 @@ packages:
   p-locate@3.0.0:
     resolution: {integrity: sha512-x+12w/To+4GFfgJhBEpiDcLozRJGegY+Ei7/z0tSLkMmxGZNybVMSfWj9aJn8Z5Fc7dBUNJOOVgPv2H7IwulSQ==}
     engines: {node: '>=6'}
+
+  p-locate@5.0.0:
+    resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
+    engines: {node: '>=10'}
 
   p-try@1.0.0:
     resolution: {integrity: sha512-U1etNYuMJoIz3ZXSrrySFjsXQTWOx2/jdi86L+2pRvph/qMKL6sbcCYdH23fqsbm8TH2Gn0OybpT4eSFlCVHww==}
@@ -4091,12 +5080,12 @@ packages:
     resolution: {integrity: sha512-R4nPAVTAU0B9D35/Gk3uJf/7XYbQcyohSKdvAxIRSNghFl4e71hVoGnBNQz9cWaXxO2I10KTC+3jMdvvoKw6dQ==}
     engines: {node: '>=6'}
 
-  package-generator@https://codeload.github.com/atom/package-generator/tar.gz/5c45f800715341de13804af6e8d08e581efb53b3:
-    resolution: {gitHosted: true, integrity: sha512-dOwM9qSmv3AQi2fDalrjr8Kix8nOmiQ7u+0zt82oq4syryU0bkbnHv7q9en6RZiPcAPkYhCpcXALIZTLAiqt2w==, tarball: https://codeload.github.com/atom/package-generator/tar.gz/5c45f800715341de13804af6e8d08e581efb53b3}
-    version: 1.3.0
-
   package-json-from-dist@1.0.1:
     resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
+
+  parent-module@1.0.1:
+    resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
+    engines: {node: '>=6'}
 
   parse-json@2.2.0:
     resolution: {integrity: sha512-QR/GGaKCkhwk1ePQNYDRKYZ3mwU9ypsKhB0XyFnLQdomyEqk3e8wpW3V5Jp88zbxK4n5ST1nqo+g9juTpownhQ==}
@@ -4105,6 +5094,10 @@ packages:
   parse-json@4.0.0:
     resolution: {integrity: sha512-aOIos8bujGN93/8Ox/jPLh7RwVnPEysynVFE+fQZyg6jKELEHwzgKdLRFHUgXJL6kylijVSBC4BvN9OmsB48Rw==}
     engines: {node: '>=4'}
+
+  parse-json@5.2.0:
+    resolution: {integrity: sha512-ayCKvm/phCGxOkYRSCM82iDwct8/EonSEgCSxWxD7ve6jHggsFl4fZVQBPRNgQoKiuV/odhFrGzQXZwbifC8Rg==}
+    engines: {node: '>=8'}
 
   parse5-htmlparser2-tree-adapter@7.0.0:
     resolution: {integrity: sha512-B77tOZrqqfUfnVcOrUvfdLbz4pu4RopLD/4vmu3HUPswwTA8OH0EMW9BlWR2B0RCoiZRAHEUu7IxeP1Pd1UU+g==}
@@ -4123,6 +5116,10 @@ packages:
   path-exists@3.0.0:
     resolution: {integrity: sha512-bpC7GYwiDYQ4wYLe+FA8lhRjhQCMcQGuSgGGqDkg/QerRWw9CmGRT0iSOVRSZJ29NMLZgIzqaljJ63oaL4NIJQ==}
     engines: {node: '>=4'}
+
+  path-exists@4.0.0:
+    resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==}
+    engines: {node: '>=8'}
 
   path-is-absolute@1.0.1:
     resolution: {integrity: sha512-AVbw3UJ2e9bq64vSaS9Am0fje1Pa8pbGqTTsmXfaIiMpnr5DlDhfJOuLj9Sf95ZPVDAUerDfEk88MPmPe7UCQg==}
@@ -4149,6 +5146,10 @@ packages:
     resolution: {integrity: sha512-dUnb5dXUf+kzhC/W/F4e5/SkluXIFf5VUHolW1Eg1irn1hGWjPGdsRcvYJ1nD6lhk8Ir7VM0bHJKsYTx8Jx9OQ==}
     engines: {node: '>=4'}
 
+  path-type@4.0.0:
+    resolution: {integrity: sha512-gDKb8aZMDeD/tZWs9P6+q0J9Mwkdl6xMV8TjnGP3qJVJ06bdMgkbBlLU8IdfOsIsFz2BW1rNVT3XuNEl8zPAvw==}
+    engines: {node: '>=8'}
+
   pathval@1.1.1:
     resolution: {integrity: sha512-Dp6zGqpTdETdR63lehJYPeIOqpiNBNtc7BpWSLrOje7UaIsE5aY92r/AunQA7rsXvet3lrJ3JnZX29UPTKXyKQ==}
 
@@ -4171,6 +5172,9 @@ packages:
 
   performance-now@2.1.0:
     resolution: {integrity: sha512-7EAHlyLHI56VEIdK57uwHdHKIaAGbnXPiw0yWbarQZOKaKpvUIgW0jWRVLiatnM+XXlSwsanIBH/hzGMJulMow==}
+
+  picocolors@1.1.1:
+    resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
@@ -4200,9 +5204,16 @@ packages:
     resolution: {integrity: sha512-ft/WI9YK6FuTuw4Ql+QUaNXtm/ASQNqDUUsZEgFZKyFpW6amyP8Gx01xrRs8KdiNbbqXfYxkOXplpq1euWbOjw==}
     engines: {node: '>=0.10'}
 
+  pkg-dir@5.0.0:
+    resolution: {integrity: sha512-NPE8TDbzl/3YQYY7CSS228s3g2ollTFnc+Qi3tqmqJp9Vg2ovUpixcJEo2HJScN2Ez+kEaal6y70c0ehqJBJeA==}
+    engines: {node: '>=10'}
+
   pkg-up@1.0.0:
     resolution: {integrity: sha512-L+d849d9lz20hnRpUnWBRXOh+mAvygQpK7UuXiw+6QbPwL55RVgl+G+V936wCzs/6J7fj0pvgLY9OknZ+FqaNA==}
     engines: {node: '>=0.10.0'}
+
+  please-upgrade-node@3.2.0:
+    resolution: {integrity: sha512-gQR3WpIgNIKwBMVLkpMUeR3e1/E1y42bqDQZfql+kDeXd8COYfM8PQA4X6y7a8u9Ua9FHmsrrmirW2vHs45hWg==}
 
   plist@3.0.6:
     resolution: {integrity: sha512-WiIVYyrp8TD4w8yCvyeIr+lkmrGRd5u0VbRnU+tP/aRLxP/YadJUYOMZJ/6hIa3oUyVCsycXvtNRgd5XBJIbiA==}
@@ -4259,6 +5270,11 @@ packages:
     resolution: {integrity: sha512-ravE6m9Atw9Z/jjttRUZ+clIXogdghyZAuWJ3qEzjT+jI/dL1ifAqhZeC5VHzQp1MSt1+jxKkFNemj/iO7tVUA==}
     engines: {node: '>=4'}
 
+  prettier@2.8.8:
+    resolution: {integrity: sha512-tdN8qQGvNjw4CHbY+XXk0JgCXn9QiF21a55rBe5LJAU+kDyC4WQn4+awm2Xfk2lQMk5fKup9XgzTZtGkjBdP9Q==}
+    engines: {node: '>=10.13.0'}
+    hasBin: true
+
   private@0.1.8:
     resolution: {integrity: sha512-VvivMrbvd2nKkiG38qjULzlc+4Vx4wm/whI9pQD35YrARNnhxeiRktSOhSukRLFNlzg6Br/cJPet5J/u19r/mg==}
     engines: {node: '>= 0.6'}
@@ -4284,6 +5300,9 @@ packages:
 
   promise@7.3.1:
     resolution: {integrity: sha512-nolQXZ/4L+bP/UGlkfaIujX9BKxGwmQ9OT4mOt5yvy8iK1h3wqTEJCijzGANTCCl9nWjY41juyAn2K3Q1hLLTg==}
+
+  promised-io@0.3.6:
+    resolution: {integrity: sha512-bNwZusuNIW4m0SPR8jooSyndD35ggirHlxVl/UhIaZD/F0OBv9ebfc6tNmbpZts3QXHggkjIBH8lvtnzhtcz0A==}
 
   prop-types@15.7.2:
     resolution: {integrity: sha512-8QQikdH7//R2vurIJSutZ1smHYTcLpRWEOlHnzcWHmBYrOGUysKwSsrC89BCiFj3CbrfJ/nXFdJepOVrY1GCHQ==}
@@ -4370,6 +5389,10 @@ packages:
 
   readable-stream@3.6.0:
     resolution: {integrity: sha512-BViHy7LKeTz4oNnkcLJ+lVSL6vpiFeX6/d3oSH8zCW7UxP2onchk+vTGB143xuFjHS3deTgkKoXXymXqymiIdA==}
+    engines: {node: '>= 6'}
+
+  readable-stream@3.6.2:
+    resolution: {integrity: sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==}
     engines: {node: '>= 6'}
 
   readline2@1.0.1:
@@ -4459,6 +5482,10 @@ packages:
   resolve-from@1.0.1:
     resolution: {integrity: sha512-kT10v4dhrlLNcnO084hEjvXCI1wUG9qZLoz2RogxqDQQYy7IxjI/iMUkOtQTNEh6rzHxvdQWHsJyel1pKOVCxg==}
     engines: {node: '>=0.10.0'}
+
+  resolve-from@4.0.0:
+    resolution: {integrity: sha512-pb/MYmXstAkysRFx8piNI1tGFNQIFA3vkE3Gq4EuA1dF6gHp/+vgZqsCGJapvy8N3Q+4o7FwvquPJcnZ7RYy4g==}
+    engines: {node: '>=4'}
 
   resolve@0.6.3:
     resolution: {integrity: sha512-UHBY3viPlJKf85YijDUcikKX6tmF4SokIDp518ZDVT92JNDcG5uKIthaT/owt3Sar0lwtOafsQuwrg22/v2Dwg==}
@@ -4573,8 +5600,16 @@ packages:
     resolution: {integrity: sha512-x/+Cz4YrimQxQccJf5mKEbIa1NzeCRNI5Ecl/ekmlYaampdNLPalVyIcCZNNH3MvmqBugV5TMYZXv0ljslUlaw==}
     engines: {node: '>= 0.4'}
 
+  safe-stable-stringify@2.5.0:
+    resolution: {integrity: sha512-b3rppTKm9T+PsVCBEOUR46GWI7fdOs00VKZ1+9c1EWDaDMvjQc6tUwuFyIprgGgTcWoVHSKrU8H31ZHA2e0RHA==}
+    engines: {node: '>=10'}
+
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
+
+  samsam@1.3.0:
+    resolution: {integrity: sha512-1HwIYD/8UlOtFS3QO3w7ey+SdSDFE4HRNLZoZRYVQefrOY3l17epswImeB1ijgJFQJodIaHcwkp3r/myBjFVbg==}
+    deprecated: This package has been deprecated in favour of @sinonjs/samsam
 
   scandal@3.2.0:
     resolution: {integrity: sha512-kXICe3ygxwyyO3Ur+k49UzQlu8yrdQgzD03eMgV8sMWDom9q4qpEvZuQRUcbyAujC1TpISPRUPoirOIO1bRxcQ==}
@@ -4595,6 +5630,10 @@ packages:
 
   semver-compare@1.0.0:
     resolution: {integrity: sha512-YM3/ITh2MJ5MtzaM429anh+x2jiLVjqILF4m4oyQB18W7Ggea7BfqdH/wGMK7dDiMghv/6WG7znWMwUDzJiXow==}
+
+  semver-regex@3.1.4:
+    resolution: {integrity: sha512-6IiqeZNgq01qGf0TId0t3NvKzSvUsjcpdEO3AQNeIjR6A2+ckTnQlDpl4qu1bjRv0RzN3FP9hzFmws3lKqRWkA==}
+    engines: {node: '>=8'}
 
   semver@4.3.6:
     resolution: {integrity: sha512-IrpJ+yoG4EOH8DFWuVg+8H1kW1Oaof0Wxe7cPcXW3x9BjkN/eVo54F15LyqemnDIUYskQWr9qvl/RihmSy6+xQ==}
@@ -4654,10 +5693,6 @@ packages:
   set-proto@1.0.0:
     resolution: {integrity: sha512-RJRdvCo6IAnPdsvP/7m6bsQqNnn1FCBX5ZNtFL98MmFF/4xAIJTIg1YbHW5DC2W5SKZanrC6i4HsJqlajw/dZw==}
     engines: {node: '>= 0.4'}
-
-  settings-view@https://codeload.github.com/atom/settings-view/tar.gz/94418d66db1bbbd2f2d36fe90387506d13f65aab:
-    resolution: {gitHosted: true, integrity: sha512-10iDUISBKMsyMTAbRg4aNLYJHoeeUY0c7q2fU8pDyqiltp37WcMCfN3EffFiPo+IoYHqQKgXBJDlsYKxX/TUrA==, tarball: https://codeload.github.com/atom/settings-view/tar.gz/94418d66db1bbbd2f2d36fe90387506d13f65aab}
-    version: 0.261.8
 
   shebang-command@1.2.0:
     resolution: {integrity: sha512-EV3L1+UQWGor21OmnvojK36mhg+TyIKDh3iFBKBohr5xeXIhNBcx8oWdgkTEEQ+BEFFYdLRuqMfd5L84N1V5Vg==}
@@ -4729,6 +5764,11 @@ packages:
   simple-swizzle@0.2.2:
     resolution: {integrity: sha512-JA//kQgZtbuY83m+xT+tXJkmJncGMTFT+C+g2h2R9uxkYIrE2yy9sgmcLhCnw57/WSD+Eh3J97FPEDFnbXnDUg==}
 
+  sinon@3.3.0:
+    resolution: {integrity: sha512-/flfGfIxIRXSvZBHJzIf3iAyGYkmMQq6SQjA0cx9SOuVuq+4ZPPO4LJtH1Ce0Lznax1KSG1U6Dad85wIcSW19w==}
+    engines: {node: '>=0.1.103'}
+    deprecated: 16.1.1
+
   sinon@9.0.3:
     resolution: {integrity: sha512-IKo9MIM111+smz9JGwLmw5U1075n1YXeAq8YeSFlndCLhAL5KGn6bLgu7b/4AYHTV/LcEMcRm2wU2YiL55/6Pg==}
     deprecated: 16.1.1
@@ -4741,6 +5781,10 @@ packages:
     resolution: {integrity: sha512-3TYDR7xWt4dIqV2JauJr+EJeW356RXijHeUlO+8djJ+uBXPn8/2dpzBc8yQhh583sVvc9CvFAeQVgijsH+PNNg==}
     engines: {node: '>=0.10.0'}
 
+  slash@3.0.0:
+    resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
+    engines: {node: '>=8'}
+
   slice-ansi@0.0.4:
     resolution: {integrity: sha512-up04hB2hR92PgjpyU3y/eg91yIBILyjVY26NvvciY3EVVPjybkMszMpXQ9QAkcS3I5rtJBDLoTxxg+qvW8c7rw==}
     engines: {node: '>=0.10.0'}
@@ -4748,10 +5792,6 @@ packages:
   slice-ansi@1.0.0:
     resolution: {integrity: sha512-POqxBK6Lb3q6s047D/XsDVNPnF9Dl8JSaqe9h9lURl0OdNqy/ujDrOiIHtsqXMGbWWTIomRzAMaTyawAU//Reg==}
     engines: {node: '>=4'}
-
-  snippets@https://codeload.github.com/atom/snippets/tar.gz/e8e6b895a7af57775a5af08fd85315dd54ffd75b:
-    resolution: {gitHosted: true, integrity: sha512-6ehVUDMi8Fm59Qw0+mxdLJuPCxhCebldmaQfV7TxuCFyyaM86Orcnw11pXh7xnN5dn4Nuegis1xWgLRt14sCdQ==, tarball: https://codeload.github.com/atom/snippets/tar.gz/e8e6b895a7af57775a5af08fd85315dd54ffd75b}
-    version: 1.5.1
 
   sntp@1.0.9:
     resolution: {integrity: sha512-7bgVOAnPj3XjrKY577S+puCKGCRlUrcrEdsMeRXlg9Ghf5df/xNi6sONUa43WrHUd3TjJBF7O04jYoiY0FVa0A==}
@@ -4792,10 +5832,6 @@ packages:
   spdx-license-ids@3.0.12:
     resolution: {integrity: sha512-rr+VVSXtRhO4OHbXUiAF7xW3Bo9DuuF6C5jH+q/x15j2jniycgKbxU09Hr0WqlSLUs4i4ltHGXqTe7VHclYWyA==}
 
-  spell-check@https://codeload.github.com/atom/spell-check/tar.gz/df4dfebdf55c85a3f90817ae0a1cf2e4c90e5842:
-    resolution: {gitHosted: true, integrity: sha512-NFZ9dZd4KAca28SLuv0BoRj8EVjPUnnyTtCM4ln95aW0TB3Iy3+cguax+FqVfDnAMyhzxfAzHAHdCSxmfGKyeQ==, tarball: https://codeload.github.com/atom/spell-check/tar.gz/df4dfebdf55c85a3f90817ae0a1cf2e4c90e5842}
-    version: 0.77.1
-
   spellchecker@3.7.1:
     resolution: {integrity: sha512-j36QRZrekxPXy58fo2B/Le3GzHryLv9Zq2Hqz907+JmUBCP35tJlwwhCo4n1lwisBDK40IFHqEHPUe5gwUkpwA==}
 
@@ -4822,6 +5858,9 @@ packages:
   stable@0.1.8:
     resolution: {integrity: sha512-ji9qxRnOVfcuLDySj9qzhGSEFVobyt1kIOSkj1qZzYLzq7Tos/oUUWvotUPQLlrsidqsK6tBH89Bc9kL5zHA6w==}
     deprecated: 'Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility'
+
+  stack-trace@0.0.10:
+    resolution: {integrity: sha512-KGzahc7puUKkzyMt+IqAep+TVNbKP+k2Lmwhub39m1AsTSkaDutx56aDCo+HLDzf/D26BIHTJWNiTG1KAJiQCg==}
 
   stacktrace-parser@0.1.10:
     resolution: {integrity: sha512-KJP1OCML99+8fhOHxwwzyWrlUuVX5GQ0ZpJTd1DFXhdkrvg1szxfHhawXUZ3g9TkXORQd4/WG68jMlQZ2p8wlg==}
@@ -4862,10 +5901,6 @@ packages:
     resolution: {integrity: sha512-kcNkHtA0pNqg2+GZmUoKpvQyXl5/3ADX/cE6n7sTa9qdRhgnbQxqIuMWq+NW9R54VQTYWU7Woytei6PV0s4bQQ==}
     engines: {node: '>=4'}
     hasBin: true
-
-  status-bar@https://codeload.github.com/atom/status-bar/tar.gz/4edfaa891b5ce2fdf6fbe4f6473c9a2503e6b5ed:
-    resolution: {gitHosted: true, integrity: sha512-43eByxMIUqRvsKvTAIoTBMiab7LP2GWbQUIMxHP3hMmXECYq3gVEUkOmZa6DFPnTO8PClfBseH5rpIt/Hgva5Q==, tarball: https://codeload.github.com/atom/status-bar/tar.gz/4edfaa891b5ce2fdf6fbe4f6473c9a2503e6b5ed}
-    version: 1.8.17
 
   stdin@0.0.1:
     resolution: {integrity: sha512-2bacd1TXzqOEsqRa+eEWkRdOSznwptrs4gqFcpMq5tOtmJUGPZd10W5Lam6wQ4YQ/+qjQt4e9u35yXCF6mrlfQ==}
@@ -4980,16 +6015,17 @@ packages:
     resolution: {integrity: sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==}
     engines: {node: '>=0.10.0'}
 
-  styleguide@https://codeload.github.com/atom/styleguide/tar.gz/aa4f682f402f7bb754e8cb317ea651c2ca2f78b1:
-    resolution: {gitHosted: true, integrity: sha512-zdCa6LptgmvXQW6/DWbEOJhjP9pGYVxCWS6zY18R+ETGem3GiQIG82WT9aXuLD1l8uPkJKwpk4VJHrKWZBevww==, tarball: https://codeload.github.com/atom/styleguide/tar.gz/aa4f682f402f7bb754e8cb317ea651c2ca2f78b1}
-    version: 0.49.12
-
   sumchecker@3.0.1:
     resolution: {integrity: sha512-MvjXzkz/BOfyVDkG0oFOtBxHX2u3gKbMHIF/dXblZsgD3BWOFLmHovIpZY7BykJdAjcqRCBi1WYBNdEC9yI7vg==}
     engines: {node: '>= 8.0'}
 
   superstring@2.4.4:
     resolution: {integrity: sha512-41LWIGzy6tkUM6jUwbXTeGOLui3gGBxgV6m8gIWRzv1WdW0HV6oANHdGanRrM04mwFXXExII9OQ/XxaqU+Ft9w==}
+
+  supports-color@1.2.0:
+    resolution: {integrity: sha512-mS5xsnjTh5b7f2DM6bch6lR582UCOTphzINlZnDsfpIRrwI6r58rb6YSSGsdexkm8qw2bBVO2ID2fnJOTuLiPA==}
+    engines: {node: '>=0.10.0'}
+    hasBin: true
 
   supports-color@1.3.1:
     resolution: {integrity: sha512-OHbMkscHFRcNWEcW80fYhCrzAjheSIBwJChpFaBqA6zEz53nxumqi6ukciRb/UA0/v2nDNMk28ce/uBbYRDsng==}
@@ -5028,10 +6064,6 @@ packages:
     resolution: {integrity: sha512-yUT0ukFkFEt4nb+NY+n2ag51aS/u9UHXoZw+A4jgD77/jzZsBoSDHuqysrVCBC4CYR4TYvUJq54ONpXgDBH8tA==}
     engines: {node: '>=0.2.6'}
 
-  symbols-view@https://codeload.github.com/atom/symbols-view/tar.gz/36c4dd4c5a89adcfe8cbe01a80548147378c93c6:
-    resolution: {gitHosted: true, integrity: sha512-ubw5vTUnDQTi3DVEBlO3Mh/lxvFzVUpqK5s7aeoPhSXo9/Uf6zRcz7mIf7ulCjJto+4ersr4GJjjAEXWaAEE1A==, tarball: https://codeload.github.com/atom/symbols-view/tar.gz/36c4dd4c5a89adcfe8cbe01a80548147378c93c6}
-    version: 0.118.4
-
   sync-exec@0.5.0:
     resolution: {integrity: sha512-iiVs4FvVmI0OC9O4HgG6gNSdLER1xymiXIAq9vTLcJpQ2Ny8n/fPr/2dvi7eZ1dRT1Mvqz02hE7p3LPpFJQvDw==}
 
@@ -5043,11 +6075,6 @@ packages:
 
   table@4.0.2:
     resolution: {integrity: sha512-UUkEAPdSGxtRpiV9ozJ5cMTtYiqz7Ni1OGqLXRCynrvzdtR1p+cfOWe2RJLwvUG8hNanaSRjecIqwOjqeatDsA==}
-
-  tabs@https://codeload.github.com/atom/tabs/tar.gz/76535053c55808adf350d54e305e977fb415e3da:
-    resolution: {gitHosted: true, integrity: sha512-H1lfK+LIXoEH5k3OSB9/NOApLwzhvGALmQ1FWvzeq38vJuHn+2AMYCiUm1VYa6F9MWOhBDye++QZO4lpSlJqYA==, tarball: https://codeload.github.com/atom/tabs/tar.gz/76535053c55808adf350d54e305e977fb415e3da}
-    version: 0.110.2
-    engines: {atom: '>=1.17.0'}
 
   tar-fs@2.1.1:
     resolution: {integrity: sha512-V0r2Y9scmbDRLCNex/+hYzvp/zyYjvFbHPNgVTKfQvVrb6guiE/fxP+XblDNR011utopbkex2nM4dHNV6GDsng==}
@@ -5075,19 +6102,30 @@ packages:
   text-buffer@13.18.6:
     resolution: {integrity: sha512-kgtWyJL9ktX0+ynDxUILaB/XGsaMOSzbKgyyDO9s4sN6X8Cq+ZIMNRDDMG29iztK8nZxuynzcuo1vHQojpdT9A==}
 
+  text-encoding@0.6.4:
+    resolution: {integrity: sha512-hJnc6Qg3dWoOMkqP53F0dzRIgtmsAge09kxUIqGrEUS4qr5rWLckGYaQAVr+opBrIMRErGgy6f5aPnyPpyGRfg==}
+    deprecated: no longer maintained
+
+  text-hex@1.0.0:
+    resolution: {integrity: sha512-uuVGNWzgJ4yhRaNSiubPY7OjISw4sw4E5Uv0wbjp+OzcbmVU/rsT8ujgcXJhn9ypzsgr5vlzpPqP+MBBKcGvbg==}
+
   text-table@0.2.0:
     resolution: {integrity: sha512-N+8UisAXDGk8PFXP4HAzVR9nbfmVJ3zYLAWiTIoqC5v5isinhr+r5uaO8+7r3BMfuNIufIsA7RdpVgacC2cSpw==}
 
   through@2.3.8:
     resolution: {integrity: sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==}
 
-  timecop@https://codeload.github.com/atom/timecop/tar.gz/f7d954391cf3fde794c23dda2748c8cf37d9dec7:
-    resolution: {gitHosted: true, integrity: sha512-NJdiqpImcQY66mAFB7DoNsCqOpOgpLr86xCz+zdr0ygyBwru3rcdRrwcMQwOGwCjUCeEwwJu1Oc82G9t39hwAw==, tarball: https://codeload.github.com/atom/timecop/tar.gz/f7d954391cf3fde794c23dda2748c8cf37d9dec7}
-    version: 0.36.2
+  timespan@2.3.0:
+    resolution: {integrity: sha512-0Jq9+58T2wbOyLth0EU+AUb6JMGCLaTWIykJFa7hyAybjVH9gpVMTfUAwo5fWAvtFt2Tjh/Elg8JtgNpnMnM8g==}
+    engines: {node: '>= 0.2.0'}
 
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
+
+  tmp@0.0.28:
+    resolution: {integrity: sha512-c2mmfiBmND6SOVxzogm1oda0OJ1HZVIk/5n26N59dDTh80MUeavpiCls4PGAdkX1PFkKokLpcf7prSjCeXLsJg==}
+    engines: {node: '>=0.4.0'}
 
   tmp@0.0.31:
     resolution: {integrity: sha512-lfyEfOppKvWNeId5CArFLwgwef+iCnbEIy0JWYf1httIEXnx4ndL4Dr1adw7hPgeQfSlTbc/gqn6iaKcROpw5Q==}
@@ -5097,6 +6135,9 @@ packages:
     resolution: {integrity: sha512-jRCJlojKnZ3addtTOjdIqoRuPEKBvNXcGYqzO6zWZX8KfKEpnGY5jfggJQ3EjKuu8D4bJRr0y+cYJFmYbImXGw==}
     engines: {node: '>=0.6.0'}
 
+  tmpl@1.0.5:
+    resolution: {integrity: sha512-3f0uOEAQwIqGuWW2MVzYg8fV/QNnc/IpuJNG837rLuczAaLVHslWHZQj4IGiEl5Hs3kkbhwL9Ab7Hrsmuj+Smw==}
+
   to-double-quotes@2.0.0:
     resolution: {integrity: sha512-p1wPjPRAERjhuUJyXqbqu6jDpzkkkV6ORWjGiHJbg5eOYsTVW2vIOIXaQGyb55T9pI1aWVicnStSatxzwiD7Yw==}
     engines: {node: '>=0.10.0'}
@@ -5104,6 +6145,10 @@ packages:
   to-fast-properties@1.0.3:
     resolution: {integrity: sha512-lxrWP8ejsq+7E3nNjwYmUBMAgjMTZoTI+sdBOpvNyijeDLa29LUn9QaoXAHv4+Z578hbmHHJKZknzxVtvo77og==}
     engines: {node: '>=0.10.0'}
+
+  to-iso-string@0.0.2:
+    resolution: {integrity: sha512-oeHLgfWA7d0CPQa6h0+i5DAJZISz5un0d5SHPkw+Untclcvzv9T+AC3CvGXlZJdOlIbxbTfyyzlqCXc5hjpXYg==}
+    deprecated: to-iso-string has been deprecated, use @segment/to-iso-string instead.
 
   to-readable-stream@1.0.0:
     resolution: {integrity: sha512-Iq25XBt6zD5npPhlLVXGFN3/gyR2/qODcKNNyTMd4vbm39HUaOiAM4PMq0eMVC/Tkxz+Zjdsc55g9yyz+Yq00Q==}
@@ -5172,13 +6217,13 @@ packages:
   tree-sitter@0.17.1:
     resolution: {integrity: sha512-obIe804bwfAGFMhTjQz0NXF75GDupCVXo7Sv0NVVdA3s/Q4ZI4mdirIN8cpw6bVhz/K1qgUdEuI3SEoOE/q75A==}
 
-  tree-view@https://codeload.github.com/atom/tree-view/tar.gz/bc42868def5e13521cedeb8337e40917631969f4:
-    resolution: {gitHosted: true, integrity: sha512-4eoERWWzxTUO/tx2oRPFhb93kGZWYd0CDJhpV/rQkXZ7WVZeru/e9hKSuXNPyBAm3N0MvGyk4FRoyOeOglbKRA==, tarball: https://codeload.github.com/atom/tree-view/tar.gz/bc42868def5e13521cedeb8337e40917631969f4}
-    version: 0.229.1
-
   trim-right@1.0.1:
     resolution: {integrity: sha512-WZGXGstmCWgeevgTL54hrCuw1dyMQIzWy7ZfqRJfSmJZBwklI15egmQytFP6bPidmw3M8d5yEowl1niq4vmqZw==}
     engines: {node: '>=0.10.0'}
+
+  triple-beam@1.4.1:
+    resolution: {integrity: sha512-aZbgViZrg1QNcG+LULa7nhZpJTZSLm/mXnHXnbAbjmN5aSa0y7V+wvv6+4WaBtpISJzThKy+PIPxc1Nq1EJ9mg==}
+    engines: {node: '>= 14.0.0'}
 
   try-resolve@1.0.1:
     resolution: {integrity: sha512-yHeaPjCBzVaXwWl5IMUapTaTC2rn/eBYg2fsG2L+CvJd+ttFbk0ylDnpTO3wVhosmE1tQEvcebbBeKLCwScQSQ==}
@@ -5248,6 +6293,10 @@ packages:
   typescript@2.9.2:
     resolution: {integrity: sha512-Gr4p6nFNaoufRIY4NMdpQRNmgxVIGMs4Fcu/ujdYk3nAZqk7supzBE9idmvfZIlH/Cuj//dvi+019qEue9lV0w==}
     engines: {node: '>=4.2.0'}
+    hasBin: true
+
+  uglify-js@1.3.5:
+    resolution: {integrity: sha512-YPX1DjKtom8l9XslmPFQnqWzTBkvI4N0pbkzLuPZZ4QTyig0uQqvZz9NgUdfEV+qccJzi7fVcGWdESvRIjWptQ==}
     hasBin: true
 
   uglify-js@3.19.3:
@@ -5331,6 +6380,9 @@ packages:
     resolution: {integrity: sha512-onj2wLVXrMWx/Ptvb1fobwLsoU/Aah+WHzcdu1iUXDKaJX12HWQsTF/41TwUBSULvNf+EjYMXoKePPt3x8FcXA==}
     engines: {node: '>=0.6.0'}
 
+  walker@1.0.8:
+    resolution: {integrity: sha512-ts/8E8l5b7kY0vlWLewOkDXMmPdLcVV4GmOQLyxuSswIJsweeFZtAsMF7k1Nszz+TYBQrlYRmzOnr398y1JemQ==}
+
   which-boxed-primitive@1.0.2:
     resolution: {integrity: sha512-bwZdv0AKLpplFY2KZRX6TvyuN7ojjr7lwkg6ml0roIy9YeuSr7JS372qlNW18UQYzgYK9ziGcerWqZOmEn9VNg==}
 
@@ -5371,10 +6423,6 @@ packages:
     engines: {node: ^20.17.0 || >=22.9.0}
     hasBin: true
 
-  whitespace@https://codeload.github.com/atom/whitespace/tar.gz/53d5ba9728e1f39ddb78f8a4ecb32b31155f6c25:
-    resolution: {gitHosted: true, integrity: sha512-/8T2yEP7ezUARytWJyjUOUUlyM12LLecUibDJIxie3mhK6Vicy1tFtHcf3/64Dz7Eo/IslHGNI3SH51HGX4u2g==, tarball: https://codeload.github.com/atom/whitespace/tar.gz/53d5ba9728e1f39ddb78f8a4ecb32b31155f6c25}
-    version: 0.37.8
-
   wide-align@1.1.3:
     resolution: {integrity: sha512-QGkOQc8XL6Bt5PwnsExKBPuMKBxnGxWWW3fU55Xt4feHozMUhdUMaBCk290qpm/wG5u/RSKzwdAC4i51YigihA==}
 
@@ -5392,6 +6440,14 @@ packages:
 
   winreg@1.2.4:
     resolution: {integrity: sha512-IHpzORub7kYlb8A43Iig3reOvlcBJGX9gZ0WycHhghHtA65X0LYnMRuJs+aH1abVnMJztQkvQNlltnbPi5aGIA==}
+
+  winston-transport@4.9.0:
+    resolution: {integrity: sha512-8drMJ4rkgaPo1Me4zD/3WLfI/zPdA9o2IipKODunnGDcuqbHwjsbB79ylv04LCGGzU0xQ6vTznOMpQGaLhhm6A==}
+    engines: {node: '>= 12.0.0'}
+
+  winston@3.19.0:
+    resolution: {integrity: sha512-LZNJgPzfKR+/J3cHkxcpHKpKKvGfDZVPS4hfJCc4cCG0CgYzvlD6yE/S3CIL/Yt91ak327YCpiF/0MyeZHEHKA==}
+    engines: {node: '>= 12.0.0'}
 
   word-wrap@1.2.5:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
@@ -5424,12 +6480,13 @@ packages:
     resolution: {integrity: sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ==}
     engines: {node: '>=12'}
 
-  wrap-guide@https://codeload.github.com/atom/wrap-guide/tar.gz/6a4f577223ebb520cb1a25ccc50c4ed4973a477a:
-    resolution: {gitHosted: true, integrity: sha512-zfTQ//RI89Y1kb03GOdTLPJOkfA7bZW6x0kuDbp6PVfPMZ+ck00D42wf2C/AAxnzC+xP+PNpuITkaAmhH4xjkQ==, tarball: https://codeload.github.com/atom/wrap-guide/tar.gz/6a4f577223ebb520cb1a25ccc50c4ed4973a477a}
-    version: 0.41.0
-
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
+
+  wrench@1.3.9:
+    resolution: {integrity: sha512-srTJQmLTP5YtW+F5zDuqjMEZqLLr/eJOZfDI5ibfPfRMeDh3oBUefAscuH0q5wBKE339ptH/S/0D18ZkfOfmKQ==}
+    engines: {node: '>=0.1.97'}
+    deprecated: wrench.js is deprecated! You should check out fs-extra (https://github.com/jprichardson/node-fs-extra) for any operations you were using wrench for. Thanks for all the usage over the years.
 
   wrench@1.5.9:
     resolution: {integrity: sha512-QH+8W9n0UGDAxnRDOkQzG1N277GTaBgMDNdckluqnAY773njfs1gfo867IbMMbGjOZZof+zlRIUeQ9XN8VUHUQ==}
@@ -5487,6 +6544,10 @@ packages:
     resolution: {integrity: sha512-ULGbghCLsN8Hs8vfExlqrJIe8Hl2TUjD7/zsIGMP8U+dgRXEsDXk4yydxeZJgdGiimP1XB7zhmhOB4/HyfqOyQ==}
     hasBin: true
 
+  yaml@1.10.3:
+    resolution: {integrity: sha512-vIYeF1u3CjlhAFekPPAk2h/Kv4T3mAkMox5OymRiJQB0spDP10LHvt+K7G9Ny6NuuMAb25/6n1qyUjAcGNf/AA==}
+    engines: {node: '>= 6'}
+
   yargs-parser@13.1.2:
     resolution: {integrity: sha512-3lbsNRf/j+A4QuSZfDRA7HRSfWrzO0YjqTJd5kjAq37Zep1CEgaYmrH9Q3GwPiB9cHyd1Y1UwggGhJGoxipbzg==}
 
@@ -5515,6 +6576,10 @@ packages:
     resolution: {integrity: sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==}
     engines: {node: '>=12'}
 
+  yocto-queue@0.1.0:
+    resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
+    engines: {node: '>=10'}
+
 snapshots:
 
   '@atom/fuzzy-native@1.2.1':
@@ -5536,6 +6601,24 @@ snapshots:
       fs-extra: 7.0.1
       nan: 2.14.1
       prebuild-install: 5.3.3
+
+  '@babel/code-frame@7.29.20':
+    dependencies:
+      '@babel/helper-validator-identifier': 7.29.20
+      js-tokens: 4.0.0
+      picocolors: 1.1.1
+
+  '@babel/helper-validator-identifier@7.29.20': {}
+
+  '@colors/colors@1.6.0': {}
+
+  '@colors/colors@1.6.1': {}
+
+  '@dabh/diagnostics@2.0.9':
+    dependencies:
+      '@so-ric/colorspace': 1.1.6
+      enabled: 2.0.0
+      kuler: 2.0.0
 
   '@electron/get@1.14.1(supports-color@7.2.0)':
     dependencies:
@@ -5595,10 +6678,21 @@ snapshots:
     dependencies:
       '@sinonjs/commons': 1.8.4
 
+  '@sinonjs/formatio@3.2.2':
+    dependencies:
+      '@sinonjs/commons': 1.8.4
+      '@sinonjs/samsam': 3.3.3
+
   '@sinonjs/formatio@5.0.1':
     dependencies:
       '@sinonjs/commons': 1.8.4
       '@sinonjs/samsam': 5.3.1
+
+  '@sinonjs/samsam@3.3.3':
+    dependencies:
+      '@sinonjs/commons': 1.8.4
+      array-from: 2.1.1
+      lodash: 4.17.21
 
   '@sinonjs/samsam@5.3.1':
     dependencies:
@@ -5607,6 +6701,11 @@ snapshots:
       type-detect: 4.0.8
 
   '@sinonjs/text-encoding@0.7.2': {}
+
+  '@so-ric/colorspace@1.1.6':
+    dependencies:
+      color: 5.0.3
+      text-hex: 1.0.0
 
   '@szmarczak/http-timer@1.1.2':
     dependencies:
@@ -5622,9 +6721,13 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
+  '@types/parse-json@4.0.2': {}
+
   '@types/responselike@1.0.3':
     dependencies:
       '@types/node': 26.6.12
+
+  '@types/triple-beam@1.3.5': {}
 
   abbrev@2.0.0: {}
 
@@ -5723,14 +6826,6 @@ snapshots:
 
   aproba@1.2.0: {}
 
-  archive-view@https://codeload.github.com/atom/archive-view/tar.gz/762c5b6b266704011a5672c87cf01c27920d9bd8:
-    dependencies:
-      etch: 0.9.0
-      fs-plus: 3.1.1
-      humanize-plus: 1.8.2
-      ls-archive: 1.3.4
-      temp: 0.8.4
-
   are-we-there-yet@1.1.7:
     dependencies:
       delegates: 1.0.0
@@ -5744,6 +6839,8 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
       is-array-buffer: 3.0.5
+
+  array-from@2.1.1: {}
 
   array-includes@3.2.1:
     dependencies:
@@ -5818,6 +6915,8 @@ snapshots:
 
   async@3.2.0: {}
 
+  async@3.2.6: {}
+
   asynckit@0.4.0: {}
 
   at-least-node@1.0.0: {}
@@ -5838,6 +6937,14 @@ snapshots:
       pathwatcher: 8.1.2
       property-accessors: 1.1.3
       season: 6.0.2
+
+  atom-mocha-test-runner@0.3.1:
+    dependencies:
+      etch: 0.6.3
+      grim: 2.0.3
+      less: 2.7.3
+      mocha: 2.5.3
+      tmp: 0.0.28
 
   atom-mocha-test-runner@1.2.0:
     dependencies:
@@ -5860,31 +6967,6 @@ snapshots:
       fuzzaldrin: 2.1.0
 
   atom-slick@2.0.0: {}
-
-  autocomplete-atom-api@https://codeload.github.com/atom/autocomplete-atom-api/tar.gz/f772a3fa84ea8bd05aaaf5f6d9b0c3a2adb12bd0: {}
-
-  autocomplete-css@https://codeload.github.com/atom/autocomplete-css/tar.gz/53079283bfcd671c31e0b8e013b0c83279ff3608: {}
-
-  autocomplete-html@https://codeload.github.com/atom/autocomplete-html/tar.gz/cee24674f32edfed7353ad66adb17e4354a75ef3: {}
-
-  autocomplete-plus@https://codeload.github.com/atom/autocomplete-plus/tar.gz/3bdb3f2b4ade6d803196ccd28b17be12e5fee588:
-    dependencies:
-      atom-slick: 2.0.0
-      dompurify: 2.4.0
-      fuzzaldrin: 2.1.0
-      fuzzaldrin-plus: 0.6.0
-      grim: 2.0.3
-      marked: 0.7.0
-      minimatch: 3.1.2
-      selector-kit: 0.1.0
-      stable: 0.1.8
-      underscore-plus: 1.7.0
-
-  autocomplete-snippets@https://codeload.github.com/atom/autocomplete-snippets/tar.gz/2da0e23f6b4e9f8e41828700b7f9a1e737a82952: {}
-
-  autosave@https://codeload.github.com/atom/autosave/tar.gz/129cbb9285351966a0f1fef45df665a20e73707b:
-    dependencies:
-      fs-plus: 3.1.1
 
   available-typed-arrays@1.0.7:
     dependencies:
@@ -5951,6 +7033,16 @@ snapshots:
       to-fast-properties: 1.0.3
       trim-right: 1.0.1
       try-resolve: 1.0.1
+    transitivePeerDependencies:
+      - supports-color
+
+  babel-eslint@6.1.2(supports-color@7.2.0):
+    dependencies:
+      babel-traverse: 6.26.0(supports-color@7.2.0)
+      babel-types: 6.26.0
+      babylon: 6.18.0
+      lodash.assign: 4.2.0
+      lodash.pickby: 4.6.0
     transitivePeerDependencies:
       - supports-color
 
@@ -6022,10 +7114,6 @@ snapshots:
 
   babylon@6.18.0: {}
 
-  background-tips@https://codeload.github.com/atom/background-tips/tar.gz/e54189c74d92553ddf53e45e043299855c61e1f4:
-    dependencies:
-      underscore-plus: 1.7.0
-
   balanced-match@1.0.2: {}
 
   base64-js@1.5.1: {}
@@ -6050,10 +7138,6 @@ snapshots:
 
   bluebird@3.7.2: {}
 
-  bookmarks@https://codeload.github.com/atom/bookmarks/tar.gz/35363fb3630798a0b9ac64b9443974ef662a754f:
-    dependencies:
-      atom-select-list: 0.7.2
-
   boolbase@1.0.0: {}
 
   boolean@3.2.0:
@@ -6072,11 +7156,6 @@ snapshots:
   brace-expansion@2.1.8:
     dependencies:
       balanced-match: 1.0.2
-
-  bracket-matcher@https://codeload.github.com/atom/bracket-matcher/tar.gz/d07c17c6a00782665027ac49b8b41081ad87ee73:
-    dependencies:
-      first-mate: 7.4.3
-      underscore-plus: 1.7.0
 
   breakable@1.0.0: {}
 
@@ -6101,6 +7180,19 @@ snapshots:
     dependencies:
       base64-js: 1.5.1
       ieee754: 1.2.1
+
+  build@0.1.4:
+    dependencies:
+      cssmin: 0.3.2
+      jsmin: 1.0.1
+      jxLoader: 0.1.1
+      moo-server: 1.3.0
+      promised-io: 0.3.6
+      timespan: 2.3.0
+      uglify-js: 1.3.5
+      walker: 1.0.8
+      winston: 3.19.0
+      wrench: 1.3.9
 
   builtin-modules@1.1.1: {}
 
@@ -6144,6 +7236,8 @@ snapshots:
 
   callsites@0.2.0: {}
 
+  callsites@3.1.0: {}
+
   camelcase@1.2.1: {}
 
   camelcase@2.1.1: {}
@@ -6181,6 +7275,11 @@ snapshots:
       ansi-styles: 3.2.1
       escape-string-regexp: 1.0.5
       supports-color: 5.5.0
+
+  chalk@4.1.2:
+    dependencies:
+      ansi-styles: 4.3.0
+      supports-color: 7.2.0
 
   chardet@0.4.2: {}
 
@@ -6226,6 +7325,8 @@ snapshots:
   chownr@1.1.4: {}
 
   chownr@3.0.0: {}
+
+  ci-info@2.0.0: {}
 
   circular-json@0.3.3: {}
 
@@ -6281,6 +7382,10 @@ snapshots:
 
   coffee-script@1.12.7: {}
 
+  coffee-script@1.7.0:
+    dependencies:
+      mkdirp: 0.3.5
+
   coffee-script@1.8.0:
     dependencies:
       mkdirp: 0.3.5
@@ -6308,19 +7413,34 @@ snapshots:
     dependencies:
       color-name: 1.1.4
 
+  color-convert@3.1.3:
+    dependencies:
+      color-name: 2.1.1
+
   color-name@1.1.3: {}
 
   color-name@1.1.4: {}
+
+  color-name@2.1.1: {}
 
   color-string@1.9.1:
     dependencies:
       color-name: 1.1.4
       simple-swizzle: 0.2.2
 
+  color-string@2.1.4:
+    dependencies:
+      color-name: 2.1.1
+
   color@3.1.3:
     dependencies:
       color-convert: 1.9.3
       color-string: 1.9.1
+
+  color@5.0.3:
+    dependencies:
+      color-convert: 3.1.3
+      color-string: 2.1.4
 
   colorette@1.4.0: {}
 
@@ -6330,16 +7450,13 @@ snapshots:
     dependencies:
       delayed-stream: 1.0.0
 
-  command-palette@https://codeload.github.com/atom/command-palette/tar.gz/e8920c80c4e3011833669c2749cbe68369ae9f95:
-    dependencies:
-      atom-select-list: 0.7.2
-      fuzzaldrin: 2.1.0
-      fuzzaldrin-plus: 0.6.0
-      underscore-plus: 1.7.0
+  commander@0.6.1: {}
 
   commander@10.0.1: {}
 
   commander@2.20.3: {}
+
+  commander@2.3.0: {}
 
   commander@2.9.0:
     dependencies:
@@ -6360,6 +7477,8 @@ snapshots:
       recast: 0.11.23
 
   compare-version@0.1.2: {}
+
+  compare-versions@3.6.0: {}
 
   concat-map@0.0.1: {}
 
@@ -6388,6 +7507,14 @@ snapshots:
   core-util-is@1.0.2: {}
 
   core-util-is@1.0.3: {}
+
+  cosmiconfig@7.1.0:
+    dependencies:
+      '@types/parse-json': 4.0.2
+      import-fresh: 3.3.1
+      parse-json: 5.2.0
+      path-type: 4.0.0
+      yaml: 1.10.3
 
   cross-spawn@5.1.0:
     dependencies:
@@ -6424,6 +7551,8 @@ snapshots:
 
   cssesc@3.0.0: {}
 
+  cssmin@0.3.2: {}
+
   ctags@3.1.0:
     dependencies:
       event-stream: 3.1.7
@@ -6441,7 +7570,7 @@ snapshots:
   d@1.0.2:
     dependencies:
       es5-ext: 0.10.64
-      type: 2.7.2
+      type: 2.7.3
 
   dashdash@1.14.1:
     dependencies:
@@ -6472,6 +7601,12 @@ snapshots:
   debug@0.7.4(supports-color@1.3.1):
     optionalDependencies:
       supports-color: 1.3.1
+
+  debug@2.2.0(supports-color@1.2.0):
+    dependencies:
+      ms: 0.7.1
+    optionalDependencies:
+      supports-color: 1.2.0
 
   debug@2.6.8(supports-color@3.1.2):
     dependencies:
@@ -6524,6 +7659,8 @@ snapshots:
   decompress-response@4.2.1:
     dependencies:
       mimic-response: 2.1.0
+
+  dedent@0.6.0: {}
 
   dedent@0.7.0: {}
 
@@ -6747,14 +7884,10 @@ snapshots:
 
   emoji-regex@9.2.2: {}
 
+  enabled@2.0.0: {}
+
   encodeurl@1.0.4:
     optional: true
-
-  encoding-selector@https://codeload.github.com/atom/encoding-selector/tar.gz/e445c690aeeec7e82642d9457b6f421977f43ef3:
-    dependencies:
-      atom-select-list: 0.7.2
-      iconv-lite: 0.4.24
-      jschardet: 1.6.0
 
   end-of-stream@1.4.4:
     dependencies:
@@ -6936,8 +8069,8 @@ snapshots:
 
   es6-map@0.1.5:
     dependencies:
-      d: 1.0.1
-      es5-ext: 0.10.62
+      d: 1.0.2
+      es5-ext: 0.10.64
       es6-iterator: 2.0.3
       es6-set: 0.1.6
       es6-symbol: 3.1.3
@@ -6945,12 +8078,12 @@ snapshots:
 
   es6-set@0.1.6:
     dependencies:
-      d: 1.0.1
-      es5-ext: 0.10.62
+      d: 1.0.2
+      es5-ext: 0.10.64
       es6-iterator: 2.0.3
       es6-symbol: 3.1.3
       event-emitter: 0.3.7
-      type: 2.7.2
+      type: 2.7.3
 
   es6-symbol@2.0.1:
     dependencies:
@@ -6971,12 +8104,14 @@ snapshots:
 
   es6-weak-map@2.0.3:
     dependencies:
-      d: 1.0.1
-      es5-ext: 0.10.62
+      d: 1.0.2
+      es5-ext: 0.10.64
       es6-iterator: 2.0.3
       es6-symbol: 3.1.3
 
   escalade@3.1.1: {}
+
+  escape-string-regexp@1.0.2: {}
 
   escape-string-regexp@1.0.5: {}
 
@@ -7054,6 +8189,14 @@ snapshots:
       supports-color: 1.3.1
       user-home: 2.0.0
 
+  eslint-config-fbjs@1.1.1(babel-eslint@6.1.2(supports-color@7.2.0))(eslint-plugin-babel@3.3.0(eslint@3.19.0(supports-color@7.2.0)))(eslint-plugin-flowtype@2.50.3(eslint@3.19.0(supports-color@7.2.0)))(eslint-plugin-react@5.2.2)(eslint@3.19.0(supports-color@7.2.0)):
+    dependencies:
+      babel-eslint: 6.1.2(supports-color@7.2.0)
+      eslint: 3.19.0(supports-color@7.2.0)
+      eslint-plugin-babel: 3.3.0(eslint@3.19.0(supports-color@7.2.0))
+      eslint-plugin-flowtype: 2.50.3(eslint@3.19.0(supports-color@7.2.0))
+      eslint-plugin-react: 5.2.2
+
   eslint-config-standard-jsx@3.2.0(eslint-plugin-react@6.7.1(eslint@3.10.2(supports-color@7.2.0)))(eslint@3.10.2(supports-color@7.2.0)):
     dependencies:
       eslint: 3.10.2(supports-color@7.2.0)
@@ -7103,7 +8246,7 @@ snapshots:
     dependencies:
       debug: 2.6.9(supports-color@7.2.0)
       object-assign: 4.1.1
-      resolve: 1.22.1
+      resolve: 1.18.1
     transitivePeerDependencies:
       - supports-color
 
@@ -7133,6 +8276,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  eslint-plugin-babel@3.3.0(eslint@3.19.0(supports-color@7.2.0)):
+    dependencies:
+      eslint: 3.19.0(supports-color@7.2.0)
+
+  eslint-plugin-flowtype@2.50.3(eslint@3.19.0(supports-color@7.2.0)):
+    dependencies:
+      eslint: 3.19.0(supports-color@7.2.0)
+      lodash: 4.17.21
+
   eslint-plugin-import@2.2.0(eslint@3.19.0(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       builtin-modules: 1.1.1
@@ -7144,7 +8296,7 @@ snapshots:
       eslint-module-utils: 2.14.0(eslint-import-resolver-node@0.2.3(supports-color@7.2.0))(eslint@3.19.0(supports-color@7.2.0))(supports-color@7.2.0)
       has: 1.0.3
       lodash.cond: 4.5.2
-      minimatch: 3.1.2
+      minimatch: 3.0.8
       pkg-up: 1.0.0
     transitivePeerDependencies:
       - eslint-import-resolver-typescript
@@ -7169,13 +8321,15 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
+  eslint-plugin-jasmine@2.10.1: {}
+
   eslint-plugin-node@4.2.3(eslint@3.19.0(supports-color@7.2.0)):
     dependencies:
       eslint: 3.19.0(supports-color@7.2.0)
       ignore: 3.3.10
-      minimatch: 3.1.2
+      minimatch: 3.0.8
       object-assign: 4.1.1
-      resolve: 1.22.1
+      resolve: 1.18.1
       semver: 5.3.0
 
   eslint-plugin-node@6.0.1(eslint@4.18.2(supports-color@7.2.0)):
@@ -7186,6 +8340,10 @@ snapshots:
       resolve: 1.22.1
       semver: 5.7.1
 
+  eslint-plugin-prefer-object-spread@1.2.1(eslint@3.19.0(supports-color@7.2.0)):
+    dependencies:
+      eslint: 3.19.0(supports-color@7.2.0)
+
   eslint-plugin-promise@3.4.2: {}
 
   eslint-plugin-promise@3.5.0: {}
@@ -7194,6 +8352,11 @@ snapshots:
 
   eslint-plugin-react@3.16.1: {}
 
+  eslint-plugin-react@5.2.2:
+    dependencies:
+      doctrine: 1.5.0
+      jsx-ast-utils: 1.4.1
+
   eslint-plugin-react@6.10.3(eslint@3.19.0(supports-color@7.2.0)):
     dependencies:
       array.prototype.find: 2.2.3
@@ -7201,7 +8364,7 @@ snapshots:
       eslint: 3.19.0(supports-color@7.2.0)
       has: 1.0.3
       jsx-ast-utils: 1.4.1
-      object.assign: 4.1.4
+      object.assign: 4.1.7
 
   eslint-plugin-react@6.7.1(eslint@3.10.2(supports-color@7.2.0)):
     dependencies:
@@ -7401,10 +8564,10 @@ snapshots:
 
   esniff@2.0.1:
     dependencies:
-      d: 1.0.1
-      es5-ext: 0.10.62
+      d: 1.0.2
+      es5-ext: 0.10.64
       event-emitter: 0.3.7
-      type: 2.7.2
+      type: 2.7.3
 
   espree@2.2.5: {}
 
@@ -7446,6 +8609,10 @@ snapshots:
   etch@0.12.8: {}
 
   etch@0.14.1: {}
+
+  etch@0.6.3:
+    dependencies:
+      virtual-dom: 2.1.1
 
   etch@0.8.0:
     dependencies:
@@ -7526,6 +8693,8 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
+  fecha@4.2.3: {}
+
   figures@1.7.0:
     dependencies:
       escape-string-regexp: 1.0.5
@@ -7550,14 +8719,6 @@ snapshots:
       glob: 3.2.11
       minimatch: 0.2.14
 
-  find-and-replace@https://codeload.github.com/atom/find-and-replace/tar.gz/61fe02539f2a444cf084ac6fb73f8635ec7a4a55:
-    dependencies:
-      binary-search: 1.3.6
-      etch: 0.9.3
-      fs-plus: 3.1.1
-      temp: 0.8.4
-      underscore-plus: 1.7.0
-
   find-parent-dir@0.3.1: {}
 
   find-root@0.1.2: {}
@@ -7576,6 +8737,15 @@ snapshots:
   find-up@3.0.0:
     dependencies:
       locate-path: 3.0.0
+
+  find-up@5.0.0:
+    dependencies:
+      locate-path: 6.0.0
+      path-exists: 4.0.0
+
+  find-versions@4.0.0:
+    dependencies:
+      semver-regex: 3.1.4
 
   first-mate@7.4.3:
     dependencies:
@@ -7599,6 +8769,8 @@ snapshots:
       is-buffer: 2.0.5
 
   flatted@3.2.7: {}
+
+  fn.name@1.1.0: {}
 
   focus-trap@6.3.0:
     dependencies:
@@ -7629,6 +8801,10 @@ snapshots:
       asynckit: 0.4.0
       combined-stream: 1.0.8
       mime-types: 2.1.35
+
+  formatio@1.2.0:
+    dependencies:
+      samsam: 1.3.0
 
   fresh-falafel@1.2.0:
     dependencies:
@@ -7669,6 +8845,13 @@ snapshots:
       graceful-fs: 4.2.10
       jsonfile: 6.1.0
       universalify: 2.0.0
+
+  fs-plus@2.10.1:
+    dependencies:
+      async: 1.5.2
+      mkdirp: 0.5.6
+      rimraf: 2.7.1
+      underscore-plus: 1.7.0
 
   fs-plus@3.1.1:
     dependencies:
@@ -7720,23 +8903,6 @@ snapshots:
   fuzzaldrin-plus@0.6.0: {}
 
   fuzzaldrin@2.1.0: {}
-
-  fuzzy-finder@https://codeload.github.com/atom/fuzzy-finder/tar.gz/470978ca231ce17ab4ca664661b0b748c58d3230(supports-color@7.2.0):
-    dependencies:
-      '@atom/fuzzy-native': 1.2.1
-      async: 0.2.6
-      atom-select-list: 0.7.2
-      fs-plus: 3.1.1
-      fuzzaldrin: 2.1.0
-      fuzzaldrin-plus: 0.6.0
-      humanize-plus: 1.8.2
-      minimatch: 3.0.8
-      temp: 0.8.4
-      underscore-plus: 1.7.0
-      vscode-ripgrep: 1.9.0(supports-color@7.2.0)
-      wrench: 1.5.9
-    transitivePeerDependencies:
-      - supports-color
 
   gauge@2.7.4:
     dependencies:
@@ -8091,6 +9257,19 @@ snapshots:
 
   humanize-plus@1.8.2: {}
 
+  husky@4.3.8:
+    dependencies:
+      chalk: 4.1.2
+      ci-info: 2.0.0
+      compare-versions: 3.6.0
+      cosmiconfig: 7.1.0
+      find-versions: 4.0.0
+      opencollective-postinstall: 2.0.3
+      pkg-dir: 5.0.0
+      please-upgrade-node: 3.2.0
+      slash: 3.0.0
+      which-pm-runs: 1.1.0
+
   iconv-lite@0.4.24:
     dependencies:
       safer-buffer: 2.1.2
@@ -8102,11 +9281,10 @@ snapshots:
   image-size@0.5.5:
     optional: true
 
-  image-view@https://codeload.github.com/atom/image-view/tar.gz/4b5eb1091853ee61ad582ffcffc94a570d0e667f:
+  import-fresh@3.3.1:
     dependencies:
-      bytes: 3.1.0
-      etch: 0.9.0
-      fs-plus: 3.1.1
+      parent-module: 1.0.1
+      resolve-from: 4.0.0
 
   imurmurhash@0.1.4: {}
 
@@ -8340,6 +9518,8 @@ snapshots:
     dependencies:
       call-bound: 1.0.4
 
+  is-stream@2.0.1: {}
+
   is-string@1.0.7:
     dependencies:
       has-tostringtag: 1.0.0
@@ -8404,6 +9584,11 @@ snapshots:
     optionalDependencies:
       '@pkgjs/parseargs': 0.11.0
 
+  jade@0.26.3:
+    dependencies:
+      commander: 0.6.1
+      mkdirp: 0.3.0
+
   jasmine-focused@1.0.7:
     dependencies:
       underscore-plus: 1.7.0
@@ -8446,6 +9631,8 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
+  js-yaml@0.3.7: {}
+
   js-yaml@3.13.1:
     dependencies:
       argparse: 1.0.10
@@ -8462,9 +9649,13 @@ snapshots:
 
   jsesc@0.5.0: {}
 
+  jsmin@1.0.1: {}
+
   json-buffer@3.0.0: {}
 
   json-parse-better-errors@1.0.2: {}
+
+  json-parse-even-better-errors@2.3.1: {}
 
   json-schema-traverse@0.3.1: {}
 
@@ -8514,15 +9705,16 @@ snapshots:
 
   just-extend@4.2.1: {}
 
+  jxLoader@0.1.1:
+    dependencies:
+      js-yaml: 0.3.7
+      moo-server: 1.3.0
+      promised-io: 0.3.6
+      walker: 1.0.8
+
   key-path-helpers@0.1.0: {}
 
   key-path-helpers@0.4.0: {}
-
-  keybinding-resolver@https://codeload.github.com/atom/keybinding-resolver/tar.gz/c65b0fb34547e2b76ebf385df91807119d496ee7:
-    dependencies:
-      etch: 0.9.0
-      fs-plus: 3.1.1
-      temp: 0.9.2
 
   keyboard-layout@2.0.17:
     dependencies:
@@ -8537,99 +9729,7 @@ snapshots:
     dependencies:
       is-buffer: 1.1.6
 
-  language-c@https://codeload.github.com/atom/language-c/tar.gz/af1e7f5ec8a2db9337a7e0c86e5286d5cef47d3d:
-    dependencies:
-      tree-sitter-c: 0.15.3
-      tree-sitter-cpp: 0.15.1
-
-  language-clojure@https://codeload.github.com/atom/language-clojure/tar.gz/54cde5069ea45b8c63a1000086031702e9d5f392: {}
-
-  language-coffee-script@https://codeload.github.com/atom/language-coffee-script/tar.gz/b76b47f7d3fc04c90303af7920af034272fe8e8f: {}
-
-  language-csharp@https://codeload.github.com/atom/language-csharp/tar.gz/c2fea34f343b699bc960616eca0f8dc0f7701845: {}
-
-  language-css@https://codeload.github.com/atom/language-css/tar.gz/01cfa5a2e6dafb341e987bdd02675259950d3be7:
-    dependencies:
-      tree-sitter-css: 0.19.0
-
-  language-gfm@https://codeload.github.com/atom/language-gfm/tar.gz/ce39df9b892ae8d0aac5e1267244a5dc1e3bab01: {}
-
-  language-git@https://codeload.github.com/atom/language-git/tar.gz/738a900314211d9f5bbcf0c3f35a34474844a81c: {}
-
-  language-go@https://codeload.github.com/atom/language-go/tar.gz/16c8071aecf748303ef4cd4bbcffaff46db8d23d:
-    dependencies:
-      tree-sitter-go: 0.15.1
-
-  language-html@https://codeload.github.com/atom/language-html/tar.gz/8ab471db6a9c2da9936dd9483bd4f05df24b0b2b:
-    dependencies:
-      atom-grammar-test: 0.6.4
-      tree-sitter-embedded-template: 0.15.2
-      tree-sitter-html: 0.15.1
-
-  language-hyperlink@https://codeload.github.com/atom/language-hyperlink/tar.gz/96bda003585e8148aaa2a46c12a9409a9d3b58b2: {}
-
-  language-java@https://codeload.github.com/atom/language-java/tar.gz/5f2f890609752c358d093efbfb1d8b0ce91af2f1:
-    dependencies:
-      tree-sitter-java-dev: 0.16.0-dev2
-
-  language-javascript@https://codeload.github.com/atom/language-javascript/tar.gz/c3443f016c074c362d174cc50ee8ff26b8e36851:
-    dependencies:
-      tree-sitter-javascript: 0.15.2
-      tree-sitter-jsdoc: 0.15.2
-      tree-sitter-regex: 0.15.1
-
-  language-json@https://codeload.github.com/atom/language-json/tar.gz/98bf51be7145dd65f2da1b1c7bf5b143028714dc:
-    dependencies:
-      tree-sitter-json: 0.15.1
-
-  language-less@https://codeload.github.com/atom/language-less/tar.gz/4a1426a08d40512291946e697183c9290fc59f19: {}
-
-  language-make@https://codeload.github.com/atom/language-make/tar.gz/498cbe10cbb41d56c38c5205dea27beb19d0a2d5: {}
-
-  language-mustache@https://codeload.github.com/atom/language-mustache/tar.gz/ea735f51e3f7f1b7c8e99539e46d961e343b2345: {}
-
-  language-objective-c@https://codeload.github.com/atom/language-objective-c/tar.gz/1c490d387602c74b1c1707a5849c983d8bb20cea: {}
-
-  language-perl@https://codeload.github.com/atom/language-perl/tar.gz/c3f8900382f7167d9c09c993364abf1cc36b2e07: {}
-
-  language-php@https://codeload.github.com/atom/language-php/tar.gz/36a073b084befb421eb2d95438d0210fa9c77197: {}
-
-  language-property-list@https://codeload.github.com/atom/language-property-list/tar.gz/d2abd7d9ada85b56a90bfaf5cfec1a6efaef1c57: {}
-
-  language-python@https://codeload.github.com/atom/language-python/tar.gz/fd7182548b88405380ce05c1a52e712c20fabc47:
-    dependencies:
-      atom-grammar-test: 0.6.4
-      tree-sitter-python: 0.17.1
-
-  language-ruby-on-rails@https://codeload.github.com/atom/language-ruby-on-rails/tar.gz/c51d37c2c14ee4fb950460c8f21bfd2d0eb95ee4: {}
-
-  language-ruby@https://codeload.github.com/atom/language-ruby/tar.gz/a8df7251b30482e4c718cb18e9b4a9c5b3779c70:
-    dependencies:
-      tree-sitter-ruby: 0.17.0
-
-  language-sass@https://codeload.github.com/atom/language-sass/tar.gz/32ee25fa7828e277462737d1821b8fc5d84e14a2: {}
-
-  language-shellscript@https://codeload.github.com/atom/language-shellscript/tar.gz/b4e945380ecd130089e9514fe5adca7152c3b253:
-    dependencies:
-      tree-sitter-bash: 0.16.1
-
-  language-source@https://codeload.github.com/atom/language-source/tar.gz/cb2798ff79ae31cdd46bab7e8e01a257dd94cbfa: {}
-
-  language-sql@https://codeload.github.com/atom/language-sql/tar.gz/8ad4e7508513fb81ee1a719e4749e58ab8c42e2c: {}
-
-  language-text@https://codeload.github.com/atom/language-text/tar.gz/28e0690ebd5dc78a3442313b26fb3765998c26cf: {}
-
-  language-todo@https://codeload.github.com/atom/language-todo/tar.gz/18859d1201f743ec4e1590e5805d7493950cad9b: {}
-
-  language-toml@https://codeload.github.com/atom/language-toml/tar.gz/83510d0cd34aedefd62b3d743640cba66f60c09a: {}
-
-  language-typescript@https://codeload.github.com/atom/language-typescript/tar.gz/08eb099674537e9837b0f06eea74e57d682ea89e:
-    dependencies:
-      tree-sitter-typescript: 0.16.3
-
-  language-xml@https://codeload.github.com/atom/language-xml/tar.gz/c5d2003b46131f6481bd4203e5b0260677888cab: {}
-
-  language-yaml@https://codeload.github.com/atom/language-yaml/tar.gz/f8d98ba7d651e3a8f15f8c5f13982e97c380835c: {}
+  kuler@2.0.0: {}
 
   lazy-cache@1.0.4: {}
 
@@ -8671,6 +9771,8 @@ snapshots:
     dependencies:
       random-seed: 0.2.0
 
+  lines-and-columns@1.2.4: {}
+
   load-json-file@2.0.0:
     dependencies:
       graceful-fs: 4.2.10
@@ -8694,6 +9796,10 @@ snapshots:
     dependencies:
       p-locate: 3.0.0
       path-exists: 3.0.0
+
+  locate-path@6.0.0:
+    dependencies:
+      p-locate: 5.0.0
 
   lodash._arraycopy@3.0.0: {}
 
@@ -8759,6 +9865,8 @@ snapshots:
       lodash._basefor: 3.0.3
       lodash.keysin: 3.0.8
 
+  lodash.assign@4.2.0: {}
+
   lodash.clonedeep@3.0.2:
     dependencies:
       lodash._baseclone: 3.3.0
@@ -8822,6 +9930,8 @@ snapshots:
       lodash.keysin: 3.0.8
       lodash.restparam: 3.6.1
 
+  lodash.pickby@4.6.0: {}
+
   lodash.restparam@3.6.1: {}
 
   lodash.toplainobject@3.0.0:
@@ -8846,6 +9956,21 @@ snapshots:
       streamroller: 3.1.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
+
+  logform@2.7.0:
+    dependencies:
+      '@colors/colors': 1.6.0
+      '@types/triple-beam': 1.3.5
+      fecha: 4.2.3
+      ms: 2.1.2
+      safe-stable-stringify: 2.5.0
+      triple-beam: 1.4.1
+
+  lolex@2.7.5: {}
+
+  lolex@5.1.2:
+    dependencies:
+      '@sinonjs/commons': 1.8.4
 
   longest@1.0.1: {}
 
@@ -8881,17 +10006,11 @@ snapshots:
       tar: 2.2.2
       yauzl: 3.4.0
 
-  map-stream@0.1.0: {}
-
-  markdown-preview@https://codeload.github.com/atom/markdown-preview/tar.gz/c6df136f67f498223e0ab7f8172b716c273f7705:
+  makeerror@1.0.12:
     dependencies:
-      cheerio: 1.0.0-rc.12
-      dompurify: 1.0.11
-      emoji-images: 0.1.1
-      fs-plus: 3.1.1
-      marked: 0.6.3
-      underscore-plus: 1.7.0
-      yaml-front-matter: 4.1.1
+      tmpl: 1.0.5
+
+  map-stream@0.1.0: {}
 
   marked@0.3.19: {}
 
@@ -8983,6 +10102,8 @@ snapshots:
 
   mkdirp-classic@0.5.3: {}
 
+  mkdirp@0.3.0: {}
+
   mkdirp@0.3.5: {}
 
   mkdirp@0.5.1:
@@ -9015,6 +10136,19 @@ snapshots:
       mocha: 6.2.3
     transitivePeerDependencies:
       - supports-color
+
+  mocha@2.5.3:
+    dependencies:
+      commander: 2.3.0
+      debug: 2.2.0(supports-color@1.2.0)
+      diff: 1.4.0
+      escape-string-regexp: 1.0.2
+      glob: 3.2.11
+      growl: 1.9.2
+      jade: 0.26.3
+      mkdirp: 0.5.1
+      supports-color: 1.2.0
+      to-iso-string: 0.0.2
 
   mocha@3.5.3:
     dependencies:
@@ -9063,9 +10197,13 @@ snapshots:
 
   moment@2.29.4: {}
 
+  moo-server@1.3.0: {}
+
   mout@0.11.1: {}
 
   mout@1.2.4: {}
+
+  ms@0.7.1: {}
 
   ms@2.0.0: {}
 
@@ -9091,6 +10229,8 @@ snapshots:
 
   napi-build-utils@1.0.2: {}
 
+  native-promise-only@0.8.1: {}
+
   natural-compare@1.4.0: {}
 
   natural@0.4.0(supports-color@7.2.0):
@@ -9115,6 +10255,14 @@ snapshots:
   next-tick@0.2.2: {}
 
   next-tick@1.1.0: {}
+
+  nise@1.5.3:
+    dependencies:
+      '@sinonjs/formatio': 3.2.2
+      '@sinonjs/text-encoding': 0.7.2
+      just-extend: 4.2.1
+      lolex: 5.1.2
+      path-to-regexp: 1.8.0
 
   nise@4.1.0:
     dependencies:
@@ -9190,16 +10338,6 @@ snapshots:
       validate-npm-package-license: 3.0.4
 
   normalize-url@4.5.1: {}
-
-  notifications@https://codeload.github.com/atom/notifications/tar.gz/47da1756c8ca5ea4805eabafcb90eba85fa26108:
-    dependencies:
-      dompurify: 1.0.11
-      fs-plus: 3.1.1
-      marked: 0.3.19
-      moment: 2.29.4
-      semver: 4.3.6
-      stacktrace-parser: 0.1.10
-      temp: 0.8.4
 
   npm-conf@1.1.3:
     dependencies:
@@ -9297,6 +10435,10 @@ snapshots:
     dependencies:
       wrappy: 1.0.2
 
+  one-time@1.0.0:
+    dependencies:
+      fn.name: 1.1.0
+
   onetime@1.1.0: {}
 
   onetime@2.0.1:
@@ -9307,7 +10449,7 @@ snapshots:
     dependencies:
       nan: 2.17.0
 
-  open-on-github@https://codeload.github.com/atom/open-on-github/tar.gz/c12ffbefcb79cdff4661de5954e0fa522bfadef7: {}
+  opencollective-postinstall@2.0.3: {}
 
   optimist@0.5.2:
     dependencies:
@@ -9369,6 +10511,10 @@ snapshots:
     dependencies:
       p-try: 2.2.0
 
+  p-limit@3.1.0:
+    dependencies:
+      yocto-queue: 0.1.0
+
   p-locate@2.0.0:
     dependencies:
       p-limit: 1.3.0
@@ -9377,17 +10523,19 @@ snapshots:
     dependencies:
       p-limit: 2.3.0
 
+  p-locate@5.0.0:
+    dependencies:
+      p-limit: 3.1.0
+
   p-try@1.0.0: {}
 
   p-try@2.2.0: {}
 
-  package-generator@https://codeload.github.com/atom/package-generator/tar.gz/5c45f800715341de13804af6e8d08e581efb53b3:
-    dependencies:
-      fs-plus: 3.1.1
-      temp: 0.8.4
-      underscore-plus: 1.7.0
-
   package-json-from-dist@1.0.1: {}
+
+  parent-module@1.0.1:
+    dependencies:
+      callsites: 3.1.0
 
   parse-json@2.2.0:
     dependencies:
@@ -9397,6 +10545,13 @@ snapshots:
     dependencies:
       error-ex: 1.3.2
       json-parse-better-errors: 1.0.2
+
+  parse-json@5.2.0:
+    dependencies:
+      '@babel/code-frame': 7.29.20
+      error-ex: 1.3.2
+      json-parse-even-better-errors: 2.3.1
+      lines-and-columns: 1.2.4
 
   parse5-htmlparser2-tree-adapter@7.0.0:
     dependencies:
@@ -9414,6 +10569,8 @@ snapshots:
       pinkie-promise: 2.0.1
 
   path-exists@3.0.0: {}
+
+  path-exists@4.0.0: {}
 
   path-is-absolute@1.0.1: {}
 
@@ -9435,6 +10592,8 @@ snapshots:
   path-type@2.0.0:
     dependencies:
       pify: 2.3.0
+
+  path-type@4.0.0: {}
 
   pathval@1.1.1: {}
 
@@ -9462,6 +10621,8 @@ snapshots:
 
   performance-now@2.1.0: {}
 
+  picocolors@1.1.1: {}
+
   picomatch@4.0.7: {}
 
   pify@2.3.0: {}
@@ -9485,9 +10646,17 @@ snapshots:
       find-root: 1.1.0
       xtend: 4.0.2
 
+  pkg-dir@5.0.0:
+    dependencies:
+      find-up: 5.0.0
+
   pkg-up@1.0.0:
     dependencies:
       find-up: 1.1.2
+
+  please-upgrade-node@3.2.0:
+    dependencies:
+      semver-compare: 1.0.0
 
   plist@3.0.6:
     dependencies:
@@ -9589,6 +10758,8 @@ snapshots:
 
   prepend-http@2.0.0: {}
 
+  prettier@2.8.8: {}
+
   private@0.1.8: {}
 
   proc-log@6.1.0: {}
@@ -9605,6 +10776,8 @@ snapshots:
     dependencies:
       asap: 2.0.6
     optional: true
+
+  promised-io@0.3.6: {}
 
   prop-types@15.7.2:
     dependencies:
@@ -9697,6 +10870,12 @@ snapshots:
       string_decoder: 1.1.1
       util-deprecate: 1.0.2
 
+  readable-stream@3.6.2:
+    dependencies:
+      inherits: 2.0.4
+      string_decoder: 1.1.1
+      util-deprecate: 1.0.2
+
   readline2@1.0.1:
     dependencies:
       code-point-at: 1.1.0
@@ -9719,7 +10898,7 @@ snapshots:
 
   rechoir@0.6.2:
     dependencies:
-      resolve: 1.22.1
+      resolve: 1.18.1
 
   reflect.getprototypeof@1.0.10:
     dependencies:
@@ -9841,6 +11020,8 @@ snapshots:
   requirejs@2.3.6: {}
 
   resolve-from@1.0.1: {}
+
+  resolve-from@4.0.0: {}
 
   resolve@0.6.3: {}
 
@@ -9995,7 +11176,11 @@ snapshots:
       es-errors: 1.3.0
       is-regex: 1.2.1
 
+  safe-stable-stringify@2.5.0: {}
+
   safer-buffer@2.1.2: {}
+
+  samsam@1.3.0: {}
 
   scandal@3.2.0:
     dependencies:
@@ -10029,8 +11214,9 @@ snapshots:
     dependencies:
       atom-slick: 2.0.0
 
-  semver-compare@1.0.0:
-    optional: true
+  semver-compare@1.0.0: {}
+
+  semver-regex@3.1.4: {}
 
   semver@4.3.6: {}
 
@@ -10091,21 +11277,6 @@ snapshots:
       dunder-proto: 1.0.1
       es-errors: 1.3.0
       es-object-atoms: 1.1.2
-
-  settings-view@https://codeload.github.com/atom/settings-view/tar.gz/94418d66db1bbbd2f2d36fe90387506d13f65aab:
-    dependencies:
-      async: 3.2.0
-      dompurify: 1.0.11
-      etch: 0.9.0
-      fs-plus: 3.1.1
-      fuzzaldrin: 2.1.0
-      glob: 4.3.1
-      hosted-git-info: 2.8.9
-      marked: 1.2.9
-      request: 2.88.2
-      season: 6.0.2
-      semver: 5.7.1
-      underscore-plus: 1.7.0
 
   shebang-command@1.2.0:
     dependencies:
@@ -10183,6 +11354,20 @@ snapshots:
     dependencies:
       is-arrayish: 0.3.2
 
+  sinon@3.3.0:
+    dependencies:
+      build: 0.1.4
+      diff: 3.5.0
+      formatio: 1.2.0
+      lodash.get: 4.4.2
+      lolex: 2.7.5
+      native-promise-only: 0.8.1
+      nise: 1.5.3
+      path-to-regexp: 1.8.0
+      samsam: 1.3.0
+      text-encoding: 0.6.4
+      type-detect: 4.0.8
+
   sinon@9.0.3:
     dependencies:
       '@sinonjs/commons': 1.8.4
@@ -10205,23 +11390,13 @@ snapshots:
 
   slash@1.0.0: {}
 
+  slash@3.0.0: {}
+
   slice-ansi@0.0.4: {}
 
   slice-ansi@1.0.0:
     dependencies:
       is-fullwidth-code-point: 2.0.0
-
-  snippets@https://codeload.github.com/atom/snippets/tar.gz/e8e6b895a7af57775a5af08fd85315dd54ffd75b:
-    dependencies:
-      async: 0.2.10
-      atom-select-list: 0.7.2
-      fs-plus: 3.1.1
-      loophole: 1.1.0
-      pegjs: 0.8.0
-      scoped-property-store: 0.17.0
-      season: 6.0.2
-      temp: 0.8.4
-      underscore-plus: 1.7.0
 
   sntp@1.0.9:
     dependencies:
@@ -10263,19 +11438,6 @@ snapshots:
 
   spdx-license-ids@3.0.12: {}
 
-  spell-check@https://codeload.github.com/atom/spell-check/tar.gz/df4dfebdf55c85a3f90817ae0a1cf2e4c90e5842(supports-color@7.2.0):
-    dependencies:
-      atom-pathspec: 0.0.0
-      atom-select-list: 0.7.2
-      debug: 4.3.4(supports-color@7.2.0)
-      multi-integer-range: 2.1.0
-      natural: 0.4.0(supports-color@7.2.0)
-      spellchecker: 3.7.1
-      spelling-manager: 1.3.0
-      underscore-plus: 1.7.0
-    transitivePeerDependencies:
-      - supports-color
-
   spellchecker@3.7.1:
     dependencies:
       any-promise: 1.3.0
@@ -10313,6 +11475,8 @@ snapshots:
 
   stable@0.1.8: {}
 
+  stack-trace@0.0.10: {}
+
   stacktrace-parser@0.1.10:
     dependencies:
       type-fest: 0.7.1
@@ -10338,14 +11502,14 @@ snapshots:
       find-root: 1.1.0
       get-stdin: 5.0.1
       home-or-tmp: 2.0.0
-      minimist: 1.2.7
+      minimist: 1.2.8
       pkg-config: 1.1.1
 
   standard-engine@7.0.0:
     dependencies:
       deglob: 2.1.1
       get-stdin: 5.0.1
-      minimist: 1.2.7
+      minimist: 1.2.8
       pkg-conf: 2.1.0
 
   standard-engine@8.0.1:
@@ -10426,12 +11590,6 @@ snapshots:
       standard-engine: 5.2.0
     transitivePeerDependencies:
       - supports-color
-
-  status-bar@https://codeload.github.com/atom/status-bar/tar.gz/4edfaa891b5ce2fdf6fbe4f6473c9a2503e6b5ed:
-    dependencies:
-      fs-plus: 3.1.1
-      grim: 2.0.3
-      underscore-plus: 1.7.0
 
   stdin@0.0.1: {}
 
@@ -10564,12 +11722,6 @@ snapshots:
 
   strip-json-comments@2.0.1: {}
 
-  styleguide@https://codeload.github.com/atom/styleguide/tar.gz/aa4f682f402f7bb754e8cb317ea651c2ca2f78b1:
-    dependencies:
-      atom-select-list: 0.7.2
-      dedent: 0.7.0
-      etch: 0.9.0
-
   sumchecker@3.0.1(supports-color@7.2.0):
     dependencies:
       debug: 4.3.4(supports-color@7.2.0)
@@ -10579,6 +11731,8 @@ snapshots:
   superstring@2.4.4(patch_hash=f51a9f2a125e5f632a3e1c3c01b56aeb4355a9fcc4d7671cbc9bc3459c8f1428):
     dependencies:
       nan: 2.17.0
+
+  supports-color@1.2.0: {}
 
   supports-color@1.3.1: {}
 
@@ -10606,17 +11760,6 @@ snapshots:
 
   sylvester@0.0.21: {}
 
-  symbols-view@https://codeload.github.com/atom/symbols-view/tar.gz/36c4dd4c5a89adcfe8cbe01a80548147378c93c6:
-    dependencies:
-      async: 0.2.10
-      atom-select-list: 0.7.2
-      ctags: 3.1.0
-      fs-plus: 3.1.1
-      fuzzaldrin: 2.1.0
-      humanize-plus: 1.8.2
-      temp: 0.8.4
-      underscore-plus: 1.7.0
-
   sync-exec@0.5.0: {}
 
   tabbable@5.3.3: {}
@@ -10638,12 +11781,6 @@ snapshots:
       lodash: 4.17.21
       slice-ansi: 1.0.0
       string-width: 2.1.1
-
-  tabs@https://codeload.github.com/atom/tabs/tar.gz/76535053c55808adf350d54e305e977fb415e3da:
-    dependencies:
-      fs-plus: 3.1.1
-      temp: 0.8.4
-      underscore-plus: 1.7.0
 
   tar-fs@2.1.1:
     dependencies:
@@ -10699,20 +11836,24 @@ snapshots:
       underscore-plus: 1.7.0
       winattr: 3.0.0
 
+  text-encoding@0.6.4: {}
+
+  text-hex@1.0.0: {}
+
   text-table@0.2.0: {}
 
   through@2.3.8: {}
 
-  timecop@https://codeload.github.com/atom/timecop/tar.gz/f7d954391cf3fde794c23dda2748c8cf37d9dec7:
-    dependencies:
-      dedent: 0.7.0
-      etch: 0.12.8
-      underscore-plus: 1.7.0
+  timespan@2.3.0: {}
 
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
+
+  tmp@0.0.28:
+    dependencies:
+      os-tmpdir: 1.0.2
 
   tmp@0.0.31:
     dependencies:
@@ -10722,9 +11863,13 @@ snapshots:
     dependencies:
       os-tmpdir: 1.0.2
 
+  tmpl@1.0.5: {}
+
   to-double-quotes@2.0.0: {}
 
   to-fast-properties@1.0.3: {}
+
+  to-iso-string@0.0.2: {}
 
   to-readable-stream@1.0.0: {}
 
@@ -10811,15 +11956,9 @@ snapshots:
       nan: 2.17.0
       prebuild-install: 5.3.6
 
-  tree-view@https://codeload.github.com/atom/tree-view/tar.gz/bc42868def5e13521cedeb8337e40917631969f4:
-    dependencies:
-      fs-plus: 3.1.1
-      minimatch: 0.3.0
-      pathwatcher: 8.1.2
-      temp: 0.9.2
-      underscore-plus: 1.7.0
-
   trim-right@1.0.1: {}
+
+  triple-beam@1.4.1: {}
 
   try-resolve@1.0.1: {}
 
@@ -10890,6 +12029,8 @@ snapshots:
       typescript: 2.9.2
 
   typescript@2.9.2: {}
+
+  uglify-js@1.3.5: {}
 
   uglify-js@3.19.3:
     optional: true
@@ -10975,6 +12116,10 @@ snapshots:
 
   walkdir@0.0.7: {}
 
+  walker@1.0.8:
+    dependencies:
+      makeerror: 1.0.12
+
   which-boxed-primitive@1.0.2:
     dependencies:
       is-bigint: 1.0.4
@@ -11040,8 +12185,6 @@ snapshots:
     dependencies:
       isexe: 4.0.0
 
-  whitespace@https://codeload.github.com/atom/whitespace/tar.gz/53d5ba9728e1f39ddb78f8a4ecb32b31155f6c25: {}
-
   wide-align@1.1.3:
     dependencies:
       string-width: 1.0.2
@@ -11057,6 +12200,26 @@ snapshots:
   window-size@0.1.4: {}
 
   winreg@1.2.4: {}
+
+  winston-transport@4.9.0:
+    dependencies:
+      logform: 2.7.0
+      readable-stream: 3.6.2
+      triple-beam: 1.4.1
+
+  winston@3.19.0:
+    dependencies:
+      '@colors/colors': 1.6.1
+      '@dabh/diagnostics': 2.0.9
+      async: 3.2.6
+      is-stream: 2.0.1
+      logform: 2.7.0
+      one-time: 1.0.0
+      readable-stream: 3.6.0
+      safe-stable-stringify: 2.5.0
+      stack-trace: 0.0.10
+      triple-beam: 1.4.1
+      winston-transport: 4.9.0
 
   word-wrap@1.2.5: {}
 
@@ -11089,9 +12252,9 @@ snapshots:
       string-width: 5.1.2
       strip-ansi: 7.2.0
 
-  wrap-guide@https://codeload.github.com/atom/wrap-guide/tar.gz/6a4f577223ebb520cb1a25ccc50c4ed4973a477a: {}
-
   wrappy@1.0.2: {}
+
+  wrench@1.3.9: {}
 
   wrench@1.5.9: {}
 
@@ -11129,6 +12292,8 @@ snapshots:
     dependencies:
       commander: 6.2.1
       js-yaml: 3.14.1
+
+  yaml@1.10.3: {}
 
   yargs-parser@13.1.2:
     dependencies:
@@ -11188,3 +12353,5 @@ snapshots:
   yauzl@3.4.0:
     dependencies:
       pend: 1.2.0
+
+  yocto-queue@0.1.0: {}
