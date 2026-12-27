@@ -5,7 +5,6 @@ const emoji = require('emoji-images')
 const fs = require('fs-plus')
 let marked = null // Defer until used
 let renderer = null
-let cheerio = null
 let yamlFrontMatter = null
 
 const { scopeForFenceName } = require('./extension-helper')
@@ -49,10 +48,9 @@ exports.toHTML = async function (text, filePath, grammar) {
 }
 
 var render = function (text, filePath) {
-  if (marked == null || yamlFrontMatter == null || cheerio == null) {
+  if (marked == null || yamlFrontMatter == null) {
     marked = require('marked').marked
     yamlFrontMatter = require('yaml-front-matter')
-    cheerio = require('cheerio')
 
     renderer = new marked.Renderer()
     renderer.listitem = function (item) {
@@ -79,18 +77,7 @@ var render = function (text, filePath) {
     renderer
   })
 
-  // emoji-images is too aggressive, so replace images in monospace tags with the actual emoji text.
-  const $ = cheerio.load(emoji(html, emojiFolder, 20))
-  $('pre img').each((index, element) =>
-    $(element).replaceWith($(element).attr('title'))
-  )
-  $('code img').each((index, element) =>
-    $(element).replaceWith($(element).attr('title'))
-  )
-
-  html = $.html()
-
-  html = createDOMPurify().sanitize(html, {
+  html = createDOMPurify().sanitize(emoji(html, emojiFolder, 20), {
     ALLOW_UNKNOWN_PROTOCOLS: atom.config.get(
       'markdown-preview.allowUnsafeProtocols'
     )
@@ -99,6 +86,11 @@ var render = function (text, filePath) {
   const template = document.createElement('template')
   template.innerHTML = html.trim()
   const fragment = template.content.cloneNode(true)
+
+  // emoji-images is too aggressive, so replace images in monospace tags with the actual emoji text.
+  for (const image of fragment.querySelectorAll('pre img, code img')) {
+    image.replaceWith(image.title)
+  }
 
   resolveImagePaths(fragment, filePath)
 

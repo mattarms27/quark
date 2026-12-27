@@ -9,7 +9,6 @@
     "atom": "*"
   },
   "dependencies": {
-    "cheerio": "catalog:",
     "dompurify": "catalog:",
     "emoji-images": "catalog:",
     "fs-plus": "catalog:",
