@@ -35,7 +35,9 @@ module.exports = class TerminalView {
 
     // Nothing can be measured before the element is in the document. The observer
     // is called as soon as it is, and whenever it's resized or shown again.
-    this.resizeObserver = new ResizeObserver(() => this.layout());
+    this.resizeObserver = new ResizeObserver(() =>
+      requestAnimationFrame(() => this.layout())
+    );
     this.resizeObserver.observe(this.screen);
 
     this.shell = new Shell({
