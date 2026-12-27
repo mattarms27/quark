@@ -251,6 +251,7 @@
   "private": true,
   "scripts": {
     "start": "node script/dev",
+    "test": "node script/test",
     "rebuild:native": "node script/rebuild-native --force",
     "build:snippet-parser": "peggy --format commonjs --output packages/snippets/lib/snippet-body.js packages/snippets/lib/snippet-body.pegjs"
   }
