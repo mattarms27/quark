@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs-plus');
 const url = require('url');
 const { EventEmitter } = require('events');
+const { BrowserWindow } = require('electron');
 const temp = require('temp').track();
 const sandbox = require('sinon').createSandbox();
 const dedent = require('dedent');
@@ -248,6 +249,13 @@ describe('AtomWindow', function() {
 
       assert.isTrue(w.browserWindow.behavior.focusOnWebView);
     });
+  });
+
+  it('can tell whether a real window has the focus', function() {
+    const browserWindow = new BrowserWindow({ show: false });
+    const { isWebViewFocused } = AtomWindow.prototype;
+    assert.isFalse(isWebViewFocused.call({ browserWindow }));
+    browserWindow.destroy();
   });
 
   describe('project root tracking', function() {
