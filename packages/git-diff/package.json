@@ -11,10 +11,6 @@
   "dependencies": {
     "atom-select-list": "^0.7.0"
   },
-  "devDependencies": {
-    "fs-plus": "^3.0.0",
-    "temp": "~0.8.1"
-  },
   "configSchema": {
     "showIconsInEditorGutter": {
       "type": "boolean",

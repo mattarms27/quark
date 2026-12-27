@@ -37,10 +37,6 @@
     "temp": "^0.8.3",
     "underscore-plus": "1.x"
   },
-  "devDependencies": {
-    "coffeelint": "^1.9.7",
-    "dedent": "^0.6.0"
-  },
   "consumedServices": {
     "atom.file-icons": {
       "versions": {
