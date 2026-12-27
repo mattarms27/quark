@@ -508,6 +508,9 @@ importers:
       agent-sidecar:
         specifier: workspace:*
         version: link:packages/agent-sidecar
+      agent-sidecar-chat:
+        specifier: workspace:*
+        version: link:packages/agent-sidecar-chat
       agent-sidecar-terminal:
         specifier: workspace:*
         version: link:packages/agent-sidecar-terminal
@@ -928,6 +931,15 @@ importers:
         version: 0.14.1
 
   packages/agent-sidecar: {}
+
+  packages/agent-sidecar-chat:
+    dependencies:
+      dompurify:
+        specifier: 'catalog:'
+        version: 3.5.2
+      marked:
+        specifier: 'catalog:'
+        version: 18.4.4
 
   packages/agent-sidecar-terminal:
     dependencies:

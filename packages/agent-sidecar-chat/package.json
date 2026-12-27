@@ -1,0 +1,52 @@
+{
+  "name": "agent-sidecar-chat",
+  "version": "0.1.0",
+  "main": "./lib/main",
+  "description": "A chat with coding agents for the sidecar.",
+  "license": "MIT",
+  "repository": "https://github.com/mattarms27/quark",
+  "engines": {
+    "atom": "*"
+  },
+  "dependencies": {
+    "dompurify": "catalog:",
+    "marked": "catalog:"
+  },
+  "consumedServices": {
+    "agent-sidecar": {
+      "versions": {
+        "^1.0.0": "consumeSidecar"
+      }
+    }
+  },
+  "configSchema": {
+    "animateEdits": {
+      "title": "Type out edits",
+      "description": "Show changes that an agent makes to the file you are looking at as if they were typed very fast.",
+      "type": "boolean",
+      "default": true,
+      "order": 1
+    },
+    "followEdits": {
+      "title": "Follow edits",
+      "description": "Scroll to the changes while they are typed out.",
+      "type": "boolean",
+      "default": true,
+      "order": 2
+    },
+    "claudePath": {
+      "title": "Path of Claude Code",
+      "description": "Leave this empty to find the `claude` command by itself.",
+      "type": "string",
+      "default": "",
+      "order": 3
+    },
+    "useApiKey": {
+      "title": "Use the Anthropic API key",
+      "description": "Claude Code prefers an API key over your subscription if the environment has one, and that is billed separately. Quark hides `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` from it unless this is turned on.",
+      "type": "boolean",
+      "default": false,
+      "order": 4
+    }
+  }
+}
