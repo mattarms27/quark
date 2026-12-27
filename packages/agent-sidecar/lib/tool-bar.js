@@ -1,4 +1,4 @@
-const { CompositeDisposable, Disposable } = require('atom');
+const { hideMenu, toggleMenu } = require('./menu');
 
 // The button that opens the menu of tools, and the one that closes the current
 // tool.
@@ -36,7 +36,7 @@ module.exports = class ToolBar {
   }
 
   destroy() {
-    this.hideMenu();
+    hideMenu();
     this.element.remove();
   }
 
@@ -57,110 +57,16 @@ module.exports = class ToolBar {
   }
 
   toggleMenu() {
-    if (this.menu) {
-      this.hideMenu();
-    } else {
-      this.showMenu();
-    }
-  }
-
-  showMenu() {
-    this.hideMenu();
-
-    const previousFocus = document.activeElement;
     const activeTool = this.sidecar.getActiveTool();
-    const items = this.sidecar.getTools().map(tool => {
-      const item = document.createElement('button');
-      item.classList.add('agent-sidecar-menu-item');
-      item.classList.toggle('active', tool === activeTool);
-      item.setAttribute('role', 'menuitem');
-      const label = document.createElement('span');
-      label.classList.add('icon', `icon-${tool.icon}`);
-      label.textContent = tool.name;
-      item.append(label);
-      if (this.sidecar.hasSession(tool)) {
-        const status = document.createElement('span');
-        status.classList.add('agent-sidecar-running');
-        status.textContent = 'Running';
-        item.append(status);
-      }
-      item.addEventListener('click', () => {
-        this.hideMenu();
-        this.sidecar.open(tool);
-      });
-      item.addEventListener('mouseenter', () => item.focus());
-      return item;
+    toggleMenu({
+      button: this.menuButton,
+      items: this.sidecar.getTools().map(tool => ({
+        label: tool.name,
+        icon: tool.icon,
+        status: this.sidecar.hasSession(tool) ? 'Running' : null,
+        active: tool === activeTool,
+        onSelect: () => this.sidecar.open(tool)
+      }))
     });
-
-    this.menu = document.createElement('div');
-    this.menu.classList.add('agent-sidecar-menu');
-    this.menu.setAttribute('role', 'menu');
-    this.menu.tabIndex = -1;
-    this.menu.append(...items);
-
-    const workspaceElement = atom.workspace.getElement();
-    const workspaceBounds = workspaceElement.getBoundingClientRect();
-    const buttonBounds = this.menuButton.getBoundingClientRect();
-    this.menu.style.top = `${buttonBounds.bottom - workspaceBounds.top}px`;
-    this.menu.style.right = `${workspaceBounds.right - buttonBounds.right}px`;
-    workspaceElement.append(this.menu);
-
-    const moveFocus = offset => {
-      const index = items.indexOf(document.activeElement);
-      const next = items[(index + offset + items.length) % items.length];
-      if (next) next.focus();
-    };
-    const hideOnOutsideClick = event => {
-      if (
-        !this.menu.contains(event.target) &&
-        !this.menuButton.contains(event.target)
-      ) {
-        this.hideMenu();
-      }
-    };
-    const hide = () => this.hideMenu();
-    window.addEventListener('mousedown', hideOnOutsideClick, true);
-    window.addEventListener('resize', hide);
-    window.addEventListener('blur', hide);
-
-    this.menuSubscriptions = new CompositeDisposable(
-      atom.commands.add(this.menu, {
-        'core:move-down': event => {
-          event.stopPropagation();
-          moveFocus(1);
-        },
-        'core:move-up': event => {
-          event.stopPropagation();
-          moveFocus(-1);
-        },
-        'core:confirm': event => {
-          event.stopPropagation();
-          if (items.includes(document.activeElement)) {
-            document.activeElement.click();
-          }
-        },
-        'core:cancel': event => {
-          event.stopPropagation();
-          this.hideMenu();
-          previousFocus.focus();
-        }
-      }),
-      new Disposable(() => {
-        window.removeEventListener('mousedown', hideOnOutsideClick, true);
-        window.removeEventListener('resize', hide);
-        window.removeEventListener('blur', hide);
-      })
-    );
-
-    this.menuButton.setAttribute('aria-expanded', 'true');
-    (items[0] || this.menu).focus();
-  }
-
-  hideMenu() {
-    if (!this.menu) return;
-    this.menuSubscriptions.dispose();
-    this.menu.remove();
-    this.menu = null;
-    this.menuButton.setAttribute('aria-expanded', 'false');
   }
 };

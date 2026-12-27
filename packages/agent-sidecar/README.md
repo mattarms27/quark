@@ -43,4 +43,6 @@ consumeSidecar(sidecar) {
 
 A view calls `endSession()` when it ends by itself, for example because a process exited.
 
+The service also has `toggleMenu({ button, items, align })`, which shows the same kind of dropdown as the **Tools** button. `lib/menu.js` describes the options.
+
 New packages in `packages/` must also be listed under `dependencies` and `packageDependencies` in the `package.json` of the editor.

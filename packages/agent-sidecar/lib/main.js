@@ -1,3 +1,4 @@
+const { toggleMenu } = require('./menu');
 const Sidecar = require('./sidecar');
 
 module.exports = {
@@ -16,7 +17,8 @@ module.exports = {
 
   provideSidecar() {
     return {
-      addTool: tool => this.sidecar.addTool(tool)
+      addTool: tool => this.sidecar.addTool(tool),
+      toggleMenu
     };
   }
 };

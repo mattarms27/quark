@@ -37,7 +37,7 @@ module.exports = class Sidecar {
       center.onDidAddPane(() => queueMicrotask(() => this.placeToolBar())),
       center.onDidDestroyPane(() => queueMicrotask(() => this.placeToolBar())),
       atom.commands.add('atom-workspace', {
-        'agent-sidecar:show-tools': () => this.toolBar.showMenu(),
+        'agent-sidecar:show-tools': () => this.toolBar.toggleMenu(),
         'agent-sidecar:close': () => this.close(),
         'agent-sidecar:kill-session': () => this.confirmKill()
       }),
