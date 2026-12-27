@@ -11,3 +11,16 @@ index b079ea6a80f5abd23a6b2451d6eaee50ceda969b..eada78b16dd3cefb19a71bcac77af363
  #  define OS_CODE  7
  #  ifndef Z_SOLO
  #    if defined(__MWERKS__) && __dest_os != __be_os && __dest_os != __win32_os
+diff --git a/src/repository.cc b/src/repository.cc
+index fb995f0526231739c888cd789ebff53279bbf136..e98a05f17e7800ad0dad5ddfac67b2e797ae88d7 100644
+--- a/src/repository.cc
++++ b/src/repository.cc
+@@ -68,7 +68,7 @@ void Repository::Init(Local<Object> target) {
+             Nan::GetFunction(newTemplate).ToLocalChecked());
+ }
+ 
+-NODE_MODULE(git, Repository::Init)
++NAN_MODULE_WORKER_ENABLED(git, Repository::Init)
+ 
+ NAN_METHOD(Repository::New) {
+   Nan::HandleScope scope;

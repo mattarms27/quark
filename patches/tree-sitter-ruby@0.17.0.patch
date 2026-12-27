@@ -1,0 +1,15 @@
+diff --git a/src/binding.cc b/src/binding.cc
+index 43a41c8de905e8af07fe87a9d05a6839db03fb22..a32f0ff0ce78684405167cfff3d9c0adbd7c6bbb 100644
+--- a/src/binding.cc
++++ b/src/binding.cc
+@@ -23,6 +23,8 @@ void Init(Local<Object> exports, Local<Object> module) {
+   Nan::Set(module, Nan::New("exports").ToLocalChecked(), instance);
+ }
+ 
+-NODE_MODULE(tree_sitter_ruby_binding, Init)
+-
+ }  // namespace
++
++NODE_MODULE_INIT() {
++  Init(exports, module.As<Object>());
++}

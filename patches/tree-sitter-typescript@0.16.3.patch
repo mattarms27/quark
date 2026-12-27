@@ -1,0 +1,30 @@
+diff --git a/tsx/src/binding.cc b/tsx/src/binding.cc
+index 47ff2b46913ad3f96d7b034b91ea7c82415aedb8..e726d5d620d796f6107479d5f8cad68efe377548 100644
+--- a/tsx/src/binding.cc
++++ b/tsx/src/binding.cc
+@@ -23,6 +23,8 @@ void Init(Local<Object> exports, Local<Object> module) {
+   Nan::Set(module, Nan::New("exports").ToLocalChecked(), instance);
+ }
+ 
+-NODE_MODULE(tree_sitter_tsx_binding, Init)
+-
+ }  // namespace
++
++NODE_MODULE_INIT() {
++  Init(exports, module.As<Object>());
++}
+diff --git a/typescript/src/binding.cc b/typescript/src/binding.cc
+index 4565c304dc562d9262fc0bb06153eddbc109f88d..657339afdc25ad4f9914614fd950749fc8ec2652 100644
+--- a/typescript/src/binding.cc
++++ b/typescript/src/binding.cc
+@@ -23,6 +23,8 @@ void Init(Local<Object> exports, Local<Object> module) {
+   Nan::Set(module, Nan::New("exports").ToLocalChecked(), instance);
+ }
+ 
+-NODE_MODULE(tree_sitter_typescript_binding, Init)
+-
+ }  // namespace
++
++NODE_MODULE_INIT() {
++  Init(exports, module.As<Object>());
++}

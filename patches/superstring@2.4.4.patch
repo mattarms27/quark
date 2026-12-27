@@ -1,3 +1,128 @@
+diff --git a/binding.gyp b/binding.gyp
+index 249e9e82d0abd0c4bb608dcc6bca2b82cf70acdb..ae06188bbe4a78069b30cb40340b3c519b01a539 100644
+--- a/binding.gyp
++++ b/binding.gyp
+@@ -104,7 +104,7 @@
+                         ],
+                         "xcode_settings": {
+                             "GCC_ENABLE_CPP_EXCEPTIONS": "YES",
+-                            'MACOSX_DEPLOYMENT_TARGET': '10.8',
++                            'MACOSX_DEPLOYMENT_TARGET': '12.0',
+                         }
+                     }]
+                 ]
+@@ -113,12 +113,12 @@
+     ],
+ 
+     "target_defaults": {
+-        "cflags_cc": ["-std=c++11"],
++        "cflags_cc": ["-std=c++20"],
+         "conditions": [
+             ['OS=="mac"', {
+                 "xcode_settings": {
+                     'CLANG_CXX_LIBRARY': 'libc++',
+-                    'CLANG_CXX_LANGUAGE_STANDARD':'c++11',
++                    'CLANG_CXX_LANGUAGE_STANDARD':'c++20',
+                 }
+             }],
+             ['OS=="win"', {
+diff --git a/src/bindings/bindings.cc b/src/bindings/bindings.cc
+index fc9b31e165b606facfd6abc8f2bce0316b1cdb11..e00328f5344e55c283e2da07268890b75a7603cc 100644
+--- a/src/bindings/bindings.cc
++++ b/src/bindings/bindings.cc
+@@ -21,4 +21,4 @@ void Init(Local<Object> exports) {
+   TextBufferSnapshotWrapper::init();
+ }
+ 
+-NODE_MODULE(superstring, Init)
++NAN_MODULE_WORKER_ENABLED(superstring, Init)
+diff --git a/src/bindings/string-conversion.cc b/src/bindings/string-conversion.cc
+index 669feac495619f37a7de5cb1156732a19e42db35..cf72e191e8a2a0c8e908f0bf705e71e28b15b00a 100644
+--- a/src/bindings/string-conversion.cc
++++ b/src/bindings/string-conversion.cc
+@@ -14,16 +14,10 @@ optional<u16string> string_conversion::string_from_js(Local<Value> value) {
+   u16string result;
+   result.resize(string->Length());
+   string->Write(
+-
+-    // Nan doesn't wrap this functionality
+-    #if NODE_MAJOR_VERSION >= 12
+-          Isolate::GetCurrent(),
+-    #endif
+-
+-    reinterpret_cast<uint16_t *>(&result[0]),
++    Isolate::GetCurrent(),
+     0,
+-    -1,
+-    String::WriteOptions::NO_NULL_TERMINATION
++    string->Length(),
++    reinterpret_cast<uint16_t *>(&result[0])
+   );
+   return result;
+ }
+diff --git a/src/bindings/text-buffer-wrapper.cc b/src/bindings/text-buffer-wrapper.cc
+index 52e7bded1977eb8ba5e3b0f78a68d1d7e407f22b..7832894412bd8e82c37f4b1496840e00ecdcdfe3 100644
+--- a/src/bindings/text-buffer-wrapper.cc
++++ b/src/bindings/text-buffer-wrapper.cc
+@@ -387,7 +387,7 @@ static Local<Value> encode_ranges(const vector<Range> &ranges) {
+   auto length = ranges.size() * 4;
+   auto buffer = v8::ArrayBuffer::New(v8::Isolate::GetCurrent(), length * sizeof(uint32_t));
+   auto result = v8::Uint32Array::New(buffer, 0, length);
+-  auto data = buffer->GetContents().Data();
++  auto data = buffer->Data();
+   memcpy(data, ranges.data(), length * sizeof(uint32_t));
+   return result;
+ }
+@@ -611,7 +611,7 @@ void TextBufferWrapper::find_words_with_subsequence_in_range(const Nan::Function
+       }
+ 
+       auto positions_buffer = v8::ArrayBuffer::New(v8::Isolate::GetCurrent(), positions_buffer_size);
+-      uint32_t *positions_data = reinterpret_cast<uint32_t *>(positions_buffer->GetContents().Data());
++      uint32_t *positions_data = reinterpret_cast<uint32_t *>(positions_buffer->Data());
+ 
+       uint32_t positions_array_index = 0;
+       for (size_t i = 0; i < result.size() && i < max_count; i++) {
+@@ -935,7 +935,7 @@ void TextBufferWrapper::load(const Nan::FunctionCallbackInfo<Value> &info) {
+   if (!force && text_buffer.is_modified()) {
+     Local<Value> argv[] = {Nan::Null(), Nan::Null()};
+     auto callback = info[0].As<Function>();
+-    Nan::Call(callback, callback->CreationContext()->Global(), 2, argv);
++    Nan::Call(callback, Nan::GetCurrentContext()->Global(), 2, argv);
+     return;
+   }
+ 
+@@ -1039,7 +1039,7 @@ void TextBufferWrapper::base_text_matches_file(const Nan::FunctionCallbackInfo<V
+     bool result = std::equal(file_contents.begin(), file_contents.end(), text_buffer.base_text().begin());
+     Local<Value> argv[] = {Nan::Null(), Nan::New<Boolean>(result)};
+     auto callback = info[0].As<Function>();
+-    Nan::Call(callback, callback->CreationContext()->Global(), 2, argv);
++    Nan::Call(callback, Nan::GetCurrentContext()->Global(), 2, argv);
+   }
+ }
+ 
+diff --git a/src/bindings/text-writer.cc b/src/bindings/text-writer.cc
+index 862c2a5df38117d6c1d365b5fc73f98c9689caa2..f628dfb0e01026dab4338737bbd4422580f4c475 100644
+--- a/src/bindings/text-writer.cc
++++ b/src/bindings/text-writer.cc
+@@ -39,16 +39,10 @@ void TextWriter::write(const Nan::FunctionCallbackInfo<Value> &info) {
+     size_t size = writer->content.size();
+     writer->content.resize(size + js_chunk->Length());
+     js_chunk->Write(
+-
+-// Nan doesn't wrap this functionality
+-#if NODE_MAJOR_VERSION >= 12
+       Isolate::GetCurrent(),
+-#endif
+-
+-      reinterpret_cast<uint16_t *>(&writer->content[0]) + size,
+       0,
+-      -1,
+-      String::WriteOptions::NO_NULL_TERMINATION
++      js_chunk->Length(),
++      reinterpret_cast<uint16_t *>(&writer->content[0]) + size
+     );
+   } else if (info[0]->IsUint8Array()) {
+     auto *data = node::Buffer::Data(info[0]);
 diff --git a/src/core/encoding-conversion.cc b/src/core/encoding-conversion.cc
 index 7259d40d60de2c425d3b352b733360f7324df282..1e9078a18b5e8b65d412f3962351a697a27e3cfe 100644
 --- a/src/core/encoding-conversion.cc

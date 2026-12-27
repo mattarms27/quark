@@ -1,0 +1,52 @@
+diff --git a/binding.gyp b/binding.gyp
+index 89d905252e45f4cb524121633c331f8e70400123..dea8ebc5e5fe4d940fe22d0f90d14c330a8c5892 100644
+--- a/binding.gyp
++++ b/binding.gyp
+@@ -99,13 +99,13 @@
+       'conditions': [
+         ['OS=="mac"', {
+           'xcode_settings': {
+-            'OTHER_CPLUSPLUSFLAGS': ['-std=c++17', '-stdlib=libc++'],
+-            'MACOSX_DEPLOYMENT_TARGET': '10.7.0',
++            'OTHER_CPLUSPLUSFLAGS': ['-std=c++20', '-stdlib=libc++'],
++            'MACOSX_DEPLOYMENT_TARGET': '12.0',
+           }
+         }],
+         ['OS in "linux solaris"', {
+           'cflags': [
+-            '-std=c++17',
++            '-std=c++20',
+             '-Wno-unused-result',
+             '-Wno-missing-field-initializers',
+           ],
+@@ -131,7 +131,7 @@
+         }],
+         ['OS=="freebsd"', {
+           'cflags': [
+-            '-std=c++17',
++            '-std=c++20',
+           ]
+         }]
+       ]
+diff --git a/src/onig-scanner.cc b/src/onig-scanner.cc
+index a4a37819540829da465ff12c72235177b50fccd1..560eaa77358fbfef987da734467363537f99e53b 100644
+--- a/src/onig-scanner.cc
++++ b/src/onig-scanner.cc
+@@ -9,7 +9,7 @@ void OnigScanner::Init(Local<Object> target) {
+   tpl->SetClassName(Nan::New<String>("OnigScanner").ToLocalChecked());
+   tpl->InstanceTemplate()->SetInternalFieldCount(1);
+   Local<Context> context = Nan::GetCurrentContext();
+-  v8::Isolate* isolate = context->GetIsolate();
++  v8::Isolate* isolate = v8::Isolate::GetCurrent();
+   tpl->PrototypeTemplate()->Set(isolate, "_findNextMatch", Nan::New<FunctionTemplate>(OnigScanner::FindNextMatch));
+   tpl->PrototypeTemplate()->Set(isolate, "_findNextMatchSync", Nan::New<FunctionTemplate>(OnigScanner::FindNextMatchSync));
+   Nan::Set(target, Nan::New<String>("OnigScanner").ToLocalChecked(), tpl->GetFunction(context).ToLocalChecked());
+@@ -20,7 +20,7 @@ void InitModule(Local<Object> target) {
+   OnigString::Init(target);
+ }
+ 
+-NODE_MODULE(onig_scanner, InitModule)
++NAN_MODULE_WORKER_ENABLED(onig_scanner, InitModule)
+ 
+ NAN_METHOD(OnigScanner::New) {
+   Nan::HandleScope scope;

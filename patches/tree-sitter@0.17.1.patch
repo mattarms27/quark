@@ -1,13 +1,178 @@
 diff --git a/binding.gyp b/binding.gyp
-index 130ee595d99d669d9fcbcf738dbd7d67a9423dfd..721598fdeb9294ae677afb0cc3d03dae5d70beb6 100644
+index 130ee595d99d669d9fcbcf738dbd7d67a9423dfd..5c2d51f1d2f84e4509d8bdece4e0e9234bf929a8 100644
 --- a/binding.gyp
 +++ b/binding.gyp
-@@ -31,7 +31,7 @@
-         "-std=c++0x",
+@@ -23,15 +23,15 @@
+       'conditions': [
+         ['OS == "mac"', {
+           'xcode_settings': {
+-            'MACOSX_DEPLOYMENT_TARGET': '10.9',
++            'MACOSX_DEPLOYMENT_TARGET': '12.0',
+           },
+         }]
+       ],
+       "cflags": [
+-        "-std=c++0x",
++        "-std=c++20",
        ],
        'xcode_settings': {
 -        'CLANG_CXX_LANGUAGE_STANDARD': 'c++11',
-+        'CLANG_CXX_LANGUAGE_STANDARD': 'c++14',
++        'CLANG_CXX_LANGUAGE_STANDARD': 'c++20',
        },
      },
      {
+diff --git a/src/binding.cc b/src/binding.cc
+index 8681223b7507467ded51abd633756d8291e30985..96ad14f28b26b390ea5fade965a2e6495c5c0d73 100644
+--- a/src/binding.cc
++++ b/src/binding.cc
+@@ -22,6 +22,6 @@ void InitAll(Local<Object> exports) {
+   TreeCursor::Init(exports);
+ }
+ 
+-NODE_MODULE(tree_sitter_runtime_binding, InitAll)
++NAN_MODULE_WORKER_ENABLED(tree_sitter_runtime_binding, InitAll)
+ 
+ }  // namespace node_tree_sitter
+diff --git a/src/conversions.cc b/src/conversions.cc
+index 92c92c67dd2d2f5e0df71b77feef77441dae3a37..0e089324cd6e24398c31affda01f76641d9dfbe0 100644
+--- a/src/conversions.cc
++++ b/src/conversions.cc
+@@ -27,8 +27,13 @@ void InitConversions(Local<Object> exports) {
+   end_index_key.Reset(Nan::Persistent<String>(Nan::New("endIndex").ToLocalChecked()));
+   end_position_key.Reset(Nan::Persistent<String>(Nan::New("endPosition").ToLocalChecked()));
+ 
+-  point_transfer_buffer = static_cast<uint32_t *>(malloc(2 * sizeof(uint32_t)));
+-  auto js_point_transfer_buffer = ArrayBuffer::New(Isolate::GetCurrent(), point_transfer_buffer, 2 * sizeof(uint32_t));
++  // V8's memory cage requires array buffers to be backed by memory that V8
++  // allocated itself.
++  // Never destroyed: static destructors run after V8 has been torn down.
++  static auto &backing_store = *new std::shared_ptr<BackingStore>();
++  auto js_point_transfer_buffer = ArrayBuffer::New(Isolate::GetCurrent(), 2 * sizeof(uint32_t));
++  backing_store = js_point_transfer_buffer->GetBackingStore();
++  point_transfer_buffer = static_cast<uint32_t *>(backing_store->Data());
+   Nan::Set(exports, Nan::New("pointTransferArray").ToLocalChecked(), Uint32Array::New(js_point_transfer_buffer, 0, 2));
+ }
+ 
+diff --git a/src/logger.cc b/src/logger.cc
+index 5f0cacd16301c39a176a8bfc88190d5bf0fe1093..dbb416f7b8245f7d52265204f63cc84b8e11f10c 100644
+--- a/src/logger.cc
++++ b/src/logger.cc
+@@ -41,14 +41,14 @@ void Logger::Log(void *payload, TSLogType type, const char *message_str) {
+ 
+   Local<Value> argv[3] = { name, params, type_name };
+   TryCatch try_catch(Isolate::GetCurrent());
+-  Nan::Call(fn, fn->CreationContext()->Global(), 3, argv);
++  Nan::Call(fn, Nan::GetCurrentContext()->Global(), 3, argv);
+   if (try_catch.HasCaught()) {
+     Local<Value> log_argv[2] = {
+       Nan::New("Error in debug callback:").ToLocalChecked(),
+       try_catch.Exception()
+     };
+ 
+-    Local<Object> console = Local<Object>::Cast(Nan::Get(fn->CreationContext()->Global(), Nan::New("console").ToLocalChecked()).ToLocalChecked());
++    Local<Object> console = Local<Object>::Cast(Nan::Get(Nan::GetCurrentContext()->Global(), Nan::New("console").ToLocalChecked()).ToLocalChecked());
+     Local<Function> error_fn = Local<Function>::Cast(Nan::Get(console, Nan::New("error").ToLocalChecked()).ToLocalChecked());
+     Nan::Call(error_fn, console, 2, log_argv);
+   }
+diff --git a/src/node.cc b/src/node.cc
+index 711781e27bf1c54c0f22a24844f86d5c53de32e8..3f40c77bf62b2c4e3ffa75e22bd3326739997f80 100644
+--- a/src/node.cc
++++ b/src/node.cc
+@@ -24,12 +24,14 @@ static TSTreeCursor scratch_cursor = {nullptr, nullptr, {0, 0}};
+ static inline void setup_transfer_buffer(uint32_t node_count) {
+   uint32_t new_length = node_count * FIELD_COUNT_PER_NODE;
+   if (new_length > transfer_buffer_length) {
+-    if (transfer_buffer) {
+-      free(transfer_buffer);
+-    }
++    // V8's memory cage requires array buffers to be backed by memory that V8
++    // allocated itself.
++    // Never destroyed: static destructors run after V8 has been torn down.
++    static auto &backing_store = *new std::shared_ptr<BackingStore>();
+     transfer_buffer_length = new_length;
+-    transfer_buffer = static_cast<uint32_t *>(malloc(transfer_buffer_length * sizeof(uint32_t)));
+-    auto js_transfer_buffer = ArrayBuffer::New(Isolate::GetCurrent(), transfer_buffer, transfer_buffer_length * sizeof(uint32_t));
++    auto js_transfer_buffer = ArrayBuffer::New(Isolate::GetCurrent(), transfer_buffer_length * sizeof(uint32_t));
++    backing_store = js_transfer_buffer->GetBackingStore();
++    transfer_buffer = static_cast<uint32_t *>(backing_store->Data());
+     Nan::Set(
+       Nan::New(module_exports),
+       Nan::New("nodeTransferArray").ToLocalChecked(),
+@@ -486,22 +488,8 @@ bool symbol_set_from_js(SymbolSet *symbols, const Local<Value> &value, const TSL
+     if (Nan::Get(js_types, i).ToLocal(&js_node_type_value)) {
+       Local<String> js_node_type;
+       if (Nan::To<String>(js_node_type_value).ToLocal(&js_node_type)) {
+-        auto length = js_node_type->Utf8Length(
+-          #if NODE_MAJOR_VERSION >= 12
+-            Isolate::GetCurrent()
+-          #endif
+-        );
+-
+-        std::string node_type(length, '\0');
+-        js_node_type->WriteUtf8(
+-
+-          // Nan doesn't wrap this functionality
+-          #if NODE_MAJOR_VERSION >= 12
+-            Isolate::GetCurrent(),
+-          #endif
+-
+-          &node_type[0]
+-        );
++        Nan::Utf8String utf8_node_type(js_node_type);
++        std::string node_type(*utf8_node_type, utf8_node_type.length());
+ 
+         if (node_type == "ERROR") {
+           symbols->add(static_cast<TSSymbol>(-1));
+@@ -749,6 +737,9 @@ void Init(Local<Object> exports) {
+   }
+ 
+   module_exports.Reset(exports);
++  // The module is initialized again when a window reloads in the same process,
++  // and the new exports need an array of their own.
++  transfer_buffer_length = 0;
+   setup_transfer_buffer(1);
+ 
+   Nan::Set(exports, Nan::New("NodeMethods").ToLocalChecked(), result);
+diff --git a/src/parser.cc b/src/parser.cc
+index 52e1beac105b16893e8631cd88a1b8ef194e56ec..703087d43765e5a1533bacfaa0df265a1bbc4be0 100644
+--- a/src/parser.cc
++++ b/src/parser.cc
+@@ -60,7 +60,7 @@ class CallbackInput {
+       uint32_t utf16_unit = byte / 2;
+       Local<Value> argv[2] = { Nan::New<Number>(utf16_unit), PointToJS(position) };
+       TryCatch try_catch(Isolate::GetCurrent());
+-      auto maybe_result_value = Nan::Call(callback, callback->CreationContext()->Global(), 2, argv);
++      auto maybe_result_value = Nan::Call(callback, Nan::GetCurrentContext()->Global(), 2, argv);
+       if (try_catch.HasCaught()) return nullptr;
+ 
+       Local<Value> result_value;
+@@ -69,18 +69,8 @@ class CallbackInput {
+       if (!Nan::To<String>(result_value).ToLocal(&result)) return nullptr;
+     }
+ 
+-    int utf16_units_read = result->Write(
+-
+-      // Nan doesn't wrap this functionality
+-      #if NODE_MAJOR_VERSION >= 12
+-        Isolate::GetCurrent(),
+-      #endif
+-
+-      reader->buffer.data(),
+-      start,
+-      reader->buffer.size(),
+-      String::NO_NULL_TERMINATION
+-    );
++    int utf16_units_read = std::min<int>(result->Length() - start, reader->buffer.size());
++    result->Write(Isolate::GetCurrent(), start, utf16_units_read, reader->buffer.data());
+     int end = start + utf16_units_read;
+     *bytes_read = 2 * utf16_units_read;
+ 
+@@ -364,7 +354,7 @@ void Parser::ParseTextBuffer(const Nan::FunctionCallbackInfo<Value> &info) {
+       delete input;
+       Local<Value> argv[] = {Tree::NewInstance(result)};
+       auto callback = info[0].As<Function>();
+-      Nan::Call(callback, callback->CreationContext()->Global(), 1, argv);
++      Nan::Call(callback, Nan::GetCurrentContext()->Global(), 1, argv);
+       return;
+     }
+   }

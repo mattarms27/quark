@@ -1,0 +1,13 @@
+diff --git a/binding.gyp b/binding.gyp
+index fabcc9e51bc84c2220d004569bcb17492943f54c..1fefb076e3bfaa0840a241b9a765578a0dd43319 100644
+--- a/binding.gyp
++++ b/binding.gyp
+@@ -9,7 +9,7 @@
+       'xcode_settings': {
+         'GCC_ENABLE_CPP_EXCEPTIONS': 'YES',
+         'CLANG_CXX_LIBRARY': 'libc++',
+-        'MACOSX_DEPLOYMENT_TARGET': '10.7'
++        'MACOSX_DEPLOYMENT_TARGET': '12.0'
+       },
+       'msvs_settings': {
+         'VCCLCompilerTool': { 'ExceptionHandling': 1 },

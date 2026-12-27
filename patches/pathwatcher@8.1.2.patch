@@ -1,0 +1,10 @@
+diff --git a/src/main.cc b/src/main.cc
+index 898f45fce94fcf039ef932452ebcb85ba73281cb..1f37cc9428a5619b4877489094d40e241a9fa968 100644
+--- a/src/main.cc
++++ b/src/main.cc
+@@ -16,4 +16,4 @@ void Init(Local<Object> exports) {
+ 
+ }  // namespace
+ 
+-NODE_MODULE(pathwatcher, Init)
++NAN_MODULE_WORKER_ENABLED(pathwatcher, Init)
