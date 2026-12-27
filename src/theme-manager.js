@@ -364,6 +364,7 @@ On linux there are currently problems with watch sizes. See
             this.refreshLessCache(); // Update cache again now that @getActiveThemes() is populated
             this.loadUserStylesheet();
             this.reloadBaseStylesheets();
+            this.updateColorScheme();
             this.initialLoadComplete = true;
             this.emitter.emit('did-change-active-themes');
             resolve();
@@ -386,6 +387,23 @@ On linux there are currently problems with watch sizes. See
 
   isInitialLoadComplete() {
     return this.initialLoadComplete;
+  }
+
+  // Tell the browser whether the UI theme is light or dark, which decides how it
+  // draws scrollbars and other things that themes don't style.
+  updateColorScheme() {
+    const workspaceElement = this.viewRegistry.getView(this.workspace);
+    if (!workspaceElement) return;
+
+    workspaceElement.style.colorScheme = '';
+    const { backgroundColor } = getComputedStyle(workspaceElement);
+    const [red, green, blue, alpha = 1] = (
+      backgroundColor.match(/[\d.]+/g) || []
+    ).map(Number);
+    if (blue === undefined || alpha === 0) return;
+
+    const luminance = 0.299 * red + 0.587 * green + 0.114 * blue;
+    workspaceElement.style.colorScheme = luminance < 128 ? 'dark' : 'light';
   }
 
   addActiveThemeClasses() {
