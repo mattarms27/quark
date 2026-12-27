@@ -125,14 +125,14 @@ class SpellCheckerManager {
 
         // We need a couple packages but we want to lazy load them to
         // reduce load time.
-        const multirange = require('multi-integer-range');
+        const MultiRange = require('./multi-range');
 
         // For every registered spellchecker, we need to find out the ranges in the
         // text that the checker confirms are correct or indicates is a misspelling.
         // We keep these as separate lists since the different checkers may indicate
         // the same range for either and we need to be able to remove confirmed words
         // from the misspelled ones.
-        const correct = new multirange.MultiRange([]);
+        const correct = new MultiRange([]);
         const incorrects = [];
         const promises = [];
 
@@ -158,10 +158,10 @@ class SpellCheckerManager {
                 if (results.invertIncorrectAsCorrect && results.incorrect) {
                     // We need to add the opposite of the incorrect as correct elements in
                     // the list. We do this by creating a subtraction.
-                    const invertedCorrect = new multirange.MultiRange([
+                    const invertedCorrect = new MultiRange([
                         [0, text.length],
                     ]);
-                    const removeRange = new multirange.MultiRange([]);
+                    const removeRange = new MultiRange([]);
                     for (range of results.incorrect) {
                         removeRange.appendRange(range.start, range.end);
                     }
@@ -177,7 +177,7 @@ class SpellCheckerManager {
                 }
 
                 if (results.incorrect) {
-                    const newIncorrect = new multirange.MultiRange([]);
+                    const newIncorrect = new MultiRange([]);
                     incorrects.push(newIncorrect);
 
                     for (range of results.incorrect) {
@@ -216,7 +216,7 @@ class SpellCheckerManager {
             }
 
             // If we have no intersection, then nothing to report as a problem.
-            if (intersection.length === 0) {
+            if (intersection.ranges.length === 0) {
                 this.log('no spelling after intersections');
                 return { misspellings: [] };
             }
@@ -256,10 +256,10 @@ class SpellCheckerManager {
                         // Figure out the character range of this line. We need this because
                         // @addMisspellings doesn't handle jumping across lines easily and the
                         // use of the number ranges is inclusive.
-                        const lineRange = new multirange.MultiRange(
+                        const lineRange = new MultiRange(
                             []
                         ).appendRange(lineBeginIndex, lineEndIndex);
-                        const rangeRange = new multirange.MultiRange(
+                        const rangeRange = new MultiRange(
                             []
                         ).appendRange(range[0], range[1]);
                         lineRange.intersect(rangeRange);

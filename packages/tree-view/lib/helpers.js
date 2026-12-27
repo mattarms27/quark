@@ -15,17 +15,12 @@ module.exports = {
     return null;
   },
 
-  getStyleObject(el) {
-    const styleProperties = window.getComputedStyle(el);
-    const styleObject = {};
-    for (var property in styleProperties) {
-      var value = styleProperties.getPropertyValue(property);
-      var camelizedAttr = property.replace(/\-([a-z])/g, (a, b) =>
-        b.toUpperCase(),
-      );
-      styleObject[camelizedAttr] = value;
+  // Copies the computed style of one element to another.
+  copyStyle(from, to) {
+    const style = window.getComputedStyle(from);
+    for (const property of style) {
+      to.style.setProperty(property, style.getPropertyValue(property));
     }
-    return styleObject;
   },
 
   getFullExtension(filePath) {

@@ -3,7 +3,7 @@ const fs = require('fs-plus');
 const path = require('path');
 const temp = require('temp').track();
 const os = require('os');
-const { shell } = require('electron');
+const { shell, webUtils } = require('electron');
 const remote = require('@electron/remote');
 const Directory = require('../lib/directory');
 const eventHelpers = require('./event-helpers');
@@ -69,6 +69,10 @@ describe('TreeView', function () {
     sampleTxt,
     workspaceElement,
   ] = Array.from([]);
+
+  beforeEach(() =>
+    spyOn(webUtils, 'getPathForFile').andCallFake(({ path }) => path),
+  );
 
   const selectEntry = (pathToSelect) =>
     treeView.selectEntryForPath(
@@ -4157,7 +4161,7 @@ describe('TreeView', function () {
 
           waitsFor(
             'directory to be deleted',
-            () => callback.mostRecentCall.args[0].pathToDelete === dirPath2,
+            () => callback.mostRecentCall.args?.[0].pathToDelete === dirPath2,
           );
 
           return runs(function () {
@@ -4197,7 +4201,7 @@ describe('TreeView', function () {
 
           waitsFor(
             'directory to be deleted',
-            () => callback.mostRecentCall.args[0].pathToDelete === dirPath2,
+            () => callback.mostRecentCall.args?.[0].pathToDelete === dirPath2,
           );
 
           return runs(function () {
@@ -4242,7 +4246,7 @@ describe('TreeView', function () {
 
           waitsFor(
             'directory to be deleted',
-            () => callback.mostRecentCall.args[0].pathToDelete === dirPath2,
+            () => callback.mostRecentCall.args?.[0].pathToDelete === dirPath2,
           );
 
           return runs(function () {
@@ -4286,7 +4290,7 @@ describe('TreeView', function () {
 
           waitsFor(
             'directory to be deleted',
-            () => callback.mostRecentCall.args[0].pathToDelete === dirPath2,
+            () => callback.mostRecentCall.args?.[0].pathToDelete === dirPath2,
           );
 
           return runs(function () {
@@ -4314,10 +4318,12 @@ describe('TreeView', function () {
 
           waitsFor(
             'directory to be deleted',
-            () => callback.mostRecentCall.args[0].pathToDelete === dirPath2,
+            () => callback.mostRecentCall.args?.[0].pathToDelete === dirPath2,
           );
 
-          return runs(() => expect(root1).toHaveClass('selected'));
+          return waitsFor('the parent to be selected', () =>
+            root1.classList.contains('selected'),
+          );
         });
       });
 
@@ -4513,7 +4519,9 @@ describe('TreeView', function () {
             () => callback.callCount === 2,
           );
 
-          return runs(() => expect(root1).toHaveClass('selected'));
+          return waitsFor('the parent to be selected', () =>
+            root1.classList.contains('selected'),
+          );
         });
       });
 
@@ -5138,7 +5146,7 @@ describe('TreeView', function () {
 
           waitsFor(
             'onEntryDeleted to be called',
-            () => callback.mostRecentCall.args[0].pathToDelete === pathToDelete,
+            () => callback.mostRecentCall.args?.[0].pathToDelete === pathToDelete,
           );
 
           return runs(() =>

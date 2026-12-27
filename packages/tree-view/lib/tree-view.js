@@ -4,7 +4,7 @@ const { shell, webUtils } = require('electron');
 
 const _ = require('underscore-plus');
 const { BufferedProcess, CompositeDisposable, Emitter } = require('atom');
-const { repoForPath, getStyleObject, getFullExtension } = require('./helpers');
+const { repoForPath, copyStyle, getFullExtension } = require('./helpers');
 const fs = require('fs-plus');
 
 const AddDialog = require('./add-dialog');
@@ -1742,11 +1742,7 @@ module.exports = TreeView = class TreeView {
           if (newElement.classList.contains('directory')) {
             newElement.querySelector('.entries').remove();
           }
-          var object = getStyleObject(target);
-          for (var key in object) {
-            var value = object[key];
-            newElement.style[key] = value;
-          }
+          copyStyle(target, newElement);
           newElement.style.paddingLeft = '1em';
           newElement.style.paddingRight = '1em';
           dragImage.append(newElement);
