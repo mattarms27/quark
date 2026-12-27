@@ -1,0 +1,41 @@
+@import "syntax-variables";
+
+.terminal-colors(@name, @color) {
+  --terminal-@{name}: @color;
+  --terminal-bright-@{name}: lighten(@color, 8%);
+}
+
+.agent-sidecar-terminal {
+  // Themes have variables called @red and so on, so these need a prefix.
+  @terminal-is-dark: boolean(lightness(@syntax-background-color) < 50%);
+  @terminal-faint: mix(@syntax-text-color, @syntax-background-color, 25%);
+  @terminal-muted: mix(@syntax-text-color, @syntax-background-color, 55%);
+  @terminal-red: @syntax-color-removed;
+  @terminal-green: @syntax-color-added;
+  @terminal-blue: @syntax-color-renamed;
+
+  --terminal-background: @syntax-background-color;
+  --terminal-foreground: @syntax-text-color;
+  --terminal-cursor: @syntax-cursor-color;
+  --terminal-selection-background: @syntax-selection-color;
+
+  .terminal-colors(red, @terminal-red);
+  .terminal-colors(green, @terminal-green);
+  .terminal-colors(yellow, @syntax-color-modified);
+  .terminal-colors(blue, @terminal-blue);
+  .terminal-colors(magenta, saturate(mix(@terminal-red, @terminal-blue), 20%));
+  .terminal-colors(cyan, mix(@terminal-green, @terminal-blue));
+  --terminal-black: if(@terminal-is-dark, @terminal-faint, @syntax-text-color);
+  --terminal-bright-black: @terminal-muted;
+  --terminal-white: if(@terminal-is-dark, @syntax-text-color, @terminal-muted);
+  --terminal-bright-white: if(@terminal-is-dark, lighten(@syntax-text-color, 15%), @terminal-faint);
+
+  padding: 8px 4px 4px 10px;
+  background-color: @syntax-background-color;
+}
+
+.agent-sidecar-terminal-screen {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}

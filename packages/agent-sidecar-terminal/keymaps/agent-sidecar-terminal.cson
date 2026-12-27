@@ -1,0 +1,4 @@
+# ctrl-c and ctrl-v belong to the shell.
+'.platform-linux .agent-sidecar-terminal, .platform-win32 .agent-sidecar-terminal':
+  'ctrl-shift-c': 'core:copy'
+  'ctrl-shift-v': 'core:paste'

@@ -18,6 +18,8 @@ catalog:
   '@electron/rebuild': ^4.2.1
   '@electron/remote': ^2.1.4
   '@vscode/ripgrep': ^1.18.0
+  '@xterm/addon-fit': ^0.11.0
+  '@xterm/xterm': ^6.0.0
   async: ^3.2.6
   atom-grammar-test: ^0.6.4
   atom-keymap: ^8.2.15
@@ -63,6 +65,7 @@ catalog:
   mock-spawn: ^0.2.6
   moment: ^2.31.0
   multi-integer-range: ^6.1.0
+  node-pty: ^1.1.0
   normalize-package-data: ^9.0.0
   nsfw: ^3.7.0
   pathwatcher: 8.1.2
@@ -133,6 +136,7 @@ allowBuilds:
   fs-admin: false
   git-utils: false
   keyboard-layout: false
+  node-pty: false
   nsfw: false
   oniguruma: false
   pathwatcher: false

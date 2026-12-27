@@ -1,0 +1,23 @@
+{
+  "name": "agent-sidecar-terminal",
+  "version": "0.1.0",
+  "main": "./lib/main",
+  "description": "A terminal for the sidecar.",
+  "license": "MIT",
+  "repository": "https://github.com/mattarms27/quark",
+  "engines": {
+    "atom": "*"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "catalog:",
+    "@xterm/xterm": "catalog:",
+    "node-pty": "catalog:"
+  },
+  "consumedServices": {
+    "agent-sidecar": {
+      "versions": {
+        "^1.0.0": "consumeSidecar"
+      }
+    }
+  }
+}
