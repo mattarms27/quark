@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs-plus');
 const url = require('url');
 const { EventEmitter } = require('events');
-const { BrowserWindow } = require('electron');
+const { app: electronApp, BrowserWindow } = require('electron');
 const temp = require('temp').track();
 const sandbox = require('sinon').createSandbox();
 const dedent = require('dedent');
@@ -252,6 +252,8 @@ describe('AtomWindow', function() {
   });
 
   it('can tell whether a real window has the focus', function() {
+    // Without a listener, Electron quits when the only window is closed.
+    electronApp.once('window-all-closed', () => {});
     const browserWindow = new BrowserWindow({ show: false });
     const { isWebViewFocused } = AtomWindow.prototype;
     assert.isFalse(isWebViewFocused.call({ browserWindow }));
