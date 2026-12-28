@@ -454,7 +454,7 @@ module.exports = class AtomWindow extends EventEmitter {
   }
 
   isWebViewFocused() {
-    return this.browserWindow.isWebViewFocused();
+    return this.browserWindow.webContents.isFocused();
   }
 
   isSpecWindow() {
@@ -518,10 +518,6 @@ module.exports = class AtomWindow extends EventEmitter {
 
   didClosePathWithWaitSession(path) {
     this.atomApplication.windowDidClosePathWithWaitSession(this, path);
-  }
-
-  copy() {
-    return this.browserWindow.copy();
   }
 
   disableZoom() {

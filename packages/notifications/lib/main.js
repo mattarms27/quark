@@ -31,6 +31,8 @@ const Notifications = {
         originalError,
         preventDefault,
       }) {
+        // Notices of the browser, for example about a ResizeObserver.
+        if (!originalError) return;
         let match;
         if (originalError.name === 'BufferedProcessError') {
           message = message.replace('Uncaught BufferedProcessError: ', '');

@@ -1,0 +1,4 @@
+'context-menu':
+  '.agent-sidecar-close': [
+    {label: 'Kill Session', command: 'agent-sidecar:kill-session'}
+  ]

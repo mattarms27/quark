@@ -63,7 +63,11 @@ function run(suite) {
     child.on('close', (code, signal) => {
       clearTimeout(timer);
       fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 });
-      resolve({ suite, output, passed: code === 0, signal });
+      // A suite that quits early can still exit with 0.
+      const [summary] =
+        output.match(/\d+ tests?, .*|\d+ passing.*/) || [];
+      const passed = code === 0 && summary != null;
+      resolve({ suite, output, passed, summary, signal });
     });
   });
 }
@@ -77,8 +81,7 @@ async function main() {
     while (queue.length > 0) {
       const result = await run(queue.shift());
       results.push(result);
-      const [summary = result.signal || 'did not finish'] =
-        result.output.match(/\d+ tests?, .*|\d+ passing.*/) || [];
+      const summary = result.summary || result.signal || 'did not finish';
       const mark = result.passed ? 'ok  ' : 'FAIL';
       console.log(`${mark} ${results.length}/${total} ${result.suite} (${summary})`);
     }

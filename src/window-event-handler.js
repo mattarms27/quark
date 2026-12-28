@@ -260,7 +260,7 @@ module.exports = class WindowEventHandler {
     if (
       !this.reloadRequested &&
       !this.atomEnvironment.inSpecMode() &&
-      this.atomEnvironment.getCurrentWindow().isWebViewFocused()
+      this.atomEnvironment.getCurrentWindow().webContents.isFocused()
     ) {
       this.atomEnvironment.hide();
     }

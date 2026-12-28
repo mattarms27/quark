@@ -1,0 +1,19 @@
+{
+  "name": "agent-sidecar",
+  "version": "0.1.0",
+  "main": "./lib/main",
+  "description": "A panel beside the editor for development tools, opened from the Tools menu.",
+  "license": "MIT",
+  "repository": "https://github.com/mattarms27/quark",
+  "engines": {
+    "atom": "*"
+  },
+  "providedServices": {
+    "agent-sidecar": {
+      "description": "Adds tools to the sidecar.",
+      "versions": {
+        "1.0.0": "provideSidecar"
+      }
+    }
+  }
+}

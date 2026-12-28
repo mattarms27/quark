@@ -1,0 +1,22 @@
+'.agent-chat-composer atom-text-editor:not([mini])':
+  'enter': 'agent-sidecar-chat:send'
+  'shift-enter': 'editor:newline'
+  'alt-enter': 'editor:newline'
+
+'.agent-chat-composer.has-suggestions atom-text-editor:not([mini])':
+  'up': 'agent-sidecar-chat:previous-suggestion'
+  'down': 'agent-sidecar-chat:next-suggestion'
+  'enter': 'agent-sidecar-chat:accept-suggestion'
+  'tab': 'agent-sidecar-chat:accept-suggestion'
+
+'.agent-chat-composer.has-suggestions atom-text-editor !important':
+  'escape': 'agent-sidecar-chat:hide-suggestions'
+
+'.agent-chat-composer:not(.has-suggestions) atom-text-editor !important':
+  'escape': 'agent-sidecar-chat:stop'
+
+'.agent-chat':
+  'escape': 'agent-sidecar-chat:stop'
+
+'.platform-darwin .agent-chat':
+  'cmd-n': 'agent-sidecar-chat:new-chat'
