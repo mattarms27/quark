@@ -1,4 +1,4 @@
-const { Range, CompositeDisposable, Disposable } = require('atom');
+const { CompositeDisposable } = require('atom');
 const ResultRowView = require('./result-row-view');
 const {
   LeadingContextRow,
@@ -206,7 +206,6 @@ class ResultsView {
   }
 
   invalidateRowGroup(firstRowIndex, groupIndex) {
-    const { leadingContextLineCount, trailingContextLineCount } = this.model.getFindOptions()
     const rowGroup = this.resultRowGroups[groupIndex]
 
     if (!rowGroup.data.isCollapsed) {
@@ -383,8 +382,6 @@ class ResultsView {
 
   selectResultAtPosition(position) {
     if (this.refs.listView && this.model.getPathCount() > 0) {
-      const {clientHeight} = this.refs.listView.element
-
       let top = 0
       for (let i = 0; i < this.resultRows.length; i++) {
         const bottom = top + this.getRowHeight(this.resultRows[i])

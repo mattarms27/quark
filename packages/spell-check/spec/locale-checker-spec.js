@@ -4,7 +4,7 @@ const { it, fit, ffit } = require('./async-spec-helpers');
 
 describe('Locale Checker', function () {
     it('can load en-US without paths', async function () {
-        checker = new LocaleChecker('en-US', [], false, false);
+        const checker = new LocaleChecker('en-US', [], false, false);
         checker.deferredInit();
 
         expect(checker.isEnabled()).toEqual(true);
@@ -12,7 +12,7 @@ describe('Locale Checker', function () {
     });
 
     it('cannot load xx-XX without paths', async function () {
-        checker = new LocaleChecker('xx-XX', [], false, false);
+        const checker = new LocaleChecker('xx-XX', [], false, false);
         checker.deferredInit();
 
         expect(checker.isEnabled()).toEqual(false);
@@ -22,7 +22,7 @@ describe('Locale Checker', function () {
     });
 
     it('cannot quietly load xx-XX without paths with system', async function () {
-        checker = new LocaleChecker('xx-XX', [], true, true);
+        const checker = new LocaleChecker('xx-XX', [], true, true);
         checker.deferredInit();
 
         expect(checker.isEnabled()).toEqual(false);
@@ -35,7 +35,7 @@ describe('Locale Checker', function () {
     // Spelling API.
     if (env.isWindows()) {
         it('can load en-US from Windows API', async function () {
-            checker = new LocaleChecker('en-US', [], false, false);
+            const checker = new LocaleChecker('en-US', [], false, false);
             checker.checkDictionaryPath = false;
             checker.checkDefaultPaths = false;
             checker.deferredInit();
@@ -45,7 +45,7 @@ describe('Locale Checker', function () {
         });
     } else {
         it('cannot load en-US without paths or fallback', async function () {
-            checker = new LocaleChecker('en-US', [], false, false);
+            const checker = new LocaleChecker('en-US', [], false, false);
             checker.checkDictionaryPath = false;
             checker.checkDefaultPaths = false;
             checker.deferredInit();

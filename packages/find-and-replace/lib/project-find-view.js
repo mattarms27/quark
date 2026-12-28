@@ -1,10 +1,8 @@
-const fs = require('fs-plus');
 const path = require('path');
 const _ = require('underscore-plus');
 const { TextEditor, Disposable, CompositeDisposable } = require('atom');
 const etch = require('etch');
 const Util = require('./project/util');
-const ResultsModel = require('./project/results-model');
 const ResultsPaneView = require('./project/results-pane');
 const $ = etch.dom;
 
@@ -339,7 +337,7 @@ class ProjectFindView {
     let pathsPattern = this.pathsEditor.getText();
     let replacePattern = this.replaceEditor.getText();
 
-    let {onlyRunIfActive, onlyRunIfChanged} = options;
+    let {onlyRunIfActive} = options;
     if ((onlyRunIfActive && !this.model.active) || !findPattern) return Promise.resolve();
 
     await this.showResultPane()

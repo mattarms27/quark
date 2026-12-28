@@ -95,7 +95,7 @@ export default class MRUListView {
     }
   }
 
-  preventPropagation () {
+  preventPropagation (event) {
     event.stopPropagation()
   }
 

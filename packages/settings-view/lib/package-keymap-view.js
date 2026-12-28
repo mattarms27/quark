@@ -47,7 +47,7 @@ export default class PackageKeymapView {
     this.updateKeyBindingView()
 
     let hasKeymaps = false
-    // eslint-disable-next-line no-unused-vars
+     
     for (let [packageKeymapsPath, keymap] of atom.packages.getLoadedPackage(this.namespace).keymaps) {
       if (keymap.length > 0) {
         hasKeymaps = true
@@ -108,7 +108,7 @@ export default class PackageKeymapView {
 
     const keyBindings = []
     if (atom.keymaps.build) {
-      // eslint-disable-next-line no-unused-vars
+       
       for (const [keymapPath, keymap] of atom.packages.getLoadedPackage(this.namespace).keymaps) {
         keyBindings.push(...atom.keymaps.build(this.namespace, keymap, 0, false))
       }

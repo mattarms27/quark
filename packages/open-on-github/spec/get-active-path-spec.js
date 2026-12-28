@@ -1,7 +1,7 @@
 const path = require('path')
 const getActivePath = require('../lib/get-active-path')
 
-const { it, fit, beforeEach, afterEach } = require('./async-spec-helpers') // eslint-disable-line no-unused-vars
+const { it, fit, beforeEach, afterEach } = require('./async-spec-helpers')  
 
 const projectPath = path.resolve(__dirname, './fixtures/project/')
 const file1 = path.resolve(__dirname, './fixtures/project/file1.txt')

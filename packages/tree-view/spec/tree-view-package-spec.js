@@ -97,9 +97,6 @@ describe('TreeView', function () {
     waitForPackageActivation();
 
     return runs(function () {
-      const moduleInstance = atom.packages
-        .getActivePackage('tree-view')
-        .mainModule.getTreeViewInstance();
       treeView = atom.workspace.getLeftDock().getActivePaneItem();
       const files = treeView.element.querySelectorAll('.file');
       root1 = treeView.roots[0];
@@ -850,10 +847,9 @@ describe('TreeView', function () {
           treeView.focus();
 
           waitForWorkspaceOpenEvent(function () {
-            let r;
-            return (r = sampleJs.dispatchEvent(
+            return sampleJs.dispatchEvent(
               new MouseEvent('click', { bubbles: true, detail: 1 }),
-            ));
+            );
           });
 
           return runs(
@@ -3722,7 +3718,6 @@ describe('TreeView', function () {
         });
 
         it("opens a move dialog with the folder's current path populated", function () {
-          const extension = path.extname(dirPath);
           expect(moveDialog.element).toExist();
           expect(moveDialog.promptText.textContent).toBe(
             'Enter the new path for the directory.',
@@ -7952,9 +7947,6 @@ describe('Icon class handling', () =>
 
     return runs(function () {
       jasmine.attachToDOM(workspaceElement);
-      const treeView = atom.packages
-        .getActivePackage('tree-view')
-        .mainModule.getTreeViewInstance();
       let files = workspaceElement.querySelectorAll('li[is="tree-view-file"]');
 
       expect(files[0].fileName.className).toBe(

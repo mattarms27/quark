@@ -1,8 +1,6 @@
-let StatusBarView;
-const { Disposable } = require('atom');
 const Tile = require('./tile');
 
-module.exports = StatusBarView = class StatusBarView {
+module.exports = class StatusBarView {
   constructor() {
     this.element = document.createElement('status-bar');
     this.element.classList.add('status-bar');

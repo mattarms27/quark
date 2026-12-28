@@ -59,7 +59,7 @@ exports.getPath = function(spec) {
 
     // If we don't have a root, then just pass it on. Otherwise, join the
     // relative path and use that.
-    return !!root
+    return root
         ? path.join(root, match[2])
         : spec;
 }

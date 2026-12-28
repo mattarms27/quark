@@ -161,8 +161,8 @@ describe('ViewRegistry', () => {
     });
 
     it('performs writes requested from read callbacks in the same animation frame', () => {
-      spyOn(window, 'setInterval').andCallFake(fakeSetInterval);
-      spyOn(window, 'clearInterval').andCallFake(fakeClearInterval);
+      spyOn(window, 'setInterval').andCallFake(window.fakeSetInterval);
+      spyOn(window, 'clearInterval').andCallFake(window.fakeClearInterval);
       const events = [];
 
       registry.updateDocument(() => events.push('write 1'));

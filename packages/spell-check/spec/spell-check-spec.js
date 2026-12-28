@@ -8,7 +8,6 @@ const {
     beforeEach,
     afterEach,
     conditionPromise,
-    timeoutPromise,
 } = require('./async-spec-helpers');
 
 describe('Spell check', function () {
@@ -27,8 +26,8 @@ describe('Spell check', function () {
         await atom.packages.activatePackage('language-text');
         await atom.packages.activatePackage('language-javascript');
         await atom.workspace.open(`${__dirname}${sep}sample.js`);
-        const package = await atom.packages.activatePackage('spell-check');
-        spellCheckModule = package.mainModule;
+        const pack = await atom.packages.activatePackage('spell-check');
+        spellCheckModule = pack.mainModule;
 
         // Disable the grammers so nothing is done until we turn it back on.
         atom.config.set('spell-check.grammars', []);
@@ -219,7 +218,6 @@ describe('Spell check', function () {
             atom.config.set('spell-check.grammars', ['source.js']);
 
             await conditionPromise(() => getMisspellingMarkers().length === 1);
-            const misspellingMarkers = getMisspellingMarkers();
             editor.setGrammar(atom.grammars.selectGrammar('.txt'));
             expect(getMisspellingMarkers().length).toBe(0);
         }));
@@ -636,8 +634,7 @@ describe('Spell check', function () {
                 atom.config.set('spell-check.grammars', ['source.js']);
 
                 await conditionPromise(() => {
-                    markers = getMisspellingMarkers();
-                    console.log(markers);
+                    const markers = getMisspellingMarkers();
                     return (
                         markers.length === 1 &&
                         markers[0].getBufferRange().start.column === 7 &&
@@ -655,7 +652,7 @@ describe('Spell check', function () {
                 atom.config.set('spell-check.grammars', ['source.js']);
 
                 await conditionPromise(() => {
-                    markers = getMisspellingMarkers();
+                    const markers = getMisspellingMarkers();
                     return (
                         markers.length === 3 &&
                         markers[0].getBufferRange().start.column === 7 &&

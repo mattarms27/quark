@@ -1,6 +1,4 @@
 /** @babel */
-/* global emit*/
-
 import async from 'async';
 import ctags from 'ctags';
 import getTagsFile from './get-tags-file';

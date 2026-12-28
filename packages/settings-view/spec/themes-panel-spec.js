@@ -1,7 +1,6 @@
 const path = require('path');
 const fs = require('fs');
 
-const CSON = require('season');
 
 const PackageManager = require('../lib/package-manager');
 const ThemesPanel = require('../lib/themes-panel');

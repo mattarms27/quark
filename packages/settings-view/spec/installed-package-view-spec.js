@@ -145,7 +145,6 @@ describe('InstalledPackageView', function () {
 
   describe('when a snippet body is viewed', () =>
     it('shows a tooltip', function () {
-      const tooltipCalls = [];
       let view = null;
       let snippetsTable = null;
       let snippetsModule = null;

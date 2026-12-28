@@ -14,7 +14,6 @@ const {
   clipboard,
   dialog,
   ipcMain,
-  shell,
   screen
 } = require('electron');
 const { CompositeDisposable, Disposable } = require('event-kit');

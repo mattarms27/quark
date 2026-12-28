@@ -47,9 +47,7 @@ describe('Tree-sitter based Java grammar', function () {
       }
 
       if (end.column < line.length) {
-        for (var num of iterator.getCloseScopeIds()) {
-          var item = scopes.pop();
-        }
+        iterator.getCloseScopeIds().forEach(() => scopes.pop());
         scopes.push(...Array.from(iterator.getOpenScopeIds() || []));
         start = end;
         iterator.moveToSuccessor();
@@ -70,31 +68,10 @@ describe('Tree-sitter based Java grammar', function () {
     buffer.setText(text);
     const lines = buffer.getLines();
     const tokens = [];
-    let row = 0;
-    for (var _ of lines) {
+    for (let row = 0; row < lines.length; row++) {
       tokens.push(getTokens(buffer, row));
-      row += 1;
     }
     return tokens;
-  };
-
-  const printTokens = function (tokens) {
-    console.log();
-    return (() => {
-      const result = [];
-      for (let i = 0; i < tokens.length; i++) {
-        var token = tokens[i];
-        for (var j = 0; j < token.length; j++) {
-          var t = token[j];
-          var scopes = t.scopes.map((scope) => `'${scope}'`).join(', ');
-          console.log(
-            `expect(tokens[${i}][${j}]).toEqual value: '${t.value}', scopes: [${scopes}]`,
-          );
-        }
-        result.push(console.log());
-      }
-      return result;
-    })();
   };
 
   // Unit tests

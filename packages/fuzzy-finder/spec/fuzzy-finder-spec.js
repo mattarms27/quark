@@ -13,7 +13,7 @@ const DefaultFileIcons = require('../lib/default-file-icons')
 const getIconServices = require('../lib/get-icon-services')
 const {Disposable} = require('atom')
 
-const {it, fit, ffit, afterEach, beforeEach, conditionPromise} = require('./async-spec-helpers') // eslint-disable-line no-unused-vars
+const {it, fit, ffit, afterEach, beforeEach, conditionPromise} = require('./async-spec-helpers')  
 
 function rmrf (_path) {
   if (fs.statSync(_path).isDirectory()) {
@@ -514,7 +514,7 @@ describe('FuzzyFinder', () => {
             it("shows the FuzzyFinder if it isn't showing, or hides it and returns focus to the active editor", async () => {
               expect(atom.workspace.panelForItem(bufferView)).toBeNull()
               atom.workspace.getActivePane().splitRight({copyActiveItem: true})
-              const [editor1, editor2, editor3] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+              const [editor1, editor2, editor3] = atom.workspace.getTextEditors()  
               expect(atom.workspace.getActivePaneItem()).toBe(editor3)
 
               expect(atom.views.getView(editor3)).toHaveFocus()
@@ -863,7 +863,7 @@ describe('FuzzyFinder', () => {
 
           await conditionPromise(() => atom.workspace.getActiveTextEditor())
 
-          const [leftPane, rightPane] = atom.workspace.getCenter().getPanes() // eslint-disable-line no-unused-vars
+          const [leftPane, rightPane] = atom.workspace.getCenter().getPanes()  
           expect(atom.workspace.getActivePane()).toBe(leftPane)
           expect(atom.workspace.getActiveTextEditor().getPath()).toBe(atom.project.getDirectories()[0].resolve(filePath))
         })
@@ -881,7 +881,7 @@ describe('FuzzyFinder', () => {
 
           await conditionPromise(() => atom.workspace.getActiveTextEditor())
 
-          const [leftPane, rightPane] = atom.workspace.getCenter().getPanes() // eslint-disable-line no-unused-vars
+          const [leftPane, rightPane] = atom.workspace.getCenter().getPanes()  
           expect(atom.workspace.getActivePane()).toBe(rightPane)
           expect(atom.workspace.getActiveTextEditor().getPath()).toBe(atom.project.getDirectories()[0].resolve(filePath))
         })
@@ -899,7 +899,7 @@ describe('FuzzyFinder', () => {
 
           await conditionPromise(() => atom.workspace.getActiveTextEditor())
 
-          const [topPane, bottomPane] = atom.workspace.getCenter().getPanes() // eslint-disable-line no-unused-vars
+          const [topPane, bottomPane] = atom.workspace.getCenter().getPanes()  
           expect(atom.workspace.getActivePane()).toBe(topPane)
           expect(atom.workspace.getActiveTextEditor().getPath()).toBe(atom.project.getDirectories()[0].resolve(filePath))
         })
@@ -917,7 +917,7 @@ describe('FuzzyFinder', () => {
 
           await conditionPromise(() => atom.workspace.getActiveTextEditor())
 
-          const [topPane, bottomPane] = atom.workspace.getCenter().getPanes() // eslint-disable-line no-unused-vars
+          const [topPane, bottomPane] = atom.workspace.getCenter().getPanes()  
           expect(atom.workspace.getActivePane()).toBe(bottomPane)
           expect(atom.workspace.getActiveTextEditor().getPath()).toBe(atom.project.getDirectories()[0].resolve(filePath))
         })
@@ -940,7 +940,7 @@ describe('FuzzyFinder', () => {
           describe('when the numbers are not followed by another colon', () => {
             describe('when the filter text has a file path', () => {
               it('opens the selected path to that line number', async () => {
-                const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+                const [editor1, editor2] = atom.workspace.getTextEditors()  
 
                 await bufferView.toggle()
 
@@ -964,7 +964,7 @@ describe('FuzzyFinder', () => {
 
             describe("when the filter text doesn't have a file path", () => {
               it('moves the cursor in the active editor to that line number', async () => {
-                const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+                const [editor1, editor2] = atom.workspace.getTextEditors()  
 
                 await atom.workspace.open('sample.js')
 
@@ -993,7 +993,7 @@ describe('FuzzyFinder', () => {
             describe('when the colon is followed by more numbers', () => {
               describe('when the filter text has a file path', () => {
                 it('opens the selected path to that line number and column', async () => {
-                  const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+                  const [editor1, editor2] = atom.workspace.getTextEditors()  
 
                   await bufferView.toggle()
 
@@ -1017,7 +1017,7 @@ describe('FuzzyFinder', () => {
 
               describe("when the filter text doesn't have a file path", () => {
                 it('moves the cursor in the active editor to that line number and column', async () => {
-                  const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+                  const [editor1, editor2] = atom.workspace.getTextEditors()  
 
                   await atom.workspace.open('sample.js')
 
@@ -1048,7 +1048,7 @@ describe('FuzzyFinder', () => {
             describe('when the colon is not followed by more numbers', () => {
               describe('when the filter text has a file path', () => {
                 it('opens the file, jumps to the first character of the line and does not throw an error', async () => {
-                  const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+                  const [editor1, editor2] = atom.workspace.getTextEditors()  
 
                   await bufferView.toggle()
 
@@ -1072,7 +1072,7 @@ describe('FuzzyFinder', () => {
 
               describe("when the filter text doesn't have a file path", () => {
                 it('jumps to the first character of the line and does not throw an error', async () => {
-                  const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+                  const [editor1, editor2] = atom.workspace.getTextEditors()  
 
                   await atom.workspace.open('sample.js')
 
@@ -1101,7 +1101,7 @@ describe('FuzzyFinder', () => {
         describe('when the colon is not followed by numbers', () => {
           describe('when the filter text has a file path', () => {
             it('opens the file and does not throw an error', async () => {
-              const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+              const [editor1, editor2] = atom.workspace.getTextEditors()  
 
               await bufferView.toggle()
 
@@ -1125,7 +1125,7 @@ describe('FuzzyFinder', () => {
 
           describe("when the filter text doesn't have a file path", () => {
             it('shows an error and does not move the cursor', async () => {
-              const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+              const [editor1, editor2] = atom.workspace.getTextEditors()  
 
               await atom.workspace.open('sample.js')
 
@@ -1151,7 +1151,7 @@ describe('FuzzyFinder', () => {
             })
 
             it('updates the message when the error gets resolved', async () => {
-              const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+              const [editor1, editor2] = atom.workspace.getTextEditors()  
 
               const emptyMessage = 'Jump to line in active editor'
               const errorMessage = 'Invalid line number'
@@ -1297,7 +1297,7 @@ describe('FuzzyFinder', () => {
 
         describe('when splitting panes', () => {
           it('opens the selected path to that line number in a new pane', async () => {
-            const [editor1, editor2] = atom.workspace.getTextEditors() // eslint-disable-line no-unused-vars
+            const [editor1, editor2] = atom.workspace.getTextEditors()  
 
             await atom.workspace.open('sample.js')
 

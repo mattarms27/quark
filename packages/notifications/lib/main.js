@@ -97,6 +97,7 @@ Is it installed and on your path?
           'notifications:trigger-error',
           function () {
             try {
+              // eslint-disable-next-line no-undef
               return abc + 2; // nope
             } catch (error) {
               const options = {

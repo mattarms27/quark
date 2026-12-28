@@ -1,5 +1,4 @@
-let Tile;
-module.exports = Tile = class Tile {
+module.exports = class Tile {
   constructor(item, priority, collection) {
     this.item = item;
     this.priority = priority;

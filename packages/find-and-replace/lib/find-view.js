@@ -1,5 +1,5 @@
 const _ = require('underscore-plus');
-const {TextBuffer, TextEditor, CompositeDisposable} = require('atom');
+const {TextEditor, CompositeDisposable} = require('atom');
 const Util = require('./project/util');
 const etch = require('etch');
 const $ = etch.dom;
@@ -555,7 +555,7 @@ class FindView {
     let marker;
     if (!this.markers || this.markers.length === 0) return;
 
-    if (marker = this.markers[markerIndex]) {
+    if ((marker = this.markers[markerIndex])) {
       let editor = this.model.getEditor();
       let bufferRange = marker.getBufferRange();
       let screenRange = marker.getScreenRange();

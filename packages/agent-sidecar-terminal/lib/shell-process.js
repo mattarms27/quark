@@ -1,4 +1,3 @@
-/* global emit */
 const fs = require('fs');
 const os = require('os');
 const { getShellState } = require('./shell-state');

@@ -1,10 +1,9 @@
-let CopyDialog;
 const path = require('path');
 const fs = require('fs-plus');
 const Dialog = require('./dialog');
 const { repoForPath } = require('./helpers');
 
-module.exports = CopyDialog = class CopyDialog extends Dialog {
+module.exports = class CopyDialog extends Dialog {
   constructor(initialPath, { onCopy }) {
     super({
       prompt: 'Enter the new path for the duplicate.',

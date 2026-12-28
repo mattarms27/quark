@@ -1,11 +1,10 @@
-let TabView;
 const path = require('path');
 const { Disposable, CompositeDisposable } = require('atom');
 const getIconServices = require('./get-icon-services');
 
 const layout = require('./layout');
 
-module.exports = TabView = class TabView {
+module.exports = class TabView {
   constructor({ item, pane, didClickCloseIcon, tabs, location }) {
     this.item = item;
     this.pane = pane;

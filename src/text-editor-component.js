@@ -1,11 +1,8 @@
-/* global ResizeObserver */
-
 const etch = require('etch');
 const { Point, Range } = require('text-buffer');
 const LineTopIndex = require('line-top-index');
 const TextEditor = require('./text-editor');
 const { isPairedCharacter } = require('./text-utils');
-const electron = require('electron');
 const $ = etch.dom;
 
 let TextEditorElement;
@@ -2607,7 +2604,7 @@ module.exports = class TextEditorComponent {
     let textNodesIndex = 0;
     let lastTextNodeRight = null;
 
-    // eslint-disable-next-line no-labels
+     
     columnLoop: for (
       let columnsIndex = 0;
       columnsIndex < columnsToMeasure.length;
@@ -2617,10 +2614,10 @@ module.exports = class TextEditorComponent {
       while (textNodesIndex < textNodes.length) {
         if (nextColumnToMeasure === 0) {
           positions.set(0, 0);
-          continue columnLoop; // eslint-disable-line no-labels
+          continue columnLoop;  
         }
 
-        if (positions.has(nextColumnToMeasure)) continue columnLoop; // eslint-disable-line no-labels
+        if (positions.has(nextColumnToMeasure)) continue columnLoop;  
         const textNode = textNodes[textNodesIndex];
         const textNodeEndColumn =
           textNodeStartColumn + textNode.textContent.length;
@@ -2645,7 +2642,7 @@ module.exports = class TextEditorComponent {
             nextColumnToMeasure,
             Math.round(clientPixelPosition - lineNodeClientLeft)
           );
-          continue columnLoop; // eslint-disable-line no-labels
+          continue columnLoop;  
         } else {
           textNodesIndex++;
           textNodeStartColumn = textNodeEndColumn;

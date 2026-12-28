@@ -1,7 +1,6 @@
-let WrapGuideElement;
 const { CompositeDisposable } = require('atom');
 
-module.exports = WrapGuideElement = class WrapGuideElement {
+module.exports = class WrapGuideElement {
   constructor(editor, editorElement) {
     this.editor = editor;
     this.editorElement = editorElement;

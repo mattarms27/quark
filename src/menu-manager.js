@@ -1,4 +1,3 @@
-let MenuManager;
 const path = require('path');
 
 const _ = require('underscore-plus');
@@ -58,7 +57,7 @@ const platformMenu = require('../package.json')?._atomMenu?.menu;
 // ```
 //
 // See {::add} for more info about adding menu's directly.
-module.exports = MenuManager = class MenuManager {
+module.exports = class MenuManager {
   constructor({ resourcePath, keymapManager, packageManager }) {
     this.resourcePath = resourcePath;
     this.keymapManager = keymapManager;

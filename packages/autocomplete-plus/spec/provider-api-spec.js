@@ -1,6 +1,4 @@
 'use babel'
-/* eslint-env jasmine */
-
 import {waitForAutocomplete, triggerAutocompletion, conditionPromise} from './spec-helper'
 
 describe('Provider API', () => {

@@ -24,7 +24,7 @@ export default {
     let symbol;
     const symbols = [];
 
-    if (symbol = editor.getSelectedText()) {
+    if ((symbol = editor.getSelectedText())) {
       symbols.push(symbol);
     }
 

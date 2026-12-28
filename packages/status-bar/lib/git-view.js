@@ -1,8 +1,7 @@
-let GitView;
 const _ = require('underscore-plus');
-const { CompositeDisposable, GitRepositoryAsync } = require('atom');
+const { CompositeDisposable } = require('atom');
 
-module.exports = GitView = class GitView {
+module.exports = class GitView {
   constructor() {
     this.element = document.createElement('status-bar-git');
     this.element.classList.add('git-view');

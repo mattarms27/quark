@@ -1,5 +1,3 @@
-/* eslint-env jasmine */
-
 const { waitForAutocomplete, timeoutPromise, conditionPromise } = require('./spec-helper')
 
 describe('Async providers', () => {

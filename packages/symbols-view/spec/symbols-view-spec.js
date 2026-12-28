@@ -1,6 +1,4 @@
 /** @babel */
-/* eslint-env jasmine */
-
 import path from 'path';
 import etch from 'etch';
 import fs from 'fs-plus';

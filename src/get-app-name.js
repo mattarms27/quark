@@ -1,3 +1,5 @@
+/* global atom */
+
 const { app } = require('electron');
 const getReleaseChannel = require('./get-release-channel');
 

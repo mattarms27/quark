@@ -10,7 +10,6 @@ const { Point } = TextBuffer;
 const fs = require('fs');
 const path = require('path');
 const Grim = require('grim');
-const electron = require('electron');
 
 const SAMPLE_TEXT = fs.readFileSync(
   path.join(__dirname, 'fixtures', 'sample.js'),
@@ -169,7 +168,7 @@ describe('TextEditorComponent', () => {
         expect(actualWidth).toBe(expectedWidth + 'px');
       }
 
-      // eslint-disable-next-line no-lone-blocks
+       
       {
         // Make sure we do not throw an error if a synchronous update is
         // triggered before measuring the longest line from a

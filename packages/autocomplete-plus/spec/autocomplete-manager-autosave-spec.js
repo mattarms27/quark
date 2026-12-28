@@ -1,6 +1,4 @@
 'use babel'
-/* eslint-env jasmine */
-
 let temp = require('temp').track()
 import path from 'path'
 import fs from 'fs-plus'

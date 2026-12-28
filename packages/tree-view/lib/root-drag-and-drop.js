@@ -1,4 +1,3 @@
-let RootDragAndDropHandler;
 const url = require('url');
 
 const { ipcRenderer } = require('electron');
@@ -7,7 +6,7 @@ const remote = require('@electron/remote');
 // TODO: Support dragging external folders and using the drag-and-drop indicators for them
 // Currently they're handled in TreeView's drag listeners
 
-module.exports = RootDragAndDropHandler = class RootDragAndDropHandler {
+module.exports = class RootDragAndDropHandler {
   constructor(treeView) {
     this.onDragStart = this.onDragStart.bind(this);
     this.onDragLeave = this.onDragLeave.bind(this);
@@ -151,8 +150,6 @@ module.exports = RootDragAndDropHandler = class RootDragAndDropHandler {
     e.preventDefault();
     e.stopPropagation();
 
-    const entry = e.currentTarget;
-
     if (this.treeView.roots.length === 0) {
       this.treeView.list.appendChild(this.getPlaceholder());
       return;
@@ -215,7 +212,6 @@ module.exports = RootDragAndDropHandler = class RootDragAndDropHandler {
     const fromWindowId = parseInt(dataTransfer.getData('from-window-id'));
     const fromRootPath = dataTransfer.getData('from-root-path');
     const fromIndex = parseInt(dataTransfer.getData('project-root-index'));
-    const fromRootIndex = parseInt(dataTransfer.getData('from-root-index'));
 
     let toIndex = this.getDropTargetIndex(e);
 

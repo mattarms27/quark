@@ -17,6 +17,7 @@ catalog:
   '@atom/source-map-support': ^0.3.4
   '@electron/rebuild': ^4.2.1
   '@electron/remote': ^2.1.4
+  '@eslint/js': ^10.0.1
   '@vscode/ripgrep': ^1.18.0
   '@xterm/addon-fit': ^0.11.0
   '@xterm/xterm': ^6.0.0
@@ -39,6 +40,7 @@ catalog:
   dompurify: ^3.5.2
   electron: 45.8.2
   emoji-images: ^0.1.1
+  eslint: ^10.17.0
   etch: ^0.14.1
   event-kit: ^2.5.3
   find-parent-dir: ^0.3.1
@@ -50,6 +52,7 @@ catalog:
   fuzzaldrin-plus: ^0.6.0
   git-utils: 5.7.3
   glob: ^15.0.0
+  globals: ^17.15.1
   grim: ^2.0.3
   hosted-git-info: ^10.1.1
   humanize-plus: ^1.8.2
@@ -73,6 +76,7 @@ catalog:
   peggy: ^5.1.1
   postcss: ^8.5.35
   postcss-selector-parser: ^7.2.1
+  prettier: ^3.10.3
   random-seed: ^0.3.0
   resolve: ^1.22.14
   scandal: ^3.2.0

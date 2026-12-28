@@ -1,6 +1,6 @@
 const {getWrapGuides, getLeftPosition} = require('./helpers')
 
-const {it, fit, ffit, afterEach, beforeEach} = require('./async-spec-helpers') // eslint-disable-line no-unused-vars
+const {it, fit, ffit, afterEach, beforeEach} = require('./async-spec-helpers')  
 
 describe('Wrap Guide', () => {
   let editor, editorElement, wrapGuide = []
@@ -29,7 +29,7 @@ describe('Wrap Guide', () => {
     })
 
     it('positions the guide at the configured column', () => {
-      width = editor.getDefaultCharWidth() * wrapGuide.getDefaultColumn()
+      const width = editor.getDefaultCharWidth() * wrapGuide.getDefaultColumn()
       expect(width).toBeGreaterThan(0)
       expect(Math.abs(getLeftPosition(wrapGuide.firstChild) - width)).toBeLessThan(1)
       expect(wrapGuide.firstChild).toBeVisible()

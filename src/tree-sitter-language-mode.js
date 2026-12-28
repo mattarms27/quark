@@ -1119,7 +1119,9 @@ class LayerHighlightIterator {
   }
 
   seek(targetIndex, containingTags, containingTagStartIndices) {
-    while (this.treeCursor.gotoParent()) {}
+    while (this.treeCursor.gotoParent()) {
+      // Go up to the root.
+    }
 
     this.atEnd = true;
     this.closeTags.length = 0;

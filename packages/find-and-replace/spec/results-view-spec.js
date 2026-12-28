@@ -3,7 +3,6 @@
 const _ = require('underscore-plus');
 const path = require('path');
 const temp = require('temp');
-const fs = require('fs');
 const etch = require('etch');
 const ResultsPaneView = require('../lib/project/results-pane');
 const getIconServices = require('../lib/get-icon-services');
@@ -217,10 +216,6 @@ describe('ResultsView', () => {
       return { top: y, left: x };
     }
 
-    function getSelectedOffset() {
-      return getRecursivePosition(getSelectedItem(), true).top;
-    }
-
     function getSelectedPosition() {
       return getRecursivePosition(getSelectedItem(), false).top;
     }
@@ -232,7 +227,6 @@ describe('ResultsView', () => {
       expect(listView.element.querySelector('.path-row').parentElement).toHaveClass('selected');
 
       let initiallySelectedItem = getSelectedItem();
-      let initiallySelectedOffset = getSelectedOffset();
       let initiallySelectedPosition = getSelectedPosition();
 
       await resultsView.pageDown();
@@ -241,7 +235,6 @@ describe('ResultsView', () => {
       expect(getSelectedPosition()).toBeGreaterThan(initiallySelectedPosition);
 
       initiallySelectedItem = getSelectedItem();
-      initiallySelectedOffset = getSelectedOffset();
       initiallySelectedPosition = getSelectedPosition();
 
       await resultsView.pageDown();
@@ -264,7 +257,6 @@ describe('ResultsView', () => {
       const {listView} = resultsView.refs;
 
       let initiallySelectedItem = getSelectedItem();
-      let initiallySelectedOffset = getSelectedOffset();
       let initiallySelectedPosition = getSelectedPosition();
 
       await resultsView.pageUp();
@@ -273,7 +265,6 @@ describe('ResultsView', () => {
       expect(getSelectedPosition()).toBeLessThan(initiallySelectedPosition);
 
       initiallySelectedItem = getSelectedItem();
-      initiallySelectedOffset = getSelectedOffset();
       initiallySelectedPosition = getSelectedPosition();
 
       await resultsView.pageUp();
@@ -397,7 +388,6 @@ describe('ResultsView', () => {
 
       // remove the first result
       const firstPath = resultsView.model.getPaths()[0];
-      const firstResult = resultsView.model.getResult(firstPath);
       resultsView.model.removeResult(firstPath);
 
       // Check that the first result is not collapsed
@@ -891,7 +881,7 @@ describe('ResultsView', () => {
       atom.commands.dispatch(projectFindView.element, 'core:confirm');
       await searchPromise;
 
-      resultsPane = getResultsPane();
+      const resultsPane = getResultsPane();
       await etch.update(resultsPane);
       expect(resultsPane.refs.previewCount.textContent).toContain('3 files');
 

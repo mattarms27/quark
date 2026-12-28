@@ -1,4 +1,4 @@
-const { Point, Range, Emitter, CompositeDisposable, TextBuffer } = require('atom');
+const { Point, Range, Emitter, CompositeDisposable } = require('atom');
 const FindOptions = require('./find-options');
 const escapeHelper = require('./escape-helper');
 const Util = require('./project/util');
@@ -186,7 +186,7 @@ class BufferSearch {
       if (changeEnd.isLessThan(scanEnd)) continue;
 
       let precedingMarkerIndex = -1;
-      while (marker = this.markers[markerIndex]) {
+      while ((marker = this.markers[markerIndex])) {
         if (marker.isValid()) {
           if (marker.getBufferRange().end.isGreaterThan(changeStart)) { break; }
           precedingMarkerIndex = markerIndex;
@@ -197,7 +197,7 @@ class BufferSearch {
       }
 
       let followingMarkerIndex = -1;
-      while (marker = this.markers[markerIndex]) {
+      while ((marker = this.markers[markerIndex])) {
         if (marker.isValid()) {
           followingMarkerIndex = markerIndex;
           if (marker.getBufferRange().start.isGreaterThanOrEqual(changeEnd)) { break; }
@@ -233,7 +233,7 @@ class BufferSearch {
       markerIndex += newMarkers.length - oldMarkers.length;
     }
 
-    while (marker = this.markers[++markerIndex]) {
+    while ((marker = this.markers[++markerIndex])) {
       if (!marker.isValid()) {
         this.markers[markerIndex] = this.recreateMarker(marker);
       }

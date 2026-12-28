@@ -1,4 +1,3 @@
-let ContextMenuManager;
 const path = require('path');
 const CSON = require('season');
 const fs = require('fs-plus');
@@ -42,7 +41,7 @@ const platformContextMenu =
 //
 // The format for use in {::add} is the same minus the `context-menu` key. See
 // {::add} for more information.
-module.exports = ContextMenuManager = class ContextMenuManager {
+module.exports = class ContextMenuManager {
   constructor({ keymapManager }) {
     this.keymapManager = keymapManager;
     this.definitions = { '.overlayer': [] }; // TODO: Remove once color picker package stops touching private data

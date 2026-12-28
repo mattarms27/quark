@@ -1,9 +1,8 @@
-let FileInfoView;
 const { Disposable } = require('atom');
 const url = require('url');
 const fs = require('fs-plus');
 
-module.exports = FileInfoView = class FileInfoView {
+module.exports = class FileInfoView {
   constructor() {
     this.element = document.createElement('status-bar-file');
     this.element.classList.add('file-info', 'inline-block');

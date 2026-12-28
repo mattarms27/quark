@@ -1,4 +1,4 @@
-const {it, fit, ffit, beforeEach, afterEach, conditionPromise} = require('./async-spec-helpers') // eslint-disable-line no-unused-vars
+const {it, fit, ffit, beforeEach, afterEach, conditionPromise} = require('./async-spec-helpers')  
 
 const ImageEditorView = require('../lib/image-editor-view')
 const ImageEditor = require('../lib/image-editor')

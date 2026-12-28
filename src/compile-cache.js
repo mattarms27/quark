@@ -217,11 +217,11 @@ exports.install = function(nodeRequire) {
     }
   });
 
-  // eslint-disable-next-line no-extend-native
+   
   Error.prototype.getRawStack = function() {
     // Access this.stack to ensure prepareStackTrace has been run on this error
     // because it assigns this.rawStack as a side-effect
-    this.stack; // eslint-disable-line no-unused-expressions
+    this.stack;  
     return this.rawStack;
   };
 

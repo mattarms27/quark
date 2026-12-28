@@ -424,7 +424,7 @@ class SpellCheckerManager {
     init() {
         // Set up logging.
         if (atom.config.get('spell-check.enableDebug')) {
-            debug = require('debug');
+            const debug = require('debug');
             this.log = debug('spell-check:spell-check-manager');
         } else {
             this.log = (str) => {};

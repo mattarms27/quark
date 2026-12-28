@@ -102,7 +102,7 @@ export default class TagGenerator {
             result = [];
             for (const line of Array.from(lines.split('\n'))) {
               let item;
-              if (tag = this.parseTagLine(line)) {
+              if ((tag = this.parseTagLine(line))) {
                 item = tags[tag.position.row] ? tags[tag.position.row] : (tags[tag.position.row] = tag);
               }
               result.push(item);

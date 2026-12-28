@@ -91,7 +91,7 @@ module.exports = class FuzzyFinderView {
           case SCORING_SYSTEMS.STANDARD:
             matches = fuzzaldrin.match(label, filterQuery)
             break
-          case SCORING_SYSTEMS.FAST:
+          case SCORING_SYSTEMS.FAST: {
             this.nativeFuzzyForResults.setCandidates([0], [label])
             const items = this.nativeFuzzyForResults.match(
               filterQuery,
@@ -99,6 +99,7 @@ module.exports = class FuzzyFinderView {
             )
             matches = items.length ? items[0].matchIndexes : []
             break
+          }
           default:
             matches = fuzzaldrinPlus.match(label, filterQuery)
             break
@@ -292,7 +293,7 @@ module.exports = class FuzzyFinderView {
       splitFn(activePane)({copyActiveItem: true})
       this.moveToCaretPosition(caretPosition)
     } else if (!uri) {
-      return // eslint-disable-line no-useless-return
+      return
     } else if (activePane) {
       this.previouslyFocusedElement = null
       splitFn(activePane)()

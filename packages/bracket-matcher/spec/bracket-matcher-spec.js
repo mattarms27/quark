@@ -1053,7 +1053,7 @@ describe('bracket matching', () => {
         atom.config.set('bracket-matcher.autocompleteCharacters', ['<>'], {scopeSelector: '.source.js'})
 
         let lastPosition = null
-        const sub = editor.getBuffer().onDidChange(() => {
+        editor.getBuffer().onDidChange(() => {
           expect(lastPosition).toBeNull()
           lastPosition = editor.getLastCursor().getBufferPosition()
         })

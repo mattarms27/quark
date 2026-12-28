@@ -1,5 +1,3 @@
-let FindOptions;
-const _ = require('underscore-plus');
 const { Emitter } = require('atom');
 
 const Params = [
@@ -14,7 +12,7 @@ const Params = [
   'trailingContextLineCount',
 ];
 
-module.exports = FindOptions = class FindOptions {
+module.exports = class FindOptions {
   constructor(state = {}) {
     let left, left1, left2, left3, left4, left5;
     this.emitter = new Emitter();
@@ -101,7 +99,6 @@ module.exports = FindOptions = class FindOptions {
 
     if (Object.keys(changedParams).length) {
       for (var param in changedParams) {
-        var val = changedParams[param];
         this.emitter.emit(`did-change-${param}`);
       }
       this.emitter.emit('did-change', changedParams);

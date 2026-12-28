@@ -1,4 +1,3 @@
-let Dialog;
 const {
   TextEditor,
   CompositeDisposable,
@@ -10,7 +9,7 @@ const {
 const path = require('path');
 const { getFullExtension } = require('./helpers');
 
-module.exports = Dialog = class Dialog {
+module.exports = class Dialog {
   constructor({ initialPath, select, iconClass, prompt } = {}) {
     this.emitter = new Emitter();
     this.disposables = new CompositeDisposable();

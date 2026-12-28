@@ -1,7 +1,6 @@
-let IgnoredNames;
 let Minimatch = null; // Defer requiring until actually needed
 
-module.exports = IgnoredNames = class IgnoredNames {
+module.exports = class IgnoredNames {
   constructor() {
     let left;
     this.ignoredPatterns = [];

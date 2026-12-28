@@ -3,7 +3,6 @@ const path = require('path');
 const fs = require('fs-plus');
 const InstalledPackagesPanel = require('../lib/installed-packages-panel');
 const PackageManager = require('../lib/package-manager');
-const PackageCard = require('../lib/package-card');
 const SettingsView = require('../lib/settings-view');
 
 describe('InstalledPackagesPanel', function () {

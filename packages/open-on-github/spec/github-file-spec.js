@@ -3,7 +3,7 @@ const path = require('path')
 const temp = require('temp').track()
 const GitHubFile = require('../lib/github-file')
 
-const {it, fit, ffit, beforeEach, afterEach} = require('./async-spec-helpers') // eslint-disable-line no-unused-vars
+const {it, fit, ffit, beforeEach, afterEach} = require('./async-spec-helpers')  
 
 describe('GitHubFile', function () {
   let githubFile

@@ -1,7 +1,5 @@
 let NotificationElement;
 const createDOMPurify = require('dompurify');
-const fs = require('fs-plus');
-const path = require('path');
 const { marked } = require('marked');
 
 const ErrorReport = require('./error-report');

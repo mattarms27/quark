@@ -1,9 +1,8 @@
-let TreeView;
 const path = require('path');
 const { shell, webUtils } = require('electron');
 
 const _ = require('underscore-plus');
-const { BufferedProcess, CompositeDisposable, Emitter } = require('atom');
+const { CompositeDisposable, Emitter } = require('atom');
 const { repoForPath, copyStyle, getFullExtension } = require('./helpers');
 const fs = require('fs-plus');
 
@@ -25,7 +24,7 @@ const toggleConfig = (keyPath) =>
 
 let nextId = 1;
 
-module.exports = TreeView = class TreeView {
+module.exports = class TreeView {
   constructor(state) {
     this.moveConflictingEntry = this.moveConflictingEntry.bind(this);
     this.onStylesheetsChanged = this.onStylesheetsChanged.bind(this);
@@ -1456,7 +1455,6 @@ module.exports = TreeView = class TreeView {
             break;
           case 2: // Cancel
             return false;
-            break;
         }
       } else {
         const entries = fs.readdirSync(initialPath);
@@ -1713,10 +1711,9 @@ module.exports = TreeView = class TreeView {
 
   // Handle entry name object dragstart event
   onDragStart(e) {
-    let entry;
     this.dragEventCounts = new WeakMap();
     this.selectOnMouseUp = null;
-    if ((entry = e.target.closest('.entry'))) {
+    if (e.target.closest('.entry')) {
       e.stopPropagation();
 
       if (this.rootDragAndDrop.canDragStart(e)) {
