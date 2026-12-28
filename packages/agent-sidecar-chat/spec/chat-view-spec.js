@@ -356,6 +356,27 @@ describe('AI chat', () => {
     });
   });
 
+  describe('while and after it works', () => {
+    it('shows a spinner that keeps going', async () => {
+      await open();
+      expect(find('.agent-chat-status').hidden).toBe(true);
+      type('wait');
+      await until('it runs', () => find('.agent-chat-tool-status.running'));
+      const [step, status] = findAll('.agent-chat-spinner');
+      expect(step.closest('.agent-chat-tool-status')).toExist();
+      expect(status.closest('.agent-chat-status')).toExist();
+
+      chat().session.setState({ activity: 'Something else' });
+      expect(find('.agent-chat-status').textContent).toBe('Something else');
+      expect(find('.agent-chat-status .agent-chat-spinner')).toBe(status);
+
+      chat().session.interrupt();
+      await until('it stopped', isReady);
+      expect(find('.agent-chat-tool-status .agent-chat-spinner')).not.toExist();
+      expect(find('.agent-chat-status').hidden).toBe(true);
+    });
+  });
+
   describe('requests', () => {
     it('offers to always allow a command', async () => {
       await open();

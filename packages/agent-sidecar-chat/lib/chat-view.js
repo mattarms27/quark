@@ -6,6 +6,7 @@ const ContextPanel = require('./context-panel');
 const h = require('./dom');
 const buildItemView = require('./item-views');
 const LiveEdits = require('./live-edits');
+const buildSpinner = require('./spinner');
 const preferences = require('./preferences');
 const { formatTokens } = require('./session');
 const SettingsPanel = require('./settings-panel');
@@ -495,7 +496,12 @@ module.exports = class ChatView {
         starting: `Starting ${this.agent.label}`,
         working: activity || 'Working',
       }[status];
-      this.status.textContent = text || '';
+      // Keep what is there, so that the spinner goes on.
+      if (!this.statusText || !this.status.contains(this.statusText)) {
+        this.statusText = h('span');
+        this.status.replaceChildren(this.statusText, buildSpinner());
+      }
+      this.statusText.textContent = text || '';
     }
     this.status.hidden = status === 'ready' || status === 'stopped';
   }
