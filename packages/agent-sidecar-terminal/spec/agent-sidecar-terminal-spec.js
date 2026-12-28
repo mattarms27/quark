@@ -3,7 +3,7 @@ const os = require('os');
 const path = require('path');
 
 describe('Agent sidecar terminal', () => {
-  let workspaceElement, sidecar, directory;
+  let workspaceElement, sidecar, directory, terminal;
 
   const terminalView = () => sidecar.views.get('terminal');
   const open = () =>
@@ -44,7 +44,9 @@ describe('Agent sidecar terminal', () => {
     workspaceElement.style.height = '500px';
     jasmine.attachToDOM(workspaceElement);
 
-    await atom.packages.activatePackage('agent-sidecar-terminal');
+    terminal = (await atom.packages.activatePackage(
+      'agent-sidecar-terminal'
+    )).mainModule.provideTerminal();
     const { mainModule } = await atom.packages.activatePackage('agent-sidecar');
     sidecar = mainModule.sidecar;
   });
@@ -152,6 +154,134 @@ describe('Agent sidecar terminal', () => {
     await until('no size', () => terminalView().shell.started);
     type('yes 0123456789 | head -n 200000; echo "done $((40 + 2))"\r');
     await until('did not finish', () => text().includes('done 42'));
+  });
+
+  describe('running a command for another package', () => {
+    const confirmation = () =>
+      workspaceElement.querySelector('.agent-sidecar-confirmation');
+    const isAtPrompt = async () => {
+      const state = await terminalView().shell.getState();
+      return state && state.ready;
+    };
+    const untilPrompt = async () => {
+      while (!(await isAtPrompt())) {
+        await new Promise(resolve => window.realSetTimeout(resolve, 20));
+      }
+    };
+
+    it('opens the terminal, types the command and runs it', async () => {
+      const writes = [];
+      const result = terminal.run({
+        command: 'echo "ran $((40 + 2)) 🎉"',
+        cwd: directory
+      });
+      expect(sidecar.getActiveTool().id).toBe('terminal');
+      const { shell } = terminalView();
+      const { write } = shell;
+      shell.write = data => {
+        writes.push(data);
+        write.call(shell, data);
+      };
+      expect(await result).toBe(true);
+      await until('no output', () => text().includes('ran 42 🎉'));
+      // One write for the line that is cleared, some for the command and one for
+      // the enter key.
+      expect(writes.length).toBeGreaterThan(5);
+      expect(writes.slice(1).join('')).toBe('echo "ran $((40 + 2)) 🎉"\r');
+    });
+
+    it('replaces what was typed but not run', async () => {
+      open();
+      await untilPrompt();
+      type('echo unfinished');
+      await terminal.run({ command: 'echo "ran $((40 + 2))"' });
+      await until('no output', () => /\nran 42/.test(text()));
+      expect(text()).not.toMatch(/\nunfinished/);
+    });
+
+    it('goes to the folder first', async () => {
+      const folder = path.join(directory, "it's here");
+      fs.mkdirSync(folder);
+      open();
+      await untilPrompt();
+      await terminal.run({ command: 'echo "in $(pwd -P)."', cwd: folder });
+      await until('other folder', () => text().includes(`in ${folder}.`));
+      await untilPrompt();
+      await terminal.run({ command: 'echo "again $((40 + 2))"', cwd: folder });
+      await until('no output', () => text().includes('again 42'));
+      expect(text().match(/cd '/g).length).toBe(1);
+    });
+
+    it('asks before it stops what is running', async () => {
+      await terminal.run({ command: 'sleep 100' });
+      const second = terminal.run({ command: 'echo "ran $((40 + 2))"' });
+      await until('not asked', confirmation);
+      expect(confirmation().textContent).toContain('“sleep 100” is still running');
+      confirmation().querySelector('.btn-error').click();
+      expect(await second).toBe(true);
+      await until('no output', () => text().includes('ran 42'));
+    });
+
+    it('stops programs that ignore being interrupted', async () => {
+      await terminal.run({
+        command: `perl -e '$SIG{INT} = "IGNORE"; $| = 1; print "up\\n"; sleep 100'`
+      });
+      await until('not started', () => /\nup/.test(text()));
+      const second = terminal.run({ command: 'echo "ran $((40 + 2))"' });
+      await until('not asked', confirmation);
+      confirmation().querySelector('.btn-error').click();
+      expect(await second).toBe(true);
+      await until('no output', () => text().includes('ran 42'));
+    });
+
+    it('does nothing if the answer is no', async () => {
+      await terminal.run({ command: 'sleep 100' });
+      const second = terminal.run({ command: 'echo "ran $((40 + 2))"' });
+      await until('not asked', confirmation);
+      confirmation().querySelector('.btn:not(.btn-error)').click();
+      expect(await second).toBe(false);
+      expect((await terminalView().shell.getState()).program).toBe('sleep');
+      expect(text()).not.toContain('echo');
+    });
+
+    it('keeps other keys out of the command, and stops on ctrl-c', async () => {
+      open();
+      await untilPrompt();
+      const press = (key, options) => {
+        const event = new KeyboardEvent('keydown', {
+          key,
+          keyCode: key.toUpperCase().charCodeAt(0),
+          bubbles: true,
+          cancelable: true,
+          ...options
+        });
+        terminalView().terminal.textarea.dispatchEvent(event);
+        return event;
+      };
+      const command = `echo "ran $((40 + 2))" ${'#'.repeat(300)}`;
+      const result = terminal.run({ command });
+      await until('not typed', () => text().includes('###'));
+      expect(press('x').defaultPrevented).toBe(true);
+      press('c', { ctrlKey: true });
+      expect(await result).toBe(false);
+      await untilPrompt();
+      expect(text()).not.toContain('ran 42');
+    });
+
+    it('starts a new session if the last one has failed', async () => {
+      process.env.SHELL = '/does/not/exist';
+      open();
+      await until('no message', () => /could not be|exited/.test(text()));
+      process.env.SHELL = '/bin/sh';
+      await terminal.run({ command: 'echo "ran $((40 + 2))"' });
+      await until('no output', () => text().includes('ran 42'));
+    });
+
+    it('gives up when the session is killed', async () => {
+      const result = terminal.run({ command: '#'.repeat(500) });
+      sidecar.endSession(sidecar.getActiveTool());
+      expect(await result).toBe(false);
+    });
   });
 
   it('uses the colors of a new theme, also if its styles are loaded late', async () => {

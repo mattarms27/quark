@@ -19,5 +19,13 @@
         "^1.0.0": "consumeSidecar"
       }
     }
+  },
+  "providedServices": {
+    "agent-sidecar-terminal": {
+      "description": "Runs commands in the terminal of the sidecar.",
+      "versions": {
+        "1.0.0": "provideTerminal"
+      }
+    }
   }
 }
