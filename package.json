@@ -150,6 +150,7 @@
     "yargs": "catalog:"
   },
   "devDependencies": {
+    "@electron/packager": "catalog:",
     "@electron/rebuild": "catalog:",
     "@eslint/js": "catalog:",
     "atom-grammar-test": "catalog:",
@@ -263,6 +264,10 @@
   "scripts": {
     "start": "node script/dev",
     "test": "node script/test",
+    "assemble:mac-x86": "node script/assemble darwin x64",
+    "assemble:mac-arm": "node script/assemble darwin arm64",
+    "assemble:win-x86": "node script/assemble win32 x64",
+    "assemble:win-arm": "node script/assemble win32 arm64",
     "lint": "eslint . && prettier --check --log-level warn . \"script/*\"",
     "format": "prettier --write --log-level warn . \"script/*\"",
     "rebuild:native": "node script/rebuild-native --force",

@@ -13,6 +13,7 @@ node_modules
 /tags
 /atom-shell/
 /out/
+/release/
 docs/output
 docs/includes
 spec/fixtures/evil-files/

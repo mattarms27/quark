@@ -15,6 +15,7 @@ strictPeerDependencies: false
 catalog:
   '@atom/fuzzy-native': 1.2.1
   '@atom/source-map-support': ^0.3.4
+  '@electron/packager': ^20.3.1
   '@electron/rebuild': ^4.2.1
   '@electron/remote': ^2.1.4
   '@eslint/js': ^10.0.1
