@@ -1,0 +1,7 @@
+'.agent-sidecar-shortcut-dialog atom-text-editor, .agent-sidecar-shortcut-dialog button':
+  'tab': 'core:focus-next'
+  'shift-tab': 'core:focus-previous'
+
+'.agent-sidecar-shortcut-dialog button':
+  'enter': 'native!'
+  'space': 'native!'

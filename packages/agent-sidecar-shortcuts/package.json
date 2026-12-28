@@ -1,0 +1,23 @@
+{
+  "name": "agent-sidecar-shortcuts",
+  "version": "0.1.0",
+  "main": "./lib/main",
+  "description": "A menu with commands of the project that run in the terminal of the sidecar.",
+  "license": "MIT",
+  "repository": "https://github.com/mattarms27/quark",
+  "engines": {
+    "atom": "*"
+  },
+  "consumedServices": {
+    "agent-sidecar": {
+      "versions": {
+        "^1.0.0": "consumeSidecar"
+      }
+    },
+    "agent-sidecar-terminal": {
+      "versions": {
+        "^1.0.0": "consumeTerminal"
+      }
+    }
+  }
+}
