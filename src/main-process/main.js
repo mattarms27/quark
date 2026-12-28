@@ -29,12 +29,12 @@ protocol.registerSchemesAsPrivileged([
   },
 ]);
 
-function isAtomRepoPath(repoPath) {
+function isQuarkRepoPath(repoPath) {
   let packageJsonPath = path.join(repoPath, 'package.json');
   if (fs.statSyncNoException(packageJsonPath)) {
     try {
       let packageJson = CSON.readFileSync(packageJsonPath);
-      return packageJson.name === 'atom';
+      return packageJson.name === 'quark';
     } catch (e) {
       return false;
     }
@@ -54,12 +54,12 @@ if (args.resourcePath) {
   const defaultRepositoryPath = path.join(
     app.getPath('home'),
     'github',
-    'atom',
+    'quark',
   );
 
   if (process.env.ATOM_DEV_RESOURCE_PATH) {
     devResourcePath = process.env.ATOM_DEV_RESOURCE_PATH;
-  } else if (isAtomRepoPath(process.cwd())) {
+  } else if (isQuarkRepoPath(process.cwd())) {
     devResourcePath = process.cwd();
   } else if (fs.statSyncNoException(defaultRepositoryPath)) {
     devResourcePath = defaultRepositoryPath;

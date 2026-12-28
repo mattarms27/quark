@@ -27,8 +27,8 @@ const getAppDirectory = () => {
 
 module.exports = {
   setAtomHome: (homePath) => {
-    // When a read-writeable .atom folder exists above app use that
-    const portableHomePath = path.join(getAppDirectory(), '..', '.atom');
+    // When a read-writeable .quark folder exists above app use that
+    const portableHomePath = path.join(getAppDirectory(), '..', '.quark');
     if (fs.existsSync(portableHomePath)) {
       if (hasWriteAccess(portableHomePath)) {
         process.env.ATOM_HOME = portableHomePath;
@@ -45,8 +45,8 @@ module.exports = {
       return;
     }
 
-    // Fall back to default .atom folder in users home folder
-    process.env.ATOM_HOME = path.join(homePath, '.atom');
+    // Fall back to default .quark folder in users home folder
+    process.env.ATOM_HOME = path.join(homePath, '.quark');
   },
 
   setUserData: (app) => {

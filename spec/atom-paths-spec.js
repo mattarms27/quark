@@ -11,7 +11,7 @@ describe('AtomPaths', () => {
   const portableAtomHomePath = path.join(
     atomPaths.getAppDirectory(),
     '..',
-    '.atom',
+    '.quark',
   );
 
   afterEach(() => {
@@ -19,7 +19,7 @@ describe('AtomPaths', () => {
   });
 
   describe('SetAtomHomePath', () => {
-    describe('when a portable .atom folder exists', () => {
+    describe('when a portable .quark folder exists', () => {
       beforeEach(() => {
         delete process.env.ATOM_HOME;
         if (!fs.existsSync(portableAtomHomePath)) {
@@ -32,12 +32,12 @@ describe('AtomPaths', () => {
         fs.removeSync(portableAtomHomePath);
       });
 
-      it('sets ATOM_HOME to the portable .atom folder if it has permission', () => {
+      it('sets ATOM_HOME to the portable .quark folder if it has permission', () => {
         atomPaths.setAtomHome(app.getPath('home'));
         expect(process.env.ATOM_HOME).toEqual(portableAtomHomePath);
       });
 
-      it('uses ATOM_HOME if no write access to portable .atom folder', () => {
+      it('uses ATOM_HOME if no write access to portable .quark folder', () => {
         if (process.platform === 'win32') return;
 
         const readOnlyPath = temp.mkdirSync('atom-path-spec-no-write-access');
@@ -66,7 +66,7 @@ describe('AtomPaths', () => {
       });
 
       it('sets ATOM_HOME to a default location if not yet set', () => {
-        const expectedPath = path.join(app.getPath('home'), '.atom');
+        const expectedPath = path.join(app.getPath('home'), '.quark');
         atomPaths.setAtomHome(app.getPath('home'));
         expect(process.env.ATOM_HOME).toEqual(expectedPath);
       });
@@ -83,7 +83,7 @@ describe('AtomPaths', () => {
       defaultElectronUserDataPath = app.getPath('userData');
       delete process.env.ATOM_HOME;
       tempAtomHomePath = temp.mkdirSync('atom-paths-specs-userdata-home');
-      tempAtomConfigPath = path.join(tempAtomHomePath, '.atom');
+      tempAtomConfigPath = path.join(tempAtomHomePath, '.quark');
       fs.mkdirSync(tempAtomConfigPath);
       electronUserDataPath = path.join(tempAtomConfigPath, 'electronUserData');
       atomPaths.setAtomHome(tempAtomHomePath);

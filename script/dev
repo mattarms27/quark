@@ -13,10 +13,10 @@ const { spawn, spawnSync } = require('child_process');
 const root = path.resolve(__dirname, '..');
 
 const env = {
-  // Keep development state apart from any installed copy of Atom (~/.atom).
+  // Keep development state apart from the built app (~/.quark).
   ATOM_HOME: path.join(os.homedir(), '.quark-dev'),
   ELECTRON_ENABLE_LOGGING: '1',
-  // We are started from a terminal, so its environment is already right (atom.sh
+  // We are started from a terminal, so its environment is already right (quark.sh
   // does the same).
   ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT: 'true',
   ...process.env,
@@ -25,7 +25,7 @@ const env = {
 delete env.ELECTRON_RUN_AS_NODE;
 
 // Electron's own data (window state, local storage) goes to a directory shared
-// with installed copies of Atom unless this one exists.
+// with the built app unless this one exists.
 fs.mkdirSync(path.join(env.ATOM_HOME, 'electronUserData'), { recursive: true });
 
 // pnpm drops compiled files when it relinks a package (e.g. after `pnpm add`), so

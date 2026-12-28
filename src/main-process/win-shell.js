@@ -5,13 +5,6 @@ const getAppName = require('../get-app-name');
 const appName = getAppName();
 const exeName = Path.basename(process.execPath);
 const appPath = `"${process.execPath}"`;
-const fileIconPath = `"${Path.join(
-  process.execPath,
-  '..',
-  'resources',
-  'cli',
-  'file.ico',
-)}"`;
 
 class ShellOption {
   constructor(key, parts) {
@@ -80,7 +73,7 @@ exports.fileHandler = new ShellOption(
   [
     { key: 'shell\\open\\command', name: '', value: `${appPath} "%1"` },
     { key: 'shell\\open', name: 'FriendlyAppName', value: `${appName}` },
-    { key: 'DefaultIcon', name: '', value: `${fileIconPath}` },
+    { key: 'DefaultIcon', name: '', value: appPath },
   ],
 );
 

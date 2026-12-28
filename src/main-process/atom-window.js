@@ -12,7 +12,10 @@ const url = require('url');
 const { EventEmitter } = require('events');
 const StartupTime = require('../startup-time');
 
-const ICON_PATH = path.resolve(__dirname, '..', '..', 'resources', 'atom.png');
+const ICON_PATH = path.resolve(
+  __dirname,
+  '../../resources/app-icons/png/512.png',
+);
 
 let includeShellLoadTime = true;
 let nextId = 0;
@@ -44,7 +47,7 @@ module.exports = class AtomWindow extends EventEmitter {
     const options = {
       show: false,
       title: getAppName(),
-      tabbingIdentifier: 'atom',
+      tabbingIdentifier: 'quark',
       webPreferences: {
         // Prevent specs from throttling when the window is in the background:
         // this should result in faster CI builds, and an improvement in the
@@ -245,7 +248,8 @@ module.exports = class AtomWindow extends EventEmitter {
         buttons: ['Close Window', 'Reload', 'Keep It Open'],
         cancelId: 2, // Canceling should be the least destructive action
         message: 'The editor has crashed',
-        detail: 'Please report this issue to https://github.com/atom/atom',
+        detail:
+          'Please report this issue to https://github.com/mattarms27/quark',
       });
 
       switch (result.response) {

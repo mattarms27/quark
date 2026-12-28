@@ -86,6 +86,7 @@ export default [
       '**/fixtures/',
       'electron/',
       'out/',
+      'release/',
       'vendor/',
       'packages/snippets/lib/snippet-body.js', // generated
     ],

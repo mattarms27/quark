@@ -42,7 +42,7 @@ module.exports = function ({
   });
 
   const userHome =
-    process.env.ATOM_HOME || path.join(fs.getHomeDirectory(), '.atom');
+    process.env.ATOM_HOME || path.join(fs.getHomeDirectory(), '.quark');
   const atomHome = temp.mkdirSync({ prefix: 'atom-test-home-' });
   if (process.env.APM_TEST_PACKAGES) {
     const testPackages = process.env.APM_TEST_PACKAGES.split(/\s+/);

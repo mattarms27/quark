@@ -2,7 +2,7 @@
   {
     label: 'Atom'
     submenu: [
-      { label: 'About Atom', command: 'application:about' }
+      { label: 'About Quark', command: 'application:about' }
       { label: 'VERSION', enabled: false }
       { type: 'separator' }
       { label: 'Preferences…', command: 'application:show-settings' }

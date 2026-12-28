@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+
+'use strict';
+
+// Builds a production copy of the app in `release/`, e.g. with
+// `pnpm assemble:mac-arm`. See the README for what each target needs.
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { createAppFolder, run } = require('./lib/app-folder');
+const { electronVersion, productName, version } = require('../package.json');
+
+const root = path.resolve(__dirname, '..');
+const APP_ID = 'io.github.mattarms27.quark';
+const SYSTEMS = { darwin: 'macOS', win32: 'Windows' };
+const PROCESSORS = ['x64', 'arm64'];
+
+const startedAt = Date.now();
+
+function onStep(message) {
+  const seconds = Math.round((Date.now() - startedAt) / 1000);
+  console.log(`\n[${seconds}s] ${message}…`);
+}
+
+async function assemble(platform, arch) {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'quark-assemble-'));
+  try {
+    const app = path.join(temporary, 'app');
+    createAppFolder(app, { platform, arch, onStep });
+
+    onStep(`Packaging ${productName} ${version}`);
+    const { packager } = await import('@electron/packager');
+    const [output] = await packager({
+      dir: app,
+      out: path.join(root, 'release'),
+      overwrite: true,
+      platform,
+      arch,
+      electronVersion,
+      name: productName,
+      appVersion: version,
+      appBundleId: APP_ID,
+      appCategoryType: 'public.app-category.developer-tools',
+      extendInfo: path.join(root, 'resources', 'mac', 'Info.plist'),
+      // The extension for the system is added to this.
+      icon: path.join(root, 'resources', 'app-icons', 'quark'),
+      win32metadata: { CompanyName: productName },
+      // The folder has been prepared already. Packages and native modules are
+      // loaded by path, so they stay ordinary files.
+      prune: false,
+      asar: false,
+    });
+
+    if (platform === 'darwin') {
+      onStep('Signing for use on this computer');
+      const bundle = path.join(output, `${productName}.app`);
+      // Without a certificate. Macs with Apple silicon refuse to run an app whose
+      // signature doesn't match, and packaging has changed it.
+      run('codesign', ['--force', '--deep', '--sign', '-', bundle]);
+      run('codesign', ['--verify', '--deep', '--strict', bundle]);
+    }
+
+    onStep('Done');
+    console.log(path.relative(root, output));
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true, maxRetries: 3 });
+  }
+}
+
+function check(platform, arch) {
+  if (!SYSTEMS[platform] || !PROCESSORS.includes(arch)) {
+    return 'Usage: node script/assemble <darwin|win32> <x64|arm64>';
+  }
+  if (process.platform !== platform) {
+    const system = SYSTEMS[platform];
+    return `The ${system} app can only be built on ${system}, because its native modules have to be compiled there.`;
+  }
+  return null;
+}
+
+const [platform, arch] = process.argv.slice(2);
+const problem = check(platform, arch);
+if (problem) {
+  console.error(problem);
+  process.exitCode = 1;
+} else {
+  assemble(platform, arch).catch((error) => {
+    console.error(`\n${error.stack}`);
+    process.exitCode = 1;
+  });
+}

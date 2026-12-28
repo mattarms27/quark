@@ -37,7 +37,7 @@ module.exports = function parseCommandLine(processArgs) {
                               Defaults to \`~/github/atom\`.
 
       ATOM_HOME               The root path for all configuration files and folders.
-                              Defaults to \`~/.atom\`.`,
+                              Defaults to \`~/.quark\`.`,
   );
   // Deprecated 1.0 API preview flag
   options
@@ -84,7 +84,7 @@ module.exports = function parseCommandLine(processArgs) {
     .boolean('safe')
     .describe(
       'safe',
-      'Do not load packages from ~/.atom/packages or ~/.atom/dev/packages.',
+      'Do not load packages from ~/.quark/packages or ~/.quark/dev/packages.',
     );
   options
     .boolean('benchmark')

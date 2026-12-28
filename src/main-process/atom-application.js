@@ -41,7 +41,7 @@ const getSocketSecretPath = (atomVersion) => {
   const { username } = os.userInfo();
   const atomHome = path.resolve(process.env.ATOM_HOME);
 
-  return path.join(atomHome, `.atom-socket-secret-${username}-${atomVersion}`);
+  return path.join(atomHome, `.quark-socket-secret-${username}-${atomVersion}`);
 };
 
 const getSocketPath = (socketSecret) => {
@@ -57,9 +57,9 @@ const getSocketPath = (socketSecret) => {
     .substr(0, 12);
 
   if (process.platform === 'win32') {
-    return `\\\\.\\pipe\\atom-${socketName}-sock`;
+    return `\\\\.\\pipe\\quark-${socketName}-sock`;
   } else {
-    return path.join(os.tmpdir(), `atom-${socketName}.sock`);
+    return path.join(os.tmpdir(), `quark-${socketName}.sock`);
   }
 };
 
@@ -1017,7 +1017,7 @@ module.exports = class AtomApplication extends EventEmitter {
 
   initializeAtomHome(configDirPath) {
     if (!fs.existsSync(configDirPath)) {
-      const templateConfigDirPath = fs.resolve(this.resourcePath, 'dot-atom');
+      const templateConfigDirPath = fs.resolve(this.resourcePath, 'dot-quark');
       fs.copySync(templateConfigDirPath, configDirPath);
     }
   }
@@ -1635,8 +1635,8 @@ module.exports = class AtomApplication extends EventEmitter {
   //                   completion.
   //   :resourcePath - The path to include specs from.
   //   :specPath - The directory to load specs from.
-  //   :safeMode - A Boolean that, if true, won't run specs from ~/.atom/packages
-  //               and ~/.atom/dev/packages, defaults to false.
+  //   :safeMode - A Boolean that, if true, won't run specs from ~/.quark/packages
+  //               and ~/.quark/dev/packages, defaults to false.
   runTests({
     headless,
     resourcePath,

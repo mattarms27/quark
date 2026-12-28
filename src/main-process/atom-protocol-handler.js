@@ -9,9 +9,9 @@ const path = require('path');
 // custom resource loader for 'atom://' URLs.
 //
 // The following directories are searched in order:
-//   * ~/.atom/assets
-//   * ~/.atom/dev/packages (unless in safe mode)
-//   * ~/.atom/packages
+//   * ~/.quark/assets
+//   * ~/.quark/dev/packages (unless in safe mode)
+//   * ~/.quark/packages
 //   * RESOURCE_PATH/node_modules
 //
 module.exports = class AtomProtocolHandler {
