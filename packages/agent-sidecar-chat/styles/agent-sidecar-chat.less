@@ -775,3 +775,56 @@ atom-text-editor .agent-edit-done .region {
   background-color: transparent;
   transition: background-color 1.4s ease-in;
 }
+
+// Files that were changed ----------------------
+
+@agent-file-glow-duration: 2.2s; // as in file-glow.js
+
+// Behind the text of a row in the tree, but above its background if it is selected.
+.tree-view .agent-file-glowing {
+  > .agent-file-glow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    animation: agent-file-glow @agent-file-glow-duration ease-out both;
+
+    &.added {
+      background-color: fade(@background-color-success, 40%);
+    }
+    &.removed {
+      background-color: fade(@background-color-error, 40%);
+    }
+  }
+  > .name,
+  > .header {
+    position: relative;
+  }
+}
+
+@keyframes agent-file-glow {
+  0%, 100% { opacity: 0; }
+  12%, 55% { opacity: 1; }
+}
+
+// The row of a file that was deleted, which goes away for good.
+.tree-view .agent-file-ghost {
+  overflow: hidden;
+  pointer-events: none;
+  animation: agent-file-ghost @agent-file-glow-duration ease-in both;
+}
+.tree-view .agent-file-reordered {
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes agent-file-ghost {
+  0%, 75% {
+    max-height: var(--agent-file-height);
+    opacity: 1;
+  }
+  100% {
+    max-height: 0;
+    opacity: 0;
+  }
+}

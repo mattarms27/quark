@@ -18,6 +18,11 @@
       "versions": {
         "^1.0.0": "consumeSidecar"
       }
+    },
+    "tree-view": {
+      "versions": {
+        "^1.0.0": "consumeTreeView"
+      }
     }
   },
   "configSchema": {
