@@ -1,5 +1,5 @@
 const path = require('path');
-const { EDIT_TOOLS } = require('./claude-session');
+const { EDIT_TOOLS } = require('./session');
 const renderDiff = require('./diff-view');
 const h = require('./dom');
 const renderMarkdown = require('./markdown');
@@ -9,9 +9,11 @@ const { countChanges } = renderDiff;
 const TOOLS = {
   Agent: ['Agent', 'organization'],
   Bash: ['Run', 'terminal'],
+  Delete: ['Delete', 'trashcan'],
   Edit: ['Edit', 'pencil'],
   Glob: ['Find files', 'search'],
   Grep: ['Search', 'search'],
+  Move: ['Move', 'file-symlink-file'],
   MultiEdit: ['Edit', 'pencil'],
   NotebookEdit: ['Edit', 'pencil'],
   Read: ['Read', 'file-text'],
@@ -210,7 +212,7 @@ class RequestView {
   }
 
   renderPermission() {
-    const { toolName, input, reason, answer, suggestions } = this.item;
+    const { toolName, input, reason, answer, always } = this.item;
     const file = input.file_path || input.notebook_path;
     const question = file
       ? [
@@ -234,13 +236,9 @@ class RequestView {
             'div.agent-chat-buttons',
             null,
             button('Allow', () => this.answer('Allowed', { allow: true }), 'primary'),
-            suggestions &&
-              suggestions.length > 0 &&
-              button(describeSuggestions(suggestions), () =>
-                this.answer('Always allowed', {
-                  allow: true,
-                  permissions: suggestions
-                })
+            always &&
+              button(always, () =>
+                this.answer('Always allowed', { allow: true, always: true })
               ),
             button('Deny', () => this.answer('Denied'))
           )
@@ -250,10 +248,7 @@ class RequestView {
   renderPlan() {
     const { input, answer } = this.item;
     const accept = mode => () =>
-      this.answer('Plan accepted', {
-        allow: true,
-        permissions: [{ type: 'setMode', mode, destination: 'session' }]
-      });
+      this.answer('Plan accepted', { allow: true, mode });
     return [
       h('div.agent-chat-request-title', null, 'Go ahead with this plan?'),
       input.plan &&
@@ -275,8 +270,7 @@ class RequestView {
   }
 
   renderQuestions() {
-    const { input, answer } = this.item;
-    const questions = input.questions || [];
+    const { questions = [], answer } = this.item;
     if (answer) {
       return [
         ...questions.map(({ question }) =>
@@ -288,24 +282,27 @@ class RequestView {
 
     const choices = questions.map(() => new Set());
     const others = [];
-    const getAnswer = index =>
-      [...choices[index], others[index].value.trim()].filter(Boolean).join(', ');
+    const getAnswer = index => ({
+      selected: [...choices[index]],
+      other: others[index].value.trim()
+    });
+    const hasAnswer = (_, index) => {
+      const { selected, other } = getAnswer(index);
+      return selected.length > 0 || other !== '';
+    };
     const submit = button(
       'Answer',
       () => {
-        const answers = {};
-        questions.forEach(({ question }, index) => {
-          answers[question] = getAnswer(index);
-        });
-        this.answer(Object.values(answers).join(' · '), {
-          allow: true,
-          input: { ...input, answers }
-        });
+        const answers = questions.map((_, index) => getAnswer(index));
+        const text = answers.map(({ selected, other }) =>
+          [...selected, other].filter(Boolean).join(', ')
+        );
+        this.answer(text.join(' · '), { allow: true, answers });
       },
       'primary'
     );
     const refresh = () => {
-      submit.disabled = questions.some((_, index) => !getAnswer(index));
+      submit.disabled = !questions.every(hasAnswer);
     };
 
     const elements = questions.map(({ question, options, multiSelect }, index) => {
@@ -335,7 +332,7 @@ class RequestView {
       });
       others[index] = h('input.input-text.native-key-bindings', {
         type: 'text',
-        placeholder: 'Something else',
+        placeholder: options.length > 0 ? 'Something else' : 'Your answer',
         onInput: refresh
       });
       return h(
@@ -357,7 +354,7 @@ class NoticeView {
     if (item.level === 'login') {
       this.element.append(
         ' Open the terminal, run ',
-        h('code', null, 'claude'),
+        h('code', null, item.command || 'claude'),
         ' and sign in there. Then send your message again.',
         h(
           'div.agent-chat-buttons',
@@ -414,15 +411,4 @@ function getToolDetail(name, input) {
       input.path ||
       ''
   );
-}
-
-function describeSuggestions(suggestions) {
-  const mode = suggestions.find(({ type }) => type === 'setMode');
-  if (mode && mode.mode === 'acceptEdits') return 'Allow all edits';
-  const rules = suggestions
-    .flatMap(({ rules }) => rules || [])
-    .map(({ toolName, ruleContent }) => ruleContent || toolName);
-  if (rules.length === 0) return 'Always allow';
-  const text = rules.join(', ');
-  return `Always allow ${text.length > 40 ? `${text.slice(0, 40)}…` : text}`;
 }

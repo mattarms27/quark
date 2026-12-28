@@ -30,11 +30,12 @@ module.exports = {
     return tool;
   },
 
-  createView({ toggleMenu }) {
+  createView({ toggleMenu, confirm }) {
     const view = new ChatView({
       getFolder,
       state: this.state,
-      toggleMenu
+      toggleMenu,
+      confirm
     });
     this.state = null;
     this.view = view;

@@ -1,4 +1,4 @@
-const { formatTokens } = require('./claude-session');
+const { formatTokens } = require('./session');
 const h = require('./dom');
 
 // Shows what the context consists of.
@@ -32,13 +32,19 @@ module.exports = class ContextPanel {
 
   async load() {
     try {
-      this.render(await this.session.getContextUsage());
+      const usage = await this.session.getContextUsage();
+      if (usage) {
+        this.render(usage);
+      } else {
+        this.body.textContent = 'Nothing has been said yet.';
+      }
     } catch (error) {
       this.body.textContent = `The usage could not be read: ${error.message}`;
     }
   }
 
   render(usage) {
+    const { cost } = this.session.state;
     const { totalTokens, maxTokens, percentage, isAutoCompactEnabled } = usage;
     const used = (usage.categories || [])
       .filter(
@@ -62,6 +68,15 @@ module.exports = class ContextPanel {
           buildBar(tokens / maxTokens)
         )
       ),
+      ...(cost && cost.amount > 0
+        ? [
+            h(
+              'div.agent-chat-hint',
+              null,
+              `This chat has cost about ${cost.amount.toFixed(2)} ${cost.currency} so far.`
+            )
+          ]
+        : []),
       ...(isAutoCompactEnabled && usage.autoCompactThreshold
         ? [
             h(

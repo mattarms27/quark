@@ -9,6 +9,7 @@
     "atom": "*"
   },
   "dependencies": {
+    "diff": "catalog:",
     "dompurify": "catalog:",
     "marked": "catalog:"
   },
@@ -41,12 +42,19 @@
       "default": "",
       "order": 3
     },
+    "opencodePath": {
+      "title": "Path of OpenCode",
+      "description": "Leave this empty to find the `opencode` command by itself.",
+      "type": "string",
+      "default": "",
+      "order": 4
+    },
     "useApiKey": {
       "title": "Use the Anthropic API key",
-      "description": "Claude Code prefers an API key over your subscription if the environment has one, and that is billed separately. Quark hides `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` from it unless this is turned on.",
+      "description": "Claude Code prefers an API key over your subscription if the environment has one, and that is billed separately. Quark hides `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` from all agents unless this is turned on.",
       "type": "boolean",
       "default": false,
-      "order": 4
+      "order": 5
     }
   }
 }

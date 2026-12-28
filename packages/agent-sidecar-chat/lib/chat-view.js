@@ -1,36 +1,14 @@
 const path = require('path');
 const { CompositeDisposable } = require('atom');
-const ClaudeSession = require('./claude-session');
+const agents = require('./agents');
 const Composer = require('./composer');
 const ContextPanel = require('./context-panel');
 const h = require('./dom');
 const buildItemView = require('./item-views');
 const LiveEdits = require('./live-edits');
 const preferences = require('./preferences');
+const { formatTokens } = require('./session');
 const SettingsPanel = require('./settings-panel');
-
-const MODES = [
-  {
-    value: 'default',
-    label: 'Ask before edits',
-    description: 'Ask before changing files and running commands'
-  },
-  {
-    value: 'acceptEdits',
-    label: 'Edit freely',
-    description: 'Change files without asking, but ask before other commands'
-  },
-  {
-    value: 'plan',
-    label: 'Plan',
-    description: 'Look around and make a plan without changing anything'
-  },
-  {
-    value: 'auto',
-    label: 'Auto',
-    description: 'Only ask about what looks risky'
-  }
-];
 
 // Commands that the chat handles itself.
 const LOCAL_COMMANDS = [
@@ -46,9 +24,11 @@ const LOCAL_COMMANDS = [
 ];
 
 module.exports = class ChatView {
-  constructor({ getFolder, state, toggleMenu }) {
+  constructor({ getFolder, state, toggleMenu, confirm }) {
     this.getFolder = getFolder;
     this.toggleMenu = toggleMenu;
+    this.confirm = confirm;
+    this.agent = agents.get((state && state.agent) || preferences.get().agent);
     this.liveEdits = new LiveEdits();
     this.itemViews = new Map();
     this.changedItems = new Set();
@@ -203,17 +183,13 @@ module.exports = class ChatView {
     this.main.hidden = false;
   }
 
-  // Claude Code reads settings from the folder that it is started in, which can
-  // make it run commands.
+  // Agents read settings from the folder that they are started in, which can make
+  // them run commands.
   askForTrust() {
     this.showStart(
       h('div.agent-chat-empty-title', null, 'Do you trust this folder?'),
       h('div.agent-chat-path', null, this.cwd),
-      h(
-        'p',
-        null,
-        'Claude Code can read, change and run files here. It also uses the settings, hooks and MCP servers that the folder contains, so only go on if you trust where it came from.'
-      ),
+      h('p', null, this.agent.trustNotice),
       h(
         'button.btn.btn-primary',
         {
@@ -231,12 +207,13 @@ module.exports = class ChatView {
   }
 
   openSession(state) {
-    const { model, effort, compactAt } = preferences.get();
-    this.session = new ClaudeSession({
+    const Session = this.agent;
+    const isSameAgent = state && (state.agent || 'claude') === Session.id;
+    this.session = new Session({
       cwd: this.cwd,
-      items: (state && state.items) || [],
-      sessionId: state && state.sessionId,
-      settings: { model, effort, compactAt }
+      items: (isSameAgent && state.items) || [],
+      sessionId: isSameAgent ? state.sessionId : null,
+      settings: agents.getPreferences(Session)
     });
     this.sessionSubscriptions = new CompositeDisposable(
       this.session.onDidChangeItem(item => this.itemDidChange(item)),
@@ -278,6 +255,43 @@ module.exports = class ChatView {
     this.focus();
   }
 
+  // Use a model, which can belong to another agent. That can't see what was said
+  // here, so it begins a new chat.
+  chooseModel(agent, model) {
+    if (agent === this.agent) {
+      this.change('model', model);
+      return;
+    }
+
+    const change = () => {
+      agents.setPreferences(agent, { model });
+      preferences.set({ agent: agent.id });
+      this.agent = agent;
+      this.newChat();
+    };
+    const hasConversation = this.session.items.length > 0;
+    const { warning, label } = agent;
+    if (warning) {
+      this.confirm({
+        ...warning,
+        message: hasConversation
+          ? `${warning.message} It also can't see this chat, so it starts a new one.`
+          : warning.message,
+        cancelLabel: 'Never mind',
+        onConfirm: change
+      });
+    } else if (hasConversation) {
+      this.confirm({
+        title: `Start a new chat with ${label}?`,
+        message: `${label} can't see what was said in this chat, so it starts from scratch.`,
+        confirmLabel: 'Start a new chat',
+        onConfirm: change
+      });
+    } else {
+      change();
+    }
+  }
+
   submit(text) {
     if (!this.session) return false;
     const [, name, argument] = text.match(/^\/(\S+)\s*([^]*)$/) || [];
@@ -285,7 +299,7 @@ module.exports = class ChatView {
       command =>
         command.name === name || (command.aliases || []).includes(name)
     );
-    // Claude Code takes care of commands with an argument, like `/model opus`.
+    // The agent takes care of commands with an argument, like `/model opus`.
     if (command && !argument) {
       const actions = {
         clear: () => this.newChat(),
@@ -433,10 +447,18 @@ module.exports = class ChatView {
     this.wasWorking = isWorking;
 
     const model = state.models.find(({ value }) => value === state.model);
-    const mode = MODES.find(({ value }) => value === state.mode);
-    setMenuLabel(this.modelButton, model ? model.displayName : 'Model');
-    setMenuLabel(this.modeButton, mode ? mode.label : state.mode);
-    this.modelButton.disabled = state.models.length === 0;
+    const mode = state.modes.find(({ value }) => value === state.mode);
+    const { label: agentLabel } = this.agent;
+    setMenuLabel(
+      this.modelButton,
+      model && model.value !== 'default' ? model.displayName : agentLabel
+    );
+    setMenuLabel(this.modeButton, mode ? mode.label : 'Mode');
+    this.modeButton.hidden = state.modes.length === 0;
+    if (state.models.length > 0 && state.models !== this.knownModels) {
+      this.knownModels = state.models;
+      agents.setModels(this.agent, state.models);
+    }
 
     const { context } = state;
     const share = context && context.size ? context.used / context.size : null;
@@ -444,7 +466,7 @@ module.exports = class ChatView {
     this.contextButton.textContent = share
       ? `${Math.round(share * 100)}% used`
       : context
-        ? `${ClaudeSession.formatTokens(context.used)} tokens`
+        ? `${formatTokens(context.used)} tokens`
         : 'Context';
     this.contextButton.classList.toggle('full', share > 0.8);
 
@@ -460,7 +482,7 @@ module.exports = class ChatView {
     if (status === 'failed') {
       const hint =
         code === 'ENOENT'
-          ? ' Install it, or enter its path in the settings of the agent-sidecar-chat package.'
+          ? ` ${this.agent.installHint} If it is installed, enter its path in the settings of the agent-sidecar-chat package.`
           : '';
       this.status.replaceChildren(
         h('span', null, error + hint),
@@ -468,7 +490,7 @@ module.exports = class ChatView {
       );
     } else {
       const text = {
-        starting: 'Starting Claude Code',
+        starting: `Starting ${this.agent.label}`,
         working: activity || 'Working'
       }[status];
       this.status.textContent = text || '';
@@ -487,21 +509,63 @@ module.exports = class ChatView {
     if (name === 'effort') session.setEffort(value);
     if (name === 'compactAt') session.setCompactAt(value);
     // Being asked is the default of every new chat.
-    if (name !== 'mode') preferences.set({ [name]: value });
+    if (name !== 'mode') agents.setPreferences(this.agent, { [name]: value });
   }
 
+  // The models of every agent, in a submenu for each.
   openModelMenu() {
-    const { models, model } = this.session.state;
-    if (models.length === 0) return;
     this.toggleMenu({
       button: this.modelButton,
       align: 'left',
-      items: models.map(({ value, displayName, description }) => ({
+      items: agents.all().map(agent => {
+        const isCurrent = agent === this.agent;
+        const isInstalled = Boolean(agent.getCommand());
+        return {
+          label: agent.label,
+          active: isCurrent,
+          disabled: !isInstalled,
+          description: isInstalled
+            ? null
+            : `Not installed. ${agent.installHint}`,
+          items: () => {
+            const { models } = this.session ? this.session.state : {};
+            if (isCurrent && models.length > 0) {
+              return this.buildModelItems(agent, models);
+            }
+            const known = agents.getModels(agent, { cwd: this.cwd });
+            return Array.isArray(known)
+              ? this.buildModelItems(agent, known)
+              : known.then(models => this.buildModelItems(agent, models));
+          }
+        };
+      })
+    });
+  }
+
+  buildModelItems(agent, models) {
+    if (models.length === 0) return [{ label: 'No models', disabled: true }];
+    const current =
+      agent === this.agent
+        ? this.session.state.model
+        : agents.getPreferences(agent).model;
+    const build = models =>
+      models.map(({ value, displayName, description }) => ({
         label: displayName,
         description,
-        active: value === model,
-        onSelect: () => this.change('model', value)
-      }))
+        active: value === current,
+        onSelect: () => this.chooseModel(agent, value)
+      }));
+
+    // Agents that can use many providers have another submenu for each of them.
+    const groups = [...new Set(models.map(({ group }) => group))];
+    if (groups.length === 1) return build(models);
+    return groups.map(group => {
+      const items = build(models.filter(model => model.group === group));
+      return {
+        label: group,
+        active: items.some(({ active }) => active),
+        items
+      };
     });
   }
 
@@ -509,22 +573,13 @@ module.exports = class ChatView {
     this.toggleMenu({
       button: this.modeButton,
       align: 'left',
-      items: this.getModes().map(({ value, label, description }) => ({
+      items: this.session.state.modes.map(({ value, label, description }) => ({
         label,
         description,
         active: value === this.session.state.mode,
         onSelect: () => this.change('mode', value)
       }))
     });
-  }
-
-  getModes() {
-    const { models, model, mode } = this.session.state;
-    const { supportsAutoMode } =
-      models.find(({ value }) => value === model) || {};
-    return MODES.filter(
-      ({ value }) => value !== 'auto' || supportsAutoMode || mode === 'auto'
-    );
   }
 
   openContext() {
@@ -534,7 +589,8 @@ module.exports = class ChatView {
       {
         onCompact: () => {
           this.closePanel();
-          this.submit('/compact');
+          this.stickToEnd = true;
+          this.session.compact();
         }
       },
       this.main
@@ -544,10 +600,7 @@ module.exports = class ChatView {
   openSettings() {
     this.togglePanel(
       SettingsPanel,
-      {
-        modes: this.getModes(),
-        onChange: (name, value) => this.change(name, value)
-      },
+      { onChange: (name, value) => this.change(name, value) },
       this.element
     );
   }

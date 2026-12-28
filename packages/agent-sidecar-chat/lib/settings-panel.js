@@ -4,9 +4,8 @@ const COMPACT_SIZES = [100, 150, 200, 300, 400, 500, 750, 1000];
 
 // The settings of a session, including the MCP servers it is connected to.
 module.exports = class SettingsPanel {
-  constructor({ session, modes, onChange, onClose }) {
+  constructor({ session, onChange, onClose }) {
     this.session = session;
-    this.modes = modes;
     this.onChange = onChange;
     this.servers = h('div.agent-chat-servers', null, 'Loading…');
     this.serverError = h('div.agent-chat-warning', { hidden: true });
@@ -38,8 +37,12 @@ module.exports = class SettingsPanel {
         'agent-sidecar-chat.followEdits',
         'Scroll to edits as they happen'
       ),
-      h('div.agent-chat-section', null, 'Account'),
-      (this.account = h('div.agent-chat-hint'))
+      (this.accountSection = h(
+        'div',
+        null,
+        h('div.agent-chat-section', null, 'Account'),
+        (this.account = h('div.agent-chat-hint'))
+      ))
     );
 
     this.stateSubscription = session.onDidChangeState(() => this.renderState());
@@ -54,15 +57,31 @@ module.exports = class SettingsPanel {
   }
 
   renderState() {
-    const { models, model, effort, compactAt, mode, account, status } =
-      this.session.state;
+    const {
+      models,
+      model,
+      efforts,
+      effort,
+      compactAt,
+      modes,
+      mode,
+      account,
+      features,
+      status
+    } = this.session.state;
     // Rendering again would close a menu that is open.
-    const key = JSON.stringify([models, model, effort, compactAt, mode, account]);
+    const key = JSON.stringify([
+      models,
+      model,
+      efforts,
+      effort,
+      compactAt,
+      modes,
+      mode,
+      account
+    ]);
     if (key !== this.renderedKey) {
       this.renderedKey = key;
-      const { supportedEffortLevels: efforts = [] } =
-        models.find(({ value }) => value === model) || {};
-
       this.controls.replaceChildren(
         buildSelect({
           label: 'Model',
@@ -70,63 +89,57 @@ module.exports = class SettingsPanel {
           options: models.map(({ value, displayName }) => [value, displayName]),
           onChange: value => this.change('model', value)
         }),
+        ...(efforts.length > 0 ? [this.buildEffort(efforts, effort)] : []),
         buildSelect({
-          label: 'Effort',
-          value: effort || '',
-          disabled: efforts.length === 0,
-          options: [
-            ['', 'Default'],
-            // The highest level can't be stored in the settings of Claude Code.
-            ...efforts
-              .filter(level => level !== 'max')
-              .map(level => [level, level[0].toUpperCase() + level.slice(1)])
-          ],
-          onChange: value => this.change('effort', value || null)
-        }),
-        buildSelect({
-          label: 'Permissions',
+          label: 'Mode',
           value: mode,
-          options: this.modes.map(({ value, label }) => [value, label]),
+          options: modes.map(({ value, label }) => [value, label]),
           onChange: value => this.change('mode', value)
         }),
-        buildSelect({
-          label: 'Context size',
-          value: compactAt || '',
-          options: [
-            ['', 'Default'],
-            ...COMPACT_SIZES.map(size => [
-              size * 1000,
-              size === 1000 ? '1M tokens' : `${size}k tokens`
-            ])
-          ],
-          onChange: value =>
-            this.change('compactAt', value ? Number(value) : null)
-        }),
-        h(
-          'div.agent-chat-hint',
-          null,
-          'The conversation is summarized when it gets this long. It can\'t be more than the model allows; some models are listed twice, with a larger size.'
-        )
+        ...(features.compactAt ? this.buildContextSize(compactAt) : [])
       );
-
-      const { email, organization, subscriptionType, apiKeySource } =
-        account || {};
-      const usesKey = apiKeySource && !/^(none|oauth)$/.test(apiKeySource);
-      this.account.textContent = account
-        ? [
-            email,
-            organization,
-            usesKey
-              ? 'Uses an API key, which is billed separately'
-              : subscriptionType && `${subscriptionType} subscription`
-          ]
-            .filter(Boolean)
-            .join(' · ') || 'Signed in'
-        : 'Unknown';
+      this.account.textContent = account || 'Unknown';
+      this.accountSection.hidden = !account;
     }
 
     if (status === 'ready' && this.wasStarting) this.loadServers();
     this.wasStarting = status === 'starting';
+  }
+
+  buildEffort(efforts, effort) {
+    const { defaultEffort } = this.session.state.features;
+    return buildSelect({
+      label: 'Effort',
+      value: effort || '',
+      options: [
+        ...(defaultEffort ? [['', 'Default']] : []),
+        ...efforts.map(level => [level, level[0].toUpperCase() + level.slice(1)])
+      ],
+      onChange: value => this.change('effort', value || null)
+    });
+  }
+
+  buildContextSize(compactAt) {
+    return [
+      buildSelect({
+        label: 'Context size',
+        value: compactAt || '',
+        options: [
+          ['', 'Default'],
+          ...COMPACT_SIZES.map(size => [
+            size * 1000,
+            size === 1000 ? '1M tokens' : `${size}k tokens`
+          ])
+        ],
+        onChange: value =>
+          this.change('compactAt', value ? Number(value) : null)
+      }),
+      h(
+        'div.agent-chat-hint',
+        null,
+        'The conversation is summarized when it gets this long. It can\'t be more than the model allows; some models are listed twice, with a larger size.'
+      )
+    ];
   }
 
   change(name, value) {
@@ -139,7 +152,7 @@ module.exports = class SettingsPanel {
     try {
       servers = await this.session.getMcpServers();
     } catch (error) {
-      if (!this.destroyed) this.servers.textContent = 'Claude Code is not running.';
+      if (!this.destroyed) this.servers.textContent = 'These could not be read.';
       return;
     }
     if (this.destroyed) return;
@@ -157,7 +170,8 @@ module.exports = class SettingsPanel {
       return;
     }
     this.servers.replaceChildren(
-      ...servers.map(({ name, status, error, scope, tools }) => {
+      ...servers.map(server => {
+        const { name, status, error, scope, tools, signInHint } = server;
         const labels = {
           connected: tools ? `${tools.length} tools` : 'Connected',
           disabled: 'Off',
@@ -165,14 +179,13 @@ module.exports = class SettingsPanel {
           'needs-auth': 'Needs sign-in',
           pending: 'Connecting…'
         };
-        const canRemove = ['user', 'local', 'project'].includes(scope);
         return h(
           'div.agent-chat-server',
           null,
           h(
             'label',
             null,
-            h('input.input-toggle', {
+            server.canToggle && h('input.input-toggle', {
               type: 'checkbox',
               checked: status !== 'disabled',
               onChange: ({ target }) =>
@@ -183,14 +196,15 @@ module.exports = class SettingsPanel {
             h('span.agent-chat-server-name', { title: scope }, name)
           ),
           h(`span.agent-chat-server-status.${status}`, null, labels[status]),
-          (status === 'failed' || status === 'connected') &&
+          server.canReconnect &&
+            (status === 'failed' || status === 'connected') &&
             h('button.agent-chat-icon-button.icon.icon-sync', {
               'aria-label': `Reconnect ${name}`,
               title: 'Reconnect',
               onClick: () =>
                 this.changeServer(() => this.session.reconnectMcpServer(name))
             }),
-          canRemove &&
+          server.canRemove &&
             h('button.agent-chat-icon-button.icon.icon-trashcan', {
               'aria-label': `Remove ${name}`,
               title: 'Remove',
@@ -203,7 +217,7 @@ module.exports = class SettingsPanel {
             h(
               'div.agent-chat-hint',
               null,
-              'Run claude in the terminal and use /mcp there to sign in.'
+              signInHint
             )
         );
       })
@@ -226,7 +240,7 @@ module.exports = class SettingsPanel {
     atom.confirm(
       {
         message: `Remove the MCP server ${name}?`,
-        detail: 'This removes it from the configuration of Claude Code.',
+        detail: `This removes it from the configuration of ${this.session.constructor.label}.`,
         buttons: ['Remove', 'Cancel']
       },
       response => {
@@ -248,9 +262,9 @@ module.exports = class SettingsPanel {
     const scope = h(
       'select.input-select',
       { 'aria-label': 'Where to add it' },
-      h('option', { value: 'local' }, 'Only me, in this project'),
-      h('option', { value: 'user' }, 'Only me, everywhere'),
-      h('option', { value: 'project' }, 'Everyone in this project')
+      this.session.state.features.mcpScopes.map(([value, label]) =>
+        h('option', { value }, label)
+      )
     );
     const add = h(
       'button.btn',
@@ -282,10 +296,10 @@ module.exports = class SettingsPanel {
   }
 };
 
-function buildSelect({ label, value, options, disabled, onChange }) {
+function buildSelect({ label, value, options, onChange }) {
   const select = h(
     'select.input-select',
-    { disabled, onChange: event => onChange(event.target.value) },
+    { onChange: event => onChange(event.target.value) },
     options.map(([value, label]) => h('option', { value }, label))
   );
   select.value = value;

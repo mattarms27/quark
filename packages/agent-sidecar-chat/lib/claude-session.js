@@ -1,93 +1,85 @@
-const { Emitter } = require('atom');
 const ClaudeProcess = require('./claude-process');
+const { findCommand } = require('./environment');
+const JsonProcess = require('./json-process');
 const parsePartialStrings = require('./partial-json');
+const Session = require('./session');
 
-const EDIT_TOOLS = new Set(['Edit', 'MultiEdit', 'Write', 'NotebookEdit']);
+const { EDIT_TOOLS, formatTokens, splitCommand } = Session;
+
+const MODES = [
+  {
+    value: 'default',
+    label: 'Ask before edits',
+    description: 'Ask before changing files and running commands'
+  },
+  {
+    value: 'acceptEdits',
+    label: 'Edit freely',
+    description: 'Change files without asking, but ask before other commands'
+  },
+  {
+    value: 'plan',
+    label: 'Plan',
+    description: 'Look around and make a plan without changing anything'
+  },
+  {
+    value: 'auto',
+    label: 'Auto',
+    description: 'Only ask about what looks risky'
+  }
+];
 
 // A conversation with Claude Code.
-//
-// This turns the messages of Claude Code into what the chat displays, so that
-// the views don't have to know about them:
-//
-// * `items` is what has been said and done, in order. Every item has an `id` and
-//   a `type`, which is one of
-//   * `user` and `text`: a message, with its `text` in Markdown,
-//   * `thinking`: like `text`,
-//   * `tool`: something that was done, with a `name`, `input`, `status`
-//     (`writing`, `running`, `done` or `failed`), `output` and `patch`,
-//   * `request`: a question to the user, with a `kind` (`permission`, `plan` or
-//     `question`) and an `answer` once there is one,
-//   * `notice`: anything else to tell the user, with a `level`.
-// * `state` is everything else: whether the agent is working, the models to choose
-//   from, the size of the context and so on.
-module.exports = class ClaudeSession {
-  constructor({ cwd, items = [], sessionId = null, settings = {} }) {
-    this.emitter = new Emitter();
-    this.cwd = cwd;
-    this.sessionId = sessionId;
-    this.items = items;
-    this.nextItemId = items.length;
-    this.tools = new Map();
+module.exports = class ClaudeSession extends Session {
+  static id = 'claude';
+  static label = 'Claude';
+  static installHint = 'Get it at claude.com/claude-code.';
+  static signInCommand = 'claude';
+  static trustNotice =
+    'Claude Code can read, change and run files here. It also uses the settings, hooks and MCP servers that the folder contains, so only go on if you trust where it came from.';
+
+  static getCommand() {
+    return findCommand({
+      name: 'claude',
+      configured: atom.config.get('agent-sidecar-chat.claudePath'),
+      directories: ['~/.claude/local']
+    });
+  }
+
+  static async listModels({ cwd }) {
+    const process = new ClaudeProcess({
+      command: this.getCommand(),
+      args: [],
+      cwd
+    });
+    try {
+      const { models } = await process.request({ subtype: 'initialize' });
+      return models || [];
+    } finally {
+      process.kill();
+    }
+  }
+
+  constructor(options) {
+    super(options);
     this.streams = new Map();
-    this.state = {
-      status: 'stopped', // starting, ready, working or failed
-      activity: null,
-      error: null,
-      models: [],
-      commands: [],
-      account: null,
-      model: settings.model || 'default',
-      effort: settings.effort || null,
-      compactAt: settings.compactAt || null,
+    this.setState({
+      model: this.state.model || 'default',
       mode: 'default',
-      context: null
-    };
+      features: {
+        compactAt: true,
+        defaultEffort: true,
+        mcpScopes: [
+          ['local', 'Only me, in this project'],
+          ['user', 'Only me, everywhere'],
+          ['project', 'Everyone in this project']
+        ]
+      }
+    });
+    this.updateChoices();
   }
 
-  destroy() {
-    this.stopProcess();
-    this.emitter.dispose();
-  }
-
-  // Called with an item that was added or changed.
-  onDidChangeItem(callback) {
-    return this.emitter.on('did-change-item', callback);
-  }
-
-  onDidChangeState(callback) {
-    return this.emitter.on('did-change-state', callback);
-  }
-
-  // Called with the path of a file that was just changed.
-  onDidEditFile(callback) {
-    return this.emitter.on('did-edit-file', callback);
-  }
-
-  serialize() {
-    return {
-      cwd: this.cwd,
-      sessionId: this.sessionId,
-      items: this.items.slice(-300).map(item => {
-        if (item.type === 'request' && !item.answer) {
-          return { ...item, answer: 'Not answered', suggestions: undefined };
-        }
-        const unfinished =
-          item.status === 'running' || item.status === 'writing';
-        return unfinished ? { ...item, status: 'failed' } : item;
-      })
-    };
-  }
-
-  isRunning() {
-    return Boolean(this.process);
-  }
-
-  // Start Claude Code, which continues the conversation if there is one. It
-  // doesn't do anything until {::send} is called.
-  async start() {
-    if (this.process) return;
-    this.setState({ status: 'starting', error: null, activity: null });
-
+  launch() {
     const { model, effort, compactAt, mode } = this.state;
     const settings = {};
     if (effort) settings.effortLevel = effort;
@@ -98,67 +90,51 @@ module.exports = class ClaudeSession {
       args.push('--settings', JSON.stringify(settings));
     }
     if (this.sessionId) args.push('--resume', this.sessionId);
-
-    let process;
-    try {
-      process = new ClaudeProcess({ cwd: this.cwd, args });
-    } catch (error) {
-      this.setState({ status: 'failed', error: error.message, code: error.code });
-      return;
-    }
-    this.process = process;
-    process.onMessage(message => this.handleMessage(message));
-    process.onRequest(request => this.handleRequest(request));
-    process.onCancelRequest(id => this.cancelRequest(id));
-    process.onExit(reason => this.processDidExit(reason));
-
-    try {
-      const { models, commands, account } = await process.request({
-        subtype: 'initialize'
-      });
-      if (this.process !== process) return;
-      this.setState({
-        status: this.state.status === 'starting' ? 'ready' : this.state.status,
-        models: models || [],
-        commands: commands || [],
-        account: account || null
-      });
-    } catch (error) {
-      // The exit of the process says why.
-    }
+    return new ClaudeProcess({
+      command: ClaudeSession.getCommand(),
+      args,
+      cwd: this.cwd
+    });
   }
 
-  stopProcess() {
-    if (!this.process) return;
-    this.process.kill();
-    this.process = null;
-    this.finishTurn();
+  async initialize(process) {
+    const { models, commands, account } = await process.request({
+      subtype: 'initialize'
+    });
+    this.setState({
+      models: models || [],
+      commands: commands || [],
+      account: account ? describeAccount(account) : null
+    });
+    this.updateChoices();
   }
 
-  // Start Claude Code again to make it read its configuration.
-  async restart() {
-    this.stopProcess();
-    await this.start();
+  // The efforts and modes to choose from depend on the model.
+  updateChoices() {
+    const { models, model, mode } = this.state;
+    const { supportedEffortLevels = [], supportsAutoMode } =
+      models.find(({ value }) => value === model) || {};
+    this.setState({
+      // The highest level can't be stored in the settings of Claude Code.
+      efforts: supportedEffortLevels.filter(level => level !== 'max'),
+      modes: MODES.filter(
+        ({ value }) => value !== 'auto' || supportsAutoMode || mode === 'auto'
+      )
+    });
   }
 
-  processDidExit(reason) {
-    this.process = null;
-    this.finishTurn();
-    this.setState({ status: 'failed', error: reason, activity: null });
+  finishTurn() {
+    this.streams.clear();
+    super.finishTurn();
   }
 
   /*
   Section: What the user can do
   */
 
-  async send(text) {
-    this.addItem({ type: 'user', text });
-    if (!this.process) this.start();
-    if (!this.process) return;
-
+  prompt(text) {
     this.interrupted = false;
     this.repliedInTurn = false;
-    this.setState({ status: 'working', activity: null });
     this.process.send({
       type: 'user',
       session_id: '',
@@ -167,21 +143,18 @@ module.exports = class ClaudeSession {
     });
   }
 
-  async interrupt() {
-    if (this.state.status !== 'working' || !this.process) return;
-    this.interrupted = true;
-    this.setState({ activity: 'Stopping' });
-    for (const item of this.items) {
-      if (item.type === 'request' && !item.answer) {
-        this.answer(item, { answer: 'Stopped', message: 'The user stopped you.' });
-      }
-    }
-    await this.control({ subtype: 'interrupt' });
+  compact() {
+    return this.send('/compact');
+  }
+
+  cancelTurn() {
+    return this.request({ subtype: 'interrupt' });
   }
 
   async setModel(model) {
     this.setState({ model });
-    await this.control({
+    this.updateChoices();
+    await this.request({
       subtype: 'set_model',
       model: model === 'default' ? undefined : model
     });
@@ -189,13 +162,13 @@ module.exports = class ClaudeSession {
 
   async setMode(mode) {
     this.setState({ mode });
-    await this.control({ subtype: 'set_permission_mode', mode });
+    await this.request({ subtype: 'set_permission_mode', mode });
   }
 
   // `null` is the default of the model.
   async setEffort(effort) {
     this.setState({ effort });
-    await this.control({
+    await this.request({
       subtype: 'apply_flag_settings',
       settings: { effortLevel: effort }
     });
@@ -205,7 +178,7 @@ module.exports = class ClaudeSession {
   // default of the model.
   async setCompactAt(compactAt) {
     this.setState({ compactAt });
-    await this.control({
+    await this.request({
       subtype: 'apply_flag_settings',
       settings: { autoCompactWindow: compactAt }
     });
@@ -218,7 +191,13 @@ module.exports = class ClaudeSession {
 
   async getMcpServers() {
     const { mcpServers } = await this.process.request({ subtype: 'mcp_status' });
-    return mcpServers || [];
+    return (mcpServers || []).map(server => ({
+      ...server,
+      canToggle: true,
+      canReconnect: true,
+      canRemove: ['user', 'local', 'project'].includes(server.scope),
+      signInHint: 'Run claude in the terminal and use /mcp there to sign in.'
+    }));
   }
 
   setMcpServerEnabled(serverName, enabled) {
@@ -239,7 +218,7 @@ module.exports = class ClaudeSession {
     } else {
       args.push(name, '--', ...splitCommand(target));
     }
-    await ClaudeProcess.run(args, { cwd: this.cwd });
+    await this.runCommand(args);
     await this.restart();
   }
 
@@ -248,44 +227,52 @@ module.exports = class ClaudeSession {
     if (['user', 'local', 'project'].includes(scope)) {
       args.push('--scope', scope);
     }
-    await ClaudeProcess.run(args, { cwd: this.cwd });
+    await this.runCommand(args);
     await this.restart();
   }
 
-  // Send a control request whose only effect is on Claude Code.
-  async control(request) {
-    if (!this.process) return;
-    try {
-      await this.process.request(request);
-    } catch (error) {
-      if (this.process) this.addNotice('error', error.message);
-    }
+  runCommand(args) {
+    return JsonProcess.run({
+      name: 'Claude Code',
+      command: ClaudeSession.getCommand(),
+      args,
+      cwd: this.cwd
+    });
   }
 
-  // Answer an item of the type `request`.
-  //
-  // * `answer` A {String} to remember what was answered.
-  // * `allow` (optional) Whether Claude may go ahead.
-  // * `input` (optional) A replacement for the input of the tool.
-  // * `permissions` (optional) Changes to what is allowed from now on.
-  // * `message` (optional) What to tell Claude if it may not go ahead.
-  answer(item, { answer, allow = false, input, permissions, message }) {
-    if (item.answer || !this.process) return;
-    this.updateItem(item, { answer });
-    this.setState({ activity: null });
-    this.process.respond(
-      item.requestId,
-      allow
-        ? {
-            behavior: 'allow',
-            updatedInput: input || item.input,
-            updatedPermissions: permissions
-          }
-        : {
-            behavior: 'deny',
-            message: message || 'The user did not allow this.'
-          }
-    );
+  // Send a control request whose only effect is on Claude Code.
+  request(request) {
+    return this.control(() => this.process.request(request));
+  }
+
+  respond(item, { allow, always, mode, answers, message }) {
+    if (!allow) {
+      this.process.respond(item.requestId, {
+        behavior: 'deny',
+        message: message || 'The user did not allow this.'
+      });
+      return;
+    }
+
+    const response = { behavior: 'allow', updatedInput: item.input };
+    if (always) response.updatedPermissions = item.suggestions;
+    if (mode) {
+      response.updatedPermissions = [
+        { type: 'setMode', mode, destination: 'session' }
+      ];
+    }
+    if (answers) {
+      response.updatedInput = {
+        ...item.input,
+        answers: Object.fromEntries(
+          item.questions.map(({ question }, index) => {
+            const { selected, other } = answers[index];
+            return [question, [...selected, other].filter(Boolean).join(', ')];
+          })
+        )
+      };
+    }
+    this.process.respond(item.requestId, response);
   }
 
   /*
@@ -303,7 +290,9 @@ module.exports = class ClaudeSession {
         toolId: request.tool_use_id,
         input: request.input,
         reason: request.decision_reason,
-        suggestions: request.permission_suggestions || []
+        questions: request.input.questions,
+        suggestions: request.permission_suggestions || [],
+        always: describeSuggestions(request.permission_suggestions || [])
       });
       this.setState({ activity: 'Waiting for you' });
     } else if (request.subtype === 'elicitation') {
@@ -315,13 +304,6 @@ module.exports = class ClaudeSession {
     } else {
       this.process.respondWithError(request.id, 'This is not supported.');
     }
-  }
-
-  cancelRequest(id) {
-    const item = this.items.find(
-      ({ requestId, answer }) => requestId === id && !answer
-    );
-    if (item) this.updateItem(item, { answer: 'No longer needed' });
   }
 
   handleMessage(message) {
@@ -481,7 +463,7 @@ module.exports = class ClaudeSession {
   // This repeats what was streamed, so only add what wasn't.
   handleAssistantMessage({ message, error }) {
     if (error === 'authentication_failed' || error === 'oauth_org_not_allowed') {
-      this.addNotice('login', 'Claude Code is not signed in.');
+      this.addSignInNotice();
       this.repliedInTurn = true;
       return;
     }
@@ -526,7 +508,7 @@ module.exports = class ClaudeSession {
       });
       if (!failed && EDIT_TOOLS.has(item.name)) {
         const { file_path: file, notebook_path: notebook } = item.input;
-        this.emitter.emit('did-edit-file', { path: file || notebook, item });
+        this.didEditFile(file || notebook, item);
       }
     }
   }
@@ -604,20 +586,6 @@ module.exports = class ClaudeSession {
   Section: Items and state
   */
 
-  // Nothing is in progress anymore.
-  finishTurn() {
-    this.streams.clear();
-    for (const item of this.items) {
-      if (item.streaming) this.updateItem(item, { streaming: false });
-      if (item.status === 'running' || item.status === 'writing') {
-        this.updateItem(item, { status: 'failed' });
-      }
-      if (item.type === 'request' && !item.answer) {
-        this.updateItem(item, { answer: 'No longer needed' });
-      }
-    }
-  }
-
   // What was sent to the model and what it answers is what is in the context.
   countContext(usage) {
     if (!usage) return;
@@ -634,42 +602,14 @@ module.exports = class ClaudeSession {
     this.setState({ context: { size: null, ...this.state.context, used } });
   }
 
-  addTool({ id, name, input }, status) {
+  addTool(tool, status) {
     this.repliedInTurn = true;
-    const item = this.addItem({
-      type: 'tool',
-      name,
-      input: input || {},
-      status
-    });
-    this.tools.set(id, item);
-    return item;
+    return super.addTool(tool, status);
   }
 
   addReply(text) {
     this.repliedInTurn = true;
     this.addItem({ type: 'text', text });
-  }
-
-  addNotice(level, text) {
-    this.addItem({ type: 'notice', level, text });
-  }
-
-  addItem(item) {
-    item.id = this.nextItemId++;
-    this.items.push(item);
-    this.emitter.emit('did-change-item', item);
-    return item;
-  }
-
-  updateItem(item, changes) {
-    Object.assign(item, changes);
-    this.emitter.emit('did-change-item', item);
-  }
-
-  setState(changes) {
-    Object.assign(this.state, changes);
-    this.emitter.emit('did-change-state', this.state);
   }
 };
 
@@ -680,19 +620,30 @@ function getText(content) {
     .join('\n');
 }
 
-function formatTokens(count) {
-  return count < 1000 ? String(count) : `${Math.round(count / 1000)}k`;
-}
-
-// Split a command into words, the way a shell does for plain words and quotes.
-function splitCommand(command) {
-  const words = command.match(/(?:[^\s"']|"[^"]*"|'[^']*')+/g) || [];
-  return words.map(word =>
-    word.replace(/"([^"]*)"|'([^']*)'/g, (_, double, single) =>
-      double === undefined ? single : double
-    )
+function describeAccount({ email, organization, subscriptionType, apiKeySource }) {
+  const usesKey = apiKeySource && !/^(none|oauth)$/.test(apiKeySource);
+  return (
+    [
+      email,
+      organization,
+      usesKey
+        ? 'Uses an API key, which is billed separately'
+        : subscriptionType && `${subscriptionType} subscription`
+    ]
+      .filter(Boolean)
+      .join(' · ') || 'Signed in'
   );
 }
 
-module.exports.formatTokens = formatTokens;
-module.exports.EDIT_TOOLS = EDIT_TOOLS;
+// What is allowed by allowing something always.
+function describeSuggestions(suggestions) {
+  if (suggestions.length === 0) return null;
+  const mode = suggestions.find(({ type }) => type === 'setMode');
+  if (mode && mode.mode === 'acceptEdits') return 'Allow all edits';
+  const rules = suggestions
+    .flatMap(({ rules }) => rules || [])
+    .map(({ toolName, ruleContent }) => ruleContent || toolName);
+  if (rules.length === 0) return 'Always allow';
+  const text = rules.join(', ');
+  return `Always allow ${text.length > 40 ? `${text.slice(0, 40)}…` : text}`;
+}

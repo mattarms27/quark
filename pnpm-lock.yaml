@@ -227,6 +227,9 @@ catalogs:
     dedent:
       specifier: ^1.7.2
       version: 1.7.2
+    diff:
+      specifier: ^9.0.0
+      version: 9.0.0
     dompurify:
       specifier: ^3.5.2
       version: 3.5.2
@@ -934,6 +937,9 @@ importers:
 
   packages/agent-sidecar-chat:
     dependencies:
+      diff:
+        specifier: 'catalog:'
+        version: 9.0.0
       dompurify:
         specifier: 'catalog:'
         version: 3.5.2

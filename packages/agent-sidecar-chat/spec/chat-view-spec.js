@@ -67,6 +67,11 @@ describe('AI chat', () => {
       'agent-sidecar-chat.claudePath',
       path.join(__dirname, 'fixtures', 'fake-claude.js')
     );
+    // Nor the real OpenCode.
+    atom.config.set(
+      'agent-sidecar-chat.opencodePath',
+      path.join(__dirname, 'fixtures', 'fake-opencode.js')
+    );
     const { mainModule } = await atom.packages.activatePackage('agent-sidecar');
     sidecar = mainModule.sidecar;
     chat = () => sidecar.views.get('chat');
@@ -357,6 +362,290 @@ describe('AI chat', () => {
       findButton('Accept and ask before edits').click();
       await until('it is done', isReady);
       expect(getLast('answer').behavior).toBe('allow');
+    });
+  });
+
+  describe('OpenCode', () => {
+    const menus = () => [
+      ...workspaceElement.querySelectorAll('.agent-sidecar-menu')
+    ];
+    const items = menu => [...menu.querySelectorAll('button')];
+    const getLabel = item =>
+      (item.querySelector('span > span') || item).textContent;
+    // Go through the submenus to an item.
+    const choose = async (...labels) => {
+      find('.model').click();
+      for (const [level, label] of labels.entries()) {
+        const findItem = () =>
+          menus()[level] &&
+          items(menus()[level]).find(item => getLabel(item) === label);
+        await until(`${label} is shown`, findItem);
+        findItem().click();
+      }
+    };
+    const dialog = () => workspaceElement.querySelector('.agent-sidecar-dialog');
+    const openOpenCode = async () => {
+      await open();
+      await choose('OpenCode', 'opencode', 'Big Pickle');
+      findButton('I like to live dangerously', dialog()).click();
+      await until('it is ready', () => chat().agent.id === 'opencode' && isReady());
+    };
+    const starts = () => getLog().filter(({ args }) => args);
+    const requests = method =>
+      getLog()
+        .filter(({ request }) => request && request.method === method)
+        .map(({ request }) => request.params);
+
+    it('is listed next to Claude, each with its models', async () => {
+      await open();
+      find('.model').click();
+      expect(items(menus()[0]).map(getLabel)).toEqual(['Claude', 'OpenCode']);
+      expect(items(menus()[1]).map(getLabel)).toEqual([
+        'Default',
+        'Big (1M context)',
+        'Small'
+      ]);
+
+      items(menus()[0])[1].click();
+      await until('the models are known', () => items(menus()[1]).length === 2);
+      expect(items(menus()[1]).map(getLabel)).toEqual(['opencode', 'other']);
+      items(menus()[1])[0].click();
+      expect(items(menus()[2]).map(getLabel)).toEqual(['Big Pickle', 'Tiny Free']);
+    });
+
+    it('says if it is not installed', async () => {
+      spyOn(require('../lib/opencode-session'), 'getCommand').andReturn(undefined);
+      await open();
+      find('.model').click();
+      const item = items(menus()[0])[1];
+      expect(item.disabled).toBe(true);
+      expect(item.textContent).toContain('Not installed');
+    });
+
+    it('comes with a warning', async () => {
+      await open();
+      find('.model').click();
+      items(menus()[0])[1].click();
+      await until('the models are known', () => items(menus()[1]).length === 2);
+      items(menus()[1])[0].click();
+      items(menus()[2])[0].click();
+      expect(dialog().textContent).toContain("You're on your own");
+      expect(dialog().textContent).toContain('accepted automatically');
+      expect(chat().agent.id).toBe('claude');
+
+      findButton('Never mind', dialog()).click();
+      expect(dialog()).toBe(null);
+      expect(chat().agent.id).toBe('claude');
+      expect(find('.model').textContent).toContain('Claude');
+    });
+
+    it('starts once the user has been warned, and is remembered', async () => {
+      await openOpenCode();
+      expect(starts().pop().args).toEqual(['acp']);
+      expect(starts().pop().cwd).toBe(directory);
+      expect(starts().pop().apiKey).toBe(null);
+      expect(find('.model').textContent).toBe('Big Pickle');
+      expect(find('.mode').textContent).toBe('Build');
+
+      sidecar.endSession(sidecar.getActiveTool());
+      await open({ trust: false });
+      await until('it is ready', isReady);
+      expect(chat().agent.id).toBe('opencode');
+      expect(dialog()).toBe(null);
+    });
+
+    it('asks before it leaves a conversation behind', async () => {
+      await openOpenCode();
+      await send('hello');
+      await choose('Claude', 'Small');
+      expect(dialog().textContent).toContain('Start a new chat with Claude?');
+      findButton('Start a new chat', dialog()).click();
+      await until('it is ready', () => chat().agent.id === 'claude' && isReady());
+      expect(findAll('.agent-chat-user').length).toBe(0);
+      const { args } = starts().pop();
+      expect(args[args.indexOf('--model') + 1]).toBe('small');
+    });
+
+    it('shows messages and what is in the context', async () => {
+      await openOpenCode();
+      await send('hello');
+      expect(find('.agent-chat-item.agent-chat-text strong').textContent).toBe('there');
+      expect(find('.agent-chat-thinking').textContent).toContain('They greet me.');
+      expect(find('.context').textContent).toBe('4% used');
+      find('.context').click();
+      await until('it is counted', () => find('.agent-chat-context-total'));
+      expect(find('.agent-chat-context-total').textContent).toContain('7k of 200k');
+      findButton('Summarize now').click();
+      await until('it is done', () => text().includes('summarized'));
+    });
+
+    it('shows its edits in the editor', async () => {
+      const editor = await atom.workspace.open(path.join(directory, 'file.txt'));
+      await openOpenCode();
+      await send('edit');
+      expect(find('.agent-chat-file').textContent).toBe('file.txt');
+      expect(find('.agent-chat-tool-counts').textContent).toBe('+2−1');
+      await until('the editor shows it', () =>
+        editor.getText() === 'one\nzwei\nzweieinhalb\nthree\n'
+      );
+      await send('write');
+      const [, written] = findAll('.agent-chat-tool');
+      expect(written.querySelector('.agent-chat-tool-counts').textContent).toBe('+2');
+      expect(written.querySelectorAll('.agent-chat-line.added').length).toBe(2);
+    });
+
+    it('lets the user decide if its configuration says so', async () => {
+      await openOpenCode();
+      for (const [label, optionId] of [
+        ['Allow', 'once'],
+        ['Always allow', 'always'],
+        ['Deny', 'reject']
+      ]) {
+        type('ask');
+        await until('it asks', () => findButton(label));
+        expect(findAll('.agent-chat-request').pop().textContent).toContain('npm test');
+        findButton(label).click();
+        await until('it is done', isReady);
+        expect(getLast('answer')).toEqual({
+          outcome: { outcome: 'selected', optionId }
+        });
+      }
+      expect(text()).toContain('that was not allowed');
+    });
+
+    it('lets the user answer questions', async () => {
+      await openOpenCode();
+      type('question');
+      await until('it asks', () => findButton('Answer'));
+      const [tabs, , red, blue] = findAll('.agent-chat-option');
+      tabs.click();
+      red.click();
+      blue.click();
+      const [other] = findAll('.agent-chat-question input');
+      other.value = 'both';
+      other.dispatchEvent(new Event('input'));
+      findButton('Answer').click();
+      await until('it is done', isReady);
+      expect(getLast('answer')).toEqual({
+        action: 'accept',
+        content: { q0: 'tabs', q0_custom: 'both', q1: ['red', 'blue'] }
+      });
+    });
+
+    it('shows the progress of plans and other agents', async () => {
+      await openOpenCode();
+      await send('subagent');
+      expect(find('.agent-chat-tool').textContent).toContain('2 steps');
+      expect(text()).not.toContain('Not for the chat');
+      await send('plan');
+      expect(findAll('.agent-chat-todos').length).toBe(1);
+      expect(find('.agent-chat-todos .completed').textContent).toBe('First');
+    });
+
+    it('answers messages one after the other and can be stopped', async () => {
+      await openOpenCode();
+      type('wait');
+      await until('it works', () => text().includes('One'));
+      type('next');
+      atom.commands.dispatch(element(), 'agent-sidecar-chat:stop');
+      await until('it stopped', isReady);
+      expect(text()).toContain('Stopped.');
+      expect(requests('session/prompt').length).toBe(1);
+
+      type('first');
+      type('second');
+      await until('both are answered', () => text().includes('You said: second'));
+      expect(text().indexOf('You said: first')).toBeLessThan(
+        text().indexOf('You said: second')
+      );
+    });
+
+    it('changes the model, effort and mode', async () => {
+      await openOpenCode();
+      type('/settings');
+      await until('they are open', () => find('.agent-chat-settings'));
+      expect(
+        findAll('.agent-chat-setting').map(e => e.firstChild.textContent)
+      ).toEqual(['Model', 'Mode']);
+      type('/settings');
+      await until('they are closed', () => !find('.agent-chat-settings'));
+      await choose('OpenCode', 'other', 'Large');
+      expect(dialog()).toBe(null);
+      await until('it is set', () => find('.model').textContent === 'Large');
+      type('/settings');
+      await until('they are open', () => find('.agent-chat-settings'));
+      const settings = Object.fromEntries(
+        findAll('.agent-chat-setting').map(e => [
+          e.firstChild.textContent,
+          e.querySelector('select')
+        ])
+      );
+      expect(Object.keys(settings)).toEqual(['Model', 'Effort', 'Mode']);
+      expect(settings.Effort.value).toBe('low');
+      settings.Effort.value = 'high';
+      settings.Effort.dispatchEvent(new Event('change'));
+      await until('it is set', () => state().effort === 'high');
+
+      await chat().session.restart();
+      expect(state().model).toBe('other/large');
+      expect(state().effort).toBe('high');
+    });
+
+    it('says why a model can not be used', async () => {
+      await openOpenCode();
+      await choose('OpenCode', 'opencode', 'Tiny Free');
+      await until('it says so', () => text().includes('model not found'));
+      expect(state().model).toBe('opencode/big-pickle');
+    });
+
+    it('goes on with a conversation, or says that it can not', async () => {
+      await openOpenCode();
+      await send('hello');
+      await chat().session.restart();
+      expect(requests('session/resume').length).toBe(1);
+      expect(text()).not.toContain('forgotten');
+
+      chat().session.sessionId = 'ses_gone';
+      await chat().session.restart();
+      await until('it says so', () => text().includes('forgotten'));
+      await send('hello');
+      expect(findAll('.agent-chat-user').length).toBe(2);
+    });
+
+    it('does not leave empty sessions behind', async () => {
+      await openOpenCode();
+      chat().newChat();
+      await until('it is deleted', () => requests('session/delete').length === 1);
+      await until('it is ready', isReady);
+      await send('hello');
+      chat().newChat();
+      await until('it is ready', isReady);
+      expect(requests('session/delete').length).toBe(1);
+    });
+
+    it('lists and adds MCP servers', async () => {
+      await openOpenCode();
+      type('/mcp');
+      await until('they are listed', () => findAll('.agent-chat-server').length === 4);
+      const [files, web, slow, mail] = findAll('.agent-chat-server');
+      expect(files.textContent).toContain('Connected');
+      expect(web.textContent).toContain('Connection refused');
+      expect(slow.textContent).toContain('Off');
+      expect(mail.textContent).toContain('opencode mcp auth mail');
+      expect(find('.agent-chat-server button')).toBe(null);
+
+      const [name, target] = findAll('.agent-chat-server-form input');
+      const added = () =>
+        starts()
+          .map(({ args }) => args)
+          .filter(args => args[1] === 'add');
+      name.value = 'new';
+      target.value = 'npx "my server"';
+      target.dispatchEvent(new Event('input'));
+      find('.agent-chat-server-form select').value = 'global';
+      findButton('Add server').click();
+      await until('it was added', () => added().length === 1 && isReady());
+      expect(added()[0]).toEqual(['mcp', 'add', 'new', '--global', '--', 'npx', 'my server']);
     });
   });
 

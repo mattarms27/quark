@@ -8,7 +8,7 @@ module.exports = function renderDiff({ input, patch, isNew }) {
   const lines = [];
   if (patch && patch.length > 0) {
     patch.forEach((hunk, index) => {
-      if (index > 0) lines.push(['gap', '⋯']);
+      if (hunk.title || index > 0) lines.push(['gap', hunk.title || '⋯']);
       for (const line of hunk.lines) {
         const type = { '+': 'added', '-': 'removed' }[line[0]] || 'context';
         lines.push([type, line.slice(1)]);
