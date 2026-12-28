@@ -787,6 +787,26 @@ describe('AtomApplication', function() {
   }
 
   if (process.platform === 'darwin') {
+    it('starts the open dialog in the project folder of the focused window', async function() {
+      const [w] = await scenario.launch(parseCommandLine(['a']));
+      const app = scenario.getApplication(0);
+      sinon.stub(app, 'focusedWindow').returns(w);
+      sinon.stub(app, 'promptForPathToOpen');
+
+      for (const [command, type] of [
+        ['application:open', 'all'],
+        ['application:open-file', 'file'],
+        ['application:open-folder', 'folder']
+      ]) {
+        app.emit(command);
+        const [actualType, options, defaultPath] =
+          app.promptForPathToOpen.lastCall.args;
+        assert.strictEqual(actualType, type);
+        assert.strictEqual(options.window, w);
+        assert.strictEqual(defaultPath, scenario.convertRootPath('a'));
+      }
+    });
+
     describe('with no windows open', function() {
       let app;
 
@@ -796,7 +816,6 @@ describe('AtomApplication', function() {
         app = scenario.getApplication(0);
         app.removeWindow(w);
         sinon.stub(app, 'promptForPathToOpen');
-        global.atom = { workspace: { getActiveTextEditor() {} } };
       });
 
       it('opens a new file', function() {
