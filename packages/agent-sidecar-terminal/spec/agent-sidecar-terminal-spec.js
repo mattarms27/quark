@@ -154,6 +154,20 @@ describe('Agent sidecar terminal', () => {
     await until('did not finish', () => text().includes('done 42'));
   });
 
+  it('uses the colors of a new theme, also if its styles are loaded late', async () => {
+    open();
+    await until('no size', () => terminalView().shell.started);
+    const subscription = atom.themes.onDidChangeActiveThemes(() =>
+      terminalView().element.style.setProperty('--terminal-background', '#123456')
+    );
+    atom.themes.emitter.emit('did-change-active-themes');
+    subscription.dispose();
+    await until(
+      'old color',
+      () => terminalView().terminal.options.theme.background === '#123456'
+    );
+  });
+
   it("follows the editor's font", async () => {
     open();
     await until('no size', () => terminalView().shell.started);

@@ -79,7 +79,13 @@ module.exports = class TerminalView {
         this.terminal.options.fontSize = newValue;
         this.layout();
       }),
-      atom.themes.onDidChangeActiveThemes(() => this.updateColors())
+      // The styles of packages are updated by another listener, which can be called
+      // after this one.
+      atom.themes.onDidChangeActiveThemes(() =>
+        queueMicrotask(() => {
+          if (!this.destroyed) this.updateColors();
+        })
+      )
     );
   }
 
