@@ -1,7 +1,7 @@
 const path = require('path')
 const fs = require('fs-plus')
 const temp = require('temp')
-const {it, fit, ffit, beforeEach} = require('./async-spec-helpers') // eslint-disable-line
+const {it, fit, ffit, beforeEach} = require('./async-spec-helpers')  
 
 describe('Whitespace', () => {
   let editor, buffer, workspaceElement
@@ -280,6 +280,17 @@ describe('Whitespace', () => {
       })
 
       it('leaves GFM text with double spaces alone', async () => {
+        editor.insertText('foo  \nline break!')
+        await editor.save()
+        expect(editor.getText()).toBe('foo  \nline break!\n')
+      })
+
+      it('leaves Markdown of other packages with double spaces alone', async () => {
+        editor.setGrammar(atom.grammars.createGrammar('markdown.cson', {
+          name: 'Markdown',
+          scopeName: 'text.md',
+          patterns: []
+        }))
         editor.insertText('foo  \nline break!')
         await editor.save()
         expect(editor.getText()).toBe('foo  \nline break!\n')

@@ -150,7 +150,7 @@ module.exports = class Whitespace {
     })
 
     const keepMarkdownLineBreakWhitespace =
-      grammarScopeName === ('source.gfm' || 'text.md') &&
+      ['source.gfm', 'text.md'].includes(grammarScopeName) &&
       atom.config.get('whitespace.keepMarkdownLineBreakWhitespace')
 
     buffer.transact(() => {
