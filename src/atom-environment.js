@@ -25,6 +25,7 @@ const URIHandlerRegistry = require('./uri-handler-registry');
 const GrammarRegistry = require('./grammar-registry');
 const { HistoryManager } = require('./history-manager');
 const ReopenProjectMenuManager = require('./reopen-project-menu-manager');
+const SoftWrapMenuManager = require('./soft-wrap-menu-manager');
 const StyleManager = require('./style-manager');
 const PackageManager = require('./package-manager');
 const ThemeManager = require('./theme-manager');
@@ -1016,6 +1017,13 @@ class AtomEnvironment {
         'window:environment:start-editor-window:open-editor',
       );
       await this.openInitialEmptyEditorIfNecessary();
+    });
+
+    this.softWrapMenuManager = new SoftWrapMenuManager({
+      menu: this.menu,
+      commands: this.commands,
+      config: this.config,
+      workspace: this.workspace,
     });
 
     const loadHistoryPromise = this.history.loadState().then(() => {

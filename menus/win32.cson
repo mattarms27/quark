@@ -146,7 +146,15 @@
       { label: '&Decrease Font Size', command: 'window:decrease-font-size' }
       { label: 'Re&set Font Size', command: 'window:reset-font-size' }
       { type: 'separator' }
-      { label: 'Toggle Soft &Wrap', command: 'editor:toggle-soft-wrap' }
+      {
+        label: 'Soft &Wrap'
+        submenu: [
+          { label: '&Toggle Soft Wrap', type: 'checkbox', command: 'editor:toggle-soft-wrap' }
+          { type: 'separator' }
+          { label: 'Wrap at Window &Edge', type: 'checkbox', command: 'editor:soft-wrap-at-window-edge' }
+          { label: 'Wrap at &Guide', type: 'checkbox', command: 'editor:soft-wrap-at-guide' }
+        ]
+      }
     ]
   }
 
