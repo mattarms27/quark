@@ -12,7 +12,10 @@ const url = require('url');
 const { EventEmitter } = require('events');
 const StartupTime = require('../startup-time');
 
-const ICON_PATH = path.resolve(__dirname, '..', '..', 'resources', 'atom.png');
+const ICON_PATH = path.resolve(
+  __dirname,
+  '../../resources/app-icons/png/512.png',
+);
 
 let includeShellLoadTime = true;
 let nextId = 0;

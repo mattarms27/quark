@@ -106,12 +106,7 @@ module.exports = class ReopenProjectMenuManager {
           description: ReopenProjectMenuManager.taskDescription(project.paths),
           program: process.execPath,
           args: project.paths.map((path) => `"${path}"`).join(' '),
-          iconPath: path.join(
-            path.dirname(process.execPath),
-            'resources',
-            'cli',
-            'folder.ico',
-          ),
+          iconPath: process.execPath,
           iconIndex: 0,
         })),
       },
