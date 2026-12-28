@@ -1,6 +1,7 @@
 const { CompositeDisposable } = require('atom');
 const { Terminal } = require('@xterm/xterm');
 const { FitAddon } = require('@xterm/addon-fit');
+const CommandRunner = require('./command-runner');
 const Shell = require('./shell');
 
 const COLORS = [
@@ -15,8 +16,12 @@ const COLORS = [
   )
 ];
 
+const MAXIMUM_NAME_LENGTH = 60;
+
 module.exports = class TerminalView {
-  constructor({ endSession }) {
+  constructor({ endSession, confirm }) {
+    this.confirm = confirm;
+    this.endSession = endSession;
     this.element = document.createElement('div');
     this.element.classList.add('agent-sidecar-terminal');
     this.screen = document.createElement('div');
@@ -44,6 +49,7 @@ module.exports = class TerminalView {
       cwd: getWorkingDirectory(),
       onData: (data, done) => this.terminal.write(data, done),
       onExit: ({ exitCode, error }) => {
+        this.hasEnded = true;
         if (error) {
           this.terminal.write(`\r\nThe shell could not be started: ${error}\r\n`);
         } else if (exitCode !== 0 && !this.usedByUser) {
@@ -56,7 +62,20 @@ module.exports = class TerminalView {
     });
     this.terminal.onData(data => {
       this.usedByUser = true;
+      // Something else than the last command is running from now on.
+      if (data.includes('\r')) this.lastCommand = null;
       this.shell.write(data);
+    });
+    // Anything typed while a command is being entered would end up in the middle of
+    // it. Ctrl-C stops that, as always.
+    this.terminal.attachCustomKeyEventHandler(event => {
+      if (!this.isTypingCommand() || event.metaKey) return true;
+      if (event.ctrlKey && event.key.toLowerCase() === 'c') {
+        this.runner.cancel();
+        return true;
+      }
+      event.preventDefault();
+      return false;
     });
     this.terminal.onResize(({ cols, rows }) => this.shell.resize(cols, rows));
 
@@ -67,7 +86,11 @@ module.exports = class TerminalView {
     this.subscriptions = new CompositeDisposable(
       atom.commands.add(this.element, {
         'core:copy': handle(() => this.copy()),
-        'core:paste': handle(() => this.terminal.paste(atom.clipboard.read())),
+        'core:paste': handle(() => {
+          if (!this.isTypingCommand()) {
+            this.terminal.paste(atom.clipboard.read());
+          }
+        }),
         'core:select-all': handle(() => this.terminal.selectAll()),
         'agent-sidecar-terminal:clear': handle(() => this.terminal.clear())
       }),
@@ -79,12 +102,19 @@ module.exports = class TerminalView {
         this.terminal.options.fontSize = newValue;
         this.layout();
       }),
-      atom.themes.onDidChangeActiveThemes(() => this.updateColors())
+      // The styles of packages are updated by another listener, which can be called
+      // after this one.
+      atom.themes.onDidChangeActiveThemes(() =>
+        queueMicrotask(() => {
+          if (!this.destroyed) this.updateColors();
+        })
+      )
     );
   }
 
   destroy() {
     this.destroyed = true;
+    if (this.runner) this.runner.cancel();
     this.subscriptions.dispose();
     this.resizeObserver.disconnect();
     this.shell.kill();
@@ -106,6 +136,61 @@ module.exports = class TerminalView {
     this.fitAddon.fit();
     // Does nothing if the shell has been started already.
     this.shell.start(this.terminal.cols, this.terminal.rows);
+  }
+
+  // Type a command and run it. If something is running already, ask whether to stop
+  // that first.
+  //
+  // * `command` The command.
+  // * `cwd` (optional) The folder to run it in.
+  //
+  // Returns a {Promise} for whether it was run.
+  async run({ command, cwd }) {
+    if (this.runner) this.runner.cancel();
+    this.layout();
+    this.terminal.scrollToBottom();
+
+    const runner = new CommandRunner({
+      shell: this.shell,
+      command,
+      cwd,
+      isUsed: this.usedByUser,
+      confirmStop: program => this.confirmStop(this.lastCommand || program)
+    });
+    this.runner = runner;
+    try {
+      const wasRun = await runner.run();
+      if (wasRun) {
+        this.usedByUser = true;
+        this.lastCommand = command;
+      }
+      return wasRun;
+    } finally {
+      runner.cancel();
+    }
+  }
+
+  isTypingCommand() {
+    return Boolean(this.runner && this.runner.isTyping);
+  }
+
+  confirmStop(running) {
+    const name =
+      running.length > MAXIMUM_NAME_LENGTH
+        ? `${running.slice(0, MAXIMUM_NAME_LENGTH)}…`
+        : running;
+    return new Promise(resolve =>
+      this.confirm({
+        title: 'Stop what is running?',
+        message: `“${name}” is still running in the terminal. It has to be stopped before another command can run.`,
+        confirmLabel: 'Stop and Run',
+        onConfirm: () => {
+          this.focus();
+          resolve(true);
+        },
+        onCancel: () => resolve(false)
+      })
+    );
   }
 
   copy() {

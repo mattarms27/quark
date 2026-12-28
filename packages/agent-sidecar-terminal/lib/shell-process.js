@@ -1,6 +1,7 @@
 /* global emit */
 const fs = require('fs');
 const os = require('os');
+const { getShellState } = require('./shell-state');
 
 // Stop reading from the shell while this many characters haven't been displayed,
 // so that a command with endless output can't use up all memory.
@@ -55,6 +56,14 @@ module.exports = function({ cwd, cols, rows }) {
     acknowledge: length => {
       pending -= length;
       if (pending < MAXIMUM_PENDING / 2) shell.resume();
+    },
+    getState: async id => emit('shell:state', id, await getShellState(shell)),
+    signal: (processGroup, signal) => {
+      try {
+        process.kill(-processGroup, signal);
+      } catch (error) {
+        // It has ended already.
+      }
     }
   };
   process.on('message', ({ event, args }) => {

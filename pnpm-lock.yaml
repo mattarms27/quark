@@ -514,6 +514,9 @@ importers:
       agent-sidecar-chat:
         specifier: workspace:*
         version: link:packages/agent-sidecar-chat
+      agent-sidecar-shortcuts:
+        specifier: workspace:*
+        version: link:packages/agent-sidecar-shortcuts
       agent-sidecar-terminal:
         specifier: workspace:*
         version: link:packages/agent-sidecar-terminal
@@ -946,6 +949,8 @@ importers:
       marked:
         specifier: 'catalog:'
         version: 18.4.4
+
+  packages/agent-sidecar-shortcuts: {}
 
   packages/agent-sidecar-terminal:
     dependencies:

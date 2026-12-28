@@ -4,6 +4,21 @@ A panel to the right of the editor that shows one development tool at a time. To
 
 Closing a tool hides it and keeps its session running. To end the session, right-click the close button and choose **Kill Session**. This asks for confirmation first.
 
+## Adding a menu
+
+`addMenu` adds another dropdown to the left of **Tools**. `packages/agent-sidecar-shortcuts` is an example.
+
+```js
+sidecar.addMenu({
+  id: 'shortcuts',
+  name: 'Shortcuts',
+  icon: 'zap',
+  getItems: () => [{ label: 'Say hello', onSelect: () => alert('Hello') }]
+});
+```
+
+`getItems` is called whenever the menu is opened. `lib/menu.js` describes what an item can have. The command `agent-sidecar:show-<id>` opens the menu too.
+
 ## Adding a tool
 
 Every tool is a package of its own that consumes the `agent-sidecar` service. `packages/agent-sidecar-terminal` is an example.
@@ -43,6 +58,6 @@ consumeSidecar(sidecar) {
 
 A view calls `endSession()` when it ends by itself, for example because a process exited.
 
-The service also has `toggleMenu({ button, items, align })`, which shows the same kind of dropdown as the **Tools** button. `lib/menu.js` describes the options, which can include submenus. `confirm({ title, message, confirmLabel, cancelLabel, onConfirm })` asks a question on top of the open tool.
+The service also has `toggleMenu({ button, items, align })`, which shows the same kind of dropdown as the **Tools** button. `lib/menu.js` describes the options, which can include submenus. `confirm({ title, message, confirmLabel, cancelLabel, onConfirm, onCancel })` asks a question on top of the open tool. The disposable that `addTool` returns has a method `open()`, which shows the tool.
 
 New packages in `packages/` must also be listed under `dependencies` and `packageDependencies` in the `package.json` of the editor.
