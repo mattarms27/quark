@@ -588,7 +588,7 @@ describe('AtomApplication', function () {
               { name: 'package-with-url-main', urlMain: 'some/url-main' },
             ],
             resolvePackagePath: () =>
-              path.resolve('dot-atom/package-with-url-main'),
+              path.resolve('home/package-with-url-main'),
           };
 
           const [w1, w2] = await scenario.open(
@@ -600,7 +600,7 @@ describe('AtomApplication', function () {
 
           assert.strictEqual(
             w1.loadSettings.windowInitializationScript,
-            path.resolve('dot-atom/package-with-url-main/some/url-main'),
+            path.resolve('home/package-with-url-main/some/url-main'),
           );
           assert.strictEqual(
             w1.loadSettings.urlToOpen,
@@ -609,7 +609,7 @@ describe('AtomApplication', function () {
 
           assert.strictEqual(
             w2.loadSettings.windowInitializationScript,
-            path.resolve('dot-atom/package-with-url-main/some/url-main'),
+            path.resolve('home/package-with-url-main/some/url-main'),
           );
           assert.strictEqual(
             w2.loadSettings.urlToOpen,

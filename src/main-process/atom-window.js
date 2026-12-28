@@ -47,7 +47,7 @@ module.exports = class AtomWindow extends EventEmitter {
     const options = {
       show: false,
       title: getAppName(),
-      tabbingIdentifier: 'atom',
+      tabbingIdentifier: 'quark',
       webPreferences: {
         // Prevent specs from throttling when the window is in the background:
         // this should result in faster CI builds, and an improvement in the

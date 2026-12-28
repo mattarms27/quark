@@ -15,13 +15,13 @@ const root = path.resolve(__dirname, '..', '..');
 
 const APP_FILES = [
   'LICENSE.md',
-  'atom.sh',
-  'dot-atom',
   'exports',
   'keymaps',
   'menus',
   'package.json',
+  'dot-quark',
   'packages',
+  'quark.sh',
   'src',
   'static',
 ];

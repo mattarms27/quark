@@ -54,7 +54,7 @@ Run `pnpm install` first. A build takes a few minutes, needs an internet connect
 - **Build on the system you build for.** The native modules are compiled during the build, which is only possible on the same system. Any Mac can build both macOS versions, and any Windows computer both Windows versions.
 - **Windows** needs Python 3 and the _Desktop development with C++_ workload of the [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/). For `win-arm`, add the ARM64 build tools. These builds haven't been tested yet.
 - **The builds aren't signed with a certificate.** They run on the computer that built them, but macOS and Windows warn about them or block them after a download. To distribute them for macOS, they have to be signed with an Apple Developer ID and notarized.
-- **Settings** of the built app are in `~/.atom`, unlike those of `pnpm start`. Set `ATOM_HOME` to use another directory.
+- **Settings** of the built app are in `~/.quark`, unlike those of `pnpm start`. Set `ATOM_HOME` to use another directory.
 
 The app's name and version come from `package.json`, and its icons from `resources/app-icons/`.
 

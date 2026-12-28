@@ -10,13 +10,13 @@ else
 fi
 
 case $(basename $0) in
-  atom-beta)
+  quark-beta)
     CHANNEL=beta
     ;;
-  atom-nightly)
+  quark-nightly)
     CHANNEL=nightly
     ;;
-  atom-dev)
+  quark-dev)
     CHANNEL=dev
     ;;
   *)
@@ -87,7 +87,7 @@ if [ $REDIRECT_STDERR ]; then
   exec 2> /dev/null
 fi
 
-ATOM_HOME="${ATOM_HOME:-$HOME/.atom}"
+ATOM_HOME="${ATOM_HOME:-$HOME/.quark}"
 mkdir -p "$ATOM_HOME"
 
 if [ $OS == 'Mac' ]; then
@@ -110,27 +110,27 @@ if [ $OS == 'Mac' ]; then
   else
     # Else choose it from the inferred channel name
     if [ "$CHANNEL" == 'beta' ]; then
-      ATOM_EXECUTABLE_NAME="Atom Beta"
+      ATOM_EXECUTABLE_NAME="Quark Beta"
     elif [ "$CHANNEL" == 'nightly' ]; then
-      ATOM_EXECUTABLE_NAME="Atom Nightly"
+      ATOM_EXECUTABLE_NAME="Quark Nightly"
     elif [ "$CHANNEL" == 'dev' ]; then
-      ATOM_EXECUTABLE_NAME="Atom Dev"
+      ATOM_EXECUTABLE_NAME="Quark Dev"
     else
-      ATOM_EXECUTABLE_NAME="Atom"
+      ATOM_EXECUTABLE_NAME="Quark"
     fi
   fi
 
   if [ -z "${ATOM_PATH}" ]; then
-    # If ATOM_PATH isn't set, check /Applications and then ~/Applications for Atom.app
+    # If ATOM_PATH isn't set, check /Applications and then ~/Applications for Quark.app
     if [ -x "/Applications/$ATOM_APP_NAME" ]; then
       ATOM_PATH="/Applications"
     elif [ -x "$HOME/Applications/$ATOM_APP_NAME" ]; then
       ATOM_PATH="$HOME/Applications"
     else
-      # We haven't found an Atom.app, use spotlight to search for Atom
-      ATOM_PATH="$(mdfind "kMDItemCFBundleIdentifier == 'com.github.atom'" | grep -v ShipIt | head -1 | xargs -0 dirname)"
+      # We haven't found a Quark.app, use spotlight to search for Quark
+      ATOM_PATH="$(mdfind "kMDItemCFBundleIdentifier == 'io.github.mattarms27.quark'" | grep -v ShipIt | head -1 | xargs -0 dirname)"
 
-      # Exit if Atom can't be found
+      # Exit if Quark can't be found
       if [ ! -x "$ATOM_PATH/$ATOM_APP_NAME" ]; then
         echo "Cannot locate ${ATOM_APP_NAME}, it is usually located in /Applications. Set the ATOM_PATH environment variable to the directory containing ${ATOM_APP_NAME}."
         exit 1
@@ -155,16 +155,16 @@ elif [ $OS == 'Linux' ]; then
 
   case $CHANNEL in
     beta)
-      ATOM_PATH="$USR_DIRECTORY/share/atom-beta/atom"
+      ATOM_PATH="$USR_DIRECTORY/share/quark-beta/quark"
       ;;
     nightly)
-      ATOM_PATH="$USR_DIRECTORY/share/atom-nightly/atom"
+      ATOM_PATH="$USR_DIRECTORY/share/quark-nightly/quark"
       ;;
     dev)
-      ATOM_PATH="$USR_DIRECTORY/share/atom-dev/atom"
+      ATOM_PATH="$USR_DIRECTORY/share/quark-dev/quark"
       ;;
     *)
-      ATOM_PATH="$USR_DIRECTORY/share/atom/atom"
+      ATOM_PATH="$USR_DIRECTORY/share/quark/quark"
       ;;
   esac
 
@@ -175,7 +175,7 @@ elif [ $OS == 'Linux' ]; then
 
   : ${TMPDIR:=/tmp}
 
-  [ -x "$ATOM_PATH" ] || ATOM_PATH="$TMPDIR/atom-build/Atom/atom"
+  [ -x "$ATOM_PATH" ] || ATOM_PATH="$TMPDIR/quark-build/Quark/quark"
 
   if [ $EXPECT_OUTPUT ]; then
     "$ATOM_PATH" --executed-from="$(pwd)" --pid=$$ "$@"
@@ -196,13 +196,13 @@ elif [ $OS == 'Linux' ]; then
   fi
 fi
 
-# Exits this process when Atom is used as $EDITOR
+# Exits this process when Quark is used as $EDITOR
 on_die() {
   exit 0
 }
 trap 'on_die' SIGQUIT SIGTERM
 
-# If the wait flag is set, don't exit this process until Atom kills it.
+# If the wait flag is set, don't exit this process until Quark kills it.
 if [ $WAIT ]; then
   WAIT_FIFO="$ATOM_HOME/.wait_fifo"
 

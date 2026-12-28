@@ -263,7 +263,7 @@ module.exports = class StyleManager {
   Section: Paths
   */
 
-  // Extended: Get the path of the user style sheet in `~/.atom`.
+  // Extended: Get the path of the user style sheet in `~/.quark`.
   //
   // Returns a {String}.
   getUserStyleSheetPath() {

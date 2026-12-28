@@ -10,7 +10,7 @@ describe('CommandInstaller on #darwin', () => {
     installationPath = temp.mkdirSync('atom-bin');
 
     resourcesPath = temp.mkdirSync('atom-app');
-    atomBinPath = path.join(resourcesPath, 'app', 'atom.sh');
+    atomBinPath = path.join(resourcesPath, 'app', 'quark.sh');
     apmBinPath = path.join(
       resourcesPath,
       'app',
@@ -61,14 +61,14 @@ describe('CommandInstaller on #darwin', () => {
     installer = new CommandInstaller(appDelegate);
     installer.initialize('2.0.2');
     spyOn(installer, 'installAtomCommand').andCallFake((__, callback) =>
-      callback(undefined, 'atom'),
+      callback(undefined, 'quark'),
     );
 
     installer.installShellCommandsInteractively();
 
     expect(appDelegate.confirm.mostRecentCall.args[0]).toEqual({
       message: 'Command installed.',
-      detail: 'The shell command `atom` is installed.',
+      detail: 'The shell command `quark` is installed.',
     });
   });
 
@@ -78,8 +78,8 @@ describe('CommandInstaller on #darwin', () => {
       installer.initialize('2.0.2');
     });
 
-    it("symlinks the atom command as 'atom'", () => {
-      const installedAtomPath = path.join(installationPath, 'atom');
+    it("symlinks the command as 'quark'", () => {
+      const installedAtomPath = path.join(installationPath, 'quark');
       expect(fs.isFileSync(installedAtomPath)).toBeFalsy();
 
       waitsFor((done) => {
@@ -89,7 +89,7 @@ describe('CommandInstaller on #darwin', () => {
             fs.realpathSync(atomBinPath),
           );
           expect(fs.isExecutableSync(installedAtomPath)).toBe(true);
-          expect(fs.isFileSync(path.join(installationPath, 'atom-beta'))).toBe(
+          expect(fs.isFileSync(path.join(installationPath, 'quark-beta'))).toBe(
             false,
           );
           done();
@@ -104,8 +104,8 @@ describe('CommandInstaller on #darwin', () => {
       installer.initialize('2.2.0-beta.0');
     });
 
-    it("symlinks the atom command as 'atom-beta'", () => {
-      const installedAtomPath = path.join(installationPath, 'atom-beta');
+    it("symlinks the command as 'quark-beta'", () => {
+      const installedAtomPath = path.join(installationPath, 'quark-beta');
       expect(fs.isFileSync(installedAtomPath)).toBeFalsy();
 
       waitsFor((done) => {
@@ -115,7 +115,7 @@ describe('CommandInstaller on #darwin', () => {
             fs.realpathSync(atomBinPath),
           );
           expect(fs.isExecutableSync(installedAtomPath)).toBe(true);
-          expect(fs.isFileSync(path.join(installationPath, 'atom'))).toBe(
+          expect(fs.isFileSync(path.join(installationPath, 'quark'))).toBe(
             false,
           );
           done();
@@ -130,8 +130,8 @@ describe('CommandInstaller on #darwin', () => {
       installer.initialize('2.2.0-nightly0');
     });
 
-    it("symlinks the atom command as 'atom-nightly'", () => {
-      const installedAtomPath = path.join(installationPath, 'atom-nightly');
+    it("symlinks the command as 'quark-nightly'", () => {
+      const installedAtomPath = path.join(installationPath, 'quark-nightly');
       expect(fs.isFileSync(installedAtomPath)).toBeFalsy();
 
       waitsFor((done) => {
@@ -141,7 +141,7 @@ describe('CommandInstaller on #darwin', () => {
             fs.realpathSync(atomBinPath),
           );
           expect(fs.isExecutableSync(installedAtomPath)).toBe(true);
-          expect(fs.isFileSync(path.join(installationPath, 'atom'))).toBe(
+          expect(fs.isFileSync(path.join(installationPath, 'quark'))).toBe(
             false,
           );
           done();
