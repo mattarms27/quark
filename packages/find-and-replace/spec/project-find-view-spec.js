@@ -1170,6 +1170,15 @@ describe(`ProjectFindView (ripgrep=${ripgrep})`, () => {
         await searchPromise;
         expect(result_pane).not.toBe(getExistingResultsPane());
       });
+      it("still overrides them after changing the number of context lines", async () => {
+        atom.config.set('find-and-replace.searchContextLineCountAfter', 3);
+        const resultsPane = getExistingResultsPane();
+        await etch.update(resultsPane);
+        resultsPane.refs.incrementTrailingContextLines.click();
+        expect(resultsPane.model.getFindOptions().trailingContextLineCount).toBe(1);
+        expect(resultsPane.separatePane).toBeFalsy();
+        expect(resultsPane.refs.dontOverrideTab).not.toHaveClass('disabled');
+      });
     });
   });
 
@@ -1399,7 +1408,7 @@ describe(`ProjectFindView (ripgrep=${ripgrep})`, () => {
 
           expect(atom.workspace.scan).not.toHaveBeenCalled();
           expect(atom.beep).toHaveBeenCalled();
-          expect(projectFindView.refs.descriptionLabel.textContent.replace(/(  )/g, ' ')).toContain("No results");
+          expect(projectFindView.refs.descriptionLabel.textContent.replace(/ {2}/g, ' ')).toContain("No results");
         });
       });
 

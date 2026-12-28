@@ -50,6 +50,7 @@ class ResultsPaneView {
           break;
         case this.refs.incrementTrailingContextLines:
           this.incrementTrailingContextLines();
+          break;
         case this.refs.dontOverrideTab:
           this.dontOverrideTab();
           break;
