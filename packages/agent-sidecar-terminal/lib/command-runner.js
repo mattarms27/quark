@@ -49,7 +49,7 @@ module.exports = class CommandRunner {
     this.isTyping = true;
     const age = Date.now() - this.shell.startedAt;
     let state = await this.waitUntilReady(
-      this.isUsed ? SETTLE_TIME : Math.max(SETTLE_TIME, STARTUP_TIME - age)
+      this.isUsed ? SETTLE_TIME : Math.max(SETTLE_TIME, STARTUP_TIME - age),
     );
     if (state && state.busy) {
       this.isTyping = false;
@@ -106,8 +106,8 @@ module.exports = class CommandRunner {
       MAXIMUM_DURATION,
       Math.max(
         MINIMUM_DURATION,
-        (characters.length / CHARACTERS_PER_SECOND) * 1000
-      )
+        (characters.length / CHARACTERS_PER_SECOND) * 1000,
+      ),
     );
     const start = performance.now();
     let typed = 0;
@@ -139,5 +139,5 @@ function isSameFolder(a, b) {
 }
 
 function wait(time) {
-  return new Promise(resolve => setTimeout(resolve, time));
+  return new Promise((resolve) => setTimeout(resolve, time));
 }

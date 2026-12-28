@@ -3,7 +3,7 @@ const {
   app,
   dialog,
   ipcMain,
-  nativeImage
+  nativeImage,
 } = require('electron');
 const remote = require('@electron/remote/main');
 const getAppName = require('../get-app-name');
@@ -34,10 +34,10 @@ module.exports = class AtomWindow extends EventEmitter {
 
     const locationsToOpen = settings.locationsToOpen || [];
 
-    this.loadedPromise = new Promise(resolve => {
+    this.loadedPromise = new Promise((resolve) => {
       this.resolveLoadedPromise = resolve;
     });
-    this.closedPromise = new Promise(resolve => {
+    this.closedPromise = new Promise((resolve) => {
       this.resolveClosedPromise = resolve;
     });
 
@@ -58,9 +58,9 @@ module.exports = class AtomWindow extends EventEmitter {
         // Packages run in the window and expect full access to Node and the DOM.
         nodeIntegration: true,
         contextIsolation: false,
-        sandbox: false
+        sandbox: false,
       },
-      simpleFullscreen: this.getSimpleFullscreen()
+      simpleFullscreen: this.getSimpleFullscreen(),
     };
 
     // Don't set icon on Windows so the exe's ico will be used as window and
@@ -84,11 +84,11 @@ module.exports = class AtomWindow extends EventEmitter {
             {
               userSettings: !this.isSpec
                 ? this.atomApplication.configFile.get()
-                : null
+                : null,
             },
-            this.loadSettings
-          )
-        )
+            this.loadSettings,
+          ),
+        ),
     });
 
     this.handleEvents();
@@ -106,7 +106,7 @@ module.exports = class AtomWindow extends EventEmitter {
     this.addLocationsToOpen(locationsToOpen);
 
     this.loadSettings.hasOpenFiles = locationsToOpen.some(
-      location => location.pathToOpen && !location.isDirectory
+      (location) => location.pathToOpen && !location.isDirectory,
     );
     this.loadSettings.initialProjectRoots = this.projectRoots;
 
@@ -123,7 +123,7 @@ module.exports = class AtomWindow extends EventEmitter {
         StartupTime.deleteData();
 
         return timingData;
-      }
+      },
     });
 
     // Only send to the first non-spec window created
@@ -158,8 +158,8 @@ module.exports = class AtomWindow extends EventEmitter {
       url.format({
         protocol: 'file',
         pathname: `${this.resourcePath}/static/index.html`,
-        slashes: true
-      })
+        slashes: true,
+      }),
     );
 
     this.browserWindow.showSaveDialog = this.showSaveDialog.bind(this);
@@ -180,19 +180,19 @@ module.exports = class AtomWindow extends EventEmitter {
   setupContextMenu() {
     const ContextMenu = require('./context-menu');
 
-    this.browserWindow.on('context-menu', menuTemplate => {
+    this.browserWindow.on('context-menu', (menuTemplate) => {
       return new ContextMenu(menuTemplate, this);
     });
   }
 
   containsLocations(locations) {
-    return locations.every(location => this.containsLocation(location));
+    return locations.every((location) => this.containsLocation(location));
   }
 
   containsLocation(location) {
     if (!location.pathToOpen) return false;
 
-    return this.projectRoots.some(projectPath => {
+    return this.projectRoots.some((projectPath) => {
       if (location.pathToOpen === projectPath) return true;
       if (location.pathToOpen.startsWith(path.join(projectPath, path.sep))) {
         if (!location.exists) return true;
@@ -203,7 +203,7 @@ module.exports = class AtomWindow extends EventEmitter {
   }
 
   handleEvents() {
-    this.browserWindow.on('close', async event => {
+    this.browserWindow.on('close', async (event) => {
       if (!this.atomApplication.quitting && !this.unloading) {
         event.preventDefault();
         this.unloading = true;
@@ -226,7 +226,7 @@ module.exports = class AtomWindow extends EventEmitter {
         cancelId: 1, // Canceling should be the least destructive action
         message: 'Editor is not responding',
         detail:
-          'The editor is not responding. Would you like to force close it or just keep waiting?'
+          'The editor is not responding. Would you like to force close it or just keep waiting?',
       });
       if (result.response === 0) this.browserWindow.destroy();
     });
@@ -245,7 +245,7 @@ module.exports = class AtomWindow extends EventEmitter {
         buttons: ['Close Window', 'Reload', 'Keep It Open'],
         cancelId: 2, // Canceling should be the least destructive action
         message: 'The editor has crashed',
-        detail: 'Please report this issue to https://github.com/atom/atom'
+        detail: 'Please report this issue to https://github.com/atom/atom',
       });
 
       switch (result.response) {
@@ -273,7 +273,7 @@ module.exports = class AtomWindow extends EventEmitter {
   async prepareToUnload() {
     if (this.isSpecWindow()) return true;
 
-    this.lastPrepareToUnloadPromise = new Promise(resolve => {
+    this.lastPrepareToUnloadPromise = new Promise((resolve) => {
       const callback = (event, result) => {
         if (
           BrowserWindow.fromWebContents(event.sender) === this.browserWindow
@@ -328,14 +328,14 @@ module.exports = class AtomWindow extends EventEmitter {
       NODE_ENV,
       NODE_PATH,
       ATOM_HOME,
-      ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT
+      ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT,
     } = env;
 
     this.browserWindow.webContents.send('environment', {
       NODE_ENV,
       NODE_PATH,
       ATOM_HOME,
-      ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT
+      ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT,
     });
   }
 
@@ -462,10 +462,10 @@ module.exports = class AtomWindow extends EventEmitter {
   }
 
   reload() {
-    this.loadedPromise = new Promise(resolve => {
+    this.loadedPromise = new Promise((resolve) => {
       this.resolveLoadedPromise = resolve;
     });
-    this.prepareToUnload().then(canUnload => {
+    this.prepareToUnload().then((canUnload) => {
       if (canUnload) this.browserWindow.reload();
     });
     return this.loadedPromise;
@@ -475,9 +475,9 @@ module.exports = class AtomWindow extends EventEmitter {
     options = Object.assign(
       {
         title: 'Save File',
-        defaultPath: this.projectRoots[0]
+        defaultPath: this.projectRoots[0],
       },
-      options
+      options,
     );
 
     let promise = dialog.showSaveDialog(this.browserWindow, options);

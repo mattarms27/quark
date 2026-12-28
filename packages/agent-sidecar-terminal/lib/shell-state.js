@@ -10,7 +10,7 @@ const fs = require('fs');
 // * `program` The name of the program that has it.
 // * `processGroup` The process group of that program, if it isn't the shell.
 // * `cwd` The current folder of the shell, or null if that isn't known.
-exports.getShellState = async shell => {
+exports.getShellState = async (shell) => {
   // There is no way to tell on Windows.
   if (process.platform === 'win32') {
     return { ready: true, busy: false, program: null, cwd: null };
@@ -19,7 +19,7 @@ exports.getShellState = async shell => {
   const [groups, modes, cwd] = await Promise.all([
     run('ps', ['-o', 'pgid=,tpgid=', '-p', String(shell.pid)]),
     run('stty', ['-a'], shell.fd),
-    getWorkingDirectory(shell.pid)
+    getWorkingDirectory(shell.pid),
   ]);
   const [own, foreground] = groups.trim().split(/\s+/).map(Number);
   // It is 0 as long as the shell is being started.
@@ -29,7 +29,7 @@ exports.getShellState = async shell => {
     busy,
     program: shell.process,
     processGroup: busy ? foreground : null,
-    cwd
+    cwd,
   };
 };
 
@@ -37,12 +37,12 @@ async function getWorkingDirectory(pid) {
   if (process.platform === 'linux') {
     return fs.promises.readlink(`/proc/${pid}/cwd`).catch(() => null);
   }
-  const fields = await new Promise(resolve =>
+  const fields = await new Promise((resolve) =>
     execFile(
       '/usr/sbin/lsof',
       ['-a', '-p', String(pid), '-d', 'cwd', '-Fn'],
-      (error, stdout) => resolve(stdout || '')
-    )
+      (error, stdout) => resolve(stdout || ''),
+    ),
   );
   const match = fields.match(/^n(.*)$/m);
   return match ? match[1] : null;
@@ -50,10 +50,10 @@ async function getWorkingDirectory(pid) {
 
 // Run a program with a file descriptor as its input, and get what it prints.
 function run(command, args, input = 'ignore') {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     const child = spawn(command, args, { stdio: [input, 'pipe', 'ignore'] });
     let output = '';
-    child.stdout.on('data', data => {
+    child.stdout.on('data', (data) => {
       output += data;
     });
     child.on('error', () => resolve(''));

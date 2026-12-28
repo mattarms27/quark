@@ -1,3 +1,5 @@
+/* global atom */
+
 const { app } = require('electron');
 const getReleaseChannel = require('./get-release-channel');
 
@@ -11,7 +13,7 @@ module.exports = function getAppName() {
 
   if (releaseChannel !== 'stable') {
     appNameParts.push(
-      releaseChannel.charAt(0).toUpperCase() + releaseChannel.slice(1)
+      releaseChannel.charAt(0).toUpperCase() + releaseChannel.slice(1),
     );
   }
 

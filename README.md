@@ -29,6 +29,13 @@ pnpm test tabs tree-view        # bundled packages
 pnpm test spec/config-spec.js   # a single file
 ```
 
+```sh
+pnpm lint                       # look for mistakes and check the formatting
+pnpm format                     # format all JavaScript
+```
+
+`eslint.config.mjs` says which globals each part of the code can use. In `src/main-process/`, for example, there is no `atom` or `window`. Add modules that the main process shares with windows to the lists there.
+
 After changing `packages/snippets/lib/snippet-body.pegjs`, run `pnpm build:snippet-parser`.
 
 ## License

@@ -1,7 +1,6 @@
 const { Notification } = require('atom');
 const NotificationElement = require('../lib/notification-element');
 const NotificationsLog = require('../lib/notifications-log');
-const { generateException } = require('./helper');
 
 describe('Notifications Log', function () {
   let workspaceElement = null;

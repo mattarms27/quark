@@ -16,7 +16,7 @@ const TOOL_NAMES = {
   todowrite: 'TodoWrite',
   webfetch: 'WebFetch',
   websearch: 'WebSearch',
-  write: 'Write'
+  write: 'Write',
 };
 
 // A conversation with OpenCode.
@@ -34,14 +34,14 @@ module.exports = class OpenCodeSession extends AcpSession {
     title: "You're on your own with this one",
     message:
       "OpenCode doesn't ask before it changes files or runs commands. Everything it does is accepted automatically. If it does something unexpected, that's between you and your Git history.",
-    confirmLabel: 'I like to live dangerously'
+    confirmLabel: 'I like to live dangerously',
   };
 
   static getCommand() {
     return findCommand({
       name: 'opencode',
       configured: atom.config.get('agent-sidecar-chat.opencodePath'),
-      directories: ['~/.opencode/bin']
+      directories: ['~/.opencode/bin'],
     });
   }
 
@@ -50,7 +50,7 @@ module.exports = class OpenCodeSession extends AcpSession {
       name: this.label,
       command: this.getCommand(),
       args,
-      cwd
+      cwd,
     });
   }
 
@@ -58,9 +58,9 @@ module.exports = class OpenCodeSession extends AcpSession {
     const output = await this.run(['models'], cwd);
     return output
       .split('\n')
-      .map(line => line.trim())
-      .filter(line => /^[^\s/]+\/\S+$/.test(line))
-      .map(value => describeModel(value, getModelName(value)));
+      .map((line) => line.trim())
+      .filter((line) => /^[^\s/]+\/\S+$/.test(line))
+      .map((value) => describeModel(value, getModelName(value)));
   }
 
   constructor(options) {
@@ -70,9 +70,9 @@ module.exports = class OpenCodeSession extends AcpSession {
       features: {
         mcpScopes: [
           ['project', 'Everyone in this project'],
-          ['global', 'Only me, everywhere']
-        ]
-      }
+          ['global', 'Only me, everywhere'],
+        ],
+      },
     });
   }
 
@@ -81,14 +81,19 @@ module.exports = class OpenCodeSession extends AcpSession {
       name: 'OpenCode',
       command: OpenCodeSession.getCommand(),
       args: ['acp'],
-      cwd: this.cwd
+      cwd: this.cwd,
     });
   }
 
   destroy() {
     // OpenCode stores a session as soon as it is created. Don't fill its history
     // with those that were never used.
-    if (this.process && this.isNew && this.sessionId && this.items.length === 0) {
+    if (
+      this.process &&
+      this.isNew &&
+      this.sessionId &&
+      this.items.length === 0
+    ) {
       this.process
         .request('session/delete', { sessionId: this.sessionId })
         .catch(() => {});
@@ -137,13 +142,17 @@ module.exports = class OpenCodeSession extends AcpSession {
     const output = await OpenCodeSession.run(['mcp', 'list'], this.cwd);
     return output
       .split('\n')
-      .map(line => line.match(/^\s*\S\s+(\S+)\s+(connected|disabled|failed|pending|needs[\s_-]auth\S*)(?::\s*(.*))?/i))
+      .map((line) =>
+        line.match(
+          /^\s*\S\s+(\S+)\s+(connected|disabled|failed|pending|needs[\s_-]auth\S*)(?::\s*(.*))?/i,
+        ),
+      )
       .filter(Boolean)
       .map(([, name, status, error]) => ({
         name,
         status: /^needs/i.test(status) ? 'needs-auth' : status.toLowerCase(),
         error,
-        signInHint: `Run opencode mcp auth ${name} in the terminal to sign in.`
+        signInHint: `Run opencode mcp auth ${name} in the terminal to sign in.`,
       }));
   }
 
@@ -169,6 +178,6 @@ function getModelName(value) {
   return value
     .slice(value.indexOf('/') + 1)
     .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }

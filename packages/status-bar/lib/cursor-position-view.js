@@ -1,7 +1,6 @@
-let CursorPositionView;
 const { Disposable } = require('atom');
 
-module.exports = CursorPositionView = class CursorPositionView {
+module.exports = class CursorPositionView {
   constructor() {
     let left;
     this.viewUpdatePending = false;

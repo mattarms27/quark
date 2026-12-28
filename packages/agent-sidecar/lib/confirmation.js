@@ -12,7 +12,7 @@ module.exports = class Confirmation {
     confirmLabel,
     cancelLabel = 'Cancel',
     onConfirm,
-    onCancel
+    onCancel,
   }) {
     this.element = document.createElement('div');
     this.element.classList.add('agent-sidecar-confirmation');
@@ -43,11 +43,11 @@ module.exports = class Confirmation {
 
     this.subscriptions = new CompositeDisposable(
       atom.commands.add(this.element, {
-        'core:cancel': event => {
+        'core:cancel': (event) => {
           event.stopPropagation();
           onCancel();
-        }
-      })
+        },
+      }),
     );
   }
 

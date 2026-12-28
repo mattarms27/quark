@@ -2,7 +2,7 @@ const Mocha = require('mocha');
 const fs = require('fs-plus');
 const { assert } = require('chai');
 
-module.exports = function(testPaths) {
+module.exports = function (testPaths) {
   global.assert = assert;
 
   const mocha = new Mocha({ reporter: 'list' });
@@ -19,7 +19,7 @@ module.exports = function(testPaths) {
     }
   }
 
-  mocha.run(failures => {
+  mocha.run((failures) => {
     if (failures === 0) {
       process.exit(0);
     } else {

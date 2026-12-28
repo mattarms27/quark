@@ -1,11 +1,10 @@
-let TabBarView;
 let BrowserWindow = null; // Defer require until actually used
 const { ipcRenderer } = require('electron');
 
 const { CompositeDisposable } = require('atom');
 const TabView = require('./tab-view');
 
-module.exports = TabBarView = class TabBarView {
+module.exports = class TabBarView {
   constructor(pane, location) {
     this.pane = pane;
     this.location = location;

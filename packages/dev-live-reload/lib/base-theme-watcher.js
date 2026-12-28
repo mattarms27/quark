@@ -6,7 +6,7 @@ module.exports = class BaseThemeWatcher extends Watcher {
   constructor() {
     super();
     this.stylesheetsPath = path.dirname(
-      atom.themes.resolveStylesheet('../static/atom.less')
+      atom.themes.resolveStylesheet('../static/atom.less'),
     );
     this.watch();
   }
@@ -14,7 +14,7 @@ module.exports = class BaseThemeWatcher extends Watcher {
   watch() {
     const filePaths = fs
       .readdirSync(this.stylesheetsPath)
-      .filter(filePath => path.extname(filePath).includes('less'));
+      .filter((filePath) => path.extname(filePath).includes('less'));
 
     for (const filePath of filePaths) {
       this.watchFile(path.join(this.stylesheetsPath, filePath));

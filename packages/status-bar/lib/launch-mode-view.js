@@ -1,5 +1,4 @@
-let LaunchModeView;
-module.exports = LaunchModeView = class LaunchModeView {
+module.exports = class LaunchModeView {
   constructor({ safeMode, devMode } = {}) {
     this.element = document.createElement('status-bar-launch-mode');
     this.element.classList.add('inline-block', 'icon', 'icon-color-mode');

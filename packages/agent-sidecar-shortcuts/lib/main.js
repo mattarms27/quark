@@ -13,8 +13,8 @@ module.exports = {
         'agent-sidecar-shortcuts:add': () => {
           const folder = getProjectFolder();
           if (folder) this.add(new ShortcutsFile(folder));
-        }
-      })
+        },
+      }),
     );
   },
 
@@ -27,7 +27,7 @@ module.exports = {
       id: 'shortcuts',
       name: 'Shortcuts',
       icon: 'zap',
-      getItems: () => this.getItems()
+      getItems: () => this.getItems(),
     });
     this.subscriptions.add(menu);
     return menu;
@@ -47,8 +47,8 @@ module.exports = {
         {
           label: 'No project',
           description: 'Shortcuts belong to a project folder. Open one first.',
-          disabled: true
-        }
+          disabled: true,
+        },
       ];
     }
 
@@ -62,13 +62,13 @@ module.exports = {
           label: `Fix ${atom.project.relativize(file.path)}`,
           icon: 'alert',
           description: error.message,
-          onSelect: () => atom.workspace.open(file.path)
-        }
+          onSelect: () => atom.workspace.open(file.path),
+        },
       ];
     }
 
     return [
-      ...shortcuts.map(shortcut => ({
+      ...shortcuts.map((shortcut) => ({
         label: shortcut.name,
         description: shortcut.command,
         truncate: true,
@@ -76,8 +76,8 @@ module.exports = {
         action: {
           icon: 'pencil',
           label: `Edit ${shortcut.name}`,
-          onSelect: () => this.edit(file, shortcut)
-        }
+          onSelect: () => this.edit(file, shortcut),
+        },
       })),
       {
         label: 'Add command shortcut',
@@ -88,15 +88,15 @@ module.exports = {
             ? `To ${path.basename(folder)}`
             : null,
         footer: true,
-        onSelect: () => this.add(file)
-      }
+        onSelect: () => this.add(file),
+      },
     ];
   },
 
   async run({ name, command }, folder) {
     if (!this.terminal) {
       atom.notifications.addWarning(
-        'Shortcuts need the package agent-sidecar-terminal, which is disabled.'
+        'Shortcuts need the package agent-sidecar-terminal, which is disabled.',
       );
       return;
     }
@@ -104,34 +104,34 @@ module.exports = {
       await this.terminal.run({ command, cwd: folder });
     } catch (error) {
       atom.notifications.addError(`“${name}” could not be run`, {
-        detail: error.message
+        detail: error.message,
       });
     }
   },
 
   add(file) {
-    this.showDialog({ onSave: shortcut => file.add(shortcut) });
+    this.showDialog({ onSave: (shortcut) => file.add(shortcut) });
   },
 
   edit(file, shortcut) {
     this.showDialog({
       shortcut,
-      onSave: changes => file.update(shortcut, changes),
-      onDelete: () => file.remove(shortcut)
+      onSave: (changes) => file.update(shortcut, changes),
+      onDelete: () => file.remove(shortcut),
     });
   },
 
   showDialog(options) {
     if (this.dialog) this.dialog.close();
     this.dialog = new ShortcutDialog(options);
-  }
+  },
 };
 
 // The project folder of the current file, or else the first one.
 function getProjectFolder() {
   const editor = atom.workspace.getActiveTextEditor();
   const [projectPath] = atom.project.relativizePath(
-    (editor && editor.getPath()) || ''
+    (editor && editor.getPath()) || '',
   );
   return projectPath || atom.project.getPaths()[0] || null;
 }

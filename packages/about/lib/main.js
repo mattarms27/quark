@@ -7,9 +7,9 @@ const AboutURI = 'atom://about';
 module.exports = {
   activate() {
     this.subscriptions = new CompositeDisposable(
-      atom.workspace.addOpener(uri => {
+      atom.workspace.addOpener((uri) => {
         if (uri === AboutURI) return this.deserializeAboutView();
-      })
+      }),
     );
   },
 
@@ -27,9 +27,9 @@ module.exports = {
         currentAtomVersion: atom.getVersion(),
         currentElectronVersion: process.versions.electron,
         currentChromeVersion: process.versions.chrome,
-        currentNodeVersion: process.version
+        currentNodeVersion: process.version,
       });
     }
     return this.aboutView;
-  }
+  },
 };

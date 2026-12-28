@@ -1,4 +1,4 @@
-(function() {
+(function () {
   // Define the window start time before the requires so we get a more accurate
   // window:start marker.
   const startWindowTime = Date.now();
@@ -17,16 +17,16 @@
   }
   StartupTime.addMarker('window:start', startWindowTime);
 
-  window.onload = function() {
+  window.onload = function () {
     try {
       StartupTime.addMarker('window:onload:start');
       const startTime = Date.now();
 
-      process.on('unhandledRejection', function(error, promise) {
+      process.on('unhandledRejection', function (error, promise) {
         console.error(
           'Unhandled promise rejection %o with error: %o',
           promise,
-          error
+          error,
         );
       });
 
@@ -35,7 +35,7 @@
 
       setupAtomHome();
       Module.enableCompileCache(
-        path.join(process.env.ATOM_HOME, 'compile-cache', 'v8')
+        path.join(process.env.ATOM_HOME, 'compile-cache', 'v8'),
       );
 
       if (getWindowLoadSettings().profileStartup) {
@@ -69,7 +69,8 @@
   }
 
   function setupWindow() {
-    const { resourcePath, windowInitializationScript } = getWindowLoadSettings();
+    const { resourcePath, windowInitializationScript } =
+      getWindowLoadSettings();
 
     const CompileCache = require('../src/compile-cache');
     CompileCache.setAtomHomeDirectory(process.env.ATOM_HOME);
@@ -86,7 +87,7 @@
 
     StartupTime.addMarker('window:initialize:start');
 
-    return initialize().then(function() {
+    return initialize().then(function () {
       StartupTime.addMarker('window:initialize:end');
       ipcRenderer.send('window-command', 'window:loaded');
     });
@@ -96,11 +97,11 @@
     function profile() {
       console.profile('startup');
       const startTime = Date.now();
-      setupWindow().then(function() {
+      setupWindow().then(function () {
         setLoadTime(Date.now() - startTime + initialTime);
         console.profileEnd('startup');
         console.log(
-          'Switch to the Profiles tab to view the created startup profile'
+          'Switch to the Profiles tab to view the created startup profile',
         );
       });
     }

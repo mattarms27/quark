@@ -28,7 +28,7 @@ module.exports = class Sidecar {
 
     this.panel = atom.workspace.addRightPanel({
       item: this.element,
-      visible: false
+      visible: false,
     });
 
     const center = atom.workspace.getCenter();
@@ -39,14 +39,14 @@ module.exports = class Sidecar {
       atom.commands.add('atom-workspace', {
         'agent-sidecar:show-tools': () => this.toolBar.toggleMenu(),
         'agent-sidecar:close': () => this.close(),
-        'agent-sidecar:kill-session': () => this.confirmKill()
+        'agent-sidecar:kill-session': () => this.confirmKill(),
       }),
       atom.commands.add(this.element, {
-        'core:close': event => {
+        'core:close': (event) => {
           event.stopPropagation();
           this.close();
-        }
-      })
+        },
+      }),
     );
 
     this.placeToolBar();
@@ -65,7 +65,7 @@ module.exports = class Sidecar {
   serialize() {
     return {
       activeTool: this.activeTool ? this.activeTool.id : this.toolToRestore,
-      width: this.width
+      width: this.width,
     };
   }
 
@@ -80,7 +80,7 @@ module.exports = class Sidecar {
     this.tools.set(tool.id, tool);
 
     const command = atom.commands.add('atom-workspace', {
-      [`agent-sidecar:open-${tool.id}`]: () => this.open(tool)
+      [`agent-sidecar:open-${tool.id}`]: () => this.open(tool),
     });
 
     // Reopen what was open when the window was closed or reloaded.
@@ -153,7 +153,7 @@ module.exports = class Sidecar {
       title: 'Kill session?',
       message: tool.killWarning || `${tool.name} will be closed.`,
       confirmLabel: 'Kill Session',
-      onConfirm: () => this.endSession(tool)
+      onConfirm: () => this.endSession(tool),
     });
   }
 
@@ -178,7 +178,7 @@ module.exports = class Sidecar {
         onCancel: () => {
           this.dismissConfirmation();
           view.focus();
-        }
+        },
       });
       this.confirmation.onDismiss = onCancel;
       // Keep the focus out of the tool behind the confirmation.
@@ -236,7 +236,7 @@ module.exports = class Sidecar {
     const handle = document.createElement('div');
     handle.classList.add('agent-sidecar-resize-handle');
 
-    handle.addEventListener('pointerdown', event => {
+    handle.addEventListener('pointerdown', (event) => {
       if (event.button !== 0) return;
       event.preventDefault();
       handle.setPointerCapture(event.pointerId);
@@ -250,7 +250,7 @@ module.exports = class Sidecar {
           // The stylesheet limits the width, so don't remember more than that.
           if (this.width != null) this.setWidth(this.element.offsetWidth);
         },
-        { once: true }
+        { once: true },
       );
     });
     handle.addEventListener('dblclick', () => this.setWidth(null));

@@ -20,8 +20,8 @@ module.exports = class SettingsPanel {
         h('span', null, 'Settings'),
         h('button.agent-chat-icon-button.icon.icon-x', {
           'aria-label': 'Close',
-          onClick: onClose
-        })
+          onClick: onClose,
+        }),
       ),
       this.controls,
       h('div.agent-chat-section', null, 'MCP servers'),
@@ -31,18 +31,18 @@ module.exports = class SettingsPanel {
       h('div.agent-chat-section', null, 'Editing'),
       buildToggle(
         'agent-sidecar-chat.animateEdits',
-        'Type out edits in the open file'
+        'Type out edits in the open file',
       ),
       buildToggle(
         'agent-sidecar-chat.followEdits',
-        'Scroll to edits as they happen'
+        'Scroll to edits as they happen',
       ),
       (this.accountSection = h(
         'div',
         null,
         h('div.agent-chat-section', null, 'Account'),
-        (this.account = h('div.agent-chat-hint'))
-      ))
+        (this.account = h('div.agent-chat-hint')),
+      )),
     );
 
     this.stateSubscription = session.onDidChangeState(() => this.renderState());
@@ -67,7 +67,7 @@ module.exports = class SettingsPanel {
       mode,
       account,
       features,
-      status
+      status,
     } = this.session.state;
     // Rendering again would close a menu that is open.
     const key = JSON.stringify([
@@ -78,7 +78,7 @@ module.exports = class SettingsPanel {
       compactAt,
       modes,
       mode,
-      account
+      account,
     ]);
     if (key !== this.renderedKey) {
       this.renderedKey = key;
@@ -87,16 +87,16 @@ module.exports = class SettingsPanel {
           label: 'Model',
           value: model,
           options: models.map(({ value, displayName }) => [value, displayName]),
-          onChange: value => this.change('model', value)
+          onChange: (value) => this.change('model', value),
         }),
         ...(efforts.length > 0 ? [this.buildEffort(efforts, effort)] : []),
         buildSelect({
           label: 'Mode',
           value: mode,
           options: modes.map(({ value, label }) => [value, label]),
-          onChange: value => this.change('mode', value)
+          onChange: (value) => this.change('mode', value),
         }),
-        ...(features.compactAt ? this.buildContextSize(compactAt) : [])
+        ...(features.compactAt ? this.buildContextSize(compactAt) : []),
       );
       this.account.textContent = account || 'Unknown';
       this.accountSection.hidden = !account;
@@ -113,9 +113,12 @@ module.exports = class SettingsPanel {
       value: effort || '',
       options: [
         ...(defaultEffort ? [['', 'Default']] : []),
-        ...efforts.map(level => [level, level[0].toUpperCase() + level.slice(1)])
+        ...efforts.map((level) => [
+          level,
+          level[0].toUpperCase() + level.slice(1),
+        ]),
       ],
-      onChange: value => this.change('effort', value || null)
+      onChange: (value) => this.change('effort', value || null),
     });
   }
 
@@ -126,19 +129,19 @@ module.exports = class SettingsPanel {
         value: compactAt || '',
         options: [
           ['', 'Default'],
-          ...COMPACT_SIZES.map(size => [
+          ...COMPACT_SIZES.map((size) => [
             size * 1000,
-            size === 1000 ? '1M tokens' : `${size}k tokens`
-          ])
+            size === 1000 ? '1M tokens' : `${size}k tokens`,
+          ]),
         ],
-        onChange: value =>
-          this.change('compactAt', value ? Number(value) : null)
+        onChange: (value) =>
+          this.change('compactAt', value ? Number(value) : null),
       }),
       h(
         'div.agent-chat-hint',
         null,
-        'The conversation is summarized when it gets this long. It can\'t be more than the model allows; some models are listed twice, with a larger size.'
-      )
+        "The conversation is summarized when it gets this long. It can't be more than the model allows; some models are listed twice, with a larger size.",
+      ),
     ];
   }
 
@@ -152,7 +155,8 @@ module.exports = class SettingsPanel {
     try {
       servers = await this.session.getMcpServers();
     } catch (error) {
-      if (!this.destroyed) this.servers.textContent = 'These could not be read.';
+      if (!this.destroyed)
+        this.servers.textContent = 'These could not be read.';
       return;
     }
     if (this.destroyed) return;
@@ -165,19 +169,19 @@ module.exports = class SettingsPanel {
   renderServers(servers) {
     if (servers.length === 0) {
       this.servers.replaceChildren(
-        h('div.agent-chat-hint', null, 'There are none yet.')
+        h('div.agent-chat-hint', null, 'There are none yet.'),
       );
       return;
     }
     this.servers.replaceChildren(
-      ...servers.map(server => {
+      ...servers.map((server) => {
         const { name, status, error, scope, tools, signInHint } = server;
         const labels = {
           connected: tools ? `${tools.length} tools` : 'Connected',
           disabled: 'Off',
           failed: 'Failed',
           'needs-auth': 'Needs sign-in',
-          pending: 'Connecting…'
+          pending: 'Connecting…',
         };
         return h(
           'div.agent-chat-server',
@@ -185,15 +189,16 @@ module.exports = class SettingsPanel {
           h(
             'label',
             null,
-            server.canToggle && h('input.input-toggle', {
-              type: 'checkbox',
-              checked: status !== 'disabled',
-              onChange: ({ target }) =>
-                this.changeServer(() =>
-                  this.session.setMcpServerEnabled(name, target.checked)
-                )
-            }),
-            h('span.agent-chat-server-name', { title: scope }, name)
+            server.canToggle &&
+              h('input.input-toggle', {
+                type: 'checkbox',
+                checked: status !== 'disabled',
+                onChange: ({ target }) =>
+                  this.changeServer(() =>
+                    this.session.setMcpServerEnabled(name, target.checked),
+                  ),
+              }),
+            h('span.agent-chat-server-name', { title: scope }, name),
           ),
           h(`span.agent-chat-server-status.${status}`, null, labels[status]),
           server.canReconnect &&
@@ -202,25 +207,20 @@ module.exports = class SettingsPanel {
               'aria-label': `Reconnect ${name}`,
               title: 'Reconnect',
               onClick: () =>
-                this.changeServer(() => this.session.reconnectMcpServer(name))
+                this.changeServer(() => this.session.reconnectMcpServer(name)),
             }),
           server.canRemove &&
             h('button.agent-chat-icon-button.icon.icon-trashcan', {
               'aria-label': `Remove ${name}`,
               title: 'Remove',
-              onClick: () => this.removeServer(name, scope)
+              onClick: () => this.removeServer(name, scope),
             }),
           status === 'failed' &&
             error &&
             h('div.agent-chat-hint.error', null, error),
-          status === 'needs-auth' &&
-            h(
-              'div.agent-chat-hint',
-              null,
-              signInHint
-            )
+          status === 'needs-auth' && h('div.agent-chat-hint', null, signInHint),
         );
-      })
+      }),
     );
   }
 
@@ -241,30 +241,30 @@ module.exports = class SettingsPanel {
       {
         message: `Remove the MCP server ${name}?`,
         detail: `This removes it from the configuration of ${this.session.constructor.label}.`,
-        buttons: ['Remove', 'Cancel']
+        buttons: ['Remove', 'Cancel'],
       },
-      response => {
+      (response) => {
         if (response !== 0 || this.destroyed) return;
         this.changeServer(() => this.session.removeMcpServer({ name, scope }));
-      }
+      },
     );
   }
 
   buildServerForm() {
     const name = h('input.input-text.native-key-bindings', {
       type: 'text',
-      placeholder: 'Name'
+      placeholder: 'Name',
     });
     const target = h('input.input-text.native-key-bindings', {
       type: 'text',
-      placeholder: 'URL or command'
+      placeholder: 'URL or command',
     });
     const scope = h(
       'select.input-select',
       { 'aria-label': 'Where to add it' },
       this.session.state.features.mcpScopes.map(([value, label]) =>
-        h('option', { value }, label)
-      )
+        h('option', { value }, label),
+      ),
     );
     const add = h(
       'button.btn',
@@ -277,18 +277,19 @@ module.exports = class SettingsPanel {
             await this.session.addMcpServer({
               name: name.value.trim(),
               target: target.value.trim(),
-              scope: scope.value
+              scope: scope.value,
             });
             added = true;
           });
           if (added) name.value = target.value = '';
           refresh();
-        }
+        },
       },
-      'Add server'
+      'Add server',
     );
     const refresh = () => {
-      add.disabled = !/^[\w-]+$/.test(name.value.trim()) || !target.value.trim();
+      add.disabled =
+        !/^[\w-]+$/.test(name.value.trim()) || !target.value.trim();
     };
     name.addEventListener('input', refresh);
     target.addEventListener('input', refresh);
@@ -299,8 +300,8 @@ module.exports = class SettingsPanel {
 function buildSelect({ label, value, options, onChange }) {
   const select = h(
     'select.input-select',
-    { onChange: event => onChange(event.target.value) },
-    options.map(([value, label]) => h('option', { value }, label))
+    { onChange: (event) => onChange(event.target.value) },
+    options.map(([value, label]) => h('option', { value }, label)),
   );
   select.value = value;
   return h('label.agent-chat-setting', null, h('span', null, label), select);
@@ -313,8 +314,8 @@ function buildToggle(key, label) {
     h('input.input-toggle', {
       type: 'checkbox',
       checked: atom.config.get(key),
-      onChange: event => atom.config.set(key, event.target.checked)
+      onChange: (event) => atom.config.set(key, event.target.checked),
     }),
-    label
+    label,
   );
 }

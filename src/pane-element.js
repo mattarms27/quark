@@ -32,14 +32,12 @@ class PaneElement extends HTMLElement {
   }
 
   subscribeToDOMEvents() {
-    const handleFocus = event => {
-      if (
-        !(
-          this.isActivating ||
-          this.model.isDestroyed() ||
-          this.contains(event.relatedTarget)
-        )
-      ) {
+    const handleFocus = (event) => {
+      if (!(
+        this.isActivating ||
+        this.model.isDestroyed() ||
+        this.contains(event.relatedTarget)
+      )) {
         this.model.focus();
       }
       if (event.target !== this) return;
@@ -49,21 +47,21 @@ class PaneElement extends HTMLElement {
         event.stopPropagation();
       }
     };
-    const handleBlur = event => {
+    const handleBlur = (event) => {
       if (!this.contains(event.relatedTarget)) {
         this.model.blur();
       }
     };
-    const handleDragOver = event => {
+    const handleDragOver = (event) => {
       event.preventDefault();
       event.stopPropagation();
     };
-    const handleDrop = event => {
+    const handleDrop = (event) => {
       event.preventDefault();
       event.stopPropagation();
       this.getModel().activate();
-      const pathsToOpen = [...event.dataTransfer.files].map(file =>
-        webUtils.getPathForFile(file)
+      const pathsToOpen = [...event.dataTransfer.files].map((file) =>
+        webUtils.getPathForFile(file),
       );
       if (pathsToOpen.length > 0) {
         this.applicationDelegate.open({ pathsToOpen, here: true });
@@ -81,29 +79,29 @@ class PaneElement extends HTMLElement {
     this.applicationDelegate = applicationDelegate;
     if (this.views == null) {
       throw new Error(
-        'Must pass a views parameter when initializing PaneElements'
+        'Must pass a views parameter when initializing PaneElements',
       );
     }
     if (this.applicationDelegate == null) {
       throw new Error(
-        'Must pass an applicationDelegate parameter when initializing PaneElements'
+        'Must pass an applicationDelegate parameter when initializing PaneElements',
       );
     }
     this.subscriptions.add(this.model.onDidActivate(this.activated.bind(this)));
     this.subscriptions.add(
-      this.model.observeActive(this.activeStatusChanged.bind(this))
+      this.model.observeActive(this.activeStatusChanged.bind(this)),
     );
     this.subscriptions.add(
-      this.model.observeActiveItem(this.activeItemChanged.bind(this))
+      this.model.observeActiveItem(this.activeItemChanged.bind(this)),
     );
     this.subscriptions.add(
-      this.model.onDidRemoveItem(this.itemRemoved.bind(this))
+      this.model.onDidRemoveItem(this.itemRemoved.bind(this)),
     );
     this.subscriptions.add(
-      this.model.onDidDestroy(this.paneDestroyed.bind(this))
+      this.model.onDidDestroy(this.paneDestroyed.bind(this)),
     );
     this.subscriptions.add(
-      this.model.observeFlexScale(this.flexScaleChanged.bind(this))
+      this.model.observeFlexScale(this.flexScaleChanged.bind(this)),
     );
     return this;
   }
@@ -225,5 +223,5 @@ function createPaneElement() {
 window.customElements.define('atom-pane', PaneElement);
 
 module.exports = {
-  createPaneElement
+  createPaneElement,
 };

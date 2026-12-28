@@ -11,8 +11,7 @@ import { marked } from 'marked';
 import path from 'path';
 import { shell } from 'electron';
 
-const renderMarkdown = text =>
-  createDOMPurify().sanitize(marked.parse(text));
+const renderMarkdown = (text) => createDOMPurify().sanitize(marked.parse(text));
 
 export default class DeprecationCopView {
   constructor({ uri }) {
@@ -21,14 +20,14 @@ export default class DeprecationCopView {
     this.subscriptions.add(
       Grim.on('updated', () => {
         etch.update(this);
-      })
+      }),
     );
     // TODO: Remove conditional when the new StyleManager deprecation APIs reach stable.
     if (atom.styles.onDidUpdateDeprecations) {
       this.subscriptions.add(
         atom.styles.onDidUpdateDeprecations(() => {
           etch.update(this);
-        })
+        }),
       );
     }
     etch.initialize(this);
@@ -51,8 +50,8 @@ export default class DeprecationCopView {
         },
         'core:move-to-bottom': () => {
           this.scrollToBottom();
-        }
-      })
+        },
+      }),
     );
   }
 
@@ -60,7 +59,7 @@ export default class DeprecationCopView {
     return {
       deserializer: this.constructor.name,
       uri: this.getURI(),
-      version: 1
+      version: 1,
     };
   }
 
@@ -104,18 +103,18 @@ export default class DeprecationCopView {
     if (packageNames.length === 0) {
       return <li className="list-item">No deprecated calls</li>;
     } else {
-      return packageNames.sort().map(packageName => (
+      return packageNames.sort().map((packageName) => (
         <li className="deprecation list-nested-item collapsed">
           <div
             className="deprecation-info list-item"
-            onclick={event =>
+            onclick={(event) =>
               event.target.parentElement.classList.toggle('collapsed')
             }
           >
             <span className="text-highlight">{packageName || 'atom core'}</span>
             <span>{` (${_.pluralize(
               deprecationsByPackageName[packageName].length,
-              'deprecation'
+              'deprecation',
             )})`}</span>
           </div>
 
@@ -132,7 +131,7 @@ export default class DeprecationCopView {
                   {this.renderIssueURLIfNeeded(
                     packageName,
                     deprecation,
-                    this.buildIssueURL(packageName, deprecation, stack)
+                    this.buildIssueURL(packageName, deprecation, stack),
                   )}
                   <div className="stack-trace">
                     {stack.map(({ functionName, location }) => (
@@ -142,7 +141,7 @@ export default class DeprecationCopView {
                         <a
                           className="stack-line-location"
                           href={location}
-                          onclick={event => {
+                          onclick={(event) => {
                             event.preventDefault();
                             this.openLocation(location);
                           }}
@@ -153,7 +152,7 @@ export default class DeprecationCopView {
                     ))}
                   </div>
                 </li>
-              )
+              ),
             )}
           </ul>
         </li>
@@ -162,16 +161,17 @@ export default class DeprecationCopView {
   }
 
   renderDeprecatedSelectors() {
-    const deprecationsByPackageName = this.getDeprecatedSelectorsByPackageName();
+    const deprecationsByPackageName =
+      this.getDeprecatedSelectorsByPackageName();
     const packageNames = Object.keys(deprecationsByPackageName);
     if (packageNames.length === 0) {
       return <li className="list-item">No deprecated selectors</li>;
     } else {
-      return packageNames.map(packageName => (
+      return packageNames.map((packageName) => (
         <li className="deprecation list-nested-item collapsed">
           <div
             className="deprecation-info list-item"
-            onclick={event =>
+            onclick={(event) =>
               event.target.parentElement.classList.toggle('collapsed')
             }
           >
@@ -184,7 +184,7 @@ export default class DeprecationCopView {
               ({ packagePath, sourcePath, deprecation }) => {
                 const relativeSourcePath = path.relative(
                   packagePath,
-                  sourcePath
+                  sourcePath,
                 );
                 const issueTitle = `Deprecated selector in \`${relativeSourcePath}\``;
                 const issueBody = `In \`${relativeSourcePath}\`: \n\n${
@@ -195,7 +195,7 @@ export default class DeprecationCopView {
                     <a
                       className="source-url"
                       href={sourcePath}
-                      onclick={event => {
+                      onclick={(event) => {
                         event.preventDefault();
                         this.openLocation(sourcePath);
                       }}
@@ -212,13 +212,13 @@ export default class DeprecationCopView {
                         {this.renderSelectorIssueURLIfNeeded(
                           packageName,
                           issueTitle,
-                          issueBody
+                          issueBody,
                         )}
                       </li>
                     </ul>
                   </li>
                 );
-              }
+              },
             )}
           </ul>
         </li>
@@ -234,7 +234,7 @@ export default class DeprecationCopView {
             <button
               className="btn disable-package"
               data-package-name={packageName}
-              onclick={event => {
+              onclick={(event) => {
                 event.preventDefault();
                 this.disablePackage(packageName);
               }}
@@ -260,7 +260,7 @@ export default class DeprecationCopView {
     const repoURL = this.getRepoURL(packageName);
     if (repoURL) {
       const issueURL = `${repoURL}/issues/new?title=${this.encodeURI(
-        issueTitle
+        issueTitle,
       )}&body=${this.encodeURI(issueBody)}`;
       return (
         <div className="btn-toolbar">
@@ -269,7 +269,7 @@ export default class DeprecationCopView {
             data-issue-title={issueTitle}
             data-repo-url={repoURL}
             data-issue-url={issueURL}
-            onclick={event => {
+            onclick={(event) => {
               event.preventDefault();
               this.openIssueURL(repoURL, issueURL, issueTitle);
             }}
@@ -294,7 +294,7 @@ export default class DeprecationCopView {
             data-issue-title={issueTitle}
             data-repo-url={repoURL}
             data-issue-url={issueURL}
-            onclick={event => {
+            onclick={(event) => {
               event.preventDefault();
               this.openIssueURL(repoURL, issueURL, issueTitle);
             }}
@@ -317,7 +317,7 @@ export default class DeprecationCopView {
         .join('\n');
       const body = `${deprecation.getMessage()}\n\`\`\`\n${stacktrace}\n\`\`\``;
       return `${repoURL}/issues/new?title=${encodeURI(title)}&body=${encodeURI(
-        body
+        body,
       )}`;
     } else {
       return null;
@@ -346,9 +346,9 @@ export default class DeprecationCopView {
         method: 'GET',
         headers: {
           Accept: 'application/vnd.github.v3+json',
-          'Content-Type': 'application/json'
-        }
-      }
+          'Content-Type': 'application/json',
+        },
+      },
     );
 
     if (response.ok) {
@@ -370,7 +370,7 @@ export default class DeprecationCopView {
     let encodedUrl = encodeURIComponent(url).substr(0, 5000); // is.gd has 5000 char limit
     let incompletePercentEncoding = encodedUrl.indexOf(
       '%',
-      encodedUrl.length - 2
+      encodedUrl.length - 2,
     );
     if (incompletePercentEncoding >= 0) {
       // Handle an incomplete % encoding cut-off
@@ -380,7 +380,7 @@ export default class DeprecationCopView {
     let result = await fetch('https://is.gd/create.php?format=simple', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: `url=${encodedUrl}`
+      body: `url=${encodedUrl}`,
     });
 
     return result.text();
@@ -450,7 +450,7 @@ export default class DeprecationCopView {
         deprecatedSelectorsByPackageName[packageName].push({
           packagePath,
           sourcePath,
-          deprecation
+          deprecation,
         });
       }
     }

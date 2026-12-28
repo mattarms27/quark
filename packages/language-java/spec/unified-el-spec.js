@@ -254,8 +254,11 @@ describe('Unified expression language grammar', function () {
     });
 
     it('parses the null literal', function () {
-      let tokens;
-      return ({ tokens } = grammar.tokenizeLine('null'));
+      const { tokens } = grammar.tokenizeLine('null');
+      expect(tokens[0]).toEqual({
+        value: 'null',
+        scopes: ['source.java.el', 'constant.null.java.el'],
+      });
     });
 
     it('parses numeric literals', function () {

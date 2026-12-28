@@ -73,9 +73,7 @@ describe('TreeView', function () {
   beforeEach(() => {
     spyOn(webUtils, 'getPathForFile').andCallFake(({ path }) => path);
     // Don't fill up the trash of whoever runs the specs
-    spyOn(shell, 'trashItem').andCallFake(async (path) =>
-      fs.removeSync(path),
-    );
+    spyOn(shell, 'trashItem').andCallFake(async (path) => fs.removeSync(path));
   });
 
   const selectEntry = (pathToSelect) =>
@@ -97,9 +95,6 @@ describe('TreeView', function () {
     waitForPackageActivation();
 
     return runs(function () {
-      const moduleInstance = atom.packages
-        .getActivePackage('tree-view')
-        .mainModule.getTreeViewInstance();
       treeView = atom.workspace.getLeftDock().getActivePaneItem();
       const files = treeView.element.querySelectorAll('.file');
       root1 = treeView.roots[0];
@@ -850,10 +845,9 @@ describe('TreeView', function () {
           treeView.focus();
 
           waitForWorkspaceOpenEvent(function () {
-            let r;
-            return (r = sampleJs.dispatchEvent(
+            return sampleJs.dispatchEvent(
               new MouseEvent('click', { bubbles: true, detail: 1 }),
-            ));
+            );
           });
 
           return runs(
@@ -1028,7 +1022,9 @@ describe('TreeView', function () {
 
         const children = root1.querySelectorAll('.directory');
         expect(children.length).toBeGreaterThan(0);
-        return Array.from(children).map((child) => expect(child).toHaveClass('expanded'));
+        return Array.from(children).map((child) =>
+          expect(child).toHaveClass('expanded'),
+        );
       }));
 
     return describe('when the directory is expanded', function () {
@@ -1576,7 +1572,9 @@ describe('TreeView', function () {
 
           const children = root1.querySelectorAll('.directory');
           expect(children.length).toBeGreaterThan(0);
-          return Array.from(children).map((child) => expect(child).toHaveClass('expanded'));
+          return Array.from(children).map((child) =>
+            expect(child).toHaveClass('expanded'),
+          );
         }));
 
       return describe('when a file is selected and ordered to recursively expand', () =>
@@ -3722,7 +3720,6 @@ describe('TreeView', function () {
         });
 
         it("opens a move dialog with the folder's current path populated", function () {
-          const extension = path.extname(dirPath);
           expect(moveDialog.element).toExist();
           expect(moveDialog.promptText.textContent).toBe(
             'Enter the new path for the directory.',
@@ -5148,7 +5145,8 @@ describe('TreeView', function () {
 
           waitsFor(
             'onEntryDeleted to be called',
-            () => callback.mostRecentCall.args?.[0].pathToDelete === pathToDelete,
+            () =>
+              callback.mostRecentCall.args?.[0].pathToDelete === pathToDelete,
           );
 
           return runs(() =>
@@ -7952,9 +7950,6 @@ describe('Icon class handling', () =>
 
     return runs(function () {
       jasmine.attachToDOM(workspaceElement);
-      const treeView = atom.packages
-        .getActivePackage('tree-view')
-        .mainModule.getTreeViewInstance();
       let files = workspaceElement.querySelectorAll('li[is="tree-view-file"]');
 
       expect(files[0].fileName.className).toBe(

@@ -1,10 +1,9 @@
-let MoveDialog;
 const path = require('path');
 const fs = require('fs-plus');
 const Dialog = require('./dialog');
 const { repoForPath } = require('./helpers');
 
-module.exports = MoveDialog = class MoveDialog extends Dialog {
+module.exports = class MoveDialog extends Dialog {
   constructor(initialPath, { willMove, onMove, onMoveFailed }) {
     let prompt;
     if (fs.isDirectorySync(initialPath)) {

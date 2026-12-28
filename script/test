@@ -19,14 +19,14 @@ const root = path.resolve(__dirname, '..');
 const TIMEOUT = 5 * 60 * 1000;
 const CONCURRENCY = Math.max(1, Math.floor(os.cpus().length / 2));
 
-const listSpecs = directory =>
+const listSpecs = (directory) =>
   fs
     .readdirSync(path.join(root, directory))
-    .filter(name => /-spec\.js$/.test(name))
-    .map(name => path.join(directory, name));
+    .filter((name) => /-spec\.js$/.test(name))
+    .map((name) => path.join(directory, name));
 
 const coreSuites = () => ['spec/main-process', ...listSpecs('spec')];
-const packageSuites = name => {
+const packageSuites = (name) => {
   const directory = path.join('packages', name, 'spec');
   return fs.existsSync(path.join(root, directory)) ? listSpecs(directory) : [];
 };
@@ -36,7 +36,7 @@ function resolveSuites(names) {
     const packages = fs.readdirSync(path.join(root, 'packages'));
     return [...coreSuites(), ...packages.flatMap(packageSuites)];
   }
-  return names.flatMap(name => {
+  return names.flatMap((name) => {
     if (name === 'core') return coreSuites();
     const suites = packageSuites(name);
     return suites.length > 0 ? suites : [path.relative(root, name)];
@@ -44,7 +44,7 @@ function resolveSuites(names) {
 }
 
 function run(suite) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     const home = fs.mkdtempSync(path.join(os.tmpdir(), 'quark-test-'));
     const env = { ...process.env, ATOM_HOME: home };
     delete env.ELECTRON_RUN_AS_NODE;
@@ -53,19 +53,18 @@ function run(suite) {
     if (suite === 'spec/main-process') args.push('--main-process');
     const child = spawn(electron, [...args, path.join(root, suite)], {
       cwd: root,
-      env
+      env,
     });
 
     let output = '';
-    child.stdout.on('data', data => (output += data));
-    child.stderr.on('data', data => (output += data));
+    child.stdout.on('data', (data) => (output += data));
+    child.stderr.on('data', (data) => (output += data));
     const timer = setTimeout(() => child.kill('SIGKILL'), TIMEOUT);
     child.on('close', (code, signal) => {
       clearTimeout(timer);
       fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 });
       // A suite that quits early can still exit with 0.
-      const [summary] =
-        output.match(/\d+ tests?, .*|\d+ passing.*/) || [];
+      const [summary] = output.match(/\d+ tests?, .*|\d+ passing.*/) || [];
       const passed = code === 0 && summary != null;
       resolve({ suite, output, passed, summary, signal });
     });
@@ -83,7 +82,9 @@ async function main() {
       results.push(result);
       const summary = result.summary || result.signal || 'did not finish';
       const mark = result.passed ? 'ok  ' : 'FAIL';
-      console.log(`${mark} ${results.length}/${total} ${result.suite} (${summary})`);
+      console.log(
+        `${mark} ${results.length}/${total} ${result.suite} (${summary})`,
+      );
     }
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, work));
@@ -92,7 +93,10 @@ async function main() {
   if (process.env.TEST_LOG_DIR) {
     for (const { suite, output } of results) {
       const name = suite.replace(/[\\/]/g, '__');
-      fs.writeFileSync(path.join(process.env.TEST_LOG_DIR, `${name}.log`), output);
+      fs.writeFileSync(
+        path.join(process.env.TEST_LOG_DIR, `${name}.log`),
+        output,
+      );
     }
   } else {
     for (const { suite, output } of failed) {

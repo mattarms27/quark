@@ -12,7 +12,7 @@ module.exports = class SyntaxScopeMap {
   }
 
   addSelector(selector, result) {
-    parser(parseResult => {
+    parser((parseResult) => {
       for (let selectorNode of parseResult.nodes) {
         let currentTable = null;
         let currentIndexValue = null;
@@ -35,7 +35,7 @@ module.exports = class SyntaxScopeMap {
               }
               break;
 
-            case 'string':
+            case 'string': {
               if (!currentTable) currentTable = this.anonymousScopeTable;
               const value = termNode.value.slice(1, -1).replace(/\\"/g, '"');
               if (!currentTable[value]) currentTable[value] = {};
@@ -48,6 +48,7 @@ module.exports = class SyntaxScopeMap {
                 currentIndexValue = null;
               }
               break;
+            }
 
             case 'universal':
               if (currentTable) {
@@ -55,9 +56,8 @@ module.exports = class SyntaxScopeMap {
                 currentTable = currentTable['*'];
               } else {
                 if (!this.namedScopeTable['*']) {
-                  this.namedScopeTable['*'] = this.anonymousScopeTable[
-                    '*'
-                  ] = {};
+                  this.namedScopeTable['*'] = this.anonymousScopeTable['*'] =
+                    {};
                 }
                 currentTable = this.namedScopeTable['*'];
               }

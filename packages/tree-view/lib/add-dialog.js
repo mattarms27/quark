@@ -1,10 +1,9 @@
-let AddDialog;
 const path = require('path');
 const fs = require('fs-plus');
 const Dialog = require('./dialog');
 const { repoForPath } = require('./helpers');
 
-module.exports = AddDialog = class AddDialog extends Dialog {
+module.exports = class AddDialog extends Dialog {
   constructor(initialPath, isCreatingFile) {
     let directoryPath;
     if (fs.isFileSync(initialPath)) {

@@ -1,7 +1,6 @@
-let SelectionCountView;
 const _ = require('underscore-plus');
 
-module.exports = SelectionCountView = class SelectionCountView {
+module.exports = class SelectionCountView {
   constructor() {
     let left;
     this.element = document.createElement('status-bar-selection');

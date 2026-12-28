@@ -17,7 +17,7 @@ describe('Agent sidecar terminal', () => {
     }
     return result;
   };
-  const type = data => terminalView().terminal.input(data);
+  const type = (data) => terminalView().terminal.input(data);
   const until = async (description, condition) => {
     const end = performance.now() + 15000;
     while (!condition()) {
@@ -25,7 +25,7 @@ describe('Agent sidecar terminal', () => {
         const view = terminalView();
         throw new Error(`${description}: ${view ? text() : 'no terminal'}`);
       }
-      await new Promise(resolve => window.realSetTimeout(resolve, 20));
+      await new Promise((resolve) => window.realSetTimeout(resolve, 20));
     }
   };
 
@@ -34,7 +34,7 @@ describe('Agent sidecar terminal', () => {
     window.realSetTimeout = window.setTimeout;
 
     directory = fs.realpathSync(
-      fs.mkdtempSync(path.join(os.tmpdir(), 'terminal-'))
+      fs.mkdtempSync(path.join(os.tmpdir(), 'terminal-')),
     );
     atom.project.setPaths([directory]);
     spyOnProcessShell();
@@ -44,9 +44,9 @@ describe('Agent sidecar terminal', () => {
     workspaceElement.style.height = '500px';
     jasmine.attachToDOM(workspaceElement);
 
-    terminal = (await atom.packages.activatePackage(
-      'agent-sidecar-terminal'
-    )).mainModule.provideTerminal();
+    terminal = (
+      await atom.packages.activatePackage('agent-sidecar-terminal')
+    ).mainModule.provideTerminal();
     const { mainModule } = await atom.packages.activatePackage('agent-sidecar');
     sidecar = mainModule.sidecar;
   });
@@ -68,7 +68,9 @@ describe('Agent sidecar terminal', () => {
     open();
     await until('no size', () => terminalView().shell.started);
     type('echo "in $(pwd -P) with $((40 + 2)) [$ELECTRON_RUN_AS_NODE]"\r');
-    await until('no output', () => text().includes(`in ${directory} with 42 []`));
+    await until('no output', () =>
+      text().includes(`in ${directory} with 42 []`),
+    );
   });
 
   it('tells the shell its size', async () => {
@@ -80,7 +82,7 @@ describe('Agent sidecar terminal', () => {
     await until('not resized', () => terminal.cols !== cols);
     type('echo "size: $(stty size)"\r');
     await until('wrong size', () =>
-      text().includes(`size: ${terminal.rows} ${terminal.cols}`)
+      text().includes(`size: ${terminal.rows} ${terminal.cols}`),
     );
   });
 
@@ -119,10 +121,10 @@ describe('Agent sidecar terminal', () => {
 
     atom.commands.dispatch(workspaceElement, 'agent-sidecar:kill-session');
     const confirmation = workspaceElement.querySelector(
-      '.agent-sidecar-confirmation'
+      '.agent-sidecar-confirmation',
     );
     expect(confirmation.textContent).toContain(
-      'Any active processes running in the terminal will be terminated.'
+      'Any active processes running in the terminal will be terminated.',
     );
     expect(isRunning()).toBe(true);
     confirmation.querySelector('.btn-error').click();
@@ -165,7 +167,7 @@ describe('Agent sidecar terminal', () => {
     };
     const untilPrompt = async () => {
       while (!(await isAtPrompt())) {
-        await new Promise(resolve => window.realSetTimeout(resolve, 20));
+        await new Promise((resolve) => window.realSetTimeout(resolve, 20));
       }
     };
 
@@ -173,12 +175,12 @@ describe('Agent sidecar terminal', () => {
       const writes = [];
       const result = terminal.run({
         command: 'echo "ran $((40 + 2)) 🎉"',
-        cwd: directory
+        cwd: directory,
       });
       expect(sidecar.getActiveTool().id).toBe('terminal');
       const { shell } = terminalView();
       const { write } = shell;
-      shell.write = data => {
+      shell.write = (data) => {
         writes.push(data);
         write.call(shell, data);
       };
@@ -216,7 +218,9 @@ describe('Agent sidecar terminal', () => {
       await terminal.run({ command: 'sleep 100' });
       const second = terminal.run({ command: 'echo "ran $((40 + 2))"' });
       await until('not asked', confirmation);
-      expect(confirmation().textContent).toContain('“sleep 100” is still running');
+      expect(confirmation().textContent).toContain(
+        '“sleep 100” is still running',
+      );
       confirmation().querySelector('.btn-error').click();
       expect(await second).toBe(true);
       await until('no output', () => text().includes('ran 42'));
@@ -224,7 +228,7 @@ describe('Agent sidecar terminal', () => {
 
     it('stops programs that ignore being interrupted', async () => {
       await terminal.run({
-        command: `perl -e '$SIG{INT} = "IGNORE"; $| = 1; print "up\\n"; sleep 100'`
+        command: `perl -e '$SIG{INT} = "IGNORE"; $| = 1; print "up\\n"; sleep 100'`,
       });
       await until('not started', () => /\nup/.test(text()));
       const second = terminal.run({ command: 'echo "ran $((40 + 2))"' });
@@ -253,7 +257,7 @@ describe('Agent sidecar terminal', () => {
           keyCode: key.toUpperCase().charCodeAt(0),
           bubbles: true,
           cancelable: true,
-          ...options
+          ...options,
         });
         terminalView().terminal.textarea.dispatchEvent(event);
         return event;
@@ -288,13 +292,16 @@ describe('Agent sidecar terminal', () => {
     open();
     await until('no size', () => terminalView().shell.started);
     const subscription = atom.themes.onDidChangeActiveThemes(() =>
-      terminalView().element.style.setProperty('--terminal-background', '#123456')
+      terminalView().element.style.setProperty(
+        '--terminal-background',
+        '#123456',
+      ),
     );
     atom.themes.emitter.emit('did-change-active-themes');
     subscription.dispose();
     await until(
       'old color',
-      () => terminalView().terminal.options.theme.background === '#123456'
+      () => terminalView().terminal.options.theme.background === '#123456',
     );
   });
 

@@ -12,7 +12,7 @@ const TOOL_NAMES = {
   fetch: 'WebFetch',
   move: 'Move',
   read: 'Read',
-  search: 'Grep'
+  search: 'Grep',
 };
 
 // A conversation with an agent that speaks the Agent Client Protocol.
@@ -33,8 +33,8 @@ module.exports = class AcpSession extends Session {
         fs: { readTextFile: false, writeTextFile: false },
         terminal: false,
         elicitation: { form: {} },
-        session: { compaction: {} }
-      }
+        session: { compaction: {} },
+      },
     });
 
     const parameters = { cwd: this.cwd, mcpServers: [] };
@@ -43,13 +43,13 @@ module.exports = class AcpSession extends Session {
       try {
         response = await process.request('session/resume', {
           ...parameters,
-          sessionId: this.sessionId
+          sessionId: this.sessionId,
         });
       } catch (error) {
         if (this.process !== process) return;
         this.addNotice(
           'warning',
-          `${this.constructor.label} has forgotten this conversation, so it starts over.`
+          `${this.constructor.label} has forgotten this conversation, so it starts over.`,
         );
       }
     }
@@ -74,29 +74,33 @@ module.exports = class AcpSession extends Session {
 
   // The agent decides what can be chosen, which can depend on other choices.
   updateOptions(configOptions) {
-    const find = category => {
-      const option = configOptions.find(option => option.category === category);
+    const find = (category) => {
+      const option = configOptions.find(
+        (option) => option.category === category,
+      );
       if (!option) return { currentValue: null, options: [] };
-      const options = option.options.flatMap(entry => entry.options || [entry]);
+      const options = option.options.flatMap(
+        (entry) => entry.options || [entry],
+      );
       return { ...option, options };
     };
     this.options = {
       model: find('model'),
       mode: find('mode'),
-      effort: find('thought_level')
+      effort: find('thought_level'),
     };
     const { model, mode, effort } = this.options;
     this.setState({
-      models: model.options.map(option => this.describeModel(option)),
+      models: model.options.map((option) => this.describeModel(option)),
       model: model.currentValue,
       modes: mode.options.map(({ value, name, description }) => ({
         value,
         label: name,
-        description
+        description,
       })),
       mode: mode.currentValue,
       efforts: effort.options.map(({ value }) => value),
-      effort: effort.currentValue
+      effort: effort.currentValue,
     });
   }
 
@@ -122,7 +126,7 @@ module.exports = class AcpSession extends Session {
         this.planItem = null;
         const { stopReason } = await process.request('session/prompt', {
           sessionId: this.sessionId,
-          prompt: [{ type: 'text', text: this.queue.shift() }]
+          prompt: [{ type: 'text', text: this.queue.shift() }],
         });
         this.finishTurn();
         this.handleStop(stopReason);
@@ -150,13 +154,13 @@ module.exports = class AcpSession extends Session {
     } else if (reason === 'cancelled') {
       this.addNotice(
         'info',
-        `${this.constructor.label} stopped, because that was not allowed.`
+        `${this.constructor.label} stopped, because that was not allowed.`,
       );
     } else if (reason !== 'end_turn') {
       const reasons = {
         max_tokens: 'The answer got too long.',
         max_turn_requests: 'It took too many steps.',
-        refusal: `${this.constructor.label} declined to answer this.`
+        refusal: `${this.constructor.label} declined to answer this.`,
       };
       this.addNotice('warning', reasons[reason] || `It stopped: ${reason}.`);
     }
@@ -185,12 +189,12 @@ module.exports = class AcpSession extends Session {
 
   async setOption(name, value, quietly) {
     const { id, options } = this.options[name];
-    if (!options.some(option => option.value === value)) return;
+    if (!options.some((option) => option.value === value)) return;
     const { process } = this;
     const set = async () => {
       const { configOptions } = await process.request(
         'session/set_config_option',
-        { sessionId: this.sessionId, configId: id, value }
+        { sessionId: this.sessionId, configId: id, value },
       );
       if (configOptions && this.process === process) {
         this.updateOptions(configOptions);
@@ -209,7 +213,7 @@ module.exports = class AcpSession extends Session {
     return {
       totalTokens: used,
       maxTokens: size,
-      percentage: (used / size) * 100
+      percentage: (used / size) * 100,
     };
   }
 
@@ -219,7 +223,7 @@ module.exports = class AcpSession extends Session {
         item.requestId,
         answers
           ? { action: 'accept', content: getContent(item.questions, answers) }
-          : { action: 'cancel' }
+          : { action: 'cancel' },
       );
       return;
     }
@@ -228,13 +232,13 @@ module.exports = class AcpSession extends Session {
       ? [always ? 'allow_always' : 'allow_once', 'allow_once', 'allow_always']
       : ['reject_once', 'reject_always'];
     const option = kinds
-      .map(kind => item.options.find(option => option.kind === kind))
+      .map((kind) => item.options.find((option) => option.kind === kind))
       .find(Boolean);
     this.process.respond(item.requestId, {
       outcome:
         stopped || !option
           ? { outcome: 'cancelled' }
-          : { outcome: 'selected', optionId: option.optionId }
+          : { outcome: 'selected', optionId: option.optionId },
     });
   }
 
@@ -256,7 +260,7 @@ module.exports = class AcpSession extends Session {
         options,
         always: options.some(({ kind }) => kind === 'allow_always')
           ? 'Always allow'
-          : null
+          : null,
       });
     } else if (method === 'elicitation/create' && params.mode === 'form') {
       this.addItem({
@@ -264,7 +268,7 @@ module.exports = class AcpSession extends Session {
         kind: 'question',
         requestId: id,
         input: {},
-        questions: getQuestions(params.requestedSchema)
+        questions: getQuestions(params.requestedSchema),
       });
     } else {
       this.process.respondWithError(id, 'This is not supported.');
@@ -301,7 +305,7 @@ module.exports = class AcpSession extends Session {
       case 'usage_update':
         this.setState({
           context: { used: update.used, size: update.size },
-          cost: update.cost || null
+          cost: update.cost || null,
         });
         break;
       case 'available_commands_update':
@@ -310,9 +314,9 @@ module.exports = class AcpSession extends Session {
             ({ name, description, input }) => ({
               name,
               description,
-              argumentHint: (input && input.hint) || ''
-            })
-          )
+              argumentHint: (input && input.hint) || '',
+            }),
+          ),
         });
         break;
       case 'config_option_update':
@@ -335,7 +339,7 @@ module.exports = class AcpSession extends Session {
   // Show what other agents do as the progress of the tool that started them.
   countStep({ title }) {
     const running = [...this.tools.values()].filter(
-      ({ name, status }) => name === 'Agent' && status === 'running'
+      ({ name, status }) => name === 'Agent' && status === 'running',
     );
     const item =
       running.find(({ input }) => input.description === title) || running.pop();
@@ -345,7 +349,12 @@ module.exports = class AcpSession extends Session {
   addText(type, { content, messageId }) {
     if (content.type !== 'text') return;
     const last = this.items[this.items.length - 1];
-    if (last && last.streaming && last.type === type && last.messageId === messageId) {
+    if (
+      last &&
+      last.streaming &&
+      last.type === type &&
+      last.messageId === messageId
+    ) {
       this.updateItem(last, { text: last.text + content.text });
       return;
     }
@@ -375,25 +384,35 @@ module.exports = class AcpSession extends Session {
     const status = {
       in_progress: 'running',
       completed: 'done',
-      failed: 'failed'
+      failed: 'failed',
     }[update.status];
     if (status) changes.status = status;
 
     const content = update.content || [];
     const output = content
-      .filter(({ type, content }) => type === 'content' && content.type === 'text')
+      .filter(
+        ({ type, content }) => type === 'content' && content.type === 'text',
+      )
       .map(({ content }) => content.text)
       .join('\n');
     if (output) changes.output = output.slice(0, 20000);
     const diffs = content.filter(({ type }) => type === 'diff');
     if (diffs.length > 0) {
       changes.patch = diffs.flatMap(({ path, oldText, newText }) => {
-        const { hunks } = structuredPatch(path, path, oldText || '', newText, '', '', {
-          context: 3
-        });
+        const { hunks } = structuredPatch(
+          path,
+          path,
+          oldText || '',
+          newText,
+          '',
+          '',
+          {
+            context: 3,
+          },
+        );
         return hunks.map((hunk, index) => ({
           title: diffs.length > 1 && index === 0 ? path : undefined,
-          lines: hunk.lines.filter(line => line[0] !== '\\')
+          lines: hunk.lines.filter((line) => line[0] !== '\\'),
         }));
       });
     }
@@ -423,7 +442,7 @@ module.exports = class AcpSession extends Session {
 
   updatePlan(entries) {
     const input = {
-      todos: entries.map(({ content, status }) => ({ content, status }))
+      todos: entries.map(({ content, status }) => ({ content, status })),
     };
     if (this.planItem) {
       this.updateItem(this.planItem, { input });
@@ -433,7 +452,7 @@ module.exports = class AcpSession extends Session {
         type: 'tool',
         name: 'TodoWrite',
         input,
-        status: 'done'
+        status: 'done',
       });
     }
   }
@@ -445,7 +464,7 @@ module.exports = class AcpSession extends Session {
       this.setState({ activity: null });
       this.addNotice(
         'info',
-        'The conversation so far was summarized to free up context.'
+        'The conversation so far was summarized to free up context.',
       );
     } else if (status === 'failed') {
       this.setState({ activity: null });

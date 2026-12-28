@@ -8,7 +8,7 @@ describe('UIWatcher', () => {
   let uiWatcher = null;
 
   beforeEach(() =>
-    atom.packages.packageDirPaths.push(path.join(__dirname, 'fixtures'))
+    atom.packages.packageDirPaths.push(path.join(__dirname, 'fixtures')),
   );
 
   afterEach(() => uiWatcher && uiWatcher.destroy());
@@ -16,7 +16,7 @@ describe('UIWatcher', () => {
   describe("when a base theme's file changes", () => {
     beforeEach(() => {
       spyOn(atom.themes, 'resolveStylesheet').andReturn(
-        path.join(__dirname, 'fixtures', 'static', 'atom.less')
+        path.join(__dirname, 'fixtures', 'static', 'atom.less'),
       );
       uiWatcher = new UIWatcher();
     });
@@ -25,7 +25,7 @@ describe('UIWatcher', () => {
       spyOn(atom.themes, 'reloadBaseStylesheets');
 
       expect(uiWatcher.baseTheme.entities[0].getPath()).toContain(
-        `${path.sep}static${path.sep}`
+        `${path.sep}static${path.sep}`,
       );
 
       uiWatcher.baseTheme.entities[0].emitter.emit('did-change');
@@ -37,7 +37,7 @@ describe('UIWatcher', () => {
     const packagePath = path.join(
       __dirname,
       'fixtures',
-      'package-with-styles-folder'
+      'package-with-styles-folder',
     );
 
     await atom.packages.activatePackage(packagePath);
@@ -47,23 +47,23 @@ describe('UIWatcher', () => {
 
     expect(lastWatcher.entities.length).toBe(4);
     expect(lastWatcher.entities[0].getPath()).toBe(
-      path.join(packagePath, 'styles')
+      path.join(packagePath, 'styles'),
     );
     expect(lastWatcher.entities[1].getPath()).toBe(
-      path.join(packagePath, 'styles', '3.css')
+      path.join(packagePath, 'styles', '3.css'),
     );
     expect(lastWatcher.entities[2].getPath()).toBe(
-      path.join(packagePath, 'styles', 'sub', '1.css')
+      path.join(packagePath, 'styles', 'sub', '1.css'),
     );
     expect(lastWatcher.entities[3].getPath()).toBe(
-      path.join(packagePath, 'styles', 'sub', '2.less')
+      path.join(packagePath, 'styles', 'sub', '2.less'),
     );
   });
 
   describe('when a package stylesheet file changes', async () => {
     beforeEach(async () => {
       await atom.packages.activatePackage(
-        path.join(__dirname, 'fixtures', 'package-with-styles-manifest')
+        path.join(__dirname, 'fixtures', 'package-with-styles-manifest'),
       );
       uiWatcher = new UIWatcher();
     });
@@ -95,7 +95,7 @@ describe('UIWatcher', () => {
     beforeEach(async () => {
       atom.config.set('core.themes', [
         'theme-with-ui-variables',
-        'theme-with-multiple-imported-files'
+        'theme-with-multiple-imported-files',
       ]);
 
       await atom.themes.activateThemes();
@@ -111,7 +111,7 @@ describe('UIWatcher', () => {
       }
 
       for (const entity of uiWatcher.watchedThemes.get(
-        'theme-with-multiple-imported-files'
+        'theme-with-multiple-imported-files',
       ).entities) {
         if (entity.getPath().indexOf('variables') > -1) varEntity = entity;
       }
@@ -129,20 +129,20 @@ describe('UIWatcher', () => {
       expect(uiWatcher.watchedPackages.size).toBe(0);
 
       await atom.packages.activatePackage(
-        path.join(__dirname, 'fixtures', 'package-with-styles-folder')
+        path.join(__dirname, 'fixtures', 'package-with-styles-folder'),
       );
       expect(
-        uiWatcher.watchedPackages.get('package-with-styles-folder')
+        uiWatcher.watchedPackages.get('package-with-styles-folder'),
       ).not.toBeUndefined();
     });
 
     it('unwatches a package after it is deactivated', async () => {
       await atom.packages.activatePackage(
-        path.join(__dirname, 'fixtures', 'package-with-styles-folder')
+        path.join(__dirname, 'fixtures', 'package-with-styles-folder'),
       );
       uiWatcher = new UIWatcher();
       const watcher = uiWatcher.watchedPackages.get(
-        'package-with-styles-folder'
+        'package-with-styles-folder',
       );
       expect(watcher).not.toBeUndefined();
 
@@ -151,7 +151,7 @@ describe('UIWatcher', () => {
 
       await atom.packages.deactivatePackage('package-with-styles-folder');
       expect(
-        uiWatcher.watchedPackages.get('package-with-styles-folder')
+        uiWatcher.watchedPackages.get('package-with-styles-folder'),
       ).toBeUndefined();
       expect(uiWatcher.watchedPackages.size).toBe(0);
       expect(watcherDestructionSpy).toHaveBeenCalled();
@@ -162,7 +162,7 @@ describe('UIWatcher', () => {
       uiWatcher.destroy();
 
       await atom.packages.activatePackage(
-        path.join(__dirname, 'fixtures', 'package-with-styles-folder')
+        path.join(__dirname, 'fixtures', 'package-with-styles-folder'),
       );
       expect(uiWatcher.watchedPackages.size).toBe(0);
     });
@@ -173,7 +173,7 @@ describe('UIWatcher', () => {
     beforeEach(async () => {
       atom.config.set('core.themes', [
         'theme-with-syntax-variables',
-        'theme-with-index-less'
+        'theme-with-index-less',
       ]);
       await atom.themes.activateThemes();
       uiWatcher = new UIWatcher();
@@ -201,7 +201,7 @@ describe('UIWatcher', () => {
     beforeEach(async () => {
       atom.config.set('core.themes', [
         'theme-with-syntax-variables',
-        'theme-with-multiple-imported-files'
+        'theme-with-multiple-imported-files',
       ]);
 
       await atom.themes.activateThemes();
@@ -216,7 +216,7 @@ describe('UIWatcher', () => {
       spyOn(atom.themes, 'reloadBaseStylesheets');
 
       const watcher = uiWatcher.watchedThemes.get(
-        'theme-with-multiple-imported-files'
+        'theme-with-multiple-imported-files',
       );
 
       expect(watcher.entities.length).toBe(6);
@@ -234,7 +234,7 @@ describe('UIWatcher', () => {
 
       atom.config.set('core.themes', []);
       await conditionPromise(
-        () => !uiWatcher.watchedThemes['theme-with-multiple-imported-files']
+        () => !uiWatcher.watchedThemes['theme-with-multiple-imported-files'],
       );
     });
 
@@ -243,10 +243,10 @@ describe('UIWatcher', () => {
 
       atom.config.set('core.themes', [
         'theme-with-syntax-variables',
-        'theme-with-package-file'
+        'theme-with-package-file',
       ]);
       await conditionPromise(() =>
-        uiWatcher.watchedThemes.get('theme-with-package-file')
+        uiWatcher.watchedThemes.get('theme-with-package-file'),
       );
 
       pack = atom.themes.getActiveThemes()[0];

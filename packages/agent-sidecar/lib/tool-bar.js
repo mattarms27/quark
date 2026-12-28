@@ -30,10 +30,12 @@ module.exports = class ToolBar {
     this.buttons.classList.add('agent-sidecar-buttons');
     this.buttons.append(this.menuButton, this.closeButton);
     // Leave the focus where it is when a button is clicked.
-    this.buttons.addEventListener('mousedown', event => event.preventDefault());
+    this.buttons.addEventListener('mousedown', (event) =>
+      event.preventDefault(),
+    );
 
     this.resizeObserver = new ResizeObserver(() =>
-      requestAnimationFrame(() => this.updateWidth())
+      requestAnimationFrame(() => this.updateWidth()),
     );
     this.resizeObserver.observe(this.menuButton);
 
@@ -62,7 +64,7 @@ module.exports = class ToolBar {
     this.resizeObserver.observe(button);
 
     const command = atom.commands.add('atom-workspace', {
-      [`agent-sidecar:show-${id}`]: toggle
+      [`agent-sidecar:show-${id}`]: toggle,
     });
     return new Disposable(() => {
       command.dispose();
@@ -90,7 +92,7 @@ module.exports = class ToolBar {
     setLabel(
       this.menuButton,
       tool ? tool.name : 'Tools',
-      tool ? tool.icon : 'tools'
+      tool ? tool.icon : 'tools',
     );
 
     this.closeButton.hidden = !tool;
@@ -103,13 +105,13 @@ module.exports = class ToolBar {
     const activeTool = this.sidecar.getActiveTool();
     toggleMenu({
       button: this.menuButton,
-      items: this.sidecar.getTools().map(tool => ({
+      items: this.sidecar.getTools().map((tool) => ({
         label: tool.name,
         icon: tool.icon,
         status: this.sidecar.hasSession(tool) ? 'Running' : null,
         active: tool === activeTool,
-        onSelect: () => this.sidecar.open(tool)
-      }))
+        onSelect: () => this.sidecar.open(tool),
+      })),
     });
   }
 };

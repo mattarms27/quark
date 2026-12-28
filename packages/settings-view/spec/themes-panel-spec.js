@@ -1,8 +1,6 @@
 const path = require('path');
 const fs = require('fs');
 
-const CSON = require('season');
-
 const PackageManager = require('../lib/package-manager');
 const ThemesPanel = require('../lib/themes-panel');
 
@@ -25,7 +23,7 @@ describe('ThemesPanel', function () {
 
     return runs(function () {
       packageManager = new PackageManager();
-            panel = new ThemesPanel(settingsView, packageManager);
+      panel = new ThemesPanel(settingsView, packageManager);
 
       // Make updates synchronous
       return spyOn(panel, 'scheduleUpdateThemeConfig').andCallFake(function () {

@@ -20,7 +20,7 @@ const env = {
   // does the same).
   ATOM_DISABLE_SHELLING_OUT_FOR_ENVIRONMENT: 'true',
   ...process.env,
-  ATOM_DEV_RESOURCE_PATH: root
+  ATOM_DEV_RESOURCE_PATH: root,
 };
 delete env.ELECTRON_RUN_AS_NODE;
 
@@ -33,20 +33,20 @@ fs.mkdirSync(path.join(env.ATOM_HOME, 'electronUserData'), { recursive: true });
 const rebuild = spawnSync(
   process.execPath,
   [path.join(__dirname, 'rebuild-native')],
-  { stdio: 'inherit' }
+  { stdio: 'inherit' },
 );
 if (rebuild.status !== 0) process.exit(rebuild.status || 1);
 
 const child = spawn(
   require('electron'),
   [root, '--dev', '--foreground', ...process.argv.slice(2)],
-  { stdio: 'inherit', env }
+  { stdio: 'inherit', env },
 );
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => child.kill(signal));
 }
-child.on('error', error => {
+child.on('error', (error) => {
   throw error;
 });
-child.on('exit', code => process.exit(code === null ? 1 : code));
+child.on('exit', (code) => process.exit(code === null ? 1 : code));

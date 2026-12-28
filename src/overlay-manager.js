@@ -1,8 +1,7 @@
-let OverlayManager;
 const ElementResizeDetector = require('element-resize-detector');
 let elementResizeDetector = null;
 
-module.exports = OverlayManager = class OverlayManager {
+module.exports = class OverlayManager {
   constructor(presenter, container, views) {
     this.presenter = presenter;
     this.container = container;

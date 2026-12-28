@@ -17,8 +17,9 @@ module.exports = function renderDiff({ input, patch, isNew }) {
   } else {
     const removed = isNew ? '' : input.old_string;
     const added = input.new_string || input.content || input.new_source;
-    if (removed) removed.split('\n').forEach(line => lines.push(['removed', line]));
-    if (added) added.split('\n').forEach(line => lines.push(['added', line]));
+    if (removed)
+      removed.split('\n').forEach((line) => lines.push(['removed', line]));
+    if (added) added.split('\n').forEach((line) => lines.push(['added', line]));
   }
   if (lines.length === 0) return null;
 
@@ -28,15 +29,17 @@ module.exports = function renderDiff({ input, patch, isNew }) {
     null,
     lines
       .slice(0, MAXIMUM_LINES)
-      .map(([type, text]) => h(`div.agent-chat-line.${type}`, null, text || ' ')),
-    hidden > 0 && h('div.agent-chat-line.gap', null, `${hidden} more lines`)
+      .map(([type, text]) =>
+        h(`div.agent-chat-line.${type}`, null, text || ' '),
+      ),
+    hidden > 0 && h('div.agent-chat-line.gap', null, `${hidden} more lines`),
   );
 };
 
-module.exports.countChanges = patch => {
-  const lines = (patch || []).flatMap(hunk => hunk.lines);
+module.exports.countChanges = (patch) => {
+  const lines = (patch || []).flatMap((hunk) => hunk.lines);
   return {
-    added: lines.filter(line => line[0] === '+').length,
-    removed: lines.filter(line => line[0] === '-').length
+    added: lines.filter((line) => line[0] === '+').length,
+    removed: lines.filter((line) => line[0] === '-').length,
   };
 };

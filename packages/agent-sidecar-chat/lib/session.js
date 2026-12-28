@@ -58,7 +58,7 @@ module.exports = class Session {
       efforts: [],
       compactAt: settings.compactAt || null,
       context: null,
-      features: {}
+      features: {},
     };
   }
 
@@ -86,14 +86,14 @@ module.exports = class Session {
       agent: this.constructor.id,
       cwd: this.cwd,
       sessionId: this.sessionId,
-      items: this.items.slice(-300).map(item => {
+      items: this.items.slice(-300).map((item) => {
         if (item.type === 'request' && !item.answer) {
           return { ...item, answer: 'Not answered', suggestions: undefined };
         }
         const unfinished =
           item.status === 'running' || item.status === 'writing';
         return unfinished ? { ...item, status: 'failed' } : item;
-      })
+      }),
     };
   }
 
@@ -105,20 +105,29 @@ module.exports = class Session {
   // do anything until {::send} is called.
   async start() {
     if (this.process) return;
-    this.setState({ status: 'starting', error: null, code: null, activity: null });
+    this.setState({
+      status: 'starting',
+      error: null,
+      code: null,
+      activity: null,
+    });
 
     let process;
     try {
       process = this.launch();
     } catch (error) {
-      this.setState({ status: 'failed', error: error.message, code: error.code });
+      this.setState({
+        status: 'failed',
+        error: error.message,
+        code: error.code,
+      });
       return;
     }
     this.process = process;
-    process.onMessage(message => this.handleMessage(message));
-    process.onRequest(request => this.handleRequest(request));
-    process.onCancelRequest(id => this.cancelRequest(id));
-    process.onExit(reason => this.processDidExit(reason));
+    process.onMessage((message) => this.handleMessage(message));
+    process.onRequest((request) => this.handleRequest(request));
+    process.onCancelRequest((id) => this.cancelRequest(id));
+    process.onExit((reason) => this.processDidExit(reason));
 
     this.ready = this.initialize(process);
     try {
@@ -179,7 +188,7 @@ module.exports = class Session {
         this.answer(item, {
           answer: 'Stopped',
           stopped: true,
-          message: 'The user stopped you.'
+          message: 'The user stopped you.',
         });
       }
     }
@@ -214,7 +223,7 @@ module.exports = class Session {
 
   cancelRequest(id) {
     const item = this.items.find(
-      ({ requestId, answer }) => requestId === id && !answer
+      ({ requestId, answer }) => requestId === id && !answer,
     );
     if (item) this.updateItem(item, { answer: 'No longer needed' });
   }
@@ -241,7 +250,7 @@ module.exports = class Session {
       type: 'tool',
       name,
       input: input || {},
-      status
+      status,
     });
     this.tools.set(id, item);
     return item;
@@ -256,7 +265,7 @@ module.exports = class Session {
       type: 'notice',
       level: 'login',
       text: `${this.constructor.label} is not signed in.`,
-      command: this.constructor.signInCommand
+      command: this.constructor.signInCommand,
     });
   }
 
@@ -290,10 +299,10 @@ function formatTokens(count) {
 // Split a command into words, the way a shell does for plain words and quotes.
 function splitCommand(command) {
   const words = command.match(/(?:[^\s"']|"[^"]*"|'[^']*')+/g) || [];
-  return words.map(word =>
+  return words.map((word) =>
     word.replace(/"([^"]*)"|'([^']*)'/g, (_, double, single) =>
-      double === undefined ? single : double
-    )
+      double === undefined ? single : double,
+    ),
   );
 }
 

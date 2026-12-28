@@ -51,10 +51,6 @@ describe('JSON grammar', function () {
   it('identifies trailing commas in arrays', function () {
     const baseScopes = ['source.json', 'meta.structure.array.json'];
     const numericScopes = [...Array.from(baseScopes), 'constant.numeric.json'];
-    const separatorScopes = [
-      ...Array.from(baseScopes),
-      'punctuation.separator.array.json',
-    ];
 
     const { tokens } = grammar.tokenizeLine('[1, ]');
     expect(tokens[0]).toEqual({

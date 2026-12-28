@@ -10,23 +10,23 @@ const MODES = [
   {
     value: 'default',
     label: 'Ask before edits',
-    description: 'Ask before changing files and running commands'
+    description: 'Ask before changing files and running commands',
   },
   {
     value: 'acceptEdits',
     label: 'Edit freely',
-    description: 'Change files without asking, but ask before other commands'
+    description: 'Change files without asking, but ask before other commands',
   },
   {
     value: 'plan',
     label: 'Plan',
-    description: 'Look around and make a plan without changing anything'
+    description: 'Look around and make a plan without changing anything',
   },
   {
     value: 'auto',
     label: 'Auto',
-    description: 'Only ask about what looks risky'
-  }
+    description: 'Only ask about what looks risky',
+  },
 ];
 
 // A conversation with Claude Code.
@@ -42,7 +42,7 @@ module.exports = class ClaudeSession extends Session {
     return findCommand({
       name: 'claude',
       configured: atom.config.get('agent-sidecar-chat.claudePath'),
-      directories: ['~/.claude/local']
+      directories: ['~/.claude/local'],
     });
   }
 
@@ -50,7 +50,7 @@ module.exports = class ClaudeSession extends Session {
     const process = new ClaudeProcess({
       command: this.getCommand(),
       args: [],
-      cwd
+      cwd,
     });
     try {
       const { models } = await process.request({ subtype: 'initialize' });
@@ -72,9 +72,9 @@ module.exports = class ClaudeSession extends Session {
         mcpScopes: [
           ['local', 'Only me, in this project'],
           ['user', 'Only me, everywhere'],
-          ['project', 'Everyone in this project']
-        ]
-      }
+          ['project', 'Everyone in this project'],
+        ],
+      },
     });
     this.updateChoices();
   }
@@ -93,18 +93,18 @@ module.exports = class ClaudeSession extends Session {
     return new ClaudeProcess({
       command: ClaudeSession.getCommand(),
       args,
-      cwd: this.cwd
+      cwd: this.cwd,
     });
   }
 
   async initialize(process) {
     const { models, commands, account } = await process.request({
-      subtype: 'initialize'
+      subtype: 'initialize',
     });
     this.setState({
       models: models || [],
       commands: commands || [],
-      account: account ? describeAccount(account) : null
+      account: account ? describeAccount(account) : null,
     });
     this.updateChoices();
   }
@@ -116,10 +116,10 @@ module.exports = class ClaudeSession extends Session {
       models.find(({ value }) => value === model) || {};
     this.setState({
       // The highest level can't be stored in the settings of Claude Code.
-      efforts: supportedEffortLevels.filter(level => level !== 'max'),
+      efforts: supportedEffortLevels.filter((level) => level !== 'max'),
       modes: MODES.filter(
-        ({ value }) => value !== 'auto' || supportsAutoMode || mode === 'auto'
-      )
+        ({ value }) => value !== 'auto' || supportsAutoMode || mode === 'auto',
+      ),
     });
   }
 
@@ -139,7 +139,7 @@ module.exports = class ClaudeSession extends Session {
       type: 'user',
       session_id: '',
       parent_tool_use_id: null,
-      message: { role: 'user', content: [{ type: 'text', text }] }
+      message: { role: 'user', content: [{ type: 'text', text }] },
     });
   }
 
@@ -156,7 +156,7 @@ module.exports = class ClaudeSession extends Session {
     this.updateChoices();
     await this.request({
       subtype: 'set_model',
-      model: model === 'default' ? undefined : model
+      model: model === 'default' ? undefined : model,
     });
   }
 
@@ -170,7 +170,7 @@ module.exports = class ClaudeSession extends Session {
     this.setState({ effort });
     await this.request({
       subtype: 'apply_flag_settings',
-      settings: { effortLevel: effort }
+      settings: { effortLevel: effort },
     });
   }
 
@@ -180,7 +180,7 @@ module.exports = class ClaudeSession extends Session {
     this.setState({ compactAt });
     await this.request({
       subtype: 'apply_flag_settings',
-      settings: { autoCompactWindow: compactAt }
+      settings: { autoCompactWindow: compactAt },
     });
   }
 
@@ -190,13 +190,15 @@ module.exports = class ClaudeSession extends Session {
   }
 
   async getMcpServers() {
-    const { mcpServers } = await this.process.request({ subtype: 'mcp_status' });
-    return (mcpServers || []).map(server => ({
+    const { mcpServers } = await this.process.request({
+      subtype: 'mcp_status',
+    });
+    return (mcpServers || []).map((server) => ({
       ...server,
       canToggle: true,
       canReconnect: true,
       canRemove: ['user', 'local', 'project'].includes(server.scope),
-      signInHint: 'Run claude in the terminal and use /mcp there to sign in.'
+      signInHint: 'Run claude in the terminal and use /mcp there to sign in.',
     }));
   }
 
@@ -236,7 +238,7 @@ module.exports = class ClaudeSession extends Session {
       name: 'Claude Code',
       command: ClaudeSession.getCommand(),
       args,
-      cwd: this.cwd
+      cwd: this.cwd,
     });
   }
 
@@ -249,7 +251,7 @@ module.exports = class ClaudeSession extends Session {
     if (!allow) {
       this.process.respond(item.requestId, {
         behavior: 'deny',
-        message: message || 'The user did not allow this.'
+        message: message || 'The user did not allow this.',
       });
       return;
     }
@@ -258,7 +260,7 @@ module.exports = class ClaudeSession extends Session {
     if (always) response.updatedPermissions = item.suggestions;
     if (mode) {
       response.updatedPermissions = [
-        { type: 'setMode', mode, destination: 'session' }
+        { type: 'setMode', mode, destination: 'session' },
       ];
     }
     if (answers) {
@@ -268,8 +270,8 @@ module.exports = class ClaudeSession extends Session {
           item.questions.map(({ question }, index) => {
             const { selected, other } = answers[index];
             return [question, [...selected, other].filter(Boolean).join(', ')];
-          })
-        )
+          }),
+        ),
       };
     }
     this.process.respond(item.requestId, response);
@@ -292,14 +294,14 @@ module.exports = class ClaudeSession extends Session {
         reason: request.decision_reason,
         questions: request.input.questions,
         suggestions: request.permission_suggestions || [],
-        always: describeSuggestions(request.permission_suggestions || [])
+        always: describeSuggestions(request.permission_suggestions || []),
       });
       this.setState({ activity: 'Waiting for you' });
     } else if (request.subtype === 'elicitation') {
       this.process.respond(request.id, { action: 'decline' });
       this.addNotice(
         'warning',
-        `The MCP server ${request.mcp_server_name} asked for input, which the chat can't show: ${request.message}`
+        `The MCP server ${request.mcp_server_name} asked for input, which the chat can't show: ${request.message}`,
       );
     } else {
       this.process.respondWithError(request.id, 'This is not supported.');
@@ -342,7 +344,7 @@ module.exports = class ClaudeSession extends Session {
       case 'init':
         this.setState({
           currentModel: message.model,
-          mode: message.permissionMode || this.state.mode
+          mode: message.permissionMode || this.state.mode,
         });
         break;
       case 'status':
@@ -351,13 +353,14 @@ module.exports = class ClaudeSession extends Session {
         }
         if (this.state.status === 'working') {
           this.setState({
-            activity: message.status === 'compacting' ? 'Summarizing' : null
+            activity: message.status === 'compacting' ? 'Summarizing' : null,
           });
         }
         if (message.compact_result === 'failed') {
           this.addNotice(
             'error',
-            message.compact_error || 'The conversation could not be summarized.'
+            message.compact_error ||
+              'The conversation could not be summarized.',
           );
         }
         break;
@@ -369,7 +372,7 @@ module.exports = class ClaudeSession extends Session {
           'The conversation so far was summarized to free up context' +
             (before && after
               ? ` (${formatTokens(before)} → ${formatTokens(after)} tokens).`
-              : '.')
+              : '.'),
         );
         if (after && this.state.context) {
           this.setState({ context: { ...this.state.context, used: after } });
@@ -378,7 +381,7 @@ module.exports = class ClaudeSession extends Session {
       }
       case 'api_retry':
         this.setState({
-          activity: `Trying again (${message.attempt} of ${message.max_retries})`
+          activity: `Trying again (${message.attempt} of ${message.max_retries})`,
         });
         break;
       case 'local_command_output':
@@ -389,7 +392,7 @@ module.exports = class ClaudeSession extends Session {
         if (item) {
           this.updateItem(item, {
             status: 'failed',
-            output: message.decision_reason || message.message
+            output: message.decision_reason || message.message,
           });
         }
         break;
@@ -413,7 +416,7 @@ module.exports = class ClaudeSession extends Session {
         } else if (block.type === 'text' || block.type === 'thinking') {
           this.streams.set(event.index, {
             type: block.type,
-            text: block.text || block.thinking || ''
+            text: block.text || block.thinking || '',
           });
         }
         break;
@@ -440,7 +443,7 @@ module.exports = class ClaudeSession extends Session {
     if (delta.type === 'input_json_delta') {
       stream.json += delta.partial_json;
       this.updateItem(stream.item, {
-        input: parsePartialStrings(stream.json)
+        input: parsePartialStrings(stream.json),
       });
     } else if (delta.type === 'text_delta' || delta.type === 'thinking_delta') {
       stream.text += delta.text || delta.thinking || '';
@@ -452,7 +455,7 @@ module.exports = class ClaudeSession extends Session {
           type: stream.type,
           messageId: this.messageId,
           text: stream.text,
-          streaming: true
+          streaming: true,
         });
       } else {
         this.updateItem(stream.item, { text: stream.text });
@@ -462,7 +465,10 @@ module.exports = class ClaudeSession extends Session {
 
   // This repeats what was streamed, so only add what wasn't.
   handleAssistantMessage({ message, error }) {
-    if (error === 'authentication_failed' || error === 'oauth_org_not_allowed') {
+    if (
+      error === 'authentication_failed' ||
+      error === 'oauth_org_not_allowed'
+    ) {
       this.addSignInNotice();
       this.repliedInTurn = true;
       return;
@@ -475,7 +481,7 @@ module.exports = class ClaudeSession extends Session {
       } else if (block.type === 'text' || block.type === 'thinking') {
         const text = block.text || block.thinking || '';
         const wasStreamed = this.items.some(
-          item => item.messageId === message.id && item.type === block.type
+          (item) => item.messageId === message.id && item.type === block.type,
         );
         if (text.trim() && !wasStreamed) {
           this.repliedInTurn = true;
@@ -489,7 +495,7 @@ module.exports = class ClaudeSession extends Session {
     if (typeof message.content === 'string') {
       const [, output] =
         message.content.match(
-          /<local-command-std(?:out|err)>([^]*?)<\/local-command-std/
+          /<local-command-std(?:out|err)>([^]*?)<\/local-command-std/,
         ) || [];
       if (output) this.addReply(output);
       return;
@@ -504,7 +510,7 @@ module.exports = class ClaudeSession extends Session {
         status: failed ? 'failed' : 'done',
         output: getText(block.content).slice(0, 20000),
         patch: (result && result.structuredPatch) || undefined,
-        isNew: Boolean(result && result.type === 'create')
+        isNew: Boolean(result && result.type === 'create'),
       });
       if (!failed && EDIT_TOOLS.has(item.name)) {
         const { file_path: file, notebook_path: notebook } = item.input;
@@ -524,15 +530,15 @@ module.exports = class ClaudeSession extends Session {
 
   handleResult(message) {
     const model = Object.entries(message.modelUsage || {}).find(
-      ([name]) => name === this.state.currentModel
+      ([name]) => name === this.state.currentModel,
     );
     const [usage] = [
       ...(model ? [model[1]] : []),
-      ...Object.values(message.modelUsage || {})
+      ...Object.values(message.modelUsage || {}),
     ];
     if (usage && usage.contextWindow) {
       this.setState({
-        context: { used: 0, ...this.state.context, size: usage.contextWindow }
+        context: { used: 0, ...this.state.context, size: usage.contextWindow },
       });
     }
 
@@ -543,7 +549,7 @@ module.exports = class ClaudeSession extends Session {
         const errors = message.errors || [message.result];
         this.addNotice(
           'error',
-          errors.filter(Boolean).join('\n') || 'Something went wrong.'
+          errors.filter(Boolean).join('\n') || 'Something went wrong.',
         );
       }
     } else if (!this.repliedInTurn && message.result) {
@@ -565,20 +571,20 @@ module.exports = class ClaudeSession extends Session {
       five_hour: '5-hour limit',
       seven_day: 'weekly limit',
       seven_day_opus: 'weekly Opus limit',
-      seven_day_sonnet: 'weekly Sonnet limit'
+      seven_day_sonnet: 'weekly Sonnet limit',
     }[info.rateLimitType];
     const reset = info.resetsAt
       ? ` It resets ${new Date(info.resetsAt * 1000).toLocaleString([], {
           weekday: 'short',
           hour: 'numeric',
-          minute: '2-digit'
+          minute: '2-digit',
         })}.`
       : '';
     this.addNotice(
       'warning',
       (info.status === 'rejected'
         ? `You have reached your ${limit || 'usage limit'}.`
-        : `You are close to your ${limit || 'usage limit'}.`) + reset
+        : `You are close to your ${limit || 'usage limit'}.`) + reset,
     );
   }
 
@@ -616,11 +622,16 @@ module.exports = class ClaudeSession extends Session {
 function getText(content) {
   if (typeof content === 'string') return content;
   return (content || [])
-    .map(block => (block.type === 'text' ? block.text : `[${block.type}]`))
+    .map((block) => (block.type === 'text' ? block.text : `[${block.type}]`))
     .join('\n');
 }
 
-function describeAccount({ email, organization, subscriptionType, apiKeySource }) {
+function describeAccount({
+  email,
+  organization,
+  subscriptionType,
+  apiKeySource,
+}) {
   const usesKey = apiKeySource && !/^(none|oauth)$/.test(apiKeySource);
   return (
     [
@@ -628,7 +639,7 @@ function describeAccount({ email, organization, subscriptionType, apiKeySource }
       organization,
       usesKey
         ? 'Uses an API key, which is billed separately'
-        : subscriptionType && `${subscriptionType} subscription`
+        : subscriptionType && `${subscriptionType} subscription`,
     ]
       .filter(Boolean)
       .join(' · ') || 'Signed in'

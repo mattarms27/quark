@@ -24,9 +24,9 @@ protocol.registerSchemesAsPrivileged([
       corsEnabled: true,
       secure: true,
       stream: true,
-      supportFetchAPI: true
-    }
-  }
+      supportFetchAPI: true,
+    },
+  },
 ]);
 
 function isAtomRepoPath(repoPath) {
@@ -54,7 +54,7 @@ if (args.resourcePath) {
   const defaultRepositoryPath = path.join(
     app.getPath('home'),
     'github',
-    'atom'
+    'atom',
   );
 
   if (process.env.ATOM_DEV_RESOURCE_PATH) {

@@ -10,11 +10,10 @@ const { Point } = TextBuffer;
 const fs = require('fs');
 const path = require('path');
 const Grim = require('grim');
-const electron = require('electron');
 
 const SAMPLE_TEXT = fs.readFileSync(
   path.join(__dirname, 'fixtures', 'sample.js'),
-  'utf8'
+  'utf8',
 );
 
 class DummyElement extends HTMLElement {
@@ -25,7 +24,7 @@ class DummyElement extends HTMLElement {
 
 window.customElements.define(
   'text-editor-component-test-element',
-  DummyElement
+  DummyElement,
 );
 
 document.createElement('text-editor-component-test-element');
@@ -47,7 +46,7 @@ describe('TextEditorComponent', () => {
       const { component, element } = buildComponent({
         text: 'abcdefgh\n'.repeat(10),
         width: 30,
-        height: 30
+        height: 30,
       });
       verticalScrollbarWidth = getVerticalScrollbarWidth(component);
       horizontalScrollbarHeight = getHorizontalScrollbarHeight(component);
@@ -66,7 +65,7 @@ describe('TextEditorComponent', () => {
     it('renders lines and line numbers for the visible region', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 3,
-        autoHeight: false
+        autoHeight: false,
       });
 
       expect(queryOnScreenLineNumberElements(element).length).toBe(13);
@@ -83,17 +82,19 @@ describe('TextEditorComponent', () => {
       // in the DOM is a bit weird because the first tile is recycled to the bottom
       // when it is scrolled out of view
       expect(
-        queryOnScreenLineNumberElements(element).map(element =>
-          element.textContent.trim()
-        )
+        queryOnScreenLineNumberElements(element).map((element) =>
+          element.textContent.trim(),
+        ),
       ).toEqual(['10', '11', '12', '4', '5', '6', '7', '8', '9']);
       expect(
         queryOnScreenLineElements(element).map(
-          element => element.dataset.screenRow
-        )
+          (element) => element.dataset.screenRow,
+        ),
       ).toEqual(['9', '10', '11', '3', '4', '5', '6', '7', '8']);
       expect(
-        queryOnScreenLineElements(element).map(element => element.textContent)
+        queryOnScreenLineElements(element).map(
+          (element) => element.textContent,
+        ),
       ).toEqual([
         editor.lineTextForScreenRow(9),
         ' ', // this line is blank in the model, but we render a space to prevent the line from collapsing vertically
@@ -103,22 +104,24 @@ describe('TextEditorComponent', () => {
         editor.lineTextForScreenRow(5),
         editor.lineTextForScreenRow(6),
         editor.lineTextForScreenRow(7),
-        editor.lineTextForScreenRow(8)
+        editor.lineTextForScreenRow(8),
       ]);
 
       await setScrollTop(component, 2.5 * component.getLineHeight());
       expect(
-        queryOnScreenLineNumberElements(element).map(element =>
-          element.textContent.trim()
-        )
+        queryOnScreenLineNumberElements(element).map((element) =>
+          element.textContent.trim(),
+        ),
       ).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9']);
       expect(
         queryOnScreenLineElements(element).map(
-          element => element.dataset.screenRow
-        )
+          (element) => element.dataset.screenRow,
+        ),
       ).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8']);
       expect(
-        queryOnScreenLineElements(element).map(element => element.textContent)
+        queryOnScreenLineElements(element).map(
+          (element) => element.textContent,
+        ),
       ).toEqual([
         editor.lineTextForScreenRow(0),
         editor.lineTextForScreenRow(1),
@@ -128,7 +131,7 @@ describe('TextEditorComponent', () => {
         editor.lineTextForScreenRow(5),
         editor.lineTextForScreenRow(6),
         editor.lineTextForScreenRow(7),
-        editor.lineTextForScreenRow(8)
+        editor.lineTextForScreenRow(8),
       ]);
     });
 
@@ -136,17 +139,17 @@ describe('TextEditorComponent', () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 2,
         height: 20,
-        width: 100
+        width: 100,
       });
 
       {
         expect(editor.getApproximateLongestScreenRow()).toBe(3);
         const expectedWidth = Math.ceil(
           component.pixelPositionForScreenPosition(Point(3, Infinity)).left +
-            component.getBaseCharacterWidth()
+            component.getBaseCharacterWidth(),
         );
         expect(element.querySelector('.lines').style.width).toBe(
-          expectedWidth + 'px'
+          expectedWidth + 'px',
         );
       }
 
@@ -155,7 +158,7 @@ describe('TextEditorComponent', () => {
         // miss the update while polling the condition.
         const nextUpdatePromise = component.getNextUpdatePromise();
         await conditionPromise(
-          () => editor.getApproximateLongestScreenRow() === 6
+          () => editor.getApproximateLongestScreenRow() === 6,
         );
         await nextUpdatePromise;
 
@@ -164,12 +167,11 @@ describe('TextEditorComponent', () => {
         const actualWidth = element.querySelector('.lines').style.width;
         const expectedWidth = Math.ceil(
           component.pixelPositionForScreenPosition(Point(6, Infinity)).left +
-            component.getBaseCharacterWidth()
+            component.getBaseCharacterWidth(),
         );
         expect(actualWidth).toBe(expectedWidth + 'px');
       }
 
-      // eslint-disable-next-line no-lone-blocks
       {
         // Make sure we do not throw an error if a synchronous update is
         // triggered before measuring the longest line from a
@@ -190,7 +192,7 @@ describe('TextEditorComponent', () => {
     it('re-renders lines when their height changes', async () => {
       const { component, element } = buildComponent({
         rowsPerTile: 3,
-        autoHeight: false
+        autoHeight: false,
       });
       element.style.height = 4 * component.measurements.lineHeight + 'px';
       await component.getNextUpdatePromise();
@@ -232,10 +234,10 @@ describe('TextEditorComponent', () => {
       const { component, editor } = buildComponent({
         text: 'a'.repeat(100),
         width: 50,
-        height: 100
+        height: 100,
       });
       expect(component.refs.content.offsetHeight).toBe(
-        100 - getHorizontalScrollbarHeight(component)
+        100 - getHorizontalScrollbarHeight(component),
       );
 
       editor.setText('a\n'.repeat(30));
@@ -243,14 +245,14 @@ describe('TextEditorComponent', () => {
       expect(component.refs.content.offsetHeight).toBeGreaterThan(100);
       expect(component.refs.content.offsetHeight).toBeNear(
         component.getContentHeight(),
-        2
+        2,
       );
     });
 
     it('honors the scrollPastEnd option by adding empty space equivalent to the clientHeight to the end of the content area', async () => {
       const { component, editor } = buildComponent({
         autoHeight: false,
-        autoWidth: false
+        autoWidth: false,
       });
 
       await editor.update({ scrollPastEnd: true });
@@ -259,13 +261,13 @@ describe('TextEditorComponent', () => {
       // scroll to end
       await setScrollTop(component, Infinity);
       expect(component.getFirstVisibleRow()).toBe(
-        editor.getScreenLineCount() - 3
+        editor.getScreenLineCount() - 3,
       );
 
       editor.update({ scrollPastEnd: false });
       await component.getNextUpdatePromise(); // wait for scrollable content resize
       expect(component.getFirstVisibleRow()).toBe(
-        editor.getScreenLineCount() - 6
+        editor.getScreenLineCount() - 6,
       );
 
       // Always allows at least 3 lines worth of overscroll if the editor is short
@@ -273,14 +275,14 @@ describe('TextEditorComponent', () => {
       await editor.update({ scrollPastEnd: true });
       await setScrollTop(component, Infinity);
       expect(component.getFirstVisibleRow()).toBe(
-        editor.getScreenLineCount() + 1
+        editor.getScreenLineCount() + 1,
       );
     });
 
     it('does not fire onDidChangeScrollTop listeners when assigning the same maximal value and the content height has fractional pixels (regression)', async () => {
       const { component, element, editor } = buildComponent({
         autoHeight: false,
-        autoWidth: false
+        autoWidth: false,
       });
       await setEditorHeightInLines(component, 3);
 
@@ -289,12 +291,12 @@ describe('TextEditorComponent', () => {
       item.style.height = '10.6px';
       editor.decorateMarker(editor.markBufferPosition([0, 0]), {
         type: 'block',
-        item
+        item,
       });
       await component.getNextUpdatePromise();
 
       component.setScrollTop(Infinity);
-      element.onDidChangeScrollTop(newScrollTop => {
+      element.onDidChangeScrollTop((newScrollTop) => {
         throw new Error('Scroll top should not have changed');
       });
       component.setScrollTop(component.getScrollTop());
@@ -306,7 +308,7 @@ describe('TextEditorComponent', () => {
       const lineNumberGutterElement =
         component.refs.gutterContainer.refs.lineNumberGutter.element;
       expect(lineNumberGutterElement.offsetHeight).toBeNear(
-        component.getScrollHeight()
+        component.getScrollHeight(),
       );
 
       for (const child of lineNumberGutterElement.children) {
@@ -314,7 +316,7 @@ describe('TextEditorComponent', () => {
         if (!child.classList.contains('line-number')) {
           for (const lineNumberElement of child.children) {
             expect(lineNumberElement.offsetWidth).toBe(
-              lineNumberGutterElement.offsetWidth
+              lineNumberGutterElement.offsetWidth,
             );
           }
         }
@@ -323,14 +325,14 @@ describe('TextEditorComponent', () => {
       editor.setText('x\n'.repeat(99));
       await component.getNextUpdatePromise();
       expect(lineNumberGutterElement.offsetHeight).toBeNear(
-        component.getScrollHeight()
+        component.getScrollHeight(),
       );
       for (const child of lineNumberGutterElement.children) {
         expect(child.offsetWidth).toBe(lineNumberGutterElement.offsetWidth);
         if (!child.classList.contains('line-number')) {
           for (const lineNumberElement of child.children) {
             expect(lineNumberElement.offsetWidth).toBe(
-              lineNumberGutterElement.offsetWidth
+              lineNumberGutterElement.offsetWidth,
             );
           }
         }
@@ -340,7 +342,7 @@ describe('TextEditorComponent', () => {
     it('keeps the number of tiles stable when the visible line count changes during vertical scrolling', async () => {
       const { component } = buildComponent({
         rowsPerTile: 3,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 5.5);
       expect(component.refs.lineTiles.children.length).toBe(3 + 2); // account for cursors and highlights containers
@@ -355,7 +357,7 @@ describe('TextEditorComponent', () => {
     it('recycles tiles on resize', async () => {
       const { component } = buildComponent({
         rowsPerTile: 2,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 7);
       await setScrollTop(component, 3.5 * component.getLineHeight());
@@ -369,66 +371,66 @@ describe('TextEditorComponent', () => {
       editor.setCursorBufferPosition([1, 0]);
       await component.getNextUpdatePromise();
       expect(
-        lineNumberNodeForScreenRow(component, 0).querySelector('.foldable')
+        lineNumberNodeForScreenRow(component, 0).querySelector('.foldable'),
       ).toBeNull();
 
       editor.insertText('  def');
       await component.getNextUpdatePromise();
       expect(
-        lineNumberNodeForScreenRow(component, 0).querySelector('.foldable')
+        lineNumberNodeForScreenRow(component, 0).querySelector('.foldable'),
       ).toBeDefined();
 
       editor.undo();
       await component.getNextUpdatePromise();
       expect(
-        lineNumberNodeForScreenRow(component, 0).querySelector('.foldable')
+        lineNumberNodeForScreenRow(component, 0).querySelector('.foldable'),
       ).toBeNull();
     });
 
     it('shows the foldable icon on the last screen row of a buffer row that can be folded', async () => {
       const { component } = buildComponent({
         text: 'abc\n  de\nfghijklm\n  no',
-        softWrapped: true
+        softWrapped: true,
       });
       await setEditorWidthInCharacters(component, 5);
       expect(
-        lineNumberNodeForScreenRow(component, 0).classList.contains('foldable')
+        lineNumberNodeForScreenRow(component, 0).classList.contains('foldable'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('foldable')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('foldable'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 2).classList.contains('foldable')
+        lineNumberNodeForScreenRow(component, 2).classList.contains('foldable'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 3).classList.contains('foldable')
+        lineNumberNodeForScreenRow(component, 3).classList.contains('foldable'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 4).classList.contains('foldable')
+        lineNumberNodeForScreenRow(component, 4).classList.contains('foldable'),
       ).toBe(false);
     });
 
     it('renders dummy vertical and horizontal scrollbars when content overflows', async () => {
       const { component, editor } = buildComponent({
         height: 100,
-        width: 100
+        width: 100,
       });
       const verticalScrollbar = component.refs.verticalScrollbar.element;
       const horizontalScrollbar = component.refs.horizontalScrollbar.element;
       expect(verticalScrollbar.scrollHeight).toBeNear(
-        component.getContentHeight()
+        component.getContentHeight(),
       );
       expect(horizontalScrollbar.scrollWidth).toBeNear(
-        component.getContentWidth()
+        component.getContentWidth(),
       );
       expect(getVerticalScrollbarWidth(component)).toBeGreaterThan(0);
       expect(getHorizontalScrollbarHeight(component)).toBeGreaterThan(0);
       expect(verticalScrollbar.style.bottom).toBe(
-        getVerticalScrollbarWidth(component) + 'px'
+        getVerticalScrollbarWidth(component) + 'px',
       );
       expect(verticalScrollbar.style.visibility).toBe('');
       expect(horizontalScrollbar.style.right).toBe(
-        getHorizontalScrollbarHeight(component) + 'px'
+        getHorizontalScrollbarHeight(component) + 'px',
       );
       expect(horizontalScrollbar.style.visibility).toBe('');
       expect(component.refs.scrollbarCorner).toBeDefined();
@@ -470,7 +472,7 @@ describe('TextEditorComponent', () => {
       it('updates the bottom/right of dummy scrollbars and client height/width measurements', async () => {
         const { component, element, editor } = buildComponent({
           height: 100,
-          width: 100
+          width: 100,
         });
         expect(getHorizontalScrollbarHeight(component)).toBeGreaterThan(10);
         expect(getVerticalScrollbarWidth(component)).toBeGreaterThan(10);
@@ -489,18 +491,18 @@ describe('TextEditorComponent', () => {
         expect(getHorizontalScrollbarHeight(component)).toBeNear(10);
         expect(getVerticalScrollbarWidth(component)).toBeNear(10);
         expect(
-          component.refs.horizontalScrollbar.element.style.right
+          component.refs.horizontalScrollbar.element.style.right,
         ).toHaveNearPixels('10px');
         expect(
-          component.refs.verticalScrollbar.element.style.bottom
+          component.refs.verticalScrollbar.element.style.bottom,
         ).toHaveNearPixels('10px');
         expect(component.refs.horizontalScrollbar.element.scrollLeft).toBeNear(
-          10
+          10,
         );
         expect(component.refs.verticalScrollbar.element.scrollTop).toBeNear(20);
         expect(component.getScrollContainerClientHeight()).toBeNear(100 - 10);
         expect(component.getScrollContainerClientWidth()).toBeNear(
-          100 - component.getGutterContainerWidth() - 10
+          100 - component.getGutterContainerWidth() - 10,
         );
 
         // Detaching and re-attaching the editor element.
@@ -510,18 +512,18 @@ describe('TextEditorComponent', () => {
         expect(getHorizontalScrollbarHeight(component)).toBeNear(10);
         expect(getVerticalScrollbarWidth(component)).toBeNear(10);
         expect(
-          component.refs.horizontalScrollbar.element.style.right
+          component.refs.horizontalScrollbar.element.style.right,
         ).toHaveNearPixels('10px');
         expect(
-          component.refs.verticalScrollbar.element.style.bottom
+          component.refs.verticalScrollbar.element.style.bottom,
         ).toHaveNearPixels('10px');
         expect(component.refs.horizontalScrollbar.element.scrollLeft).toBeNear(
-          10
+          10,
         );
         expect(component.refs.verticalScrollbar.element.scrollTop).toBeNear(20);
         expect(component.getScrollContainerClientHeight()).toBeNear(100 - 10);
         expect(component.getScrollContainerClientWidth()).toBeNear(
-          100 - component.getGutterContainerWidth() - 10
+          100 - component.getGutterContainerWidth() - 10,
         );
 
         // Ensure we don't throw an error trying to remeasure non-existent scrollbars for mini editors.
@@ -535,7 +537,7 @@ describe('TextEditorComponent', () => {
     it('renders cursors within the visible row range', async () => {
       const { component, element, editor } = buildComponent({
         height: 40,
-        rowsPerTile: 2
+        rowsPerTile: 2,
       });
       await setScrollTop(component, 100);
 
@@ -571,7 +573,13 @@ describe('TextEditorComponent', () => {
       cursorNodes = Array.from(element.querySelectorAll('.cursor'));
       expect(cursorNodes.length).toBe(0);
 
-      editor.setSelectedScreenRange([[8, 0], [12, 0]], { autoscroll: false });
+      editor.setSelectedScreenRange(
+        [
+          [8, 0],
+          [12, 0],
+        ],
+        { autoscroll: false },
+      );
       await component.getNextUpdatePromise();
       cursorNodes = Array.from(element.querySelectorAll('.cursor'));
       expect(cursorNodes.length).toBe(0);
@@ -579,7 +587,16 @@ describe('TextEditorComponent', () => {
 
     it('hides cursors with non-empty selections when showCursorOnSelection is false', async () => {
       const { component, element, editor } = buildComponent();
-      editor.setSelectedScreenRanges([[[0, 0], [0, 3]], [[1, 0], [1, 0]]]);
+      editor.setSelectedScreenRanges([
+        [
+          [0, 0],
+          [0, 3],
+        ],
+        [
+          [1, 0],
+          [1, 0],
+        ],
+      ]);
       await component.getNextUpdatePromise();
       {
         const cursorNodes = Array.from(element.querySelectorAll('.cursor'));
@@ -596,7 +613,16 @@ describe('TextEditorComponent', () => {
         verifyCursorPosition(component, cursorNodes[0], 1, 0);
       }
 
-      editor.setSelectedScreenRanges([[[0, 0], [0, 3]], [[1, 0], [1, 4]]]);
+      editor.setSelectedScreenRanges([
+        [
+          [0, 0],
+          [0, 3],
+        ],
+        [
+          [1, 0],
+          [1, 4],
+        ],
+      ]);
       await component.getNextUpdatePromise();
       {
         const cursorNodes = Array.from(element.querySelectorAll('.cursor'));
@@ -618,17 +644,17 @@ describe('TextEditorComponent', () => {
       await conditionPromise(
         () =>
           getComputedStyle(cursor1).opacity === '1' &&
-          getComputedStyle(cursor2).opacity === '1'
+          getComputedStyle(cursor2).opacity === '1',
       );
       await conditionPromise(
         () =>
           getComputedStyle(cursor1).opacity === '0' &&
-          getComputedStyle(cursor2).opacity === '0'
+          getComputedStyle(cursor2).opacity === '0',
       );
       await conditionPromise(
         () =>
           getComputedStyle(cursor1).opacity === '1' &&
-          getComputedStyle(cursor2).opacity === '1'
+          getComputedStyle(cursor2).opacity === '1',
       );
 
       editor.moveRight();
@@ -646,7 +672,7 @@ describe('TextEditorComponent', () => {
       editor.setCursorScreenPosition([0, Infinity]);
       await component.getNextUpdatePromise();
       expect(element.querySelector('.cursor').offsetWidth).toBe(
-        Math.round(component.getBaseCharacterWidth())
+        Math.round(component.getBaseCharacterWidth()),
       );
 
       // Clip cursor width when soft-wrap is on and the cursor is at the end of
@@ -656,13 +682,16 @@ describe('TextEditorComponent', () => {
       editor.setSoftWrapped(true);
       await component.getNextUpdatePromise();
       expect(element.querySelector('.cursor').offsetWidth).toBeLessThan(
-        Math.round(component.getBaseCharacterWidth())
+        Math.round(component.getBaseCharacterWidth()),
       );
     });
 
     it('positions and sizes cursors correctly when they are located next to a fold marker', async () => {
       const { component, element, editor } = buildComponent();
-      editor.foldBufferRange([[0, 3], [0, 6]]);
+      editor.foldBufferRange([
+        [0, 3],
+        [0, 6],
+      ]);
 
       editor.setCursorScreenPosition([0, 3]);
       await component.getNextUpdatePromise();
@@ -675,7 +704,7 @@ describe('TextEditorComponent', () => {
 
     it('positions cursors and placeholder text correctly when the lines container has a margin and/or is padded', async () => {
       const { component, element, editor } = buildComponent({
-        placeholderText: 'testing'
+        placeholderText: 'testing',
       });
 
       component.refs.lineTiles.style.marginLeft = '10px';
@@ -714,7 +743,7 @@ describe('TextEditorComponent', () => {
       const { component, editor } = buildComponent({
         height: 60,
         width: 120,
-        rowsPerTile: 2
+        rowsPerTile: 2,
       });
       const { hiddenInput } = component.refs.cursorsAndInput.refs;
       setScrollTop(component, 100);
@@ -732,10 +761,10 @@ describe('TextEditorComponent', () => {
       editor.addCursorAtScreenPosition([7, 4]);
       await component.getNextUpdatePromise();
       expect(hiddenInput.getBoundingClientRect().top).toBe(
-        clientTopForLine(component, 7)
+        clientTopForLine(component, 7),
       );
       expect(Math.round(hiddenInput.getBoundingClientRect().left)).toBeNear(
-        clientLeftForCharacter(component, 7, 4)
+        clientLeftForCharacter(component, 7, 4),
       );
     });
 
@@ -750,17 +779,17 @@ describe('TextEditorComponent', () => {
 
       const { component, element, editor } = buildComponent({
         width: gutterContainerWidth + baseCharacterWidth * 55,
-        attach: false
+        attach: false,
       });
       editor.setSoftWrapped(true);
       jasmine.attachToDOM(element);
 
       expect(getEditorWidthInBaseCharacters(component)).toBe(55);
       expect(lineNodeForScreenRow(component, 3).textContent).toBe(
-        '    var pivot = items.shift(), current, left = [], '
+        '    var pivot = items.shift(), current, left = [], ',
       );
       expect(lineNodeForScreenRow(component, 4).textContent).toBe(
-        '    right = [];'
+        '    right = [];',
       );
 
       const { scrollContainer } = component.refs;
@@ -773,7 +802,7 @@ describe('TextEditorComponent', () => {
         height: 300,
         width: 800,
         attach: false,
-        text
+        text,
       });
       editor.setSoftWrapped(true);
       jasmine.attachToDOM(element);
@@ -788,7 +817,7 @@ describe('TextEditorComponent', () => {
       editor.foldBufferRow(1);
       await component.getNextUpdatePromise();
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('folded')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('folded'),
       ).toBe(true);
     });
 
@@ -799,14 +828,14 @@ describe('TextEditorComponent', () => {
       await component.getNextUpdatePromise();
 
       expect(element.querySelector('.line').offsetWidth).toBe(
-        scrollContainer.offsetWidth - verticalScrollbarWidth
+        scrollContainer.offsetWidth - verticalScrollbarWidth,
       );
     });
 
     it('resizes based on the content when the autoHeight and/or autoWidth options are true', async () => {
       const { component, element, editor } = buildComponent({
         autoHeight: true,
-        autoWidth: true
+        autoWidth: true,
       });
       const editorPadding = 3;
       element.style.padding = editorPadding + 'px';
@@ -816,12 +845,12 @@ describe('TextEditorComponent', () => {
         component.getGutterContainerWidth() +
           component.getContentWidth() +
           verticalScrollbarWidth +
-          2 * editorPadding
+          2 * editorPadding,
       );
       expect(initialHeight).toBeNear(
         component.getContentHeight() +
           horizontalScrollbarHeight +
-          2 * editorPadding
+          2 * editorPadding,
       );
 
       // When autoWidth is enabled, width adjusts to content
@@ -832,7 +861,7 @@ describe('TextEditorComponent', () => {
         component.getGutterContainerWidth() +
           component.getContentWidth() +
           verticalScrollbarWidth +
-          2 * editorPadding
+          2 * editorPadding,
       );
       expect(element.offsetWidth).toBeGreaterThan(initialWidth);
 
@@ -842,14 +871,14 @@ describe('TextEditorComponent', () => {
       expect(element.offsetHeight).toBeNear(
         component.getContentHeight() +
           horizontalScrollbarHeight +
-          2 * editorPadding
+          2 * editorPadding,
       );
       expect(element.offsetHeight).toBeGreaterThan(initialHeight);
     });
 
     it('does not render the line number gutter at all if the isLineNumberGutterVisible parameter is false', () => {
       const { element } = buildComponent({
-        lineNumberGutterVisible: false
+        lineNumberGutterVisible: false,
       });
       expect(element.querySelector('.line-number')).toBe(null);
     });
@@ -858,25 +887,25 @@ describe('TextEditorComponent', () => {
       function checkScrollContainerLeft(component) {
         const { scrollContainer, gutterContainer } = component.refs;
         expect(scrollContainer.getBoundingClientRect().left).toBeNear(
-          Math.round(gutterContainer.element.getBoundingClientRect().right)
+          Math.round(gutterContainer.element.getBoundingClientRect().right),
         );
       }
 
       const { component, element, editor } = buildComponent({
-        showLineNumbers: false
+        showLineNumbers: false,
       });
       expect(
         Array.from(element.querySelectorAll('.line-number')).every(
-          e => e.textContent === ''
-        )
+          (e) => e.textContent === '',
+        ),
       ).toBe(true);
       checkScrollContainerLeft(component);
 
       await editor.update({ showLineNumbers: true });
       expect(
         Array.from(element.querySelectorAll('.line-number')).map(
-          e => e.textContent
-        )
+          (e) => e.textContent,
+        ),
       ).toEqual([
         '00',
         '1',
@@ -891,15 +920,15 @@ describe('TextEditorComponent', () => {
         '10',
         '11',
         '12',
-        '13'
+        '13',
       ]);
       checkScrollContainerLeft(component);
 
       await editor.update({ showLineNumbers: false });
       expect(
         Array.from(element.querySelectorAll('.line-number')).every(
-          e => e.textContent === ''
-        )
+          (e) => e.textContent === '',
+        ),
       ).toBe(true);
       checkScrollContainerLeft(component);
     });
@@ -934,11 +963,29 @@ describe('TextEditorComponent', () => {
       const { editor, element, component } = buildComponent();
       expect(element.classList.contains('has-selection')).toBe(false);
 
-      editor.setSelectedBufferRanges([[[0, 0], [0, 0]], [[1, 0], [1, 10]]]);
+      editor.setSelectedBufferRanges([
+        [
+          [0, 0],
+          [0, 0],
+        ],
+        [
+          [1, 0],
+          [1, 10],
+        ],
+      ]);
       await component.getNextUpdatePromise();
       expect(element.classList.contains('has-selection')).toBe(true);
 
-      editor.setSelectedBufferRanges([[[0, 0], [0, 0]], [[1, 0], [1, 0]]]);
+      editor.setSelectedBufferRanges([
+        [
+          [0, 0],
+          [0, 0],
+        ],
+        [
+          [1, 0],
+          [1, 0],
+        ],
+      ]);
       await component.getNextUpdatePromise();
       expect(element.classList.contains('has-selection')).toBe(false);
     });
@@ -950,10 +997,10 @@ describe('TextEditorComponent', () => {
       await setEditorWidthInCharacters(component, 40);
       {
         const bufferRows = queryOnScreenLineNumberElements(element).map(
-          e => e.dataset.bufferRow
+          (e) => e.dataset.bufferRow,
         );
         const screenRows = queryOnScreenLineNumberElements(element).map(
-          e => e.dataset.screenRow
+          (e) => e.dataset.screenRow,
         );
         expect(bufferRows).toEqual([
           '0',
@@ -975,63 +1022,7 @@ describe('TextEditorComponent', () => {
           '10',
           '11',
           '11',
-          '12'
-        ]);
-        expect(screenRows).toEqual([
-          '0',
-          '1',
-          '2',
-          '3',
-          '4',
-          '5',
-          '6',
-          '7',
-          '8',
-          '9',
-          '10',
-          '11',
           '12',
-          '13',
-          '14',
-          '15',
-          '16',
-          '17',
-          '18',
-          '19'
-        ]);
-      }
-
-      editor.getBuffer().insert([2, 0], '\n');
-      await component.getNextUpdatePromise();
-      {
-        const bufferRows = queryOnScreenLineNumberElements(element).map(
-          e => e.dataset.bufferRow
-        );
-        const screenRows = queryOnScreenLineNumberElements(element).map(
-          e => e.dataset.screenRow
-        );
-        expect(bufferRows).toEqual([
-          '0',
-          '1',
-          '2',
-          '3',
-          '3',
-          '4',
-          '4',
-          '5',
-          '6',
-          '7',
-          '7',
-          '7',
-          '8',
-          '9',
-          '9',
-          '9',
-          '10',
-          '11',
-          '12',
-          '12',
-          '13'
         ]);
         expect(screenRows).toEqual([
           '0',
@@ -1054,7 +1045,63 @@ describe('TextEditorComponent', () => {
           '17',
           '18',
           '19',
-          '20'
+        ]);
+      }
+
+      editor.getBuffer().insert([2, 0], '\n');
+      await component.getNextUpdatePromise();
+      {
+        const bufferRows = queryOnScreenLineNumberElements(element).map(
+          (e) => e.dataset.bufferRow,
+        );
+        const screenRows = queryOnScreenLineNumberElements(element).map(
+          (e) => e.dataset.screenRow,
+        );
+        expect(bufferRows).toEqual([
+          '0',
+          '1',
+          '2',
+          '3',
+          '3',
+          '4',
+          '4',
+          '5',
+          '6',
+          '7',
+          '7',
+          '7',
+          '8',
+          '9',
+          '9',
+          '9',
+          '10',
+          '11',
+          '12',
+          '12',
+          '13',
+        ]);
+        expect(screenRows).toEqual([
+          '0',
+          '1',
+          '2',
+          '3',
+          '4',
+          '5',
+          '6',
+          '7',
+          '8',
+          '9',
+          '10',
+          '11',
+          '12',
+          '13',
+          '14',
+          '15',
+          '16',
+          '17',
+          '18',
+          '19',
+          '20',
         ]);
       }
     });
@@ -1086,13 +1133,15 @@ describe('TextEditorComponent', () => {
 
     it('ignores resize events when the editor is hidden', async () => {
       const { component, element } = buildComponent({
-        autoHeight: false
+        autoHeight: false,
       });
       element.style.height = 5 * component.getLineHeight() + 'px';
       await component.getNextUpdatePromise();
-      const originalClientContainerHeight = component.getClientContainerHeight();
+      const originalClientContainerHeight =
+        component.getClientContainerHeight();
       const originalGutterContainerWidth = component.getGutterContainerWidth();
-      const originalLineNumberGutterWidth = component.getLineNumberGutterWidth();
+      const originalLineNumberGutterWidth =
+        component.getLineNumberGutterWidth();
       expect(originalClientContainerHeight).toBeGreaterThan(0);
       expect(originalGutterContainerWidth).toBeGreaterThan(0);
       expect(originalLineNumberGutterWidth).toBeGreaterThan(0);
@@ -1105,26 +1154,26 @@ describe('TextEditorComponent', () => {
       component.didResize();
       component.didResizeGutterContainer();
       expect(component.getClientContainerHeight()).toBe(
-        originalClientContainerHeight
+        originalClientContainerHeight,
       );
       expect(component.getGutterContainerWidth()).toBe(
-        originalGutterContainerWidth
+        originalGutterContainerWidth,
       );
       expect(component.getLineNumberGutterWidth()).toBe(
-        originalLineNumberGutterWidth
+        originalLineNumberGutterWidth,
       );
 
       // Ensure measurements stay the same after receiving the intersection
       // observer events.
       await conditionPromise(() => !component.visible);
       expect(component.getClientContainerHeight()).toBe(
-        originalClientContainerHeight
+        originalClientContainerHeight,
       );
       expect(component.getGutterContainerWidth()).toBe(
-        originalGutterContainerWidth
+        originalGutterContainerWidth,
       );
       expect(component.getLineNumberGutterWidth()).toBe(
-        originalLineNumberGutterWidth
+        originalLineNumberGutterWidth,
       );
     });
 
@@ -1151,7 +1200,7 @@ describe('TextEditorComponent', () => {
           const rowsPerTile = random.intBetween(1, 6);
           const { component, element, editor } = buildComponent({
             rowsPerTile,
-            autoHeight: false
+            autoHeight: false,
           });
           editor.setSoftWrapped(Boolean(random(2)));
           await setEditorWidthInCharacters(component, random(20));
@@ -1201,24 +1250,24 @@ describe('TextEditorComponent', () => {
             await component.getNextUpdatePromise();
 
             const renderedLines = queryOnScreenLineElements(element).sort(
-              (a, b) => a.dataset.screenRow - b.dataset.screenRow
+              (a, b) => a.dataset.screenRow - b.dataset.screenRow,
             );
             const renderedLineNumbers = queryOnScreenLineNumberElements(
-              element
+              element,
             ).sort((a, b) => a.dataset.screenRow - b.dataset.screenRow);
             const renderedStartRow = component.getRenderedStartRow();
             const expectedLines = editor.displayLayer.getScreenLines(
               renderedStartRow,
-              component.getRenderedEndRow()
+              component.getRenderedEndRow(),
             );
 
             expect(renderedLines.length).toBe(
               expectedLines.length,
-              failureMessage
+              failureMessage,
             );
             expect(renderedLineNumbers.length).toBe(
               expectedLines.length,
-              failureMessage
+              failureMessage,
             );
             for (let k = 0; k < renderedLines.length; k++) {
               const expectedLine = expectedLines[k];
@@ -1232,18 +1281,18 @@ describe('TextEditorComponent', () => {
               if (expectedText.endsWith(editor.displayLayer.foldCharacter)) {
                 renderedText = renderedText.substring(
                   0,
-                  renderedText.length - 1
+                  renderedText.length - 1,
                 );
               }
 
               expect(renderedText).toBe(expectedText, failureMessage);
               expect(parseInt(renderedLine.dataset.screenRow)).toBe(
                 renderedStartRow + k,
-                failureMessage
+                failureMessage,
               );
               expect(parseInt(renderedLineNumber.dataset.screenRow)).toBe(
                 renderedStartRow + k,
-                failureMessage
+                failureMessage,
               );
             }
           }
@@ -1266,7 +1315,7 @@ describe('TextEditorComponent', () => {
       {
         const { element } = buildComponent({
           mini: true,
-          attach: false
+          attach: false,
         });
         expect(element.hasAttribute('mini')).toBe(true);
         expect(element.classList.contains('mini')).toBe(true);
@@ -1282,26 +1331,26 @@ describe('TextEditorComponent', () => {
     it('does not render line decorations for the cursor line', async () => {
       const { component, element, editor } = buildComponent({ mini: true });
       expect(
-        element.querySelector('.line').classList.contains('cursor-line')
+        element.querySelector('.line').classList.contains('cursor-line'),
       ).toBe(false);
 
       editor.update({ mini: false });
       await component.getNextUpdatePromise();
       expect(
-        element.querySelector('.line').classList.contains('cursor-line')
+        element.querySelector('.line').classList.contains('cursor-line'),
       ).toBe(true);
 
       editor.update({ mini: true });
       await component.getNextUpdatePromise();
       expect(
-        element.querySelector('.line').classList.contains('cursor-line')
+        element.querySelector('.line').classList.contains('cursor-line'),
       ).toBe(false);
     });
 
     it('does not render scrollbars', async () => {
       const { component, editor } = buildComponent({
         mini: true,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorWidthInCharacters(component, 10);
 
@@ -1354,13 +1403,13 @@ describe('TextEditorComponent', () => {
     it('gracefully handles a focus event that occurs prior to the attachedCallback of the element', () => {
       const { component, element } = buildComponent({ attach: false });
       const parent = document.createElement(
-        'text-editor-component-test-element'
+        'text-editor-component-test-element',
       );
       parent.appendChild(element);
       parent.didAttach = () => element.focus();
       jasmine.attachToDOM(parent);
       expect(document.activeElement).toBe(
-        component.refs.cursorsAndInput.refs.hiddenInput
+        component.refs.cursorsAndInput.refs.hiddenInput,
       );
     });
 
@@ -1373,7 +1422,7 @@ describe('TextEditorComponent', () => {
       await component.getNextUpdatePromise();
 
       expect(document.activeElement).toBe(
-        component.refs.cursorsAndInput.refs.hiddenInput
+        component.refs.cursorsAndInput.refs.hiddenInput,
       );
     });
 
@@ -1395,27 +1444,30 @@ describe('TextEditorComponent', () => {
   describe('autoscroll', () => {
     it('automatically scrolls vertically when the requested range is within the vertical scroll margin of the top or bottom', async () => {
       const { component, editor } = buildComponent({
-        height: 120 + horizontalScrollbarHeight
+        height: 120 + horizontalScrollbarHeight,
       });
       expect(component.getLastVisibleRow()).toBe(7);
 
-      editor.scrollToScreenRange([[4, 0], [6, 0]]);
+      editor.scrollToScreenRange([
+        [4, 0],
+        [6, 0],
+      ]);
       await component.getNextUpdatePromise();
       expect(component.getScrollBottom()).toBeNear(
-        (6 + 1 + editor.verticalScrollMargin) * component.getLineHeight()
+        (6 + 1 + editor.verticalScrollMargin) * component.getLineHeight(),
       );
 
       editor.scrollToScreenPosition([8, 0]);
       await component.getNextUpdatePromise();
       expect(component.getScrollBottom()).toBeNear(
         (8 + 1 + editor.verticalScrollMargin) *
-          component.measurements.lineHeight
+          component.measurements.lineHeight,
       );
 
       editor.scrollToScreenPosition([3, 0]);
       await component.getNextUpdatePromise();
       expect(component.getScrollTop()).toBeNear(
-        (3 - editor.verticalScrollMargin) * component.measurements.lineHeight
+        (3 - editor.verticalScrollMargin) * component.measurements.lineHeight,
       );
 
       editor.scrollToScreenPosition([2, 0]);
@@ -1425,7 +1477,7 @@ describe('TextEditorComponent', () => {
 
     it('does not vertically autoscroll by more than half of the visible lines if the editor is shorter than twice the scroll margin', async () => {
       const { component, element, editor } = buildComponent({
-        autoHeight: false
+        autoHeight: false,
       });
       element.style.height =
         5.5 * component.measurements.lineHeight +
@@ -1438,25 +1490,34 @@ describe('TextEditorComponent', () => {
       editor.scrollToScreenPosition([6, 0]);
       await component.getNextUpdatePromise();
       expect(component.getScrollBottom()).toBeNear(
-        (6 + 1 + scrollMarginInLines) * component.measurements.lineHeight
+        (6 + 1 + scrollMarginInLines) * component.measurements.lineHeight,
       );
 
       editor.scrollToScreenPosition([6, 4]);
       await component.getNextUpdatePromise();
       expect(component.getScrollBottom()).toBeNear(
-        (6 + 1 + scrollMarginInLines) * component.measurements.lineHeight
+        (6 + 1 + scrollMarginInLines) * component.measurements.lineHeight,
       );
 
-      editor.scrollToScreenRange([[4, 4], [6, 4]]);
+      editor.scrollToScreenRange([
+        [4, 4],
+        [6, 4],
+      ]);
       await component.getNextUpdatePromise();
       expect(component.getScrollTop()).toBeNear(
-        (4 - scrollMarginInLines) * component.measurements.lineHeight
+        (4 - scrollMarginInLines) * component.measurements.lineHeight,
       );
 
-      editor.scrollToScreenRange([[4, 4], [6, 4]], { reversed: false });
+      editor.scrollToScreenRange(
+        [
+          [4, 4],
+          [6, 4],
+        ],
+        { reversed: false },
+      );
       await component.getNextUpdatePromise();
       expect(component.getScrollBottom()).toBeNear(
-        (6 + 1 + scrollMarginInLines) * component.measurements.lineHeight
+        (6 + 1 + scrollMarginInLines) * component.measurements.lineHeight,
       );
     });
 
@@ -1464,7 +1525,13 @@ describe('TextEditorComponent', () => {
       const { component, editor } = buildComponent({ height: 50 });
       expect(component.getLastVisibleRow()).toBe(2);
 
-      editor.scrollToScreenRange([[4, 0], [6, 0]], { center: true });
+      editor.scrollToScreenRange(
+        [
+          [4, 0],
+          [6, 0],
+        ],
+        { center: true },
+      );
       await component.getNextUpdatePromise();
 
       const actualScrollCenter =
@@ -1483,7 +1550,10 @@ describe('TextEditorComponent', () => {
         'px';
       await component.getNextUpdatePromise();
 
-      editor.scrollToScreenRange([[1, 12], [2, 28]]);
+      editor.scrollToScreenRange([
+        [1, 12],
+        [2, 28],
+      ]);
       await component.getNextUpdatePromise();
       let expectedScrollLeft =
         clientLeftForCharacter(component, 1, 12) -
@@ -1492,7 +1562,13 @@ describe('TextEditorComponent', () => {
           component.measurements.baseCharacterWidth;
       expect(component.getScrollLeft()).toBeNear(expectedScrollLeft);
 
-      editor.scrollToScreenRange([[1, 12], [2, 28]], { reversed: false });
+      editor.scrollToScreenRange(
+        [
+          [1, 12],
+          [2, 28],
+        ],
+        { reversed: false },
+      );
       await component.getNextUpdatePromise();
       expectedScrollLeft =
         component.getGutterContainerWidth() +
@@ -1508,20 +1584,23 @@ describe('TextEditorComponent', () => {
       const { component, editor } = buildComponent({ autoHeight: false });
       await setEditorWidthInCharacters(
         component,
-        1.5 * editor.horizontalScrollMargin
+        1.5 * editor.horizontalScrollMargin,
       );
       const editorWidthInChars =
         component.getScrollContainerClientWidth() /
         component.getBaseCharacterWidth();
       expect(Math.round(editorWidthInChars)).toBe(9);
 
-      editor.scrollToScreenRange([[6, 10], [6, 15]]);
+      editor.scrollToScreenRange([
+        [6, 10],
+        [6, 15],
+      ]);
       await component.getNextUpdatePromise();
       let expectedScrollLeft = Math.floor(
         clientLeftForCharacter(component, 6, 10) -
           lineNodeForScreenRow(component, 1).getBoundingClientRect().left -
           Math.floor((editorWidthInChars - 1) / 2) *
-            component.getBaseCharacterWidth()
+            component.getBaseCharacterWidth(),
       );
       expect(component.getScrollLeft()).toBeNear(expectedScrollLeft);
     });
@@ -1539,7 +1618,7 @@ describe('TextEditorComponent', () => {
       await component.getNextUpdatePromise();
 
       expect(component.getScrollLeft()).toBeNear(
-        component.getScrollWidth() - component.getScrollContainerClientWidth()
+        component.getScrollWidth() - component.getScrollContainerClientWidth(),
       );
     });
 
@@ -1547,19 +1626,19 @@ describe('TextEditorComponent', () => {
       const { component, editor } = buildComponent({
         autoHeight: false,
         height: 30,
-        rowsPerTile: 2
+        rowsPerTile: 2,
       });
       editor.scrollToBufferPosition([11, 5]);
       editor.getBuffer().deleteRows(11, 12);
       await component.getNextUpdatePromise();
       expect(component.getScrollBottom()).toBeNear(
-        (10 + 1) * component.measurements.lineHeight
+        (10 + 1) * component.measurements.lineHeight,
       );
     });
 
     it('accounts for the presence of horizontal scrollbars that appear during the same frame as the autoscroll', async () => {
       const { component, element, editor } = buildComponent({
-        autoHeight: false
+        autoHeight: false,
       });
       element.style.height = component.getContentHeight() / 2 + 'px';
       element.style.width = component.getScrollWidth() + 'px';
@@ -1570,10 +1649,11 @@ describe('TextEditorComponent', () => {
       await component.getNextUpdatePromise();
 
       expect(component.getScrollTop()).toBeNear(
-        component.getScrollHeight() - component.getScrollContainerClientHeight()
+        component.getScrollHeight() -
+          component.getScrollContainerClientHeight(),
       );
       expect(component.getScrollLeft()).toBeNear(
-        component.getScrollWidth() - component.getScrollContainerClientWidth()
+        component.getScrollWidth() - component.getScrollContainerClientWidth(),
       );
 
       // Scrolling to the top should not throw an error. This failed
@@ -1589,7 +1669,7 @@ describe('TextEditorComponent', () => {
     it('allows the scrollTop to be changed and queried in terms of rows via setScrollTopRow and getScrollTopRow', () => {
       const { component, element } = buildComponent({
         attach: false,
-        height: 80
+        height: 80,
       });
 
       // Caches the scrollTopRow if we don't have measurements
@@ -1602,41 +1682,41 @@ describe('TextEditorComponent', () => {
       expect(component.getScrollTopRow()).toBeNear(6);
       expect(component.getScrollTop()).toBeNear(expectedScrollTop);
       expect(component.refs.content.style.transform).toBe(
-        `translate(0px, -${expectedScrollTop}px)`
+        `translate(0px, -${expectedScrollTop}px)`,
       );
 
       // Allows the scrollTopRow to be updated while attached
       component.setScrollTopRow(4);
       expect(component.getScrollTopRow()).toBeNear(4);
       expect(component.getScrollTop()).toBeNear(
-        Math.round(4 * component.getLineHeight())
+        Math.round(4 * component.getLineHeight()),
       );
 
       // Preserves the scrollTopRow when detached
       element.remove();
       expect(component.getScrollTopRow()).toBeNear(4);
       expect(component.getScrollTop()).toBeNear(
-        Math.round(4 * component.getLineHeight())
+        Math.round(4 * component.getLineHeight()),
       );
 
       component.setScrollTopRow(6);
       expect(component.getScrollTopRow()).toBeNear(6);
       expect(component.getScrollTop()).toBeNear(
-        Math.round(6 * component.getLineHeight())
+        Math.round(6 * component.getLineHeight()),
       );
 
       jasmine.attachToDOM(element);
       element.style.height = '60px';
       expect(component.getScrollTopRow()).toBeNear(6);
       expect(component.getScrollTop()).toBeNear(
-        Math.round(6 * component.getLineHeight())
+        Math.round(6 * component.getLineHeight()),
       );
     });
 
     it('allows the scrollLeft to be changed and queried in terms of base character columns via setScrollLeftColumn and getScrollLeftColumn', () => {
       const { component, element } = buildComponent({
         attach: false,
-        width: 80
+        width: 80,
       });
 
       // Caches the scrollTopRow if we don't have measurements
@@ -1647,34 +1727,34 @@ describe('TextEditorComponent', () => {
       jasmine.attachToDOM(element);
       expect(component.getScrollLeft()).toBeCloseTo(
         2 * component.getBaseCharacterWidth(),
-        0
+        0,
       );
 
       // Allows the scrollTopRow to be updated while attached
       component.setScrollLeftColumn(4);
       expect(component.getScrollLeft()).toBeCloseTo(
         4 * component.getBaseCharacterWidth(),
-        0
+        0,
       );
 
       // Preserves the scrollTopRow when detached
       element.remove();
       expect(component.getScrollLeft()).toBeCloseTo(
         4 * component.getBaseCharacterWidth(),
-        0
+        0,
       );
 
       component.setScrollLeftColumn(6);
       expect(component.getScrollLeft()).toBeCloseTo(
         6 * component.getBaseCharacterWidth(),
-        0
+        0,
       );
 
       jasmine.attachToDOM(element);
       element.style.width = '60px';
       expect(component.getScrollLeft()).toBeCloseTo(
         6 * component.getBaseCharacterWidth(),
-        0
+        0,
       );
     });
   });
@@ -1685,10 +1765,10 @@ describe('TextEditorComponent', () => {
       const { component } = buildComponent({
         height: 50,
         width: 50,
-        scrollSensitivity
+        scrollSensitivity,
       });
       // stub in place for Event.preventDefault()
-      const eventPreventDefaultStub = function() {};
+      const eventPreventDefaultStub = function () {};
 
       {
         const expectedScrollTop = 20 * (scrollSensitivity / 100);
@@ -1696,12 +1776,12 @@ describe('TextEditorComponent', () => {
         component.didMouseWheel({
           wheelDeltaX: -5,
           wheelDeltaY: -20,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBeNear(expectedScrollTop);
         expect(component.getScrollLeft()).toBeNear(expectedScrollLeft);
         expect(component.refs.content.style.transform).toBe(
-          `translate(${-expectedScrollLeft}px, ${-expectedScrollTop}px)`
+          `translate(${-expectedScrollLeft}px, ${-expectedScrollTop}px)`,
         );
       }
 
@@ -1712,12 +1792,12 @@ describe('TextEditorComponent', () => {
         component.didMouseWheel({
           wheelDeltaX: -5,
           wheelDeltaY: 10,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBeNear(expectedScrollTop);
         expect(component.getScrollLeft()).toBeNear(expectedScrollLeft);
         expect(component.refs.content.style.transform).toBe(
-          `translate(${-expectedScrollLeft}px, ${-expectedScrollTop}px)`
+          `translate(${-expectedScrollLeft}px, ${-expectedScrollTop}px)`,
         );
       }
 
@@ -1727,12 +1807,12 @@ describe('TextEditorComponent', () => {
         component.didMouseWheel({
           wheelDeltaX: -20,
           wheelDeltaY: 10,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBeNear(expectedScrollTop);
         expect(component.getScrollLeft()).toBeNear(expectedScrollLeft);
         expect(component.refs.content.style.transform).toBe(
-          `translate(${-expectedScrollLeft}px, ${-expectedScrollTop}px)`
+          `translate(${-expectedScrollLeft}px, ${-expectedScrollTop}px)`,
         );
       }
 
@@ -1743,12 +1823,12 @@ describe('TextEditorComponent', () => {
         component.didMouseWheel({
           wheelDeltaX: 10,
           wheelDeltaY: -8,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBeNear(expectedScrollTop);
         expect(component.getScrollLeft()).toBeNear(expectedScrollLeft);
         expect(component.refs.content.style.transform).toBe(
-          `translate(${-expectedScrollLeft}px, ${-expectedScrollTop}px)`
+          `translate(${-expectedScrollLeft}px, ${-expectedScrollTop}px)`,
         );
       }
     });
@@ -1758,10 +1838,10 @@ describe('TextEditorComponent', () => {
       const { component } = buildComponent({
         height: 50,
         width: 50,
-        scrollSensitivity
+        scrollSensitivity,
       });
       // stub in place for Event.preventDefault()
-      const eventPreventDefaultStub = function() {};
+      const eventPreventDefaultStub = function () {};
 
       component.props.platform = 'linux';
       {
@@ -1769,11 +1849,11 @@ describe('TextEditorComponent', () => {
         component.didMouseWheel({
           wheelDeltaX: 0,
           wheelDeltaY: -20,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBeNear(expectedScrollTop);
         expect(component.refs.content.style.transform).toBe(
-          `translate(0px, -${expectedScrollTop}px)`
+          `translate(0px, -${expectedScrollTop}px)`,
         );
         await setScrollTop(component, 0);
       }
@@ -1784,11 +1864,11 @@ describe('TextEditorComponent', () => {
           wheelDeltaX: 0,
           wheelDeltaY: -20,
           shiftKey: true,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollLeft()).toBeNear(expectedScrollLeft);
         expect(component.refs.content.style.transform).toBe(
-          `translate(-${expectedScrollLeft}px, 0px)`
+          `translate(-${expectedScrollLeft}px, 0px)`,
         );
         await setScrollLeft(component, 0);
       }
@@ -1799,11 +1879,11 @@ describe('TextEditorComponent', () => {
           wheelDeltaX: -20,
           wheelDeltaY: 0,
           shiftKey: true,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBe(expectedScrollTop);
         expect(component.refs.content.style.transform).toBe(
-          `translate(0px, -${expectedScrollTop}px)`
+          `translate(0px, -${expectedScrollTop}px)`,
         );
         await setScrollTop(component, 0);
       }
@@ -1814,11 +1894,11 @@ describe('TextEditorComponent', () => {
         component.didMouseWheel({
           wheelDeltaX: 0,
           wheelDeltaY: -20,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBe(expectedScrollTop);
         expect(component.refs.content.style.transform).toBe(
-          `translate(0px, -${expectedScrollTop}px)`
+          `translate(0px, -${expectedScrollTop}px)`,
         );
         await setScrollTop(component, 0);
       }
@@ -1829,11 +1909,11 @@ describe('TextEditorComponent', () => {
           wheelDeltaX: 0,
           wheelDeltaY: -20,
           shiftKey: true,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollLeft()).toBe(expectedScrollLeft);
         expect(component.refs.content.style.transform).toBe(
-          `translate(-${expectedScrollLeft}px, 0px)`
+          `translate(-${expectedScrollLeft}px, 0px)`,
         );
         await setScrollLeft(component, 0);
       }
@@ -1844,11 +1924,11 @@ describe('TextEditorComponent', () => {
           wheelDeltaX: -20,
           wheelDeltaY: 0,
           shiftKey: true,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBe(expectedScrollTop);
         expect(component.refs.content.style.transform).toBe(
-          `translate(0px, -${expectedScrollTop}px)`
+          `translate(0px, -${expectedScrollTop}px)`,
         );
         await setScrollTop(component, 0);
       }
@@ -1859,11 +1939,11 @@ describe('TextEditorComponent', () => {
         component.didMouseWheel({
           wheelDeltaX: 0,
           wheelDeltaY: -20,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBe(expectedScrollTop);
         expect(component.refs.content.style.transform).toBe(
-          `translate(0px, -${expectedScrollTop}px)`
+          `translate(0px, -${expectedScrollTop}px)`,
         );
         await setScrollTop(component, 0);
       }
@@ -1874,11 +1954,11 @@ describe('TextEditorComponent', () => {
           wheelDeltaX: 0,
           wheelDeltaY: -20,
           shiftKey: true,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollTop()).toBe(expectedScrollTop);
         expect(component.refs.content.style.transform).toBe(
-          `translate(0px, -${expectedScrollTop}px)`
+          `translate(0px, -${expectedScrollTop}px)`,
         );
         await setScrollTop(component, 0);
       }
@@ -1889,11 +1969,11 @@ describe('TextEditorComponent', () => {
           wheelDeltaX: -20,
           wheelDeltaY: 0,
           shiftKey: true,
-          preventDefault: eventPreventDefaultStub
+          preventDefault: eventPreventDefaultStub,
         });
         expect(component.getScrollLeft()).toBe(expectedScrollLeft);
         expect(component.refs.content.style.transform).toBe(
-          `translate(-${expectedScrollLeft}px, 0px)`
+          `translate(-${expectedScrollLeft}px, 0px)`,
         );
         await setScrollLeft(component, 0);
       }
@@ -1904,14 +1984,14 @@ describe('TextEditorComponent', () => {
     it('ignores scroll requests to NaN, null or undefined positions', async () => {
       const { component } = buildComponent({
         rowsPerTile: 2,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 3);
       await setEditorWidthInCharacters(component, 10);
 
       const initialScrollTop = Math.round(2 * component.getLineHeight());
       const initialScrollLeft = Math.round(
-        5 * component.getBaseCharacterWidth()
+        5 * component.getBaseCharacterWidth(),
       );
       setScrollTop(component, initialScrollTop);
       setScrollLeft(component, initialScrollLeft);
@@ -1940,148 +2020,154 @@ describe('TextEditorComponent', () => {
   describe('line and line number decorations', () => {
     it('adds decoration classes on screen lines spanned by decorated markers', async () => {
       const { component, editor } = buildComponent({
-        softWrapped: true
+        softWrapped: true,
       });
       await setEditorWidthInCharacters(component, 55);
       expect(lineNodeForScreenRow(component, 3).textContent).toBe(
-        '    var pivot = items.shift(), current, left = [], '
+        '    var pivot = items.shift(), current, left = [], ',
       );
       expect(lineNodeForScreenRow(component, 4).textContent).toBe(
-        '    right = [];'
+        '    right = [];',
       );
 
-      const marker1 = editor.markScreenRange([[1, 10], [3, 10]]);
+      const marker1 = editor.markScreenRange([
+        [1, 10],
+        [3, 10],
+      ]);
       const layer = editor.addMarkerLayer();
       layer.markScreenPosition([5, 0]);
       layer.markScreenPosition([8, 0]);
       const marker4 = layer.markScreenPosition([10, 0]);
       editor.decorateMarker(marker1, {
         type: ['line', 'line-number'],
-        class: 'a'
+        class: 'a',
       });
       const layerDecoration = editor.decorateMarkerLayer(layer, {
         type: ['line', 'line-number'],
-        class: 'b'
+        class: 'b',
       });
       layerDecoration.setPropertiesForMarker(marker4, {
         type: 'line',
-        class: 'c'
+        class: 'c',
       });
       await component.getNextUpdatePromise();
 
       expect(lineNodeForScreenRow(component, 1).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 2).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 3).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 4).classList.contains('a')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 5).classList.contains('b')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 8).classList.contains('b')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 10).classList.contains('b')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 10).classList.contains('c')).toBe(
-        true
+        true,
       );
 
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('a'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 2).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 2).classList.contains('a'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 3).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 3).classList.contains('a'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 4).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 4).classList.contains('a'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 5).classList.contains('b')
+        lineNumberNodeForScreenRow(component, 5).classList.contains('b'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 8).classList.contains('b')
+        lineNumberNodeForScreenRow(component, 8).classList.contains('b'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 10).classList.contains('b')
+        lineNumberNodeForScreenRow(component, 10).classList.contains('b'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 10).classList.contains('c')
+        lineNumberNodeForScreenRow(component, 10).classList.contains('c'),
       ).toBe(false);
 
-      marker1.setScreenRange([[5, 0], [8, 0]]);
+      marker1.setScreenRange([
+        [5, 0],
+        [8, 0],
+      ]);
       await component.getNextUpdatePromise();
 
       expect(lineNodeForScreenRow(component, 1).classList.contains('a')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 2).classList.contains('a')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 3).classList.contains('a')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 4).classList.contains('a')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 5).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 5).classList.contains('b')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 6).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 7).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 8).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 8).classList.contains('b')).toBe(
-        true
+        true,
       );
 
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('a'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 2).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 2).classList.contains('a'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 3).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 3).classList.contains('a'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 4).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 4).classList.contains('a'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 5).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 5).classList.contains('a'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 5).classList.contains('b')
+        lineNumberNodeForScreenRow(component, 5).classList.contains('b'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 6).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 6).classList.contains('a'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 7).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 7).classList.contains('a'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 8).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 8).classList.contains('a'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 8).classList.contains('b')
+        lineNumberNodeForScreenRow(component, 8).classList.contains('b'),
       ).toBe(true);
     });
 
@@ -2091,151 +2177,166 @@ describe('TextEditorComponent', () => {
       editor.decorateMarker(marker, {
         type: ['line', 'line-number'],
         class: 'a',
-        onlyEmpty: true
+        onlyEmpty: true,
       });
       editor.decorateMarker(marker, {
         type: ['line', 'line-number'],
         class: 'b',
-        onlyNonEmpty: true
+        onlyNonEmpty: true,
       });
       editor.decorateMarker(marker, {
         type: ['line', 'line-number'],
-        class: 'c'
+        class: 'c',
       });
       await component.getNextUpdatePromise();
 
       expect(lineNodeForScreenRow(component, 1).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 1).classList.contains('b')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 1).classList.contains('c')).toBe(
-        true
+        true,
       );
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('a'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('b')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('b'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('c')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('c'),
       ).toBe(true);
 
-      marker.setScreenRange([[1, 0], [2, 4]]);
+      marker.setScreenRange([
+        [1, 0],
+        [2, 4],
+      ]);
       await component.getNextUpdatePromise();
 
       expect(lineNodeForScreenRow(component, 1).classList.contains('a')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 1).classList.contains('b')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 1).classList.contains('c')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 2).classList.contains('b')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 2).classList.contains('c')).toBe(
-        true
+        true,
       );
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('a'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('b')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('b'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('c')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('c'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 2).classList.contains('b')
+        lineNumberNodeForScreenRow(component, 2).classList.contains('b'),
       ).toBe(true);
       expect(
-        lineNumberNodeForScreenRow(component, 2).classList.contains('c')
+        lineNumberNodeForScreenRow(component, 2).classList.contains('c'),
       ).toBe(true);
     });
 
     it('honors the onlyHead option', async () => {
       const { component, editor } = buildComponent();
-      const marker = editor.markScreenRange([[1, 4], [3, 4]]);
+      const marker = editor.markScreenRange([
+        [1, 4],
+        [3, 4],
+      ]);
       editor.decorateMarker(marker, {
         type: ['line', 'line-number'],
         class: 'a',
-        onlyHead: true
+        onlyHead: true,
       });
       await component.getNextUpdatePromise();
 
       expect(lineNodeForScreenRow(component, 1).classList.contains('a')).toBe(
-        false
+        false,
       );
       expect(lineNodeForScreenRow(component, 3).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(
-        lineNumberNodeForScreenRow(component, 1).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 1).classList.contains('a'),
       ).toBe(false);
       expect(
-        lineNumberNodeForScreenRow(component, 3).classList.contains('a')
+        lineNumberNodeForScreenRow(component, 3).classList.contains('a'),
       ).toBe(true);
     });
 
     it('only decorates the last row of non-empty ranges that end at column 0 if omitEmptyLastRow is false', async () => {
       const { component, editor } = buildComponent();
-      const marker = editor.markScreenRange([[1, 0], [3, 0]]);
+      const marker = editor.markScreenRange([
+        [1, 0],
+        [3, 0],
+      ]);
       editor.decorateMarker(marker, {
         type: ['line', 'line-number'],
-        class: 'a'
+        class: 'a',
       });
       editor.decorateMarker(marker, {
         type: ['line', 'line-number'],
         class: 'b',
-        omitEmptyLastRow: false
+        omitEmptyLastRow: false,
       });
       await component.getNextUpdatePromise();
 
       expect(lineNodeForScreenRow(component, 1).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 2).classList.contains('a')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 3).classList.contains('a')).toBe(
-        false
+        false,
       );
 
       expect(lineNodeForScreenRow(component, 1).classList.contains('b')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 2).classList.contains('b')).toBe(
-        true
+        true,
       );
       expect(lineNodeForScreenRow(component, 3).classList.contains('b')).toBe(
-        true
+        true,
       );
     });
 
     it('does not decorate invalidated markers', async () => {
       const { component, editor } = buildComponent();
-      const marker = editor.markScreenRange([[1, 0], [3, 0]], {
-        invalidate: 'touch'
-      });
+      const marker = editor.markScreenRange(
+        [
+          [1, 0],
+          [3, 0],
+        ],
+        {
+          invalidate: 'touch',
+        },
+      );
       editor.decorateMarker(marker, {
         type: ['line', 'line-number'],
-        class: 'a'
+        class: 'a',
       });
       await component.getNextUpdatePromise();
       expect(lineNodeForScreenRow(component, 2).classList.contains('a')).toBe(
-        true
+        true,
       );
 
       editor.getBuffer().insert([2, 0], 'x');
       expect(marker.isValid()).toBe(false);
       await component.getNextUpdatePromise();
       expect(lineNodeForScreenRow(component, 2).classList.contains('a')).toBe(
-        false
+        false,
       );
     });
   });
@@ -2243,7 +2344,10 @@ describe('TextEditorComponent', () => {
   describe('highlight decorations', () => {
     it('renders single-line highlights', async () => {
       const { component, element, editor } = buildComponent();
-      const marker = editor.markScreenRange([[1, 2], [1, 10]]);
+      const marker = editor.markScreenRange([
+        [1, 2],
+        [1, 10],
+      ]);
       editor.decorateMarker(marker, { type: 'highlight', class: 'a' });
       await component.getNextUpdatePromise();
 
@@ -2252,17 +2356,20 @@ describe('TextEditorComponent', () => {
         expect(regions.length).toBe(1);
         const regionRect = regions[0].getBoundingClientRect();
         expect(regionRect.top).toBe(
-          lineNodeForScreenRow(component, 1).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 1).getBoundingClientRect().top,
         );
         expect(Math.round(regionRect.left)).toBeNear(
-          clientLeftForCharacter(component, 1, 2)
+          clientLeftForCharacter(component, 1, 2),
         );
         expect(Math.round(regionRect.right)).toBeNear(
-          clientLeftForCharacter(component, 1, 10)
+          clientLeftForCharacter(component, 1, 10),
         );
       }
 
-      marker.setScreenRange([[1, 4], [1, 8]]);
+      marker.setScreenRange([
+        [1, 4],
+        [1, 8],
+      ]);
       await component.getNextUpdatePromise();
 
       {
@@ -2270,23 +2377,26 @@ describe('TextEditorComponent', () => {
         expect(regions.length).toBe(1);
         const regionRect = regions[0].getBoundingClientRect();
         expect(regionRect.top).toBe(
-          lineNodeForScreenRow(component, 1).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 1).getBoundingClientRect().top,
         );
         expect(regionRect.bottom).toBe(
-          lineNodeForScreenRow(component, 1).getBoundingClientRect().bottom
+          lineNodeForScreenRow(component, 1).getBoundingClientRect().bottom,
         );
         expect(Math.round(regionRect.left)).toBeNear(
-          clientLeftForCharacter(component, 1, 4)
+          clientLeftForCharacter(component, 1, 4),
         );
         expect(Math.round(regionRect.right)).toBeNear(
-          clientLeftForCharacter(component, 1, 8)
+          clientLeftForCharacter(component, 1, 8),
         );
       }
     });
 
     it('renders multi-line highlights', async () => {
       const { component, element, editor } = buildComponent({ rowsPerTile: 3 });
-      const marker = editor.markScreenRange([[2, 4], [3, 4]]);
+      const marker = editor.markScreenRange([
+        [2, 4],
+        [3, 4],
+      ]);
       editor.decorateMarker(marker, { type: 'highlight', class: 'a' });
 
       await component.getNextUpdatePromise();
@@ -2298,34 +2408,37 @@ describe('TextEditorComponent', () => {
         expect(regions.length).toBe(2);
         const region0Rect = regions[0].getBoundingClientRect();
         expect(region0Rect.top).toBe(
-          lineNodeForScreenRow(component, 2).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 2).getBoundingClientRect().top,
         );
         expect(region0Rect.bottom).toBe(
-          lineNodeForScreenRow(component, 2).getBoundingClientRect().bottom
+          lineNodeForScreenRow(component, 2).getBoundingClientRect().bottom,
         );
         expect(Math.round(region0Rect.left)).toBeNear(
-          clientLeftForCharacter(component, 2, 4)
+          clientLeftForCharacter(component, 2, 4),
         );
         expect(Math.round(region0Rect.right)).toBeNear(
-          component.refs.content.getBoundingClientRect().right
+          component.refs.content.getBoundingClientRect().right,
         );
 
         const region1Rect = regions[1].getBoundingClientRect();
         expect(region1Rect.top).toBeNear(
-          lineNodeForScreenRow(component, 3).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 3).getBoundingClientRect().top,
         );
         expect(region1Rect.bottom).toBeNear(
-          lineNodeForScreenRow(component, 3).getBoundingClientRect().bottom
+          lineNodeForScreenRow(component, 3).getBoundingClientRect().bottom,
         );
         expect(Math.round(region1Rect.left)).toBeNear(
-          clientLeftForCharacter(component, 3, 0)
+          clientLeftForCharacter(component, 3, 0),
         );
         expect(Math.round(region1Rect.right)).toBeNear(
-          clientLeftForCharacter(component, 3, 4)
+          clientLeftForCharacter(component, 3, 4),
         );
       }
 
-      marker.setScreenRange([[2, 4], [5, 4]]);
+      marker.setScreenRange([
+        [2, 4],
+        [5, 4],
+      ]);
       await component.getNextUpdatePromise();
 
       {
@@ -2336,44 +2449,44 @@ describe('TextEditorComponent', () => {
 
         const region0Rect = regions[0].getBoundingClientRect();
         expect(region0Rect.top).toBeNear(
-          lineNodeForScreenRow(component, 2).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 2).getBoundingClientRect().top,
         );
         expect(region0Rect.bottom).toBeNear(
-          lineNodeForScreenRow(component, 2).getBoundingClientRect().bottom
+          lineNodeForScreenRow(component, 2).getBoundingClientRect().bottom,
         );
         expect(Math.round(region0Rect.left)).toBeNear(
-          clientLeftForCharacter(component, 2, 4)
+          clientLeftForCharacter(component, 2, 4),
         );
         expect(Math.round(region0Rect.right)).toBeNear(
-          component.refs.content.getBoundingClientRect().right
+          component.refs.content.getBoundingClientRect().right,
         );
 
         const region1Rect = regions[1].getBoundingClientRect();
         expect(region1Rect.top).toBeNear(
-          lineNodeForScreenRow(component, 3).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 3).getBoundingClientRect().top,
         );
         expect(region1Rect.bottom).toBeNear(
-          lineNodeForScreenRow(component, 5).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 5).getBoundingClientRect().top,
         );
         expect(Math.round(region1Rect.left)).toBeNear(
-          component.refs.content.getBoundingClientRect().left
+          component.refs.content.getBoundingClientRect().left,
         );
         expect(Math.round(region1Rect.right)).toBeNear(
-          component.refs.content.getBoundingClientRect().right
+          component.refs.content.getBoundingClientRect().right,
         );
 
         const region2Rect = regions[2].getBoundingClientRect();
         expect(region2Rect.top).toBeNear(
-          lineNodeForScreenRow(component, 5).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 5).getBoundingClientRect().top,
         );
         expect(region2Rect.bottom).toBeNear(
-          lineNodeForScreenRow(component, 6).getBoundingClientRect().top
+          lineNodeForScreenRow(component, 6).getBoundingClientRect().top,
         );
         expect(Math.round(region2Rect.left)).toBeNear(
-          component.refs.content.getBoundingClientRect().left
+          component.refs.content.getBoundingClientRect().left,
         );
         expect(Math.round(region2Rect.right)).toBeNear(
-          clientLeftForCharacter(component, 5, 4)
+          clientLeftForCharacter(component, 5, 4),
         );
       }
     });
@@ -2381,12 +2494,15 @@ describe('TextEditorComponent', () => {
     it('can flash highlight decorations', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 3,
-        height: 200
+        height: 200,
       });
-      const marker = editor.markScreenRange([[2, 4], [3, 4]]);
+      const marker = editor.markScreenRange([
+        [2, 4],
+        [3, 4],
+      ]);
       const decoration = editor.decorateMarker(marker, {
         type: 'highlight',
-        class: 'a'
+        class: 'a',
       });
       decoration.flash('b', 10);
 
@@ -2421,12 +2537,15 @@ describe('TextEditorComponent', () => {
     it("flashing a highlight decoration doesn't unflash other highlight decorations", async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 3,
-        height: 200
+        height: 200,
       });
-      const marker = editor.markScreenRange([[2, 4], [3, 4]]);
+      const marker = editor.markScreenRange([
+        [2, 4],
+        [3, 4],
+      ]);
       const decoration = editor.decorateMarker(marker, {
         type: 'highlight',
-        class: 'a'
+        class: 'a',
       });
 
       // Flash one class
@@ -2445,14 +2564,20 @@ describe('TextEditorComponent', () => {
 
     it('supports layer decorations', async () => {
       const { component, element, editor } = buildComponent({
-        rowsPerTile: 12
+        rowsPerTile: 12,
       });
       const markerLayer = editor.addMarkerLayer();
-      const marker1 = markerLayer.markScreenRange([[2, 4], [3, 4]]);
-      const marker2 = markerLayer.markScreenRange([[5, 6], [7, 8]]);
+      const marker1 = markerLayer.markScreenRange([
+        [2, 4],
+        [3, 4],
+      ]);
+      const marker2 = markerLayer.markScreenRange([
+        [5, 6],
+        [7, 8],
+      ]);
       const decoration = editor.decorateMarkerLayer(markerLayer, {
         type: 'highlight',
-        class: 'a'
+        class: 'a',
       });
       await component.getNextUpdatePromise();
 
@@ -2462,7 +2587,7 @@ describe('TextEditorComponent', () => {
 
       decoration.setPropertiesForMarker(marker1, {
         type: 'highlight',
-        class: 'b'
+        class: 'b',
       });
       await component.getNextUpdatePromise();
       expect(highlights[0].classList.contains('b')).toBe(true);
@@ -2471,7 +2596,7 @@ describe('TextEditorComponent', () => {
       decoration.setPropertiesForMarker(marker1, null);
       decoration.setPropertiesForMarker(marker2, {
         type: 'highlight',
-        class: 'c'
+        class: 'c',
       });
       await component.getNextUpdatePromise();
       expect(highlights[0].classList.contains('a')).toBe(true);
@@ -2481,10 +2606,13 @@ describe('TextEditorComponent', () => {
     it('clears highlights when recycling a tile that previously contained highlights and now does not', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 2,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 2);
-      const marker = editor.markScreenRange([[1, 2], [1, 10]]);
+      const marker = editor.markScreenRange([
+        [1, 2],
+        [1, 10],
+      ]);
       editor.decorateMarker(marker, { type: 'highlight', class: 'a' });
 
       await component.getNextUpdatePromise();
@@ -2497,29 +2625,35 @@ describe('TextEditorComponent', () => {
     it('does not move existing highlights when adding or removing other highlight decorations (regression)', async () => {
       const { component, element, editor } = buildComponent();
 
-      const marker1 = editor.markScreenRange([[1, 6], [1, 10]]);
+      const marker1 = editor.markScreenRange([
+        [1, 6],
+        [1, 10],
+      ]);
       editor.decorateMarker(marker1, { type: 'highlight', class: 'a' });
       await component.getNextUpdatePromise();
       const marker1Region = element.querySelector('.highlight.a');
       expect(
-        Array.from(marker1Region.parentElement.children).indexOf(marker1Region)
+        Array.from(marker1Region.parentElement.children).indexOf(marker1Region),
       ).toBe(0);
 
-      const marker2 = editor.markScreenRange([[1, 2], [1, 4]]);
+      const marker2 = editor.markScreenRange([
+        [1, 2],
+        [1, 4],
+      ]);
       editor.decorateMarker(marker2, { type: 'highlight', class: 'b' });
       await component.getNextUpdatePromise();
       const marker2Region = element.querySelector('.highlight.b');
       expect(
-        Array.from(marker1Region.parentElement.children).indexOf(marker1Region)
+        Array.from(marker1Region.parentElement.children).indexOf(marker1Region),
       ).toBe(0);
       expect(
-        Array.from(marker2Region.parentElement.children).indexOf(marker2Region)
+        Array.from(marker2Region.parentElement.children).indexOf(marker2Region),
       ).toBe(1);
 
       marker2.destroy();
       await component.getNextUpdatePromise();
       expect(
-        Array.from(marker1Region.parentElement.children).indexOf(marker1Region)
+        Array.from(marker1Region.parentElement.children).indexOf(marker1Region),
       ).toBe(0);
     });
 
@@ -2532,7 +2666,7 @@ describe('TextEditorComponent', () => {
       editor.decorateMarker(editor.markBufferPosition([4, 0]), {
         type: 'block',
         position: 'after',
-        item: item1
+        item: item1,
       });
       const item2 = document.createElement('div');
       item2.style.height = '30px';
@@ -2540,12 +2674,18 @@ describe('TextEditorComponent', () => {
       editor.decorateMarker(editor.markBufferPosition([4, 0]), {
         type: 'block',
         position: 'before',
-        item: item2
+        item: item2,
       });
-      editor.decorateMarker(editor.markBufferRange([[3, 0], [4, Infinity]]), {
-        type: 'highlight',
-        class: 'highlight'
-      });
+      editor.decorateMarker(
+        editor.markBufferRange([
+          [3, 0],
+          [4, Infinity],
+        ]),
+        {
+          type: 'highlight',
+          class: 'highlight',
+        },
+      );
 
       await component.getNextUpdatePromise();
       const regions = element.querySelectorAll('.highlight .region');
@@ -2564,10 +2704,10 @@ describe('TextEditorComponent', () => {
       fakeWindow.appendChild(component.element);
       jasmine.attachToDOM(fakeWindow);
       spyOn(component, 'getWindowInnerWidth').andCallFake(
-        () => fakeWindow.getBoundingClientRect().width
+        () => fakeWindow.getBoundingClientRect().width,
       );
       spyOn(component, 'getWindowInnerHeight').andCallFake(
-        () => fakeWindow.getBoundingClientRect().height
+        () => fakeWindow.getBoundingClientRect().height,
       );
       return fakeWindow;
     }
@@ -2576,7 +2716,7 @@ describe('TextEditorComponent', () => {
       const { component, editor } = buildComponent({
         width: 200,
         height: 100,
-        attach: false
+        attach: false,
       });
       const fakeWindow = attachFakeWindow(component);
 
@@ -2594,43 +2734,44 @@ describe('TextEditorComponent', () => {
       const decoration = editor.decorateMarker(marker, {
         type: 'overlay',
         item: overlayElement,
-        class: 'a'
+        class: 'a',
       });
       await component.getNextUpdatePromise();
 
-      const overlayComponent = component.overlayComponents.values().next()
-        .value;
+      const overlayComponent = component.overlayComponents
+        .values()
+        .next().value;
 
       const overlayWrapper = overlayElement.parentElement;
       expect(overlayWrapper.classList.contains('a')).toBe(true);
       expect(overlayWrapper.getBoundingClientRect().top).toBeNear(
-        clientTopForLine(component, 5)
+        clientTopForLine(component, 5),
       );
       expect(overlayWrapper.getBoundingClientRect().left).toBeNear(
-        clientLeftForCharacter(component, 4, 25)
+        clientLeftForCharacter(component, 4, 25),
       );
 
       // Updates the horizontal position on scroll
       await setScrollLeft(component, 150);
       expect(overlayWrapper.getBoundingClientRect().left).toBeNear(
-        clientLeftForCharacter(component, 4, 25)
+        clientLeftForCharacter(component, 4, 25),
       );
 
       // Shifts the overlay horizontally to ensure the overlay element does not
       // overflow the window
       await setScrollLeft(component, 30);
       expect(overlayElement.getBoundingClientRect().right).toBeNear(
-        fakeWindow.getBoundingClientRect().right
+        fakeWindow.getBoundingClientRect().right,
       );
       await setScrollLeft(component, 280);
       expect(overlayElement.getBoundingClientRect().left).toBeNear(
-        fakeWindow.getBoundingClientRect().left
+        fakeWindow.getBoundingClientRect().left,
       );
 
       // Updates the vertical position on scroll
       await setScrollTop(component, 60);
       expect(overlayWrapper.getBoundingClientRect().top).toBeNear(
-        clientTopForLine(component, 5)
+        clientTopForLine(component, 5),
       );
 
       // Flips the overlay vertically to ensure the overlay element does not
@@ -2638,32 +2779,32 @@ describe('TextEditorComponent', () => {
       setScrollLeft(component, 100);
       await setScrollTop(component, 0);
       expect(overlayWrapper.getBoundingClientRect().bottom).toBeNear(
-        clientTopForLine(component, 4)
+        clientTopForLine(component, 4),
       );
 
       // Flips the overlay vertically on overlay resize if necessary
       await setScrollTop(component, 20);
       expect(overlayWrapper.getBoundingClientRect().top).toBeNear(
-        clientTopForLine(component, 5)
+        clientTopForLine(component, 5),
       );
       overlayElement.style.height = 60 + 'px';
       await overlayComponent.getNextUpdatePromise();
       expect(overlayWrapper.getBoundingClientRect().bottom).toBeNear(
-        clientTopForLine(component, 4)
+        clientTopForLine(component, 4),
       );
 
       // Does not flip the overlay vertically if it would overflow the top of the window
       overlayElement.style.height = 80 + 'px';
       await overlayComponent.getNextUpdatePromise();
       expect(overlayWrapper.getBoundingClientRect().top).toBeNear(
-        clientTopForLine(component, 5)
+        clientTopForLine(component, 5),
       );
 
       // Can update overlay wrapper class
       decoration.setProperties({
         type: 'overlay',
         item: overlayElement,
-        class: 'b'
+        class: 'b',
       });
       await component.getNextUpdatePromise();
       expect(overlayWrapper.classList.contains('a')).toBe(false);
@@ -2678,7 +2819,7 @@ describe('TextEditorComponent', () => {
       const { component, editor } = buildComponent({
         width: 200,
         height: 100,
-        attach: false
+        attach: false,
       });
       const fakeWindow = attachFakeWindow(component);
       const overlayElement = document.createElement('div');
@@ -2690,17 +2831,17 @@ describe('TextEditorComponent', () => {
       editor.decorateMarker(marker, {
         type: 'overlay',
         item: overlayElement,
-        avoidOverflow: false
+        avoidOverflow: false,
       });
       await component.getNextUpdatePromise();
 
       await setScrollLeft(component, 30);
       expect(overlayElement.getBoundingClientRect().right).toBeGreaterThan(
-        fakeWindow.getBoundingClientRect().right
+        fakeWindow.getBoundingClientRect().right,
       );
       await setScrollLeft(component, 280);
       expect(overlayElement.getBoundingClientRect().left).toBeLessThan(
-        fakeWindow.getBoundingClientRect().left
+        fakeWindow.getBoundingClientRect().left,
       );
     });
   });
@@ -2715,11 +2856,10 @@ describe('TextEditorComponent', () => {
       editor.addGutter({ name: 'c', priority: 0 });
 
       await component.getNextUpdatePromise();
-      const gutters = component.refs.gutterContainer.element.querySelectorAll(
-        '.gutter'
-      );
+      const gutters =
+        component.refs.gutterContainer.element.querySelectorAll('.gutter');
       expect(
-        Array.from(gutters).map(g => g.getAttribute('gutter-name'))
+        Array.from(gutters).map((g) => g.getAttribute('gutter-name')),
       ).toEqual(['a', 'b', 'c', 'line-number', 'd', 'e']);
     });
 
@@ -2729,7 +2869,7 @@ describe('TextEditorComponent', () => {
 
       function checkScrollContainerLeft() {
         expect(scrollContainer.getBoundingClientRect().left).toBeNear(
-          Math.round(gutterContainer.element.getBoundingClientRect().right)
+          Math.round(gutterContainer.element.getBoundingClientRect().right),
         );
       }
 
@@ -2811,9 +2951,18 @@ describe('TextEditorComponent', () => {
       const { component, element, editor } = buildComponent();
       const gutterA = editor.addGutter({ name: 'a', priority: -1 });
       const gutterB = editor.addGutter({ name: 'b', priority: 1 });
-      const marker1 = editor.markScreenRange([[2, 0], [4, 0]]);
-      const marker2 = editor.markScreenRange([[6, 0], [7, 0]]);
-      const marker3 = editor.markScreenRange([[9, 0], [12, 0]]);
+      const marker1 = editor.markScreenRange([
+        [2, 0],
+        [4, 0],
+      ]);
+      const marker2 = editor.markScreenRange([
+        [6, 0],
+        [7, 0],
+      ]);
+      const marker3 = editor.markScreenRange([
+        [9, 0],
+        [12, 0],
+      ]);
       const decorationElement1 = document.createElement('div');
       const decorationElement2 = document.createElement('div');
       // Packages may adopt this class name for decorations to be styled the same as line numbers
@@ -2822,51 +2971,49 @@ describe('TextEditorComponent', () => {
       const decoration1 = gutterA.decorateMarker(marker1, { class: 'a' });
       const decoration2 = gutterA.decorateMarker(marker2, {
         class: 'b',
-        item: decorationElement1
+        item: decorationElement1,
       });
       const decoration3 = gutterB.decorateMarker(marker3, {
-        item: decorationElement2
+        item: decorationElement2,
       });
       await component.getNextUpdatePromise();
 
-      let [
-        decorationNode1,
-        decorationNode2
-      ] = gutterA.getElement().firstChild.children;
+      let [decorationNode1, decorationNode2] =
+        gutterA.getElement().firstChild.children;
       const [decorationNode3] = gutterB.getElement().firstChild.children;
 
       expect(decorationNode1.className).toBe('decoration a');
       expect(decorationNode1.getBoundingClientRect().top).toBeNear(
-        clientTopForLine(component, 2)
+        clientTopForLine(component, 2),
       );
       expect(decorationNode1.getBoundingClientRect().bottom).toBeNear(
-        clientTopForLine(component, 5)
+        clientTopForLine(component, 5),
       );
       expect(decorationNode1.firstChild).toBeNull();
 
       expect(decorationNode2.className).toBe('decoration b');
       expect(decorationNode2.getBoundingClientRect().top).toBeNear(
-        clientTopForLine(component, 6)
+        clientTopForLine(component, 6),
       );
       expect(decorationNode2.getBoundingClientRect().bottom).toBeNear(
-        clientTopForLine(component, 8)
+        clientTopForLine(component, 8),
       );
       expect(decorationNode2.firstChild).toBe(decorationElement1);
       expect(decorationElement1.offsetHeight).toBe(
-        decorationNode2.offsetHeight
+        decorationNode2.offsetHeight,
       );
       expect(decorationElement1.offsetWidth).toBe(decorationNode2.offsetWidth);
 
       expect(decorationNode3.className).toBe('decoration');
       expect(decorationNode3.getBoundingClientRect().top).toBeNear(
-        clientTopForLine(component, 9)
+        clientTopForLine(component, 9),
       );
       expect(decorationNode3.getBoundingClientRect().bottom).toBeNear(
-        clientTopForLine(component, 12) + component.getLineHeight()
+        clientTopForLine(component, 12) + component.getLineHeight(),
       );
       expect(decorationNode3.firstChild).toBe(decorationElement2);
       expect(decorationElement2.offsetHeight).toBe(
-        decorationNode3.offsetHeight
+        decorationNode3.offsetHeight,
       );
       expect(decorationElement2.offsetWidth).toBe(decorationNode3.offsetWidth);
 
@@ -2876,17 +3023,17 @@ describe('TextEditorComponent', () => {
       TextEditor.didUpdateStyles();
       await component.getNextUpdatePromise();
       expect(decorationElement1.offsetHeight).toBe(
-        decorationNode2.offsetHeight
+        decorationNode2.offsetHeight,
       );
       expect(decorationElement2.offsetHeight).toBe(
-        decorationNode3.offsetHeight
+        decorationNode3.offsetHeight,
       );
 
       decoration1.setProperties({
         type: 'gutter',
         gutterName: 'a',
         class: 'c',
-        item: decorationElement1
+        item: decorationElement1,
       });
       decoration2.setProperties({ type: 'gutter', gutterName: 'a' });
       decoration3.destroy();
@@ -2894,7 +3041,7 @@ describe('TextEditorComponent', () => {
       expect(decorationNode1.className).toBe('decoration c');
       expect(decorationNode1.firstChild).toBe(decorationElement1);
       expect(decorationElement1.offsetHeight).toBe(
-        decorationNode1.offsetHeight
+        decorationNode1.offsetHeight,
       );
       expect(decorationNode2.className).toBe('decoration');
       expect(decorationNode2.firstChild).toBeNull();
@@ -2908,14 +3055,14 @@ describe('TextEditorComponent', () => {
         priority: 1,
         type: 'line-number',
         class: 'a-number',
-        labelFn: ({ bufferRow }) => `a - ${bufferRow}`
+        labelFn: ({ bufferRow }) => `a - ${bufferRow}`,
       });
       const gutterB = editor.addGutter({
         name: 'b',
         priority: 1,
         type: 'line-number',
         class: 'b-number',
-        labelFn: ({ bufferRow }) => `b - ${bufferRow}`
+        labelFn: ({ bufferRow }) => `b - ${bufferRow}`,
       });
       editor.setText('0000\n0001\n0002\n0003\n0004\n');
 
@@ -2923,30 +3070,30 @@ describe('TextEditorComponent', () => {
 
       const gutterAElement = gutterA.getElement();
       const aNumbers = gutterAElement.querySelectorAll(
-        'div.line-number[data-buffer-row]'
+        'div.line-number[data-buffer-row]',
       );
-      const aLabels = Array.from(aNumbers, e => e.textContent);
+      const aLabels = Array.from(aNumbers, (e) => e.textContent);
       expect(aLabels).toEqual([
         'a - 0',
         'a - 1',
         'a - 2',
         'a - 3',
         'a - 4',
-        'a - 5'
+        'a - 5',
       ]);
 
       const gutterBElement = gutterB.getElement();
       const bNumbers = gutterBElement.querySelectorAll(
-        'div.line-number[data-buffer-row]'
+        'div.line-number[data-buffer-row]',
       );
-      const bLabels = Array.from(bNumbers, e => e.textContent);
+      const bLabels = Array.from(bNumbers, (e) => e.textContent);
       expect(bLabels).toEqual([
         'b - 0',
         'b - 1',
         'b - 2',
         'b - 3',
         'b - 4',
-        'b - 5'
+        'b - 5',
       ]);
     });
 
@@ -2955,7 +3102,7 @@ describe('TextEditorComponent', () => {
         lineNumberGutterVisible: false,
         width: 400,
         softWrapped: true,
-        attach: false
+        attach: false,
       });
       const gutter = editor.addGutter({ name: 'a', priority: 10 });
       gutter.getElement().style.width = '100px';
@@ -2967,7 +3114,7 @@ describe('TextEditorComponent', () => {
       // Component client width - gutter container width - vertical scrollbar width
       const softWrapColumn = Math.floor(
         (400 - 100 - component.getVerticalScrollbarWidth()) /
-          component.getBaseCharacterWidth()
+          component.getBaseCharacterWidth(),
       );
       expect(editor.getSoftWrapColumn()).toBe(softWrapColumn);
     });
@@ -2976,21 +3123,17 @@ describe('TextEditorComponent', () => {
   describe('block decorations', () => {
     it('renders visible block decorations between the appropriate lines, refreshing and measuring them as needed', async () => {
       const editor = buildEditor({ autoHeight: false });
-      const {
-        item: item1,
-        decoration: decoration1
-      } = createBlockDecorationAtScreenRow(editor, 0, {
-        height: 11,
-        position: 'before'
-      });
-      const {
-        item: item2,
-        decoration: decoration2
-      } = createBlockDecorationAtScreenRow(editor, 2, {
-        height: 22,
-        margin: 10,
-        position: 'before'
-      });
+      const { item: item1, decoration: decoration1 } =
+        createBlockDecorationAtScreenRow(editor, 0, {
+          height: 11,
+          position: 'before',
+        });
+      const { item: item2, decoration: decoration2 } =
+        createBlockDecorationAtScreenRow(editor, 2, {
+          height: 22,
+          margin: 10,
+          position: 'before',
+        });
 
       // render an editor that already contains some block decorations
       const { component, element } = buildComponent({ editor, rowsPerTile: 3 });
@@ -3002,7 +3145,7 @@ describe('TextEditorComponent', () => {
       expect(component.getScrollHeight()).toBeNear(
         editor.getScreenLineCount() * component.getLineHeight() +
           getElementHeight(item1) +
-          getElementHeight(item2)
+          getElementHeight(item2),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
@@ -3010,9 +3153,9 @@ describe('TextEditorComponent', () => {
           height:
             3 * component.getLineHeight() +
             getElementHeight(item1) +
-            getElementHeight(item2)
+            getElementHeight(item2),
         },
-        { tileStartRow: 3, height: 3 * component.getLineHeight() }
+        { tileStartRow: 3, height: 3 * component.getLineHeight() },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3022,26 +3165,24 @@ describe('TextEditorComponent', () => {
       expect(item2.nextSibling).toBe(lineNodeForScreenRow(component, 2));
 
       // add block decorations
-      const {
-        item: item3,
-        decoration: decoration3
-      } = createBlockDecorationAtScreenRow(editor, 4, {
-        height: 33,
-        position: 'before'
-      });
+      const { item: item3, decoration: decoration3 } =
+        createBlockDecorationAtScreenRow(editor, 4, {
+          height: 33,
+          position: 'before',
+        });
       const { item: item4 } = createBlockDecorationAtScreenRow(editor, 7, {
         height: 44,
-        position: 'before'
+        position: 'before',
       });
       const { item: item5 } = createBlockDecorationAtScreenRow(editor, 7, {
         height: 50,
         marginBottom: 5,
-        position: 'after'
+        position: 'after',
       });
       const { item: item6 } = createBlockDecorationAtScreenRow(editor, 12, {
         height: 60,
         marginTop: 6,
-        position: 'after'
+        position: 'after',
       });
       await component.getNextUpdatePromise();
       expect(component.getRenderedStartRow()).toBe(0);
@@ -3053,7 +3194,7 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
@@ -3061,12 +3202,12 @@ describe('TextEditorComponent', () => {
           height:
             3 * component.getLineHeight() +
             getElementHeight(item1) +
-            getElementHeight(item2)
+            getElementHeight(item2),
         },
         {
           tileStartRow: 3,
-          height: 3 * component.getLineHeight() + getElementHeight(item3)
-        }
+          height: 3 * component.getLineHeight() + getElementHeight(item3),
+        },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3091,17 +3232,17 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
           tileStartRow: 0,
-          height: 3 * component.getLineHeight() + getElementHeight(item2)
+          height: 3 * component.getLineHeight() + getElementHeight(item2),
         },
         {
           tileStartRow: 3,
-          height: 3 * component.getLineHeight() + getElementHeight(item3)
-        }
+          height: 3 * component.getLineHeight() + getElementHeight(item3),
+        },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3126,7 +3267,7 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
@@ -3134,9 +3275,9 @@ describe('TextEditorComponent', () => {
           height:
             3 * component.getLineHeight() +
             getElementHeight(item2) +
-            getElementHeight(item3)
+            getElementHeight(item3),
         },
-        { tileStartRow: 3, height: 3 * component.getLineHeight() }
+        { tileStartRow: 3, height: 3 * component.getLineHeight() },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3150,7 +3291,13 @@ describe('TextEditorComponent', () => {
       expect(element.contains(item6)).toBe(false);
 
       // change the text
-      editor.getBuffer().setTextInRange([[0, 5], [0, 5]], '\n\n');
+      editor.getBuffer().setTextInRange(
+        [
+          [0, 5],
+          [0, 5],
+        ],
+        '\n\n',
+      );
       await component.getNextUpdatePromise();
       expect(component.getRenderedStartRow()).toBe(0);
       expect(component.getRenderedEndRow()).toBe(9);
@@ -3160,17 +3307,17 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
           tileStartRow: 0,
-          height: 3 * component.getLineHeight() + getElementHeight(item3)
+          height: 3 * component.getLineHeight() + getElementHeight(item3),
         },
         {
           tileStartRow: 3,
-          height: 3 * component.getLineHeight() + getElementHeight(item2)
-        }
+          height: 3 * component.getLineHeight() + getElementHeight(item2),
+        },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3186,7 +3333,7 @@ describe('TextEditorComponent', () => {
       // scroll past the first tile
       await setScrollTop(
         component,
-        3 * component.getLineHeight() + getElementHeight(item3)
+        3 * component.getLineHeight() + getElementHeight(item3),
       );
       expect(component.getRenderedStartRow()).toBe(3);
       expect(component.getRenderedEndRow()).toBe(12);
@@ -3196,14 +3343,14 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
           tileStartRow: 3,
-          height: 3 * component.getLineHeight() + getElementHeight(item2)
+          height: 3 * component.getLineHeight() + getElementHeight(item2),
         },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3227,7 +3374,7 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
@@ -3235,9 +3382,9 @@ describe('TextEditorComponent', () => {
           height:
             3 * component.getLineHeight() +
             getElementHeight(item2) +
-            getElementHeight(item3)
+            getElementHeight(item3),
         },
-        { tileStartRow: 3, height: 3 * component.getLineHeight() }
+        { tileStartRow: 3, height: 3 * component.getLineHeight() },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3266,7 +3413,7 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
@@ -3274,9 +3421,9 @@ describe('TextEditorComponent', () => {
           height:
             3 * component.getLineHeight() +
             getElementHeight(item2) +
-            getElementHeight(item3)
+            getElementHeight(item3),
         },
-        { tileStartRow: 3, height: 3 * component.getLineHeight() }
+        { tileStartRow: 3, height: 3 * component.getLineHeight() },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3296,7 +3443,7 @@ describe('TextEditorComponent', () => {
       item3.style.wordWrap = 'break-word';
       const contentWidthInCharacters = Math.floor(
         component.getScrollContainerClientWidth() /
-          component.getBaseCharacterWidth()
+          component.getBaseCharacterWidth(),
       );
       item3.textContent = 'x'.repeat(contentWidthInCharacters * 2);
       await component.getNextUpdatePromise();
@@ -3316,7 +3463,7 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
@@ -3324,9 +3471,9 @@ describe('TextEditorComponent', () => {
           height:
             3 * component.getLineHeight() +
             getElementHeight(item2) +
-            getElementHeight(item3)
+            getElementHeight(item3),
         },
-        { tileStartRow: 3, height: 3 * component.getLineHeight() }
+        { tileStartRow: 3, height: 3 * component.getLineHeight() },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(9);
@@ -3346,7 +3493,7 @@ describe('TextEditorComponent', () => {
       await conditionPromise(
         () =>
           component.getRenderedStartRow() === 0 &&
-          component.getRenderedEndRow() === 13
+          component.getRenderedEndRow() === 13,
       );
       expect(component.getScrollHeight()).toBeNear(
         editor.getScreenLineCount() * component.getLineHeight() +
@@ -3354,7 +3501,7 @@ describe('TextEditorComponent', () => {
           getElementHeight(item3) +
           getElementHeight(item4) +
           getElementHeight(item5) +
-          getElementHeight(item6)
+          getElementHeight(item6),
       );
       assertTilesAreSizedAndPositionedCorrectly(component, [
         {
@@ -3362,7 +3509,7 @@ describe('TextEditorComponent', () => {
           height:
             3 * component.getLineHeight() +
             getElementHeight(item2) +
-            getElementHeight(item3)
+            getElementHeight(item3),
         },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
         {
@@ -3370,8 +3517,8 @@ describe('TextEditorComponent', () => {
           height:
             3 * component.getLineHeight() +
             getElementHeight(item4) +
-            getElementHeight(item5)
-        }
+            getElementHeight(item5),
+        },
       ]);
       assertLinesAreAlignedWithLineNumbers(component);
       expect(queryOnScreenLineElements(element).length).toBe(13);
@@ -3391,23 +3538,23 @@ describe('TextEditorComponent', () => {
       const { editor, component } = buildComponent({ rowsPerTile: 3 });
       createBlockDecorationAtScreenRow(editor, 0, {
         height: 5,
-        position: 'before'
+        position: 'before',
       });
       createBlockDecorationAtScreenRow(editor, 2, {
         height: 7,
-        position: 'after'
+        position: 'after',
       });
       createBlockDecorationAtScreenRow(editor, 3, {
         height: 9,
-        position: 'before'
+        position: 'before',
       });
       createBlockDecorationAtScreenRow(editor, 3, {
         height: 11,
-        position: 'after'
+        position: 'after',
       });
       createBlockDecorationAtScreenRow(editor, 5, {
         height: 13,
-        position: 'after'
+        position: 'after',
       });
 
       await component.getNextUpdatePromise();
@@ -3416,9 +3563,9 @@ describe('TextEditorComponent', () => {
         { tileStartRow: 0, height: 3 * component.getLineHeight() + 5 + 7 },
         {
           tileStartRow: 3,
-          height: 3 * component.getLineHeight() + 9 + 11 + 13
+          height: 3 * component.getLineHeight() + 9 + 11 + 13,
         },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
     });
 
@@ -3426,14 +3573,14 @@ describe('TextEditorComponent', () => {
       const { editor, component } = buildComponent({ rowsPerTile: 3 });
       const { marker } = createBlockDecorationAtScreenRow(editor, 2, {
         height: 5,
-        position: 'before'
+        position: 'before',
       });
       await component.getNextUpdatePromise();
       assertLinesAreAlignedWithLineNumbers(component);
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() + 5 },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
 
       marker.destroy();
@@ -3442,7 +3589,7 @@ describe('TextEditorComponent', () => {
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
     });
 
@@ -3451,7 +3598,7 @@ describe('TextEditorComponent', () => {
       const { item, decoration, marker } = createBlockDecorationAtScreenRow(
         editor,
         3,
-        { height: 44, position: 'before', invalidate: 'touch' }
+        { height: 44, position: 'before', invalidate: 'touch' },
       );
       const { component } = buildComponent({ editor, rowsPerTile: 3 });
 
@@ -3463,30 +3610,36 @@ describe('TextEditorComponent', () => {
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
 
       // Moving invalid markers is ignored.
-      marker.setScreenRange([[2, 0], [2, 0]]);
+      marker.setScreenRange([
+        [2, 0],
+        [2, 0],
+      ]);
       await component.getNextUpdatePromise();
       expect(item.parentElement).toBeNull();
       assertLinesAreAlignedWithLineNumbers(component);
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
 
       // Making the marker valid again adds back the block decoration.
       marker.bufferMarker.valid = true;
-      marker.setScreenRange([[3, 0], [3, 0]]);
+      marker.setScreenRange([
+        [3, 0],
+        [3, 0],
+      ]);
       await component.getNextUpdatePromise();
       expect(item.nextSibling).toBe(lineNodeForScreenRow(component, 3));
       assertLinesAreAlignedWithLineNumbers(component);
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() },
         { tileStartRow: 3, height: 3 * component.getLineHeight() + 44 },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
 
       // Destroying the decoration and invalidating the marker at the same time
@@ -3499,7 +3652,7 @@ describe('TextEditorComponent', () => {
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
     });
 
@@ -3516,7 +3669,7 @@ describe('TextEditorComponent', () => {
       editor.decorateMarker(marker, {
         type: 'block',
         item,
-        position: 'before'
+        position: 'before',
       });
       await component.getNextUpdatePromise();
       expect(item.parentElement).toBeNull();
@@ -3524,20 +3677,23 @@ describe('TextEditorComponent', () => {
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
 
       // Making the marker valid again causes the corresponding block decoration
       // to be added to the editor.
       marker.bufferMarker.valid = true;
-      marker.setScreenRange([[2, 0], [2, 0]]);
+      marker.setScreenRange([
+        [2, 0],
+        [2, 0],
+      ]);
       await component.getNextUpdatePromise();
       expect(item.nextSibling).toBe(lineNodeForScreenRow(component, 2));
       assertLinesAreAlignedWithLineNumbers(component);
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() + 30 },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
     });
 
@@ -3546,7 +3702,7 @@ describe('TextEditorComponent', () => {
       const { component } = buildComponent({ editor, rowsPerTile: 3 });
       createBlockDecorationAtScreenRow(editor, 2, {
         height: '12px',
-        invalidate: 'touch'
+        invalidate: 'touch',
       });
       editor.getBuffer().deleteRows(0, 3);
       await component.getNextUpdatePromise();
@@ -3557,7 +3713,7 @@ describe('TextEditorComponent', () => {
       assertTilesAreSizedAndPositionedCorrectly(component, [
         { tileStartRow: 0, height: 3 * component.getLineHeight() },
         { tileStartRow: 3, height: 3 * component.getLineHeight() },
-        { tileStartRow: 6, height: 3 * component.getLineHeight() }
+        { tileStartRow: 6, height: 3 * component.getLineHeight() },
       ]);
     });
 
@@ -3574,7 +3730,10 @@ describe('TextEditorComponent', () => {
       await component.getNextUpdatePromise();
       expect(item.nextSibling).toBe(lineNodeForScreenRow(component, 2));
 
-      marker.setBufferRange([[0, 0], [0, 0]]);
+      marker.setBufferRange([
+        [0, 0],
+        [0, 0],
+      ]);
       expect(marker.isDestroyed()).toBe(true);
 
       await component.getNextUpdatePromise();
@@ -3584,21 +3743,33 @@ describe('TextEditorComponent', () => {
     it('does not attempt to render block decorations located outside the visible range', async () => {
       const { editor, component } = buildComponent({
         autoHeight: false,
-        rowsPerTile: 2
+        rowsPerTile: 2,
       });
       await setEditorHeightInLines(component, 2);
       expect(component.getRenderedStartRow()).toBe(0);
       expect(component.getRenderedEndRow()).toBe(4);
 
-      const marker1 = editor.markScreenRange([[3, 0], [5, 0]], {
-        reversed: false
-      });
+      const marker1 = editor.markScreenRange(
+        [
+          [3, 0],
+          [5, 0],
+        ],
+        {
+          reversed: false,
+        },
+      );
       const item1 = document.createElement('div');
       editor.decorateMarker(marker1, { type: 'block', item: item1 });
 
-      const marker2 = editor.markScreenRange([[3, 0], [5, 0]], {
-        reversed: true
-      });
+      const marker2 = editor.markScreenRange(
+        [
+          [3, 0],
+          [5, 0],
+        ],
+        {
+          reversed: true,
+        },
+      );
       const item2 = document.createElement('div');
       editor.decorateMarker(marker2, { type: 'block', item: item2 });
 
@@ -3618,14 +3789,14 @@ describe('TextEditorComponent', () => {
         const { editor, component, element } = buildComponent({
           autoHeight: false,
           width: 500,
-          attach: false
+          attach: false,
         });
         const marker = editor.markScreenPosition([0, 0]);
         const item = document.createElement('div');
         item.textContent = 'block decoration';
         editor.decorateMarker(marker, {
           type: 'block',
-          item
+          item,
         });
 
         jasmine.attachToDOM(element);
@@ -3635,14 +3806,14 @@ describe('TextEditorComponent', () => {
       {
         const { editor, component, element } = buildComponent({
           autoHeight: false,
-          width: 800
+          width: 800,
         });
         const marker = editor.markScreenPosition([0, 0]);
         const item = document.createElement('div');
         item.textContent = 'block decoration that could wrap many times';
         editor.decorateMarker(marker, {
           type: 'block',
-          item
+          item,
         });
 
         element.style.width = '50px';
@@ -3654,16 +3825,16 @@ describe('TextEditorComponent', () => {
     it('bases the width of the block decoration measurement area on the editor scroll width', async () => {
       const { component, element } = buildComponent({
         autoHeight: false,
-        width: 150
+        width: 150,
       });
       expect(component.refs.blockDecorationMeasurementArea.offsetWidth).toBe(
-        component.getScrollWidth()
+        component.getScrollWidth(),
       );
 
       element.style.width = '800px';
       await component.getNextUpdatePromise();
       expect(component.refs.blockDecorationMeasurementArea.offsetWidth).toBe(
-        component.getScrollWidth()
+        component.getScrollWidth(),
       );
     });
 
@@ -3679,13 +3850,14 @@ describe('TextEditorComponent', () => {
       editor.decorateMarker(marker, { type: 'block', item: decorationElement });
       await component.getNextUpdatePromise();
 
-      const decorationElementClientRect = decorationElement.getBoundingClientRect();
+      const decorationElementClientRect =
+        decorationElement.getBoundingClientRect();
       component.didMouseDownOnContent({
         target: decorationElement,
         detail: 1,
         button: 0,
         clientX: decorationElementClientRect.left,
-        clientY: decorationElementClientRect.top
+        clientY: decorationElementClientRect.top,
       });
       expect(editor.getCursorScreenPosition()).toEqual([0, 0]);
 
@@ -3695,7 +3867,7 @@ describe('TextEditorComponent', () => {
         detail: 1,
         button: 0,
         clientX: childElementClientRect.left,
-        clientY: childElementClientRect.top
+        clientY: childElementClientRect.top,
       });
       expect(editor.getCursorScreenPosition()).toEqual([0, 0]);
     });
@@ -3714,13 +3886,13 @@ describe('TextEditorComponent', () => {
         undefined,
         20,
         10,
-        undefined
+        undefined,
       ]
-        .map(order => {
+        .map((order) => {
           return createBlockDecorationAtScreenRow(editor, 2, {
             height: 10,
             position: 'before',
-            order
+            order,
           });
         })
         .reduce(
@@ -3729,15 +3901,15 @@ describe('TextEditorComponent', () => {
             lists[1].push(result.decoration);
             return lists;
           },
-          [[], []]
+          [[], []],
         );
 
       const [afterItems] = [undefined, 1, 6, undefined, 6, 2]
-        .map(order => {
+        .map((order) => {
           return createBlockDecorationAtScreenRow(editor, 2, {
             height: 10,
             position: 'after',
-            order
+            order,
           });
         })
         .reduce(
@@ -3746,13 +3918,13 @@ describe('TextEditorComponent', () => {
             lists[1].push(result.decoration);
             return lists;
           },
-          [[], []]
+          [[], []],
         );
 
       await component.getNextUpdatePromise();
 
       expect(beforeItems[4].previousSibling).toBe(
-        lineNodeForScreenRow(component, 1)
+        lineNodeForScreenRow(component, 1),
       );
       expect(beforeItems[4].nextSibling).toBe(beforeItems[1]);
       expect(beforeItems[1].nextSibling).toBe(beforeItems[3]);
@@ -3760,10 +3932,10 @@ describe('TextEditorComponent', () => {
       expect(beforeItems[0].nextSibling).toBe(beforeItems[2]);
       expect(beforeItems[2].nextSibling).toBe(beforeItems[5]);
       expect(beforeItems[5].nextSibling).toBe(
-        lineNodeForScreenRow(component, 2)
+        lineNodeForScreenRow(component, 2),
       );
       expect(afterItems[1].previousSibling).toBe(
-        lineNodeForScreenRow(component, 2)
+        lineNodeForScreenRow(component, 2),
       );
       expect(afterItems[1].nextSibling).toBe(afterItems[5]);
       expect(afterItems[5].nextSibling).toBe(afterItems[2]);
@@ -3775,7 +3947,7 @@ describe('TextEditorComponent', () => {
       const { item: later, decoration } = createBlockDecorationAtScreenRow(
         editor,
         4,
-        { height: 20, position: 'after', order: 3 }
+        { height: 20, position: 'after', order: 3 },
       );
       await component.getNextUpdatePromise();
       expect(later.previousSibling).toBe(lineNodeForScreenRow(component, 4));
@@ -3790,31 +3962,31 @@ describe('TextEditorComponent', () => {
       beforeDecorations[3].getMarker().setHeadScreenPosition([5, 0]);
       await component.getNextUpdatePromise();
       expect(beforeItems[3].previousSibling).toBe(
-        lineNodeForScreenRow(component, 4)
+        lineNodeForScreenRow(component, 4),
       );
       expect(beforeItems[3].nextSibling).toBe(
-        lineNodeForScreenRow(component, 5)
+        lineNodeForScreenRow(component, 5),
       );
 
       expect(beforeItems[4].previousSibling).toBe(
-        lineNodeForScreenRow(component, 1)
+        lineNodeForScreenRow(component, 1),
       );
       expect(beforeItems[4].nextSibling).toBe(beforeItems[1]);
       expect(beforeItems[1].nextSibling).toBe(beforeItems[0]);
       expect(beforeItems[0].nextSibling).toBe(beforeItems[2]);
       expect(beforeItems[2].nextSibling).toBe(beforeItems[5]);
       expect(beforeItems[5].nextSibling).toBe(
-        lineNodeForScreenRow(component, 2)
+        lineNodeForScreenRow(component, 2),
       );
     });
 
     function createBlockDecorationAtScreenRow(
       editor,
       screenRow,
-      { height, margin, marginTop, marginBottom, position, order, invalidate }
+      { height, margin, marginTop, marginBottom, position, order, invalidate },
     ) {
       const marker = editor.markScreenPosition([screenRow, 0], {
-        invalidate: invalidate || 'never'
+        invalidate: invalidate || 'never',
       });
       const item = document.createElement('div');
       item.style.height = height + 'px';
@@ -3826,7 +3998,7 @@ describe('TextEditorComponent', () => {
         type: 'block',
         item,
         position,
-        order
+        order,
       });
       return { item, decoration, marker };
     }
@@ -3836,7 +4008,7 @@ describe('TextEditorComponent', () => {
       for (let tile of tiles) {
         const linesTileElement = lineNodeForScreenRow(
           component,
-          tile.tileStartRow
+          tile.tileStartRow,
         ).parentElement;
         const linesTileBoundingRect = linesTileElement.getBoundingClientRect();
         expect(linesTileBoundingRect.height).toBeNear(tile.height);
@@ -3844,9 +4016,10 @@ describe('TextEditorComponent', () => {
 
         const lineNumbersTileElement = lineNumberNodeForScreenRow(
           component,
-          tile.tileStartRow
+          tile.tileStartRow,
         ).parentElement;
-        const lineNumbersTileBoundingRect = lineNumbersTileElement.getBoundingClientRect();
+        const lineNumbersTileBoundingRect =
+          lineNumbersTileElement.getBoundingClientRect();
         expect(lineNumbersTileBoundingRect.height).toBeNear(tile.height);
         expect(lineNumbersTileBoundingRect.top).toBeNear(top);
 
@@ -3861,7 +4034,7 @@ describe('TextEditorComponent', () => {
         const lineNode = lineNodeForScreenRow(component, row);
         const lineNumberNode = lineNumberNodeForScreenRow(component, row);
         expect(lineNumberNode.getBoundingClientRect().top).toBeNear(
-          lineNode.getBoundingClientRect().top
+          lineNode.getBoundingClientRect().top,
         );
       }
     }
@@ -3874,17 +4047,17 @@ describe('TextEditorComponent', () => {
       editor.addCursorAtScreenPosition([1, 0]);
       const [cursorMarker1, cursorMarker2] = editor
         .getCursors()
-        .map(c => c.getMarker());
+        .map((c) => c.getMarker());
 
       editor.decorateMarker(cursorMarker1, { type: 'cursor', class: 'a' });
       editor.decorateMarker(cursorMarker2, {
         type: 'cursor',
         class: 'b',
-        style: { visibility: 'hidden' }
+        style: { visibility: 'hidden' },
       });
       editor.decorateMarker(cursorMarker2, {
         type: 'cursor',
-        style: { backgroundColor: 'red' }
+        style: { backgroundColor: 'red' },
       });
       await component.getNextUpdatePromise();
 
@@ -3915,56 +4088,65 @@ describe('TextEditorComponent', () => {
       const { component, element, editor } = buildComponent({ rowsPerTile: 2 });
 
       const markerLayer = editor.addMarkerLayer();
-      const marker1 = markerLayer.markBufferRange([[0, 2], [2, 7]]);
-      const marker2 = markerLayer.markBufferRange([[0, 2], [3, 8]]);
-      const marker3 = markerLayer.markBufferRange([[1, 13], [2, 7]]);
+      const marker1 = markerLayer.markBufferRange([
+        [0, 2],
+        [2, 7],
+      ]);
+      const marker2 = markerLayer.markBufferRange([
+        [0, 2],
+        [3, 8],
+      ]);
+      const marker3 = markerLayer.markBufferRange([
+        [1, 13],
+        [2, 7],
+      ]);
       editor.decorateMarker(marker1, {
         type: 'text',
         class: 'a',
-        style: { color: 'red' }
+        style: { color: 'red' },
       });
       editor.decorateMarker(marker2, {
         type: 'text',
         class: 'b',
-        style: { color: 'blue' }
+        style: { color: 'blue' },
       });
       editor.decorateMarker(marker3, {
         type: 'text',
         class: 'c',
-        style: { color: 'green' }
+        style: { color: 'green' },
       });
       await component.getNextUpdatePromise();
 
       expect(textContentOnRowMatchingSelector(component, 0, '.a')).toBe(
-        editor.lineTextForScreenRow(0).slice(2)
+        editor.lineTextForScreenRow(0).slice(2),
       );
       expect(textContentOnRowMatchingSelector(component, 1, '.a')).toBe(
-        editor.lineTextForScreenRow(1)
+        editor.lineTextForScreenRow(1),
       );
       expect(textContentOnRowMatchingSelector(component, 2, '.a')).toBe(
-        editor.lineTextForScreenRow(2).slice(0, 7)
+        editor.lineTextForScreenRow(2).slice(0, 7),
       );
       expect(textContentOnRowMatchingSelector(component, 3, '.a')).toBe('');
 
       expect(textContentOnRowMatchingSelector(component, 0, '.b')).toBe(
-        editor.lineTextForScreenRow(0).slice(2)
+        editor.lineTextForScreenRow(0).slice(2),
       );
       expect(textContentOnRowMatchingSelector(component, 1, '.b')).toBe(
-        editor.lineTextForScreenRow(1)
+        editor.lineTextForScreenRow(1),
       );
       expect(textContentOnRowMatchingSelector(component, 2, '.b')).toBe(
-        editor.lineTextForScreenRow(2)
+        editor.lineTextForScreenRow(2),
       );
       expect(textContentOnRowMatchingSelector(component, 3, '.b')).toBe(
-        editor.lineTextForScreenRow(3).slice(0, 8)
+        editor.lineTextForScreenRow(3).slice(0, 8),
       );
 
       expect(textContentOnRowMatchingSelector(component, 0, '.c')).toBe('');
       expect(textContentOnRowMatchingSelector(component, 1, '.c')).toBe(
-        editor.lineTextForScreenRow(1).slice(13)
+        editor.lineTextForScreenRow(1).slice(13),
       );
       expect(textContentOnRowMatchingSelector(component, 2, '.c')).toBe(
-        editor.lineTextForScreenRow(2).slice(0, 7)
+        editor.lineTextForScreenRow(2).slice(0, 7),
       );
       expect(textContentOnRowMatchingSelector(component, 3, '.c')).toBe('');
 
@@ -3981,14 +4163,14 @@ describe('TextEditorComponent', () => {
       marker2.setHeadScreenPosition([3, 10]);
       await component.getNextUpdatePromise();
       expect(textContentOnRowMatchingSelector(component, 3, '.b')).toBe(
-        editor.lineTextForScreenRow(3).slice(0, 10)
+        editor.lineTextForScreenRow(3).slice(0, 10),
       );
     });
 
     it('correctly handles text decorations starting before the first rendered row and/or ending after the last rendered row', async () => {
       const { component, element, editor } = buildComponent({
         autoHeight: false,
-        rowsPerTile: 1
+        rowsPerTile: 1,
       });
       element.style.height = 4 * component.getLineHeight() + 'px';
       await component.getNextUpdatePromise();
@@ -3997,14 +4179,20 @@ describe('TextEditorComponent', () => {
       expect(component.getRenderedEndRow()).toBeNear(9);
 
       const markerLayer = editor.addMarkerLayer();
-      const marker1 = markerLayer.markBufferRange([[0, 0], [4, 5]]);
-      const marker2 = markerLayer.markBufferRange([[7, 2], [10, 8]]);
+      const marker1 = markerLayer.markBufferRange([
+        [0, 0],
+        [4, 5],
+      ]);
+      const marker2 = markerLayer.markBufferRange([
+        [7, 2],
+        [10, 8],
+      ]);
       editor.decorateMarker(marker1, { type: 'text', class: 'a' });
       editor.decorateMarker(marker2, { type: 'text', class: 'b' });
       await component.getNextUpdatePromise();
 
       expect(textContentOnRowMatchingSelector(component, 4, '.a')).toBe(
-        editor.lineTextForScreenRow(4).slice(0, 5)
+        editor.lineTextForScreenRow(4).slice(0, 5),
       );
       expect(textContentOnRowMatchingSelector(component, 5, '.a')).toBe('');
       expect(textContentOnRowMatchingSelector(component, 6, '.a')).toBe('');
@@ -4015,18 +4203,24 @@ describe('TextEditorComponent', () => {
       expect(textContentOnRowMatchingSelector(component, 5, '.b')).toBe('');
       expect(textContentOnRowMatchingSelector(component, 6, '.b')).toBe('');
       expect(textContentOnRowMatchingSelector(component, 7, '.b')).toBe(
-        editor.lineTextForScreenRow(7).slice(2)
+        editor.lineTextForScreenRow(7).slice(2),
       );
       expect(textContentOnRowMatchingSelector(component, 8, '.b')).toBe(
-        editor.lineTextForScreenRow(8)
+        editor.lineTextForScreenRow(8),
       );
     });
 
     it('does not create empty spans when a text decoration contains a row but another text decoration starts or ends at the beginning of it', async () => {
       const { component, element, editor } = buildComponent();
       const markerLayer = editor.addMarkerLayer();
-      const marker1 = markerLayer.markBufferRange([[0, 2], [4, 0]]);
-      const marker2 = markerLayer.markBufferRange([[2, 0], [5, 8]]);
+      const marker1 = markerLayer.markBufferRange([
+        [0, 2],
+        [4, 0],
+      ]);
+      const marker2 = markerLayer.markBufferRange([
+        [2, 0],
+        [5, 8],
+      ]);
       editor.decorateMarker(marker1, { type: 'text', class: 'a' });
       editor.decorateMarker(marker2, { type: 'text', class: 'b' });
       await component.getNextUpdatePromise();
@@ -4037,7 +4231,10 @@ describe('TextEditorComponent', () => {
 
     it('does not create empty text nodes when a text decoration ends right after a text tag', async () => {
       const { component, editor } = buildComponent();
-      const marker = editor.markBufferRange([[0, 8], [0, 29]]);
+      const marker = editor.markBufferRange([
+        [0, 8],
+        [0, 29],
+      ]);
       editor.decorateMarker(marker, { type: 'text', class: 'a' });
       await component.getNextUpdatePromise();
       for (const textNode of textNodesForScreenRow(component, 0)) {
@@ -4047,9 +4244,9 @@ describe('TextEditorComponent', () => {
 
     function textContentOnRowMatchingSelector(component, row, selector) {
       return Array.from(
-        lineNodeForScreenRow(component, row).querySelectorAll(selector)
+        lineNodeForScreenRow(component, row).querySelectorAll(selector),
       )
-        .map(span => span.textContent)
+        .map((span) => span.textContent)
         .join('');
     }
   });
@@ -4063,19 +4260,19 @@ describe('TextEditorComponent', () => {
             const { lineHeight } = component.measurements;
 
             editor.setCursorScreenPosition([Infinity, Infinity], {
-              autoscroll: false
+              autoscroll: false,
             });
             component.didMouseDownOnContent({
               detail: 1,
               button,
               clientX: clientLeftForCharacter(component, 0, 0) - 1,
-              clientY: clientTopForLine(component, 0) - 1
+              clientY: clientTopForLine(component, 0) - 1,
             });
             expect(editor.getCursorScreenPosition()).toEqual([0, 0]);
 
             const maxRow = editor.getLastScreenRow();
             editor.setCursorScreenPosition([Infinity, Infinity], {
-              autoscroll: false
+              autoscroll: false,
             });
             component.didMouseDownOnContent({
               detail: 1,
@@ -4084,13 +4281,13 @@ describe('TextEditorComponent', () => {
                 clientLeftForCharacter(
                   component,
                   maxRow,
-                  editor.lineLengthForScreenRow(maxRow)
+                  editor.lineLengthForScreenRow(maxRow),
                 ) + 1,
-              clientY: clientTopForLine(component, maxRow) + 1
+              clientY: clientTopForLine(component, maxRow) + 1,
             });
             expect(editor.getCursorScreenPosition()).toEqual([
               maxRow,
-              editor.lineLengthForScreenRow(maxRow)
+              editor.lineLengthForScreenRow(maxRow),
             ]);
 
             component.didMouseDownOnContent({
@@ -4100,13 +4297,13 @@ describe('TextEditorComponent', () => {
                 clientLeftForCharacter(
                   component,
                   0,
-                  editor.lineLengthForScreenRow(0)
+                  editor.lineLengthForScreenRow(0),
                 ) + 1,
-              clientY: clientTopForLine(component, 0) + lineHeight / 2
+              clientY: clientTopForLine(component, 0) + lineHeight / 2,
             });
             expect(editor.getCursorScreenPosition()).toEqual([
               0,
-              editor.lineLengthForScreenRow(0)
+              editor.lineLengthForScreenRow(0),
             ]);
 
             component.didMouseDownOnContent({
@@ -4116,7 +4313,7 @@ describe('TextEditorComponent', () => {
                 (clientLeftForCharacter(component, 3, 0) +
                   clientLeftForCharacter(component, 3, 1)) /
                 2,
-              clientY: clientTopForLine(component, 1) + lineHeight / 2
+              clientY: clientTopForLine(component, 1) + lineHeight / 2,
             });
             expect(editor.getCursorScreenPosition()).toEqual([1, 0]);
 
@@ -4127,7 +4324,7 @@ describe('TextEditorComponent', () => {
                 (clientLeftForCharacter(component, 3, 14) +
                   clientLeftForCharacter(component, 3, 15)) /
                 2,
-              clientY: clientTopForLine(component, 3) + lineHeight / 2
+              clientY: clientTopForLine(component, 3) + lineHeight / 2,
             });
             expect(editor.getCursorScreenPosition()).toEqual([3, 14]);
 
@@ -4139,11 +4336,17 @@ describe('TextEditorComponent', () => {
                   clientLeftForCharacter(component, 3, 15)) /
                   2 +
                 1,
-              clientY: clientTopForLine(component, 3) + lineHeight / 2
+              clientY: clientTopForLine(component, 3) + lineHeight / 2,
             });
             expect(editor.getCursorScreenPosition()).toEqual([3, 15]);
 
-            editor.getBuffer().setTextInRange([[3, 14], [3, 15]], '🐣');
+            editor.getBuffer().setTextInRange(
+              [
+                [3, 14],
+                [3, 15],
+              ],
+              '🐣',
+            );
             await component.getNextUpdatePromise();
 
             component.didMouseDownOnContent({
@@ -4153,7 +4356,7 @@ describe('TextEditorComponent', () => {
                 (clientLeftForCharacter(component, 3, 14) +
                   clientLeftForCharacter(component, 3, 16)) /
                 2,
-              clientY: clientTopForLine(component, 3) + lineHeight / 2
+              clientY: clientTopForLine(component, 3) + lineHeight / 2,
             });
             expect(editor.getCursorScreenPosition()).toEqual([3, 14]);
 
@@ -4165,7 +4368,7 @@ describe('TextEditorComponent', () => {
                   clientLeftForCharacter(component, 3, 16)) /
                   2 +
                 1,
-              clientY: clientTopForLine(component, 3) + lineHeight / 2
+              clientY: clientTopForLine(component, 3) + lineHeight / 2,
             });
             expect(editor.getCursorScreenPosition()).toEqual([3, 16]);
 
@@ -4180,21 +4383,24 @@ describe('TextEditorComponent', () => {
           const { clientX, clientY } = clientPositionForCharacter(
             component,
             1,
-            16
+            16,
           );
           component.didMouseDownOnContent({
             detail: 1,
             button: 0,
             clientX,
-            clientY
+            clientY,
           });
           component.didMouseDownOnContent({
             detail: 2,
             button: 0,
             clientX,
-            clientY
+            clientY,
           });
-          expect(editor.getSelectedScreenRange()).toEqual([[1, 13], [1, 21]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [1, 13],
+            [1, 21],
+          ]);
           expect(editor.testAutoscrollRequests).toEqual([]);
         });
 
@@ -4203,27 +4409,30 @@ describe('TextEditorComponent', () => {
           const { clientX, clientY } = clientPositionForCharacter(
             component,
             1,
-            16
+            16,
           );
           component.didMouseDownOnContent({
             detail: 1,
             button: 0,
             clientX,
-            clientY
+            clientY,
           });
           component.didMouseDownOnContent({
             detail: 2,
             button: 0,
             clientX,
-            clientY
+            clientY,
           });
           component.didMouseDownOnContent({
             detail: 3,
             button: 0,
             clientX,
-            clientY
+            clientY,
           });
-          expect(editor.getSelectedScreenRange()).toEqual([[1, 0], [2, 0]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [1, 0],
+            [2, 0],
+          ]);
           expect(editor.testAutoscrollRequests).toEqual([]);
         });
 
@@ -4237,18 +4446,21 @@ describe('TextEditorComponent', () => {
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 1,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
-          expect(editor.getCursorScreenPositions()).toEqual([[0, 0], [1, 16]]);
+          expect(editor.getCursorScreenPositions()).toEqual([
+            [0, 0],
+            [1, 16],
+          ]);
 
           // remove cursor at 0, 0
           component.didMouseDownOnContent(
             Object.assign(clientPositionForCharacter(component, 0, 0), {
               detail: 1,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
           expect(editor.getCursorScreenPositions()).toEqual([[1, 16]]);
 
@@ -4257,28 +4469,43 @@ describe('TextEditorComponent', () => {
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 1,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
           expect(editor.getCursorScreenPositions()).toEqual([[1, 16]]);
 
           // cmd-clicking within a selection destroys it
-          editor.addSelectionForScreenRange([[2, 10], [2, 15]], {
-            autoscroll: false
-          });
+          editor.addSelectionForScreenRange(
+            [
+              [2, 10],
+              [2, 15],
+            ],
+            {
+              autoscroll: false,
+            },
+          );
           expect(editor.getSelectedScreenRanges()).toEqual([
-            [[1, 16], [1, 16]],
-            [[2, 10], [2, 15]]
+            [
+              [1, 16],
+              [1, 16],
+            ],
+            [
+              [2, 10],
+              [2, 15],
+            ],
           ]);
           component.didMouseDownOnContent(
             Object.assign(clientPositionForCharacter(component, 2, 13), {
               detail: 1,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
           expect(editor.getSelectedScreenRanges()).toEqual([
-            [[1, 16], [1, 16]]
+            [
+              [1, 16],
+              [1, 16],
+            ],
           ]);
 
           // ctrl-click does not add cursors on macOS, nor does it move the cursor
@@ -4286,11 +4513,14 @@ describe('TextEditorComponent', () => {
             Object.assign(clientPositionForCharacter(component, 1, 4), {
               detail: 1,
               button: 0,
-              ctrlKey: true
-            })
+              ctrlKey: true,
+            }),
           );
           expect(editor.getSelectedScreenRanges()).toEqual([
-            [[1, 16], [1, 16]]
+            [
+              [1, 16],
+              [1, 16],
+            ],
           ]);
 
           // ctrl-click adds cursors on platforms *other* than macOS
@@ -4300,10 +4530,13 @@ describe('TextEditorComponent', () => {
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 1,
               button: 0,
-              ctrlKey: true
-            })
+              ctrlKey: true,
+            }),
           );
-          expect(editor.getCursorScreenPositions()).toEqual([[1, 4], [1, 16]]);
+          expect(editor.getCursorScreenPositions()).toEqual([
+            [1, 4],
+            [1, 16],
+          ]);
 
           expect(editor.testAutoscrollRequests).toEqual([]);
         });
@@ -4312,25 +4545,34 @@ describe('TextEditorComponent', () => {
           atom.config.set('editor.multiCursorOnClick', true);
           const { component, editor } = buildComponent();
           editor.addCursorAtScreenPosition([1, 16], { autoscroll: false });
-          expect(editor.getCursorScreenPositions()).toEqual([[0, 0], [1, 16]]);
+          expect(editor.getCursorScreenPositions()).toEqual([
+            [0, 0],
+            [1, 16],
+          ]);
 
           component.didMouseDownOnContent(
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 1,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
           component.didMouseDownOnContent(
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 2,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
           expect(editor.getSelectedScreenRanges()).toEqual([
-            [[0, 0], [0, 0]],
-            [[1, 13], [1, 21]]
+            [
+              [0, 0],
+              [0, 0],
+            ],
+            [
+              [1, 13],
+              [1, 21],
+            ],
           ]);
           expect(editor.testAutoscrollRequests).toEqual([]);
         });
@@ -4339,38 +4581,47 @@ describe('TextEditorComponent', () => {
           atom.config.set('editor.multiCursorOnClick', true);
           const { component, editor } = buildComponent();
           editor.addCursorAtScreenPosition([1, 16], { autoscroll: false });
-          expect(editor.getCursorScreenPositions()).toEqual([[0, 0], [1, 16]]);
+          expect(editor.getCursorScreenPositions()).toEqual([
+            [0, 0],
+            [1, 16],
+          ]);
 
           const { clientX, clientY } = clientPositionForCharacter(
             component,
             1,
-            16
+            16,
           );
           component.didMouseDownOnContent({
             detail: 1,
             button: 0,
             metaKey: true,
             clientX,
-            clientY
+            clientY,
           });
           component.didMouseDownOnContent({
             detail: 2,
             button: 0,
             metaKey: true,
             clientX,
-            clientY
+            clientY,
           });
           component.didMouseDownOnContent({
             detail: 3,
             button: 0,
             metaKey: true,
             clientX,
-            clientY
+            clientY,
           });
 
           expect(editor.getSelectedScreenRanges()).toEqual([
-            [[0, 0], [0, 0]],
-            [[1, 0], [2, 0]]
+            [
+              [0, 0],
+              [0, 0],
+            ],
+            [
+              [1, 0],
+              [2, 0],
+            ],
           ]);
           expect(editor.testAutoscrollRequests).toEqual([]);
         });
@@ -4385,8 +4636,8 @@ describe('TextEditorComponent', () => {
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 1,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
           expect(editor.getCursorScreenPositions()).toEqual([[1, 16]]);
 
@@ -4395,11 +4646,14 @@ describe('TextEditorComponent', () => {
             Object.assign(clientPositionForCharacter(component, 1, 4), {
               detail: 1,
               button: 0,
-              ctrlKey: true
-            })
+              ctrlKey: true,
+            }),
           );
           expect(editor.getSelectedScreenRanges()).toEqual([
-            [[1, 16], [1, 16]]
+            [
+              [1, 16],
+              [1, 16],
+            ],
           ]);
 
           // ctrl-click does not add cursors on platforms *other* than macOS
@@ -4409,8 +4663,8 @@ describe('TextEditorComponent', () => {
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 1,
               button: 0,
-              ctrlKey: true
-            })
+              ctrlKey: true,
+            }),
           );
           expect(editor.getCursorScreenPositions()).toEqual([[1, 16]]);
 
@@ -4425,18 +4679,21 @@ describe('TextEditorComponent', () => {
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 1,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
           component.didMouseDownOnContent(
             Object.assign(clientPositionForCharacter(component, 1, 16), {
               detail: 2,
               button: 0,
-              metaKey: true
-            })
+              metaKey: true,
+            }),
           );
           expect(editor.getSelectedScreenRanges()).toEqual([
-            [[1, 13], [1, 21]]
+            [
+              [1, 13],
+              [1, 21],
+            ],
           ]);
           expect(editor.testAutoscrollRequests).toEqual([]);
         });
@@ -4448,31 +4705,36 @@ describe('TextEditorComponent', () => {
           const { clientX, clientY } = clientPositionForCharacter(
             component,
             1,
-            16
+            16,
           );
           component.didMouseDownOnContent({
             detail: 1,
             button: 0,
             metaKey: true,
             clientX,
-            clientY
+            clientY,
           });
           component.didMouseDownOnContent({
             detail: 2,
             button: 0,
             metaKey: true,
             clientX,
-            clientY
+            clientY,
           });
           component.didMouseDownOnContent({
             detail: 3,
             button: 0,
             metaKey: true,
             clientX,
-            clientY
+            clientY,
           });
 
-          expect(editor.getSelectedScreenRanges()).toEqual([[[1, 0], [2, 0]]]);
+          expect(editor.getSelectedScreenRanges()).toEqual([
+            [
+              [1, 0],
+              [2, 0],
+            ],
+          ]);
           expect(editor.testAutoscrollRequests).toEqual([]);
         });
 
@@ -4485,24 +4747,30 @@ describe('TextEditorComponent', () => {
               {
                 detail: 1,
                 button: 0,
-                shiftKey: true
+                shiftKey: true,
               },
-              clientPositionForCharacter(component, 1, 4)
-            )
+              clientPositionForCharacter(component, 1, 4),
+            ),
           );
-          expect(editor.getSelectedScreenRange()).toEqual([[1, 4], [2, 18]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [1, 4],
+            [2, 18],
+          ]);
 
           component.didMouseDownOnContent(
             Object.assign(
               {
                 detail: 1,
                 button: 0,
-                shiftKey: true
+                shiftKey: true,
               },
-              clientPositionForCharacter(component, 4, 4)
-            )
+              clientPositionForCharacter(component, 4, 4),
+            ),
           );
-          expect(editor.getSelectedScreenRange()).toEqual([[2, 18], [4, 4]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [2, 18],
+            [4, 4],
+          ]);
 
           // reorients word-wise selections to keep the word selected regardless of
           // where the subsequent shift-click occurs
@@ -4513,24 +4781,30 @@ describe('TextEditorComponent', () => {
               {
                 detail: 1,
                 button: 0,
-                shiftKey: true
+                shiftKey: true,
               },
-              clientPositionForCharacter(component, 1, 4)
-            )
+              clientPositionForCharacter(component, 1, 4),
+            ),
           );
-          expect(editor.getSelectedScreenRange()).toEqual([[1, 2], [2, 20]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [1, 2],
+            [2, 20],
+          ]);
 
           component.didMouseDownOnContent(
             Object.assign(
               {
                 detail: 1,
                 button: 0,
-                shiftKey: true
+                shiftKey: true,
               },
-              clientPositionForCharacter(component, 3, 11)
-            )
+              clientPositionForCharacter(component, 3, 11),
+            ),
           );
-          expect(editor.getSelectedScreenRange()).toEqual([[2, 14], [3, 13]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [2, 14],
+            [3, 13],
+          ]);
 
           // reorients line-wise selections to keep the line selected regardless of
           // where the subsequent shift-click occurs
@@ -4541,24 +4815,30 @@ describe('TextEditorComponent', () => {
               {
                 detail: 1,
                 button: 0,
-                shiftKey: true
+                shiftKey: true,
               },
-              clientPositionForCharacter(component, 1, 4)
-            )
+              clientPositionForCharacter(component, 1, 4),
+            ),
           );
-          expect(editor.getSelectedScreenRange()).toEqual([[1, 0], [3, 0]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [1, 0],
+            [3, 0],
+          ]);
 
           component.didMouseDownOnContent(
             Object.assign(
               {
                 detail: 1,
                 button: 0,
-                shiftKey: true
+                shiftKey: true,
               },
-              clientPositionForCharacter(component, 3, 11)
-            )
+              clientPositionForCharacter(component, 3, 11),
+            ),
           );
-          expect(editor.getSelectedScreenRange()).toEqual([[2, 0], [4, 0]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [2, 0],
+            [4, 0],
+          ]);
 
           expect(editor.testAutoscrollRequests).toEqual([]);
         });
@@ -4572,23 +4852,30 @@ describe('TextEditorComponent', () => {
             Object.assign(
               {
                 detail: 1,
-                button: 0
+                button: 0,
               },
-              clientPositionForCharacter(component, 1, 4)
-            )
+              clientPositionForCharacter(component, 1, 4),
+            ),
           );
 
           {
-            const {
-              didDrag,
-              didStopDragging
-            } = component.handleMouseDragUntilMouseUp.argsForCall[0][0];
+            const { didDrag, didStopDragging } =
+              component.handleMouseDragUntilMouseUp.argsForCall[0][0];
             didDrag(clientPositionForCharacter(component, 8, 8));
-            expect(editor.getSelectedScreenRange()).toEqual([[1, 4], [8, 8]]);
+            expect(editor.getSelectedScreenRange()).toEqual([
+              [1, 4],
+              [8, 8],
+            ]);
             didDrag(clientPositionForCharacter(component, 4, 8));
-            expect(editor.getSelectedScreenRange()).toEqual([[1, 4], [4, 8]]);
+            expect(editor.getSelectedScreenRange()).toEqual([
+              [1, 4],
+              [4, 8],
+            ]);
             didStopDragging();
-            expect(editor.getSelectedScreenRange()).toEqual([[1, 4], [4, 8]]);
+            expect(editor.getSelectedScreenRange()).toEqual([
+              [1, 4],
+              [4, 8],
+            ]);
           }
 
           // Click-drag a second selection... selections are not merged until the
@@ -4598,34 +4885,53 @@ describe('TextEditorComponent', () => {
               {
                 detail: 1,
                 button: 0,
-                metaKey: 1
+                metaKey: 1,
               },
-              clientPositionForCharacter(component, 8, 8)
-            )
+              clientPositionForCharacter(component, 8, 8),
+            ),
           );
           {
-            const {
-              didDrag,
-              didStopDragging
-            } = component.handleMouseDragUntilMouseUp.argsForCall[1][0];
+            const { didDrag, didStopDragging } =
+              component.handleMouseDragUntilMouseUp.argsForCall[1][0];
             didDrag(clientPositionForCharacter(component, 2, 8));
             expect(editor.getSelectedScreenRanges()).toEqual([
-              [[1, 4], [4, 8]],
-              [[2, 8], [8, 8]]
+              [
+                [1, 4],
+                [4, 8],
+              ],
+              [
+                [2, 8],
+                [8, 8],
+              ],
             ]);
             didDrag(clientPositionForCharacter(component, 6, 8));
             expect(editor.getSelectedScreenRanges()).toEqual([
-              [[1, 4], [4, 8]],
-              [[6, 8], [8, 8]]
+              [
+                [1, 4],
+                [4, 8],
+              ],
+              [
+                [6, 8],
+                [8, 8],
+              ],
             ]);
             didDrag(clientPositionForCharacter(component, 2, 8));
             expect(editor.getSelectedScreenRanges()).toEqual([
-              [[1, 4], [4, 8]],
-              [[2, 8], [8, 8]]
+              [
+                [1, 4],
+                [4, 8],
+              ],
+              [
+                [2, 8],
+                [8, 8],
+              ],
             ]);
             didStopDragging();
             expect(editor.getSelectedScreenRanges()).toEqual([
-              [[1, 4], [8, 8]]
+              [
+                [1, 4],
+                [8, 8],
+              ],
             ]);
           }
         });
@@ -4638,28 +4944,33 @@ describe('TextEditorComponent', () => {
             Object.assign(
               {
                 detail: 1,
-                button: 0
+                button: 0,
               },
-              clientPositionForCharacter(component, 1, 4)
-            )
+              clientPositionForCharacter(component, 1, 4),
+            ),
           );
           component.didMouseDownOnContent(
             Object.assign(
               {
                 detail: 2,
-                button: 0
+                button: 0,
               },
-              clientPositionForCharacter(component, 1, 4)
-            )
+              clientPositionForCharacter(component, 1, 4),
+            ),
           );
 
-          const {
-            didDrag
-          } = component.handleMouseDragUntilMouseUp.argsForCall[1][0];
+          const { didDrag } =
+            component.handleMouseDragUntilMouseUp.argsForCall[1][0];
           didDrag(clientPositionForCharacter(component, 0, 8));
-          expect(editor.getSelectedScreenRange()).toEqual([[0, 4], [1, 5]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [0, 4],
+            [1, 5],
+          ]);
           didDrag(clientPositionForCharacter(component, 2, 10));
-          expect(editor.getSelectedScreenRange()).toEqual([[1, 2], [2, 13]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [1, 2],
+            [2, 13],
+          ]);
         });
 
         it('expands the selection line-wise on triple-click-drag', () => {
@@ -4669,25 +4980,30 @@ describe('TextEditorComponent', () => {
           const tripleClickPosition = clientPositionForCharacter(
             component,
             2,
-            8
+            8,
           );
           component.didMouseDownOnContent(
-            Object.assign({ detail: 1, button: 0 }, tripleClickPosition)
+            Object.assign({ detail: 1, button: 0 }, tripleClickPosition),
           );
           component.didMouseDownOnContent(
-            Object.assign({ detail: 2, button: 0 }, tripleClickPosition)
+            Object.assign({ detail: 2, button: 0 }, tripleClickPosition),
           );
           component.didMouseDownOnContent(
-            Object.assign({ detail: 3, button: 0 }, tripleClickPosition)
+            Object.assign({ detail: 3, button: 0 }, tripleClickPosition),
           );
 
-          const {
-            didDrag
-          } = component.handleMouseDragUntilMouseUp.argsForCall[2][0];
+          const { didDrag } =
+            component.handleMouseDragUntilMouseUp.argsForCall[2][0];
           didDrag(clientPositionForCharacter(component, 1, 8));
-          expect(editor.getSelectedScreenRange()).toEqual([[1, 0], [3, 0]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [1, 0],
+            [3, 0],
+          ]);
           didDrag(clientPositionForCharacter(component, 4, 10));
-          expect(editor.getSelectedScreenRange()).toEqual([[2, 0], [5, 0]]);
+          expect(editor.getSelectedScreenRange()).toEqual([
+            [2, 0],
+            [5, 0],
+          ]);
         });
 
         it('destroys folds when clicking on their fold markers', async () => {
@@ -4699,14 +5015,14 @@ describe('TextEditorComponent', () => {
           const { clientX, clientY } = clientPositionForCharacter(
             component,
             1,
-            editor.lineLengthForScreenRow(1)
+            editor.lineLengthForScreenRow(1),
           );
           component.didMouseDownOnContent({
             detail: 1,
             button: 0,
             target,
             clientX,
-            clientY
+            clientY,
           });
           expect(editor.isFoldedAtBufferRow(1)).toBe(false);
           expect(editor.getCursorScreenPosition()).toEqual([0, 0]);
@@ -4715,7 +5031,7 @@ describe('TextEditorComponent', () => {
         it('autoscrolls the content when dragging near the edge of the scroll container', async () => {
           const { component } = buildComponent({
             width: 200,
-            height: 200
+            height: 200,
           });
           spyOn(component, 'handleMouseDragUntilMouseUp');
 
@@ -4725,7 +5041,7 @@ describe('TextEditorComponent', () => {
             expect(component.getScrollTop()).toBeGreaterThan(previousScrollTop);
             previousScrollTop = component.getScrollTop();
             expect(component.getScrollLeft()).toBeGreaterThan(
-              previousScrollLeft
+              previousScrollLeft,
             );
             previousScrollLeft = component.getScrollLeft();
           }
@@ -4741,11 +5057,10 @@ describe('TextEditorComponent', () => {
             detail: 1,
             button: 0,
             clientX: 100,
-            clientY: 100
+            clientY: 100,
           });
-          const {
-            didDrag
-          } = component.handleMouseDragUntilMouseUp.argsForCall[0][0];
+          const { didDrag } =
+            component.handleMouseDragUntilMouseUp.argsForCall[0][0];
 
           didDrag({ clientX: 199, clientY: 199 });
           assertScrolledDownAndRight();
@@ -4755,17 +5070,17 @@ describe('TextEditorComponent', () => {
           assertScrolledDownAndRight();
           didDrag({
             clientX: component.getGutterContainerWidth() + 1,
-            clientY: 1
+            clientY: 1,
           });
           assertScrolledUpAndLeft();
           didDrag({
             clientX: component.getGutterContainerWidth() + 1,
-            clientY: 1
+            clientY: 1,
           });
           assertScrolledUpAndLeft();
           didDrag({
             clientX: component.getGutterContainerWidth() + 1,
-            clientY: 1
+            clientY: 1,
           });
           assertScrolledUpAndLeft();
 
@@ -4774,7 +5089,7 @@ describe('TextEditorComponent', () => {
           expect(component.getScrollLeft()).toBe(0);
           didDrag({
             clientX: component.getGutterContainerWidth() + 1,
-            clientY: 1
+            clientY: 1,
           });
           expect(component.getScrollTop()).toBe(0);
           expect(component.getScrollLeft()).toBe(0);
@@ -4801,25 +5116,40 @@ describe('TextEditorComponent', () => {
         await component.getNextUpdatePromise();
 
         await setEditorWidthInCharacters(component, 50);
-        editor.foldBufferRange([[4, Infinity], [7, Infinity]]);
+        editor.foldBufferRange([
+          [4, Infinity],
+          [7, Infinity],
+        ]);
         await component.getNextUpdatePromise();
 
         // Selects entire buffer line when clicked screen line is soft-wrapped
         component.didMouseDownOnLineNumberGutter({
           button: 0,
-          clientY: clientTopForLine(component, 3)
+          clientY: clientTopForLine(component, 3),
         });
-        expect(editor.getSelectedScreenRange()).toEqual([[3, 0], [5, 0]]);
-        expect(editor.getSelectedBufferRange()).toEqual([[3, 0], [4, 0]]);
+        expect(editor.getSelectedScreenRange()).toEqual([
+          [3, 0],
+          [5, 0],
+        ]);
+        expect(editor.getSelectedBufferRange()).toEqual([
+          [3, 0],
+          [4, 0],
+        ]);
 
         // Selects entire screen line, even if folds cause that selection to
         // span multiple buffer lines
         component.didMouseDownOnLineNumberGutter({
           button: 0,
-          clientY: clientTopForLine(component, 5)
+          clientY: clientTopForLine(component, 5),
         });
-        expect(editor.getSelectedScreenRange()).toEqual([[5, 0], [6, 0]]);
-        expect(editor.getSelectedBufferRange()).toEqual([[4, 0], [8, 0]]);
+        expect(editor.getSelectedScreenRange()).toEqual([
+          [5, 0],
+          [6, 0],
+        ]);
+        expect(editor.getSelectedBufferRange()).toEqual([
+          [4, 0],
+          [8, 0],
+        ]);
       });
 
       it('adds new selections when a line number is meta-clicked', async () => {
@@ -4828,22 +5158,37 @@ describe('TextEditorComponent', () => {
         await component.getNextUpdatePromise();
 
         await setEditorWidthInCharacters(component, 50);
-        editor.foldBufferRange([[4, Infinity], [7, Infinity]]);
+        editor.foldBufferRange([
+          [4, Infinity],
+          [7, Infinity],
+        ]);
         await component.getNextUpdatePromise();
 
         // Selects entire buffer line when clicked screen line is soft-wrapped
         component.didMouseDownOnLineNumberGutter({
           button: 0,
           metaKey: true,
-          clientY: clientTopForLine(component, 3)
+          clientY: clientTopForLine(component, 3),
         });
         expect(editor.getSelectedScreenRanges()).toEqual([
-          [[0, 0], [0, 0]],
-          [[3, 0], [5, 0]]
+          [
+            [0, 0],
+            [0, 0],
+          ],
+          [
+            [3, 0],
+            [5, 0],
+          ],
         ]);
         expect(editor.getSelectedBufferRanges()).toEqual([
-          [[0, 0], [0, 0]],
-          [[3, 0], [4, 0]]
+          [
+            [0, 0],
+            [0, 0],
+          ],
+          [
+            [3, 0],
+            [4, 0],
+          ],
         ]);
 
         // Selects entire screen line, even if folds cause that selection to
@@ -4851,17 +5196,35 @@ describe('TextEditorComponent', () => {
         component.didMouseDownOnLineNumberGutter({
           button: 0,
           metaKey: true,
-          clientY: clientTopForLine(component, 5)
+          clientY: clientTopForLine(component, 5),
         });
         expect(editor.getSelectedScreenRanges()).toEqual([
-          [[0, 0], [0, 0]],
-          [[3, 0], [5, 0]],
-          [[5, 0], [6, 0]]
+          [
+            [0, 0],
+            [0, 0],
+          ],
+          [
+            [3, 0],
+            [5, 0],
+          ],
+          [
+            [5, 0],
+            [6, 0],
+          ],
         ]);
         expect(editor.getSelectedBufferRanges()).toEqual([
-          [[0, 0], [0, 0]],
-          [[3, 0], [4, 0]],
-          [[4, 0], [8, 0]]
+          [
+            [0, 0],
+            [0, 0],
+          ],
+          [
+            [3, 0],
+            [4, 0],
+          ],
+          [
+            [4, 0],
+            [8, 0],
+          ],
         ]);
       });
 
@@ -4872,41 +5235,62 @@ describe('TextEditorComponent', () => {
         await component.getNextUpdatePromise();
 
         await setEditorWidthInCharacters(component, 50);
-        editor.foldBufferRange([[4, Infinity], [7, Infinity]]);
+        editor.foldBufferRange([
+          [4, Infinity],
+          [7, Infinity],
+        ]);
         await component.getNextUpdatePromise();
 
-        editor.setSelectedScreenRange([[3, 4], [3, 8]]);
+        editor.setSelectedScreenRange([
+          [3, 4],
+          [3, 8],
+        ]);
         editor.addCursorAtScreenPosition([2, 10]);
         component.didMouseDownOnLineNumberGutter({
           button: 0,
           shiftKey: true,
-          clientY: clientTopForLine(component, 5)
+          clientY: clientTopForLine(component, 5),
         });
 
         expect(editor.getSelectedBufferRanges()).toEqual([
-          [[3, 4], [3, 8]],
-          [[2, 10], [8, 0]]
+          [
+            [3, 4],
+            [3, 8],
+          ],
+          [
+            [2, 10],
+            [8, 0],
+          ],
         ]);
 
         // Original selection is preserved when shift-click-dragging
-        const {
-          didDrag,
-          didStopDragging
-        } = component.handleMouseDragUntilMouseUp.argsForCall[0][0];
+        const { didDrag, didStopDragging } =
+          component.handleMouseDragUntilMouseUp.argsForCall[0][0];
         didDrag({
-          clientY: clientTopForLine(component, 1)
+          clientY: clientTopForLine(component, 1),
         });
         expect(editor.getSelectedBufferRanges()).toEqual([
-          [[3, 4], [3, 8]],
-          [[1, 0], [2, 10]]
+          [
+            [3, 4],
+            [3, 8],
+          ],
+          [
+            [1, 0],
+            [2, 10],
+          ],
         ]);
 
         didDrag({
-          clientY: clientTopForLine(component, 5)
+          clientY: clientTopForLine(component, 5),
         });
 
         didStopDragging();
-        expect(editor.getSelectedBufferRanges()).toEqual([[[2, 10], [8, 0]]]);
+        expect(editor.getSelectedBufferRanges()).toEqual([
+          [
+            [2, 10],
+            [8, 0],
+          ],
+        ]);
       });
 
       it('expands the selection when dragging', async () => {
@@ -4916,49 +5300,76 @@ describe('TextEditorComponent', () => {
         await component.getNextUpdatePromise();
 
         await setEditorWidthInCharacters(component, 50);
-        editor.foldBufferRange([[4, Infinity], [7, Infinity]]);
+        editor.foldBufferRange([
+          [4, Infinity],
+          [7, Infinity],
+        ]);
         await component.getNextUpdatePromise();
 
-        editor.setSelectedScreenRange([[3, 4], [3, 6]]);
+        editor.setSelectedScreenRange([
+          [3, 4],
+          [3, 6],
+        ]);
 
         component.didMouseDownOnLineNumberGutter({
           button: 0,
           metaKey: true,
-          clientY: clientTopForLine(component, 2)
+          clientY: clientTopForLine(component, 2),
         });
 
-        const {
-          didDrag,
-          didStopDragging
-        } = component.handleMouseDragUntilMouseUp.argsForCall[0][0];
+        const { didDrag, didStopDragging } =
+          component.handleMouseDragUntilMouseUp.argsForCall[0][0];
 
         didDrag({
-          clientY: clientTopForLine(component, 1)
+          clientY: clientTopForLine(component, 1),
         });
         expect(editor.getSelectedScreenRanges()).toEqual([
-          [[3, 4], [3, 6]],
-          [[1, 0], [3, 0]]
+          [
+            [3, 4],
+            [3, 6],
+          ],
+          [
+            [1, 0],
+            [3, 0],
+          ],
         ]);
 
         didDrag({
-          clientY: clientTopForLine(component, 5)
+          clientY: clientTopForLine(component, 5),
         });
         expect(editor.getSelectedScreenRanges()).toEqual([
-          [[3, 4], [3, 6]],
-          [[2, 0], [6, 0]]
+          [
+            [3, 4],
+            [3, 6],
+          ],
+          [
+            [2, 0],
+            [6, 0],
+          ],
         ]);
         expect(editor.isFoldedAtBufferRow(4)).toBe(true);
 
         didDrag({
-          clientY: clientTopForLine(component, 3)
+          clientY: clientTopForLine(component, 3),
         });
         expect(editor.getSelectedScreenRanges()).toEqual([
-          [[3, 4], [3, 6]],
-          [[2, 0], [4, 4]]
+          [
+            [3, 4],
+            [3, 6],
+          ],
+          [
+            [2, 0],
+            [4, 4],
+          ],
         ]);
 
         didStopDragging();
-        expect(editor.getSelectedScreenRanges()).toEqual([[[2, 0], [4, 4]]]);
+        expect(editor.getSelectedScreenRanges()).toEqual([
+          [
+            [2, 0],
+            [4, 4],
+          ],
+        ]);
       });
 
       it('toggles folding when clicking on the right icon of a foldable line number', async () => {
@@ -4971,7 +5382,7 @@ describe('TextEditorComponent', () => {
         component.didMouseDownOnLineNumberGutter({
           target,
           button: 0,
-          clientY: clientTopForLine(component, 1)
+          clientY: clientTopForLine(component, 1),
         });
         expect(editor.isFoldedAtScreenRow(1)).toBe(true);
         await component.getNextUpdatePromise();
@@ -4979,12 +5390,15 @@ describe('TextEditorComponent', () => {
         component.didMouseDownOnLineNumberGutter({
           target,
           button: 0,
-          clientY: clientTopForLine(component, 1)
+          clientY: clientTopForLine(component, 1),
         });
         await component.getNextUpdatePromise();
         expect(editor.isFoldedAtScreenRow(1)).toBe(false);
 
-        editor.foldBufferRange([[5, 12], [5, 17]]);
+        editor.foldBufferRange([
+          [5, 12],
+          [5, 17],
+        ]);
         await component.getNextUpdatePromise();
         expect(editor.isFoldedAtScreenRow(5)).toBe(true);
 
@@ -4994,7 +5408,7 @@ describe('TextEditorComponent', () => {
         component.didMouseDownOnLineNumberGutter({
           target,
           button: 0,
-          clientY: clientTopForLine(component, 4)
+          clientY: clientTopForLine(component, 4),
         });
         expect(editor.isFoldedAtScreenRow(4)).toBe(false);
       });
@@ -5002,7 +5416,7 @@ describe('TextEditorComponent', () => {
       it('autoscrolls when dragging near the top or bottom of the gutter', async () => {
         const { component } = buildComponent({
           width: 200,
-          height: 200
+          height: 200,
         });
         spyOn(component, 'handleMouseDragUntilMouseUp');
 
@@ -5026,11 +5440,10 @@ describe('TextEditorComponent', () => {
           detail: 1,
           button: 0,
           clientX: 0,
-          clientY: 100
+          clientY: 100,
         });
-        const {
-          didDrag
-        } = component.handleMouseDragUntilMouseUp.argsForCall[0][0];
+        const { didDrag } =
+          component.handleMouseDragUntilMouseUp.argsForCall[0][0];
         didDrag({ clientX: 199, clientY: 199 });
         assertScrolledDown();
         didDrag({ clientX: 199, clientY: 199 });
@@ -5039,17 +5452,17 @@ describe('TextEditorComponent', () => {
         assertScrolledDown();
         didDrag({
           clientX: component.getGutterContainerWidth() + 1,
-          clientY: 1
-        });
-        assertScrolledUp();
-        didDrag({
-          clientX: component.getGutterContainerWidth() + 1,
-          clientY: 1
+          clientY: 1,
         });
         assertScrolledUp();
         didDrag({
           clientX: component.getGutterContainerWidth() + 1,
-          clientY: 1
+          clientY: 1,
+        });
+        assertScrolledUp();
+        didDrag({
+          clientX: component.getGutterContainerWidth() + 1,
+          clientY: 1,
         });
         assertScrolledUp();
 
@@ -5059,7 +5472,7 @@ describe('TextEditorComponent', () => {
         expect(component.getScrollLeft()).toBe(0);
         didDrag({
           clientX: component.getGutterContainerWidth() + 1,
-          clientY: 1
+          clientY: 1,
         });
         expect(component.getScrollTop()).toBe(0);
         expect(component.getScrollLeft()).toBe(0);
@@ -5095,7 +5508,7 @@ describe('TextEditorComponent', () => {
           button: 0,
           detail: 1,
           clientY: clientTopForLine(component, 4),
-          clientX: leftEdgeOfVerticalScrollbar
+          clientX: leftEdgeOfVerticalScrollbar,
         });
         expect(editor.getCursorScreenPosition()).toEqual([0, 0]);
 
@@ -5103,7 +5516,7 @@ describe('TextEditorComponent', () => {
           button: 0,
           detail: 1,
           clientY: clientTopForLine(component, 4),
-          clientX: leftEdgeOfVerticalScrollbar - 1
+          clientX: leftEdgeOfVerticalScrollbar - 1,
         });
         expect(editor.getCursorScreenPosition()).toEqual([4, 6]);
 
@@ -5111,7 +5524,7 @@ describe('TextEditorComponent', () => {
           button: 0,
           detail: 1,
           clientY: topEdgeOfHorizontalScrollbar,
-          clientX: component.refs.content.getBoundingClientRect().left
+          clientX: component.refs.content.getBoundingClientRect().left,
         });
         expect(editor.getCursorScreenPosition()).toEqual([4, 6]);
 
@@ -5119,7 +5532,7 @@ describe('TextEditorComponent', () => {
           button: 0,
           detail: 1,
           clientY: topEdgeOfHorizontalScrollbar - 1,
-          clientX: component.refs.content.getBoundingClientRect().left
+          clientX: component.refs.content.getBoundingClientRect().left,
         });
         expect(editor.getCursorScreenPosition()).toEqual([4, 0]);
       });
@@ -5141,7 +5554,7 @@ describe('TextEditorComponent', () => {
     it('handles inserted accented characters via the press-and-hold menu on macOS correctly', () => {
       const { editor, component } = buildComponent({
         text: '',
-        chromeVersion: 57
+        chromeVersion: 57,
       });
       editor.insertText('x');
       editor.setCursorBufferPosition([0, 1]);
@@ -5153,7 +5566,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeydown({ code: 'KeyA' });
       component.didKeydown({ code: 'KeyA' });
@@ -5167,7 +5580,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeyup({ code: 'KeyA' });
       expect(editor.getText()).toBe('xaa');
@@ -5181,7 +5594,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeydown({ code: 'KeyA' });
       component.didKeydown({ code: 'KeyA' });
@@ -5191,7 +5604,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'á',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       expect(editor.getText()).toBe('xá');
       // Ensure another "a" can be typed correctly.
@@ -5200,7 +5613,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeyup({ code: 'KeyA' });
       expect(editor.getText()).toBe('xáa');
@@ -5214,7 +5627,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeydown({ code: 'KeyA' });
       component.didKeydown({ code: 'KeyA' });
@@ -5222,7 +5635,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'á',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       expect(editor.getText()).toBe('xá');
       // Ensure another "a" can be typed correctly.
@@ -5231,7 +5644,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeyup({ code: 'KeyA' });
       expect(editor.getText()).toBe('xáa');
@@ -5245,7 +5658,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeydown({ code: 'KeyA' });
       component.didKeydown({ code: 'KeyA' });
@@ -5264,11 +5677,11 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'á',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didCompositionEnd({
         data: 'á',
-        target: component.refs.cursorsAndInput.refs.hiddenInput
+        target: component.refs.cursorsAndInput.refs.hiddenInput,
       });
       component.didKeyup({ code: 'Enter' });
       expect(editor.getText()).toBe('xá');
@@ -5278,7 +5691,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeyup({ code: 'KeyA' });
       expect(editor.getText()).toBe('xáa');
@@ -5292,7 +5705,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeydown({ code: 'KeyA' });
       component.didKeydown({ code: 'KeyA' });
@@ -5311,11 +5724,11 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didCompositionEnd({
         data: 'a',
-        target: component.refs.cursorsAndInput.refs.hiddenInput
+        target: component.refs.cursorsAndInput.refs.hiddenInput,
       });
       component.didKeyup({ code: 'Escape' });
       expect(editor.getText()).toBe('xa');
@@ -5325,7 +5738,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeyup({ code: 'KeyA' });
       expect(editor.getText()).toBe('xaa');
@@ -5339,14 +5752,14 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'o',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeydown({ code: 'KeyA' });
       component.didKeypress({ code: 'KeyA' });
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeyup({ code: 'KeyO' });
       component.didKeydown({ code: 'KeyA' });
@@ -5365,11 +5778,11 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didCompositionEnd({
         data: 'a',
-        target: component.refs.cursorsAndInput.refs.hiddenInput
+        target: component.refs.cursorsAndInput.refs.hiddenInput,
       });
       component.didKeyup({ code: 'Escape' });
       expect(editor.getText()).toBe('xoa');
@@ -5379,7 +5792,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeyup({ code: 'KeyA' });
       editor.undo();
@@ -5392,7 +5805,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeydown({ code: 'KeyA' });
       component.didKeydown({ code: 'KeyA' });
@@ -5410,11 +5823,11 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'á',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didCompositionEnd({
         data: 'á',
-        target: component.refs.cursorsAndInput.refs.hiddenInput
+        target: component.refs.cursorsAndInput.refs.hiddenInput,
       });
       expect(editor.getText()).toBe('xá');
       // Ensure another "a" can be typed correctly.
@@ -5423,7 +5836,7 @@ describe('TextEditorComponent', () => {
       component.didTextInput({
         data: 'a',
         stopPropagation: () => {},
-        preventDefault: () => {}
+        preventDefault: () => {},
       });
       component.didKeyup({ code: 'KeyA' });
       expect(editor.getText()).toBe('xáa');
@@ -5436,7 +5849,7 @@ describe('TextEditorComponent', () => {
     it('updates the rendered content based on new measurements when the font dimensions change', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 1,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 3);
       editor.setCursorScreenPosition([1, 29], { autoscroll: false });
@@ -5447,8 +5860,8 @@ describe('TextEditorComponent', () => {
       const initialDoubleCharacterWidth = editor.getDoubleWidthCharWidth();
       const initialHalfCharacterWidth = editor.getHalfWidthCharWidth();
       const initialKoreanCharacterWidth = editor.getKoreanCharWidth();
-      const initialRenderedLineCount = queryOnScreenLineElements(element)
-        .length;
+      const initialRenderedLineCount =
+        queryOnScreenLineElements(element).length;
       const initialFontSize = parseInt(getComputedStyle(element).fontSize);
 
       expect(initialKoreanCharacterWidth).toBeDefined();
@@ -5464,19 +5877,19 @@ describe('TextEditorComponent', () => {
       TextEditor.didUpdateStyles();
       await component.getNextUpdatePromise();
       expect(editor.getDefaultCharWidth()).toBeLessThan(
-        initialBaseCharacterWidth
+        initialBaseCharacterWidth,
       );
       expect(editor.getDoubleWidthCharWidth()).toBeLessThan(
-        initialDoubleCharacterWidth
+        initialDoubleCharacterWidth,
       );
       expect(editor.getHalfWidthCharWidth()).toBeLessThan(
-        initialHalfCharacterWidth
+        initialHalfCharacterWidth,
       );
       expect(editor.getKoreanCharWidth()).toBeLessThan(
-        initialKoreanCharacterWidth
+        initialKoreanCharacterWidth,
       );
       expect(queryOnScreenLineElements(element).length).toBeGreaterThan(
-        initialRenderedLineCount
+        initialRenderedLineCount,
       );
       verifyCursorPosition(component, cursorNode, 1, 29);
 
@@ -5484,19 +5897,19 @@ describe('TextEditorComponent', () => {
       TextEditor.didUpdateStyles();
       await component.getNextUpdatePromise();
       expect(editor.getDefaultCharWidth()).toBeGreaterThan(
-        initialBaseCharacterWidth
+        initialBaseCharacterWidth,
       );
       expect(editor.getDoubleWidthCharWidth()).toBeGreaterThan(
-        initialDoubleCharacterWidth
+        initialDoubleCharacterWidth,
       );
       expect(editor.getHalfWidthCharWidth()).toBeGreaterThan(
-        initialHalfCharacterWidth
+        initialHalfCharacterWidth,
       );
       expect(editor.getKoreanCharWidth()).toBeGreaterThan(
-        initialKoreanCharacterWidth
+        initialKoreanCharacterWidth,
       );
       expect(queryOnScreenLineElements(element).length).toBeLessThan(
-        initialRenderedLineCount
+        initialRenderedLineCount,
       );
       verifyCursorPosition(component, cursorNode, 1, 29);
     });
@@ -5504,7 +5917,7 @@ describe('TextEditorComponent', () => {
     it('maintains the scrollTopRow and scrollLeftColumn when the font size changes', async () => {
       const { component, element } = buildComponent({
         rowsPerTile: 1,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 3);
       await setEditorWidthInCharacters(component, 20);
@@ -5526,7 +5939,7 @@ describe('TextEditorComponent', () => {
 
     it('gracefully handles the editor being hidden after a styling change', async () => {
       const { component, element } = buildComponent({
-        autoHeight: false
+        autoHeight: false,
       });
       element.style.fontSize =
         parseInt(getComputedStyle(element).fontSize) + 5 + 'px';
@@ -5538,12 +5951,12 @@ describe('TextEditorComponent', () => {
     it('does not throw an exception when the editor is soft-wrapped and changing the font size changes also the longest screen line', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 3,
-        autoHeight: false
+        autoHeight: false,
       });
       editor.setText(
         'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do\n' +
           'eiusmod tempor incididunt ut labore et dolore magna' +
-          'aliqua. Ut enim ad minim veniam, quis nostrud exercitation'
+          'aliqua. Ut enim ad minim veniam, quis nostrud exercitation',
       );
       editor.setSoftWrapped(true);
       await setEditorHeightInLines(component, 2);
@@ -5558,13 +5971,13 @@ describe('TextEditorComponent', () => {
     it('updates the width of the lines div based on the longest screen line', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 1,
-        autoHeight: false
+        autoHeight: false,
       });
       editor.setText(
         'Lorem ipsum dolor sit\n' +
           'amet, consectetur adipisicing\n' +
           'elit, sed do\n' +
-          'eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation'
+          'eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation',
       );
       await setEditorHeightInLines(component, 2);
 
@@ -5577,7 +5990,7 @@ describe('TextEditorComponent', () => {
       const actualWidth = element.querySelector('.lines').style.width;
       const expectedWidth = Math.ceil(
         component.pixelPositionForScreenPosition(Point(3, Infinity)).left +
-          component.getBaseCharacterWidth()
+          component.getBaseCharacterWidth(),
       );
       expect(actualWidth).toBe(expectedWidth + 'px');
     });
@@ -5593,7 +6006,7 @@ describe('TextEditorComponent', () => {
 
     afterEach(() => {
       TextEditorElement.prototype.setUpdatedSynchronously(
-        editorElementWasUpdatedSynchronously
+        editorElementWasUpdatedSynchronously,
       );
     });
 
@@ -5601,13 +6014,13 @@ describe('TextEditorComponent', () => {
       const editor = buildEditor();
       const { element } = new TextEditorComponent({
         model: editor,
-        updatedSynchronously: true
+        updatedSynchronously: true,
       });
       jasmine.attachToDOM(element);
 
       editor.setText('Lorem ipsum dolor');
       expect(
-        queryOnScreenLineElements(element).map(l => l.textContent)
+        queryOnScreenLineElements(element).map((l) => l.textContent),
       ).toEqual([editor.lineTextForScreenRow(0)]);
     });
 
@@ -5615,7 +6028,7 @@ describe('TextEditorComponent', () => {
       const { element, editor } = buildComponent({
         width: 435,
         attach: false,
-        updatedSynchronously: true
+        updatedSynchronously: true,
       });
       editor.setSoftWrapped(true);
       spyOn(window, 'onerror').andCallThrough();
@@ -5631,7 +6044,7 @@ describe('TextEditorComponent', () => {
 
       editor.setText('Lorem ipsum dolor');
       expect(
-        queryOnScreenLineElements(element).map(l => l.textContent)
+        queryOnScreenLineElements(element).map((l) => l.textContent),
       ).toEqual([editor.lineTextForScreenRow(0)]);
     });
 
@@ -5652,53 +6065,54 @@ describe('TextEditorComponent', () => {
     it('returns the pixel position for the given point, regardless of whether or not it is currently on screen', async () => {
       const { component, editor } = buildComponent({
         rowsPerTile: 2,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 3);
       await setScrollTop(component, 3 * component.getLineHeight());
 
       const { component: referenceComponent } = buildComponent();
-      const referenceContentRect = referenceComponent.refs.content.getBoundingClientRect();
+      const referenceContentRect =
+        referenceComponent.refs.content.getBoundingClientRect();
 
       {
         const { top, left } = component.pixelPositionForScreenPosition({
           row: 0,
-          column: 0
+          column: 0,
         });
         expect(top).toBe(
-          clientTopForLine(referenceComponent, 0) - referenceContentRect.top
+          clientTopForLine(referenceComponent, 0) - referenceContentRect.top,
         );
         expect(left).toBe(
           clientLeftForCharacter(referenceComponent, 0, 0) -
-            referenceContentRect.left
+            referenceContentRect.left,
         );
       }
 
       {
         const { top, left } = component.pixelPositionForScreenPosition({
           row: 0,
-          column: 5
+          column: 5,
         });
         expect(top).toBe(
-          clientTopForLine(referenceComponent, 0) - referenceContentRect.top
+          clientTopForLine(referenceComponent, 0) - referenceContentRect.top,
         );
         expect(left).toBeNear(
           clientLeftForCharacter(referenceComponent, 0, 5) -
-            referenceContentRect.left
+            referenceContentRect.left,
         );
       }
 
       {
         const { top, left } = component.pixelPositionForScreenPosition({
           row: 12,
-          column: 1
+          column: 1,
         });
         expect(top).toBeNear(
-          clientTopForLine(referenceComponent, 12) - referenceContentRect.top
+          clientTopForLine(referenceComponent, 12) - referenceContentRect.top,
         );
         expect(left).toBeNear(
           clientLeftForCharacter(referenceComponent, 12, 1) -
-            referenceContentRect.left
+            referenceContentRect.left,
         );
       }
 
@@ -5708,14 +6122,14 @@ describe('TextEditorComponent', () => {
         editor.setCursorScreenPosition([10, 0]);
         const { top, left } = component.pixelPositionForScreenPosition({
           row: 3,
-          column: 5
+          column: 5,
         });
         expect(top).toBeNear(
-          clientTopForLine(referenceComponent, 3) - referenceContentRect.top
+          clientTopForLine(referenceComponent, 3) - referenceContentRect.top,
         );
         expect(left).toBeNear(
           clientLeftForCharacter(referenceComponent, 3, 5) -
-            referenceContentRect.left
+            referenceContentRect.left,
         );
       }
     });
@@ -5724,7 +6138,7 @@ describe('TextEditorComponent', () => {
       const { component, editor } = buildComponent({
         rowsPerTile: 2,
         autoHeight: false,
-        text: ''
+        text: '',
       });
       await setEditorHeightInLines(component, 10);
 
@@ -5736,26 +6150,26 @@ describe('TextEditorComponent', () => {
     it('does not shift cursors downward or render off-screen content when measuring off-screen lines (regression)', async () => {
       const { component, element } = buildComponent({
         rowsPerTile: 2,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 3);
       component.pixelPositionForScreenPosition({
         row: 12,
-        column: 1
+        column: 1,
       });
 
       expect(element.querySelector('.cursor').getBoundingClientRect().top).toBe(
-        component.refs.lineTiles.getBoundingClientRect().top
+        component.refs.lineTiles.getBoundingClientRect().top,
       );
       expect(
-        element.querySelector('.line[data-screen-row="12"]').style.visibility
+        element.querySelector('.line[data-screen-row="12"]').style.visibility,
       ).toBe('hidden');
 
       // Ensure previously measured off screen lines don't have any weird
       // styling when they come on screen in the next frame
       await setEditorHeightInLines(component, 13);
       const previouslyMeasuredLineElement = element.querySelector(
-        '.line[data-screen-row="12"]'
+        '.line[data-screen-row="12"]',
       );
       expect(previouslyMeasuredLineElement.style.display).toBe('');
       expect(previouslyMeasuredLineElement.style.visibility).toBe('');
@@ -5766,7 +6180,7 @@ describe('TextEditorComponent', () => {
     it('returns the screen position for the given pixel position, regardless of whether or not it is currently on screen', async () => {
       const { component, editor } = buildComponent({
         rowsPerTile: 2,
-        autoHeight: false
+        autoHeight: false,
       });
       await setEditorHeightInLines(component, 3);
       await setScrollTop(component, 3 * component.getLineHeight());
@@ -5774,45 +6188,45 @@ describe('TextEditorComponent', () => {
 
       {
         const pixelPosition = referenceComponent.pixelPositionForScreenPosition(
-          { row: 0, column: 0 }
+          { row: 0, column: 0 },
         );
         pixelPosition.top += component.getLineHeight() / 3;
         pixelPosition.left += component.getBaseCharacterWidth() / 3;
         expect(component.screenPositionForPixelPosition(pixelPosition)).toEqual(
-          [0, 0]
+          [0, 0],
         );
       }
 
       {
         const pixelPosition = referenceComponent.pixelPositionForScreenPosition(
-          { row: 0, column: 5 }
+          { row: 0, column: 5 },
         );
         pixelPosition.top += component.getLineHeight() / 3;
         pixelPosition.left += component.getBaseCharacterWidth() / 3;
         expect(component.screenPositionForPixelPosition(pixelPosition)).toEqual(
-          [0, 5]
+          [0, 5],
         );
       }
 
       {
         const pixelPosition = referenceComponent.pixelPositionForScreenPosition(
-          { row: 5, column: 7 }
+          { row: 5, column: 7 },
         );
         pixelPosition.top += component.getLineHeight() / 3;
         pixelPosition.left += component.getBaseCharacterWidth() / 3;
         expect(component.screenPositionForPixelPosition(pixelPosition)).toEqual(
-          [5, 7]
+          [5, 7],
         );
       }
 
       {
         const pixelPosition = referenceComponent.pixelPositionForScreenPosition(
-          { row: 12, column: 1 }
+          { row: 12, column: 1 },
         );
         pixelPosition.top += component.getLineHeight() / 3;
         pixelPosition.left += component.getBaseCharacterWidth() / 3;
         expect(component.screenPositionForPixelPosition(pixelPosition)).toEqual(
-          [12, 1]
+          [12, 1],
         );
       }
 
@@ -5820,13 +6234,13 @@ describe('TextEditorComponent', () => {
       // that line to go off-screen is in progress.
       {
         const pixelPosition = referenceComponent.pixelPositionForScreenPosition(
-          { row: 3, column: 4 }
+          { row: 3, column: 4 },
         );
         pixelPosition.top += component.getLineHeight() / 3;
         pixelPosition.left += component.getBaseCharacterWidth() / 3;
         editor.setCursorBufferPosition([10, 0]);
         expect(component.screenPositionForPixelPosition(pixelPosition)).toEqual(
-          [3, 4]
+          [3, 4],
         );
       }
     });
@@ -5835,7 +6249,7 @@ describe('TextEditorComponent', () => {
   describe('model methods that delegate to the component / element', () => {
     it('delegates setHeight and getHeight to the component', async () => {
       const { component, editor } = buildComponent({
-        autoHeight: false
+        autoHeight: false,
       });
       spyOn(Grim, 'deprecate');
       expect(editor.getHeight()).toBe(component.getScrollContainerHeight());
@@ -5862,28 +6276,28 @@ describe('TextEditorComponent', () => {
     it('delegates getFirstVisibleScreenRow, getLastVisibleScreenRow, and getVisibleRowRange to the component', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 3,
-        autoHeight: false
+        autoHeight: false,
       });
       element.style.height = 4 * component.measurements.lineHeight + 'px';
       await component.getNextUpdatePromise();
       await setScrollTop(component, 5 * component.getLineHeight());
 
       expect(editor.getFirstVisibleScreenRow()).toBe(
-        component.getFirstVisibleRow()
+        component.getFirstVisibleRow(),
       );
       expect(editor.getLastVisibleScreenRow()).toBe(
-        component.getLastVisibleRow()
+        component.getLastVisibleRow(),
       );
       expect(editor.getVisibleRowRange()).toEqual([
         component.getFirstVisibleRow(),
-        component.getLastVisibleRow()
+        component.getLastVisibleRow(),
       ]);
     });
 
     it('assigns scrollTop on the component when calling setFirstVisibleScreenRow', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 3,
-        autoHeight: false
+        autoHeight: false,
       });
       element.style.height =
         4 * component.measurements.lineHeight +
@@ -5892,38 +6306,38 @@ describe('TextEditorComponent', () => {
       await component.getNextUpdatePromise();
 
       expect(component.getMaxScrollTop() / component.getLineHeight()).toBeNear(
-        9
+        9,
       );
       expect(component.refs.verticalScrollbar.element.scrollTop).toBe(
-        0 * component.getLineHeight()
+        0 * component.getLineHeight(),
       );
 
       editor.setFirstVisibleScreenRow(1);
       expect(component.getFirstVisibleRow()).toBe(1);
       await component.getNextUpdatePromise();
       expect(component.refs.verticalScrollbar.element.scrollTop).toBeNear(
-        1 * component.getLineHeight()
+        1 * component.getLineHeight(),
       );
 
       editor.setFirstVisibleScreenRow(5);
       expect(component.getFirstVisibleRow()).toBe(5);
       await component.getNextUpdatePromise();
       expect(component.refs.verticalScrollbar.element.scrollTop).toBeNear(
-        5 * component.getLineHeight()
+        5 * component.getLineHeight(),
       );
 
       editor.setFirstVisibleScreenRow(11);
       expect(component.getFirstVisibleRow()).toBe(9);
       await component.getNextUpdatePromise();
       expect(component.refs.verticalScrollbar.element.scrollTop).toBeNear(
-        9 * component.getLineHeight()
+        9 * component.getLineHeight(),
       );
     });
 
     it('delegates setFirstVisibleScreenColumn and getFirstVisibleScreenColumn to the component', async () => {
       const { component, element, editor } = buildComponent({
         rowsPerTile: 3,
-        autoHeight: false
+        autoHeight: false,
       });
       element.style.width = 30 * component.getBaseCharacterWidth() + 'px';
       await component.getNextUpdatePromise();
@@ -5935,18 +6349,18 @@ describe('TextEditorComponent', () => {
       await component.getNextUpdatePromise();
       expect(component.refs.horizontalScrollbar.element.scrollLeft).toBeCloseTo(
         5.5 * component.getBaseCharacterWidth(),
-        -1
+        -1,
       );
 
       editor.setFirstVisibleScreenColumn(12);
       expect(component.getScrollLeft()).toBeCloseTo(
         12 * component.getBaseCharacterWidth(),
-        -1
+        -1,
       );
       await component.getNextUpdatePromise();
       expect(component.refs.horizontalScrollbar.element.scrollLeft).toBeCloseTo(
         12 * component.getBaseCharacterWidth(),
-        -1
+        -1,
       );
     });
   });
@@ -5958,13 +6372,13 @@ describe('TextEditorComponent', () => {
       let dragEvents;
       let dragging = false;
       component.handleMouseDragUntilMouseUp({
-        didDrag: event => {
+        didDrag: (event) => {
           dragging = true;
           dragEvents.push(event);
         },
         didStopDragging: () => {
           dragging = false;
-        }
+        },
       });
       expect(dragging).toBe(false);
 
@@ -6007,12 +6421,12 @@ describe('TextEditorComponent', () => {
       let dragging = false;
       function startDragging() {
         component.handleMouseDragUntilMouseUp({
-          didDrag: event => {
+          didDrag: (event) => {
             dragging = true;
           },
           didStopDragging: () => {
             dragging = false;
-          }
+          },
         });
       }
 
@@ -6046,7 +6460,7 @@ describe('TextEditorComponent', () => {
     });
 
     function getNextAnimationFramePromise() {
-      return new Promise(resolve => requestAnimationFrame(resolve));
+      return new Promise((resolve) => requestAnimationFrame(resolve));
     }
   });
 });
@@ -6064,14 +6478,14 @@ function buildEditor(params = {}) {
     'showLineNumbers',
     'placeholderText',
     'softWrapped',
-    'scrollSensitivity'
+    'scrollSensitivity',
   ]) {
     if (params[paramName] != null) editorParams[paramName] = params[paramName];
   }
   atom.grammars.autoAssignLanguageMode(buffer);
   const editor = new TextEditor(editorParams);
   editor.testAutoscrollRequests = [];
-  editor.onDidRequestAutoscroll(request => {
+  editor.onDidRequestAutoscroll((request) => {
     editor.testAutoscrollRequests.push(request);
   });
   editors.push(editor);
@@ -6085,7 +6499,7 @@ function buildComponent(params = {}) {
     rowsPerTile: params.rowsPerTile,
     updatedSynchronously: params.updatedSynchronously || false,
     platform: params.platform,
-    chromeVersion: params.chromeVersion
+    chromeVersion: params.chromeVersion,
   });
   const { element } = component;
   if (!editor.getAutoHeight()) {
@@ -6100,7 +6514,7 @@ function buildComponent(params = {}) {
 
 function getEditorWidthInBaseCharacters(component) {
   return Math.round(
-    component.getScrollContainerWidth() / component.getBaseCharacterWidth()
+    component.getScrollContainerWidth() / component.getBaseCharacterWidth(),
   );
 }
 
@@ -6123,7 +6537,7 @@ function verifyCursorPosition(component, cursorNode, row, column) {
   const rect = cursorNode.getBoundingClientRect();
   expect(Math.round(rect.top)).toBeNear(clientTopForLine(component, row));
   expect(Math.round(rect.left)).toBe(
-    Math.round(clientLeftForCharacter(component, row, column))
+    Math.round(clientLeftForCharacter(component, row, column)),
   );
 }
 
@@ -6155,7 +6569,7 @@ function clientLeftForCharacter(component, row, column) {
 function clientPositionForCharacter(component, row, column) {
   return {
     clientX: clientLeftForCharacter(component, row, column),
-    clientY: clientTopForLine(component, row)
+    clientY: clientTopForLine(component, row),
   };
 }
 
@@ -6233,6 +6647,6 @@ function queryOnScreenLineNumberElements(element) {
 
 function queryOnScreenLineElements(element) {
   return Array.from(
-    element.querySelectorAll('.line:not(.dummy):not([data-off-screen])')
+    element.querySelectorAll('.line:not(.dummy):not([data-off-screen])'),
   );
 }

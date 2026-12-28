@@ -25,12 +25,12 @@ const { status, error } = spawnSync(
     root,
     '--jobs',
     String(Math.max(1, os.cpus().length - 2)),
-    ...process.argv.slice(2)
+    ...process.argv.slice(2),
   ],
   {
     cwd: root,
-    stdio: 'inherit'
-  }
+    stdio: 'inherit',
+  },
 );
 
 if (error) throw error;

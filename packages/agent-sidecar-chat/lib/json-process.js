@@ -15,33 +15,33 @@ module.exports = class JsonProcess {
 
     if (!command) {
       throw Object.assign(new Error(`${name} is not installed.`), {
-        code: 'ENOENT'
+        code: 'ENOENT',
       });
     }
     this.child = spawn(command, args, {
       cwd,
       env: getEnvironment(),
-      stdio: 'pipe'
+      stdio: 'pipe',
     });
 
     let incomplete = '';
     this.child.stdout.setEncoding('utf8');
-    this.child.stdout.on('data', data => {
+    this.child.stdout.on('data', (data) => {
       const lines = (incomplete + data).split('\n');
       incomplete = lines.pop();
       for (const line of lines) this.receiveLine(line);
     });
     this.child.stderr.setEncoding('utf8');
-    this.child.stderr.on('data', data => {
+    this.child.stderr.on('data', (data) => {
       this.errorOutput = (this.errorOutput + data).slice(-2000);
     });
     // Writing fails if the process has just ended, which is reported by `close`.
     this.child.stdin.on('error', () => {});
-    this.child.on('error', error => this.didExit(error.message));
-    this.child.on('close', code =>
+    this.child.on('error', (error) => this.didExit(error.message));
+    this.child.on('close', (code) =>
       this.didExit(
-        this.errorOutput.trim() || `${name} exited with code ${code}.`
-      )
+        this.errorOutput.trim() || `${name} exited with code ${code}.`,
+      ),
     );
   }
 
@@ -145,6 +145,6 @@ module.exports.run = ({ command, args, cwd, name }) =>
         } else {
           resolve(stdout);
         }
-      }
+      },
     );
   });

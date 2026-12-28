@@ -7,11 +7,11 @@ describe('AI chat', () => {
   let workspaceElement, sidecar, chat, directory, logFile;
 
   const element = () => chat().element;
-  const find = selector => element().querySelector(selector);
-  const findAll = selector => [...element().querySelectorAll(selector)];
+  const find = (selector) => element().querySelector(selector);
+  const findAll = (selector) => [...element().querySelectorAll(selector)];
   const findButton = (label, parent = element()) =>
     [...parent.querySelectorAll('button')].find(
-      button => button.textContent === label
+      (button) => button.textContent === label,
     );
   const text = () => find('.agent-chat-log').textContent;
   const state = () => chat().session.state;
@@ -20,21 +20,21 @@ describe('AI chat', () => {
       .readFileSync(logFile, 'utf8')
       .split('\n')
       .filter(Boolean)
-      .map(line => JSON.parse(line));
-  const getLast = key =>
+      .map((line) => JSON.parse(line));
+  const getLast = (key) =>
     getLog()
-      .filter(entry => entry[key])
-      .map(entry => entry[key])
+      .filter((entry) => entry[key])
+      .map((entry) => entry[key])
       .pop();
-  const type = message => {
+  const type = (message) => {
     chat().composer.editor.setText(message);
     atom.commands.dispatch(
       chat().composer.editor.getElement(),
-      'agent-sidecar-chat:send'
+      'agent-sidecar-chat:send',
     );
   };
   const isReady = () => state().status === 'ready' && !chat().frame;
-  const send = async message => {
+  const send = async (message) => {
     type(message);
     await until(`the answer to ${message}`, isReady);
   };
@@ -48,7 +48,9 @@ describe('AI chat', () => {
   beforeEach(async () => {
     jasmine.useRealClock();
     localStorage.removeItem('agent-sidecar-chat');
-    directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'chat-')));
+    directory = fs.realpathSync(
+      fs.mkdtempSync(path.join(os.tmpdir(), 'chat-')),
+    );
     fs.writeFileSync(path.join(directory, 'file.txt'), 'one\ntwo\nthree\n');
     logFile = path.join(directory, 'log');
     fs.writeFileSync(logFile, '');
@@ -65,12 +67,12 @@ describe('AI chat', () => {
     // Never run the real Claude Code.
     atom.config.set(
       'agent-sidecar-chat.claudePath',
-      path.join(__dirname, 'fixtures', 'fake-claude.js')
+      path.join(__dirname, 'fixtures', 'fake-claude.js'),
     );
     // Nor the real OpenCode.
     atom.config.set(
       'agent-sidecar-chat.opencodePath',
-      path.join(__dirname, 'fixtures', 'fake-opencode.js')
+      path.join(__dirname, 'fixtures', 'fake-opencode.js'),
     );
     const { mainModule } = await atom.packages.activatePackage('agent-sidecar');
     sidecar = mainModule.sidecar;
@@ -118,7 +120,9 @@ describe('AI chat', () => {
       await open({ trust: false });
       findButton('Trust this folder').click();
       await until('it failed', () => state().status === 'failed');
-      expect(find('.agent-chat-status').textContent).toContain('It does not work.');
+      expect(find('.agent-chat-status').textContent).toContain(
+        'It does not work.',
+      );
 
       delete process.env.FAKE_CLAUDE_FAILS;
       findButton('Try again').click();
@@ -143,7 +147,7 @@ describe('AI chat', () => {
       fs.mkdirSync(other);
       localStorage.setItem(
         'agent-sidecar-chat',
-        JSON.stringify({ trustedFolders: [directory, other] })
+        JSON.stringify({ trustedFolders: [directory, other] }),
       );
     });
 
@@ -196,12 +200,16 @@ describe('AI chat', () => {
       await open();
       await send('hello');
       expect(find('.agent-chat-user').textContent).toBe('hello');
-      expect(find('.agent-chat-item.agent-chat-text strong').textContent).toBe('there');
+      expect(find('.agent-chat-item.agent-chat-text strong').textContent).toBe(
+        'there',
+      );
       expect(findAll('.agent-chat-item.agent-chat-text').length).toBe(1);
-      expect(find('.agent-chat-thinking').textContent).toContain('They greet me.');
+      expect(find('.agent-chat-thinking').textContent).toContain(
+        'They greet me.',
+      );
       expect(chat().composer.editor.getText()).toBe('');
       expect(find('.agent-chat-log pre code').textContent.trim()).toBe(
-        'const a = 1;'
+        'const a = 1;',
       );
     });
 
@@ -226,7 +234,7 @@ describe('AI chat', () => {
       expect(findButton('Stop')).toBeDefined();
       atom.commands.dispatch(
         chat().composer.editor.getElement(),
-        'agent-sidecar-chat:stop'
+        'agent-sidecar-chat:stop',
       );
       await until('it stopped', isReady);
       expect(text()).toContain('Stopped.');
@@ -240,7 +248,11 @@ describe('AI chat', () => {
       await until('it crashed', () => state().status === 'failed');
       expect(find('.agent-chat-status').textContent).toContain('It crashed.');
       await send('hello');
-      expect(getLog().filter(({ args }) => args).pop().args).toContain('--resume');
+      expect(
+        getLog()
+          .filter(({ args }) => args)
+          .pop().args,
+      ).toContain('--resume');
     });
 
     it('starts a new chat', async () => {
@@ -249,43 +261,56 @@ describe('AI chat', () => {
       type('/clear');
       await until('it is new', () => findAll('.agent-chat-user').length === 0);
       await until('it is ready', isReady);
-      expect(getLog().filter(({ args }) => args).pop().args).not.toContain('--resume');
+      expect(
+        getLog()
+          .filter(({ args }) => args)
+          .pop().args,
+      ).not.toContain('--resume');
     });
 
     it('remembers the conversation when the window is reloaded', async () => {
       await open();
       await send('hello');
       await atom.packages.deactivatePackage('agent-sidecar-chat');
-      const { chat: saved } = atom.packages.getPackageState('agent-sidecar-chat');
+      const { chat: saved } =
+        atom.packages.getPackageState('agent-sidecar-chat');
       expect(saved.items.length).toBe(3);
 
       await atom.packages.activatePackage('agent-sidecar-chat');
       await open({ trust: false });
       await until('it is ready', isReady);
       expect(find('.agent-chat-user').textContent).toBe('hello');
-      expect(getLog().filter(({ args }) => args).pop().args).toContain('--resume');
+      expect(
+        getLog()
+          .filter(({ args }) => args)
+          .pop().args,
+      ).toContain('--resume');
     });
   });
 
   describe('edits', () => {
     it('asks before a file is changed and shows the difference', async () => {
-      const editor = await atom.workspace.open(path.join(directory, 'file.txt'));
+      const editor = await atom.workspace.open(
+        path.join(directory, 'file.txt'),
+      );
       await open();
       type('edit');
       await until('it asks', () => findButton('Allow'));
       expect(find('.agent-chat-request').textContent).toContain('file.txt');
-      expect(findAll('.agent-chat-line.added').map(e => e.textContent)).toEqual([
-        'zwei',
-        'zweieinhalb'
-      ]);
+      expect(
+        findAll('.agent-chat-line.added').map((e) => e.textContent),
+      ).toEqual(['zwei', 'zweieinhalb']);
       expect(editor.getText()).toBe('one\ntwo\nthree\n');
 
       findButton('Allow').focus();
       findButton('Allow').click();
       await until('it is done', isReady);
-      expect(chat().composer.element.contains(document.activeElement)).toBe(true);
-      await until('the editor shows it', () =>
-        editor.getText() === 'one\nzwei\nzweieinhalb\nthree\n'
+      expect(chat().composer.element.contains(document.activeElement)).toBe(
+        true,
+      );
+      await until(
+        'the editor shows it',
+        () => editor.getText() === 'one\nzwei\nzweieinhalb\nthree\n',
       );
       expect(getLast('answer').behavior).toBe('allow');
       expect(find('.agent-chat-tool-counts').textContent).toBe('+2−1');
@@ -309,20 +334,24 @@ describe('AI chat', () => {
       findButton('Deny').click();
       await until('it is done', isReady);
       expect(fs.readFileSync(path.join(directory, 'file.txt'), 'utf8')).toBe(
-        'one\ntwo\nthree\n'
+        'one\ntwo\nthree\n',
       );
       expect(findAll('.agent-chat-tool-status.failed').length).toBe(1);
     });
 
     it('says so if the open file has unsaved changes', async () => {
-      const editor = await atom.workspace.open(path.join(directory, 'file.txt'));
+      const editor = await atom.workspace.open(
+        path.join(directory, 'file.txt'),
+      );
       editor.insertText('mine');
       await open();
       type('edit');
       await until('it asks', () => findButton('Allow'));
       findButton('Allow').click();
       await until('it is done', isReady);
-      await until('it warns', () => find('.agent-chat-tool .agent-chat-warning'));
+      await until('it warns', () =>
+        find('.agent-chat-tool .agent-chat-warning'),
+      );
       expect(editor.getText()).toContain('mine');
     });
   });
@@ -350,7 +379,7 @@ describe('AI chat', () => {
       findButton('Answer').click();
       await until('it is done', isReady);
       expect(getLast('answer').updatedInput.answers).toEqual({
-        'Which color?': 'Blue'
+        'Which color?': 'Blue',
       });
     });
 
@@ -367,10 +396,10 @@ describe('AI chat', () => {
 
   describe('OpenCode', () => {
     const menus = () => [
-      ...workspaceElement.querySelectorAll('.agent-sidecar-menu')
+      ...workspaceElement.querySelectorAll('.agent-sidecar-menu'),
     ];
-    const items = menu => [...menu.querySelectorAll('button')];
-    const getLabel = item =>
+    const items = (menu) => [...menu.querySelectorAll('button')];
+    const getLabel = (item) =>
       (item.querySelector('span > span') || item).textContent;
     // Go through the submenus to an item.
     const choose = async (...labels) => {
@@ -378,20 +407,24 @@ describe('AI chat', () => {
       for (const [level, label] of labels.entries()) {
         const findItem = () =>
           menus()[level] &&
-          items(menus()[level]).find(item => getLabel(item) === label);
+          items(menus()[level]).find((item) => getLabel(item) === label);
         await until(`${label} is shown`, findItem);
         findItem().click();
       }
     };
-    const dialog = () => workspaceElement.querySelector('.agent-sidecar-dialog');
+    const dialog = () =>
+      workspaceElement.querySelector('.agent-sidecar-dialog');
     const openOpenCode = async () => {
       await open();
       await choose('OpenCode', 'opencode', 'Big Pickle');
       findButton('I like to live dangerously', dialog()).click();
-      await until('it is ready', () => chat().agent.id === 'opencode' && isReady());
+      await until(
+        'it is ready',
+        () => chat().agent.id === 'opencode' && isReady(),
+      );
     };
     const starts = () => getLog().filter(({ args }) => args);
-    const requests = method =>
+    const requests = (method) =>
       getLog()
         .filter(({ request }) => request && request.method === method)
         .map(({ request }) => request.params);
@@ -403,18 +436,23 @@ describe('AI chat', () => {
       expect(items(menus()[1]).map(getLabel)).toEqual([
         'Default',
         'Big (1M context)',
-        'Small'
+        'Small',
       ]);
 
       items(menus()[0])[1].click();
       await until('the models are known', () => items(menus()[1]).length === 2);
       expect(items(menus()[1]).map(getLabel)).toEqual(['opencode', 'other']);
       items(menus()[1])[0].click();
-      expect(items(menus()[2]).map(getLabel)).toEqual(['Big Pickle', 'Tiny Free']);
+      expect(items(menus()[2]).map(getLabel)).toEqual([
+        'Big Pickle',
+        'Tiny Free',
+      ]);
     });
 
     it('says if it is not installed', async () => {
-      spyOn(require('../lib/opencode-session'), 'getCommand').andReturn(undefined);
+      spyOn(require('../lib/opencode-session'), 'getCommand').andReturn(
+        undefined,
+      );
       await open();
       find('.model').click();
       const item = items(menus()[0])[1];
@@ -460,7 +498,10 @@ describe('AI chat', () => {
       await choose('Claude', 'Small');
       expect(dialog().textContent).toContain('Start a new chat with Claude?');
       findButton('Start a new chat', dialog()).click();
-      await until('it is ready', () => chat().agent.id === 'claude' && isReady());
+      await until(
+        'it is ready',
+        () => chat().agent.id === 'claude' && isReady(),
+      );
       expect(findAll('.agent-chat-user').length).toBe(0);
       const { args } = starts().pop();
       expect(args[args.indexOf('--model') + 1]).toBe('small');
@@ -469,28 +510,39 @@ describe('AI chat', () => {
     it('shows messages and what is in the context', async () => {
       await openOpenCode();
       await send('hello');
-      expect(find('.agent-chat-item.agent-chat-text strong').textContent).toBe('there');
-      expect(find('.agent-chat-thinking').textContent).toContain('They greet me.');
+      expect(find('.agent-chat-item.agent-chat-text strong').textContent).toBe(
+        'there',
+      );
+      expect(find('.agent-chat-thinking').textContent).toContain(
+        'They greet me.',
+      );
       expect(find('.context').textContent).toBe('4% used');
       find('.context').click();
       await until('it is counted', () => find('.agent-chat-context-total'));
-      expect(find('.agent-chat-context-total').textContent).toContain('7k of 200k');
+      expect(find('.agent-chat-context-total').textContent).toContain(
+        '7k of 200k',
+      );
       findButton('Summarize now').click();
       await until('it is done', () => text().includes('summarized'));
     });
 
     it('shows its edits in the editor', async () => {
-      const editor = await atom.workspace.open(path.join(directory, 'file.txt'));
+      const editor = await atom.workspace.open(
+        path.join(directory, 'file.txt'),
+      );
       await openOpenCode();
       await send('edit');
       expect(find('.agent-chat-file').textContent).toBe('file.txt');
       expect(find('.agent-chat-tool-counts').textContent).toBe('+2−1');
-      await until('the editor shows it', () =>
-        editor.getText() === 'one\nzwei\nzweieinhalb\nthree\n'
+      await until(
+        'the editor shows it',
+        () => editor.getText() === 'one\nzwei\nzweieinhalb\nthree\n',
       );
       await send('write');
       const [, written] = findAll('.agent-chat-tool');
-      expect(written.querySelector('.agent-chat-tool-counts').textContent).toBe('+2');
+      expect(written.querySelector('.agent-chat-tool-counts').textContent).toBe(
+        '+2',
+      );
       expect(written.querySelectorAll('.agent-chat-line.added').length).toBe(2);
     });
 
@@ -499,15 +551,17 @@ describe('AI chat', () => {
       for (const [label, optionId] of [
         ['Allow', 'once'],
         ['Always allow', 'always'],
-        ['Deny', 'reject']
+        ['Deny', 'reject'],
       ]) {
         type('ask');
         await until('it asks', () => findButton(label));
-        expect(findAll('.agent-chat-request').pop().textContent).toContain('npm test');
+        expect(findAll('.agent-chat-request').pop().textContent).toContain(
+          'npm test',
+        );
         findButton(label).click();
         await until('it is done', isReady);
         expect(getLast('answer')).toEqual({
-          outcome: { outcome: 'selected', optionId }
+          outcome: { outcome: 'selected', optionId },
         });
       }
       expect(text()).toContain('that was not allowed');
@@ -528,7 +582,7 @@ describe('AI chat', () => {
       await until('it is done', isReady);
       expect(getLast('answer')).toEqual({
         action: 'accept',
-        content: { q0: 'tabs', q0_custom: 'both', q1: ['red', 'blue'] }
+        content: { q0: 'tabs', q0_custom: 'both', q1: ['red', 'blue'] },
       });
     });
 
@@ -554,9 +608,11 @@ describe('AI chat', () => {
 
       type('first');
       type('second');
-      await until('both are answered', () => text().includes('You said: second'));
+      await until('both are answered', () =>
+        text().includes('You said: second'),
+      );
       expect(text().indexOf('You said: first')).toBeLessThan(
-        text().indexOf('You said: second')
+        text().indexOf('You said: second'),
       );
     });
 
@@ -565,7 +621,7 @@ describe('AI chat', () => {
       type('/settings');
       await until('they are open', () => find('.agent-chat-settings'));
       expect(
-        findAll('.agent-chat-setting').map(e => e.firstChild.textContent)
+        findAll('.agent-chat-setting').map((e) => e.firstChild.textContent),
       ).toEqual(['Model', 'Mode']);
       type('/settings');
       await until('they are closed', () => !find('.agent-chat-settings'));
@@ -575,10 +631,10 @@ describe('AI chat', () => {
       type('/settings');
       await until('they are open', () => find('.agent-chat-settings'));
       const settings = Object.fromEntries(
-        findAll('.agent-chat-setting').map(e => [
+        findAll('.agent-chat-setting').map((e) => [
           e.firstChild.textContent,
-          e.querySelector('select')
-        ])
+          e.querySelector('select'),
+        ]),
       );
       expect(Object.keys(settings)).toEqual(['Model', 'Effort', 'Mode']);
       expect(settings.Effort.value).toBe('low');
@@ -615,7 +671,10 @@ describe('AI chat', () => {
     it('does not leave empty sessions behind', async () => {
       await openOpenCode();
       chat().newChat();
-      await until('it is deleted', () => requests('session/delete').length === 1);
+      await until(
+        'it is deleted',
+        () => requests('session/delete').length === 1,
+      );
       await until('it is ready', isReady);
       await send('hello');
       chat().newChat();
@@ -626,7 +685,10 @@ describe('AI chat', () => {
     it('lists and adds MCP servers', async () => {
       await openOpenCode();
       type('/mcp');
-      await until('they are listed', () => findAll('.agent-chat-server').length === 4);
+      await until(
+        'they are listed',
+        () => findAll('.agent-chat-server').length === 4,
+      );
       const [files, web, slow, mail] = findAll('.agent-chat-server');
       expect(files.textContent).toContain('Connected');
       expect(web.textContent).toContain('Connection refused');
@@ -638,14 +700,22 @@ describe('AI chat', () => {
       const added = () =>
         starts()
           .map(({ args }) => args)
-          .filter(args => args[1] === 'add');
+          .filter((args) => args[1] === 'add');
       name.value = 'new';
       target.value = 'npx "my server"';
       target.dispatchEvent(new Event('input'));
       find('.agent-chat-server-form select').value = 'global';
       findButton('Add server').click();
       await until('it was added', () => added().length === 1 && isReady());
-      expect(added()[0]).toEqual(['mcp', 'add', 'new', '--global', '--', 'npx', 'my server']);
+      expect(added()[0]).toEqual([
+        'mcp',
+        'add',
+        'new',
+        '--global',
+        '--',
+        'npx',
+        'my server',
+      ]);
     });
   });
 
@@ -669,7 +739,7 @@ describe('AI chat', () => {
       editor.insertText(line.repeat(40));
       await until(
         'it has its full height',
-        () => height() === 10 * editor.getLineHeightInPixels()
+        () => height() === 10 * editor.getLineHeightInPixels(),
       );
       expect(editor.getScreenLineCount()).toBeGreaterThan(10);
 
@@ -680,8 +750,8 @@ describe('AI chat', () => {
 
   describe('slash commands', () => {
     const suggestions = () =>
-      findAll('.agent-chat-suggestion-name').map(e => e.textContent);
-    const run = command =>
+      findAll('.agent-chat-suggestion-name').map((e) => e.textContent);
+    const run = (command) =>
       atom.commands.dispatch(chat().composer.editor.getElement(), command);
 
     it('suggests commands while their name is typed', async () => {
@@ -689,7 +759,7 @@ describe('AI chat', () => {
       const { editor } = chat().composer;
       editor.insertText('/');
       expect(suggestions()).toContain('/compact');
-      expect(suggestions().filter(name => name === '/clear').length).toBe(1);
+      expect(suggestions().filter((name) => name === '/clear').length).toBe(1);
       editor.insertText('rev');
       expect(suggestions()).toEqual(['/review <file>']);
 
@@ -722,23 +792,23 @@ describe('AI chat', () => {
   });
 
   describe('models and settings', () => {
-    const choose = label =>
+    const choose = (label) =>
       [...workspaceElement.querySelectorAll('.agent-sidecar-menu-item')]
-        .find(item => item.textContent.startsWith(label))
+        .find((item) => item.textContent.startsWith(label))
         .click();
-    const select = label =>
+    const select = (label) =>
       findAll('.agent-chat-setting')
-        .find(e => e.firstChild.textContent === label)
+        .find((e) => e.firstChild.textContent === label)
         .querySelector('select');
     const set = (label, value) => {
       const element = select(label);
       element.value = value;
       element.dispatchEvent(new Event('change'));
     };
-    const requests = subtype =>
+    const requests = (subtype) =>
       getLog()
         .map(({ request }) => request)
-        .filter(request => request && request.subtype === subtype);
+        .filter((request) => request && request.subtype === subtype);
 
     it('changes the model and remembers it', async () => {
       await open();
@@ -749,7 +819,9 @@ describe('AI chat', () => {
       expect(requests('set_model')[0].model).toBe('big[1m]');
 
       await chat().session.restart();
-      const { args } = getLog().filter(({ args }) => args).pop();
+      const { args } = getLog()
+        .filter(({ args }) => args)
+        .pop();
       expect(args[args.indexOf('--model') + 1]).toBe('big[1m]');
     });
 
@@ -757,7 +829,10 @@ describe('AI chat', () => {
       await open();
       find('.mode').click();
       choose('Plan');
-      await until('it is set', () => requests('set_permission_mode').length === 1);
+      await until(
+        'it is set',
+        () => requests('set_permission_mode').length === 1,
+      );
       expect(find('.mode').textContent).toBe('Plan');
     });
 
@@ -768,7 +843,7 @@ describe('AI chat', () => {
       find('.context').click();
       await until('it is counted', () => find('.agent-chat-context-total'));
       expect(find('.agent-chat-context-total').textContent).toBe(
-        '50k of 200k tokens (25%)'
+        '50k of 200k tokens (25%)',
       );
       expect(findAll('.agent-chat-context-category').length).toBe(2);
     });
@@ -778,35 +853,40 @@ describe('AI chat', () => {
       await send('hello');
       type('/settings');
       await until('they are open', () => find('.agent-chat-settings'));
-      expect([...select('Effort').options].map(o => o.value)).toEqual([
+      expect([...select('Effort').options].map((o) => o.value)).toEqual([
         '',
         'low',
-        'high'
+        'high',
       ]);
       set('Effort', 'high');
       set('Context size', '200000');
       await until(
         'they are set',
-        () => requests('apply_flag_settings').length === 2
+        () => requests('apply_flag_settings').length === 2,
       );
-      expect(requests('apply_flag_settings').map(r => r.settings)).toEqual([
+      expect(requests('apply_flag_settings').map((r) => r.settings)).toEqual([
         { effortLevel: 'high' },
-        { autoCompactWindow: 200000 }
+        { autoCompactWindow: 200000 },
       ]);
       expect(element().textContent).toContain('someone@example.com');
 
       await chat().session.restart();
-      const { args } = getLog().filter(({ args }) => args).pop();
+      const { args } = getLog()
+        .filter(({ args }) => args)
+        .pop();
       expect(JSON.parse(args[args.indexOf('--settings') + 1])).toEqual({
         effortLevel: 'high',
-        autoCompactWindow: 200000
+        autoCompactWindow: 200000,
       });
     });
 
     it('manages MCP servers', async () => {
       await open();
       type('/mcp');
-      await until('they are listed', () => findAll('.agent-chat-server').length === 3);
+      await until(
+        'they are listed',
+        () => findAll('.agent-chat-server').length === 3,
+      );
       const [files, broken, mail] = findAll('.agent-chat-server');
       expect(files.textContent).toContain('2 tools');
       expect(broken.textContent).toContain('Connection refused');
@@ -814,51 +894,82 @@ describe('AI chat', () => {
 
       files.querySelector('input').click();
       await until('it is off', () =>
-        findAll('.agent-chat-server')[0].textContent.includes('Off')
+        findAll('.agent-chat-server')[0].textContent.includes('Off'),
       );
       expect(requests('mcp_toggle')[0]).toEqual({
         subtype: 'mcp_toggle',
         serverName: 'files',
-        enabled: false
+        enabled: false,
       });
     });
 
     it('adds and removes MCP servers', async () => {
       await open();
       type('/mcp');
-      await until('they are listed', () => findAll('.agent-chat-server').length === 3);
+      await until(
+        'they are listed',
+        () => findAll('.agent-chat-server').length === 3,
+      );
       const [name, target] = findAll('.agent-chat-server-form input');
       const commands = () =>
         getLog()
           .map(({ args }) => args)
-          .filter(args => args && args[0] === 'mcp');
+          .filter((args) => args && args[0] === 'mcp');
       const add = async (newName, newTarget) => {
         name.value = newName;
         target.value = newTarget;
         target.dispatchEvent(new Event('input'));
         const { length } = commands();
         findButton('Add server').click();
-        await until('it was added', () => commands().length > length && isReady());
+        await until(
+          'it was added',
+          () => commands().length > length && isReady(),
+        );
       };
 
       await add('web', 'https://example.com/mcp');
       await add('tool', 'npx "my server" --flag');
       expect(commands()).toEqual([
-        ['mcp', 'add', '--scope', 'local', '--transport', 'http', 'web', 'https://example.com/mcp'],
-        ['mcp', 'add', '--scope', 'local', 'tool', '--', 'npx', 'my server', '--flag']
+        [
+          'mcp',
+          'add',
+          '--scope',
+          'local',
+          '--transport',
+          'http',
+          'web',
+          'https://example.com/mcp',
+        ],
+        [
+          'mcp',
+          'add',
+          '--scope',
+          'local',
+          'tool',
+          '--',
+          'npx',
+          'my server',
+          '--flag',
+        ],
       ]);
 
       await add('broken', 'x');
       await until('it says why', () =>
         find('.agent-chat-settings > .agent-chat-warning').textContent.includes(
-          'can not be added'
-        )
+          'can not be added',
+        ),
       );
 
       spyOn(atom, 'confirm').andCallFake((options, callback) => callback(0));
       find('[aria-label="Remove files"]').click();
       await until('it is gone', () => commands().length === 4);
-      expect(commands()[3]).toEqual(['mcp', 'remove', 'files', '--scope', 'user']);
+      expect(commands()[3]).toEqual([
+        'mcp',
+        'remove',
+        'files',
+        '--scope',
+        'user',
+      ]);
     });
   });
 });

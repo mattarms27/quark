@@ -1173,11 +1173,6 @@ import (
       ]);
     };
 
-    const testOp = function (token, op) {
-      expect(token.value).toBe(op);
-      return expect(token.scopes).toEqual(['source.go', 'keyword.operator.go']);
-    };
-
     const testOpAddress = function (token, op) {
       expect(token.value).toBe(op);
       return expect(token.scopes).toEqual([

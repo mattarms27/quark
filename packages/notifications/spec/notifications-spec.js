@@ -1,6 +1,4 @@
 const fs = require('fs-plus');
-const path = require('path');
-const temp = require('temp').track();
 const { Notification } = require('atom');
 const NotificationElement = require('../lib/notification-element');
 const { generateException } = require('./helper');
@@ -141,7 +139,6 @@ describe('Notifications', function () {
 
     it('does not add the has-stack class if a stack is provided without any detail', function () {
       atom.notifications.addInfo('A message', { stack: 'Some stack' });
-      const notification = notificationContainer.childNodes[0];
       const notificationElement = notificationContainer.querySelector(
         'atom-notification.info',
       );
@@ -184,7 +181,7 @@ describe('Notifications', function () {
         waitsForPromise(() => atom.workspace.open());
 
         return runs(function () {
-          const notification = atom.notifications.addSuccess('A message', {
+          atom.notifications.addSuccess('A message', {
             dismissable: true,
           });
           const notificationElement = notificationContainer.querySelector(
@@ -205,7 +202,7 @@ describe('Notifications', function () {
       });
 
       it('is removed when core:cancel is triggered', function () {
-        const notification = atom.notifications.addSuccess('A message', {
+        atom.notifications.addSuccess('A message', {
           dismissable: true,
         });
         const notificationElement = notificationContainer.querySelector(
@@ -232,12 +229,9 @@ describe('Notifications', function () {
           const notification1 = atom.notifications.addSuccess('First message', {
             dismissable: true,
           });
-          const notification2 = atom.notifications.addError('Second message', {
+          atom.notifications.addError('Second message', {
             dismissable: true,
           });
-          const notificationElement1 = notificationContainer.querySelector(
-            'atom-notification.success',
-          );
           const notificationElement2 = notificationContainer.querySelector(
             'atom-notification.error',
           );
@@ -507,6 +501,7 @@ describe('Notifications', function () {
         return describe('when the binary has /atom in the path', function () {
           beforeEach(function () {
             try {
+              // eslint-disable-next-line no-undef
               return a + 1;
             } catch (e) {
               e.code = 'ENOENT';

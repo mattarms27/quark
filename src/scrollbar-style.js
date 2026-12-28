@@ -31,9 +31,7 @@ function observePreferredScrollbarStyle(callback) {
     }
   };
   window.addEventListener('focus', handleFocus);
-  return new Disposable(() =>
-    window.removeEventListener('focus', handleFocus)
-  );
+  return new Disposable(() => window.removeEventListener('focus', handleFocus));
 }
 
 module.exports = { getPreferredScrollbarStyle, observePreferredScrollbarStyle };

@@ -15,15 +15,15 @@ module.exports = class ContextPanel {
         h('span', null, 'Context'),
         h('button.agent-chat-icon-button.icon.icon-x', {
           'aria-label': 'Close',
-          onClick: onClose
-        })
+          onClick: onClose,
+        }),
       ),
       this.body,
       h(
         'div.agent-chat-buttons',
         null,
-        h('button.btn', { onClick: onCompact }, 'Summarize now')
-      )
+        h('button.btn', { onClick: onCompact }, 'Summarize now'),
+      ),
     );
     this.load();
   }
@@ -49,14 +49,16 @@ module.exports = class ContextPanel {
     const used = (usage.categories || [])
       .filter(
         ({ name, isDeferred, tokens }) =>
-          tokens > 0 && !isDeferred && !/^(free space|autocompact buffer)/i.test(name)
+          tokens > 0 &&
+          !isDeferred &&
+          !/^(free space|autocompact buffer)/i.test(name),
       )
       .sort((a, b) => b.tokens - a.tokens);
     this.body.replaceChildren(
       h(
         'div.agent-chat-context-total',
         null,
-        `${formatTokens(totalTokens)} of ${formatTokens(maxTokens)} tokens (${Math.round(percentage)}%)`
+        `${formatTokens(totalTokens)} of ${formatTokens(maxTokens)} tokens (${Math.round(percentage)}%)`,
       ),
       buildBar(totalTokens / maxTokens),
       ...used.map(({ name, tokens }) =>
@@ -65,16 +67,16 @@ module.exports = class ContextPanel {
           null,
           h('span', null, name),
           h('span', null, formatTokens(tokens)),
-          buildBar(tokens / maxTokens)
-        )
+          buildBar(tokens / maxTokens),
+        ),
       ),
       ...(cost && cost.amount > 0
         ? [
             h(
               'div.agent-chat-hint',
               null,
-              `This chat has cost about ${cost.amount.toFixed(2)} ${cost.currency} so far.`
-            )
+              `This chat has cost about ${cost.amount.toFixed(2)} ${cost.currency} so far.`,
+            ),
           ]
         : []),
       ...(isAutoCompactEnabled && usage.autoCompactThreshold
@@ -82,10 +84,10 @@ module.exports = class ContextPanel {
             h(
               'div.agent-chat-hint',
               null,
-              `The conversation is summarized at ${formatTokens(usage.autoCompactThreshold)} tokens.`
-            )
+              `The conversation is summarized at ${formatTokens(usage.autoCompactThreshold)} tokens.`,
+            ),
           ]
-        : [])
+        : []),
     );
   }
 };

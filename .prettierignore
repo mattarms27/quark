@@ -1,0 +1,8 @@
+# Only JavaScript is formatted.
+*.*
+!*.js
+!*.mjs
+
+fixtures/
+vendor/
+packages/snippets/lib/snippet-body.js

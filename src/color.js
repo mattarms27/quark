@@ -38,7 +38,7 @@ module.exports = class Color {
       parsedColor.red(),
       parsedColor.green(),
       parsedColor.blue(),
-      parsedColor.alpha()
+      parsedColor.alpha(),
     );
   }
 
@@ -84,7 +84,7 @@ module.exports = class Color {
   // Essential: Returns a {String} in the form `'#abcdef'`.
   toHexString() {
     return `#${numberToHexString(this.red)}${numberToHexString(
-      this.green
+      this.green,
     )}${numberToHexString(this.blue)}`;
   }
 

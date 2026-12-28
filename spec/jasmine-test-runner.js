@@ -37,7 +37,7 @@ module.exports = function ({
       return documentTitle;
     },
     set(title) {
-      return (documentTitle = title);
+      documentTitle = title;
     },
   });
 
@@ -190,9 +190,8 @@ var buildReporter = function ({ logFile, headless, resolveWithExitCode }) {
   if (headless) {
     return buildTerminalReporter(logFile, resolveWithExitCode);
   } else {
-    let reporter;
     const AtomReporter = require('./atom-reporter');
-    return (reporter = new AtomReporter());
+    return new AtomReporter();
   }
 };
 

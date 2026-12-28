@@ -33,7 +33,7 @@ module.exports = class GutterContainer {
     }
     if (this.gutterWithName(gutterName)) {
       throw new Error(
-        'Tried to create a gutter with a name that is already in use.'
+        'Tried to create a gutter with a name that is already in use.',
       );
     }
     const newGutter = new Gutter(this, options);
@@ -99,7 +99,7 @@ module.exports = class GutterContainer {
     } else {
       throw new Error(
         'The given gutter cannot be removed because it is not ' +
-          'within this GutterContainer.'
+          'within this GutterContainer.',
       );
     }
   }

@@ -151,15 +151,19 @@
   },
   "devDependencies": {
     "@electron/rebuild": "catalog:",
+    "@eslint/js": "catalog:",
     "atom-grammar-test": "catalog:",
     "chai": "catalog:",
     "electron": "catalog:",
+    "eslint": "catalog:",
+    "globals": "catalog:",
     "jasmine-json": "catalog:",
     "jasmine-node": "git+https://github.com/kevinsawicki/jasmine-node.git#81af4f953a2b7dfb5bde8331c05362a4b464c5ef",
     "jasmine-tagged": "catalog:",
     "mocha": "catalog:",
     "mock-spawn": "catalog:",
     "peggy": "catalog:",
+    "prettier": "catalog:",
     "random-seed": "catalog:",
     "sinon": "catalog:"
   },
@@ -259,6 +263,8 @@
   "scripts": {
     "start": "node script/dev",
     "test": "node script/test",
+    "lint": "eslint . && prettier --check --log-level warn . \"script/*\"",
+    "format": "prettier --write --log-level warn . \"script/*\"",
     "rebuild:native": "node script/rebuild-native --force",
     "build:snippet-parser": "peggy --format commonjs --output packages/snippets/lib/snippet-body.js packages/snippets/lib/snippet-body.pegjs"
   }

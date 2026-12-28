@@ -5,7 +5,7 @@ describe('parsePartialStrings', () => {
     const input = {
       file_path: '/a/"b"\\c.js',
       replace_all: true,
-      new_string: 'line\n\ttab \u00e9 \\ end'
+      new_string: 'line\n\ttab \u00e9 \\ end',
     };
     const json = JSON.stringify(input).replace('é', '\\u00e9');
     for (let length = 0; length <= json.length; length++) {
@@ -19,7 +19,7 @@ describe('parsePartialStrings', () => {
 
   it('stops at values that are not strings', () => {
     expect(parsePartialStrings('{"a": "b", "c": [1, 2], "d": "e"}')).toEqual({
-      a: 'b'
+      a: 'b',
     });
   });
 });

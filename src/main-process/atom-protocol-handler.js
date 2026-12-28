@@ -31,9 +31,9 @@ module.exports = class AtomProtocolHandler {
 
   // Creates the 'atom' custom protocol handler.
   registerAtomProtocol() {
-    protocol.handle('atom', async request => {
+    protocol.handle('atom', async (request) => {
       const relativePath = path.normalize(
-        decodeURIComponent(request.url.substr(7).replace(/[?#].*$/, ''))
+        decodeURIComponent(request.url.substr(7).replace(/[?#].*$/, '')),
       );
 
       let filePath = null;
@@ -62,8 +62,8 @@ module.exports = class AtomProtocolHandler {
         headers: {
           'Access-Control-Allow-Origin': '*',
           'Content-Type':
-            headers.get('Content-Type') || 'application/octet-stream'
-        }
+            headers.get('Content-Type') || 'application/octet-stream',
+        },
       });
     });
   }
