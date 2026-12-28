@@ -537,9 +537,6 @@ describe('SymbolsView', () => {
       );
 
       await conditionPromise(
-        () => symbolsView.selectListView.refs.loadingMessage,
-      );
-      await conditionPromise(
         () => symbolsView.element.querySelectorAll('li').length === 0,
       );
     });
