@@ -1851,11 +1851,12 @@ module.exports = class AtomApplication extends EventEmitter {
       }
     }
 
-    const normalizedPath = path.normalize(
-      path.resolve(executedFrom, fs.normalize(result.pathToOpen)),
-    );
     if (!url.parse(pathToOpen).protocol) {
-      result.pathToOpen = normalizedPath;
+      result.pathToOpen = path.resolve(
+        // Only paths from the command line come with this.
+        executedFrom || '',
+        fs.normalize(result.pathToOpen),
+      );
     }
 
     await new Promise((resolve, reject) => {

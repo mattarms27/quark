@@ -855,6 +855,15 @@ describe('AtomApplication', function () {
         );
       });
 
+      it('opens the settings in a new window', async function () {
+        app.emit('application:show-settings');
+
+        await conditionPromise(() => app.getAllWindows().length > 0);
+
+        const [w] = app.getAllWindows();
+        assert.strictEqual(w._locations[0].pathToOpen, 'atom://config');
+      });
+
       it('reopens a project in a new window', async function () {
         const paths = scenario.convertPaths(['a', 'b']);
         app.emit('application:reopen-project', { paths });
