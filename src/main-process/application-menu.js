@@ -182,8 +182,13 @@ module.exports = class ApplicationMenu {
             item.accelerator = MenuHelpers.acceleratorForKeystroke(keystroke);
           }
         }
-        item.click = () =>
+        item.click = (menuItem) => {
+          // Electron has changed the checkmark already. Whether it changes is up to
+          // the command, so wait for the window to send an updated menu.
+          if (item.type === 'checkbox')
+            menuItem.checked = Boolean(item.checked);
           global.atomApplication.sendCommand(item.command, item.commandDetail);
+        };
         if (!/^application:/.test(item.command)) {
           item.metadata.windowSpecific = true;
         }

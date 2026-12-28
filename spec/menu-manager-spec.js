@@ -13,6 +13,56 @@ describe('MenuManager', function () {
     menu.initialize({ resourcePath: atom.getLoadSettings().resourcePath });
   });
 
+  describe('::setChecked(command, checked)', function () {
+    const sentItems = () => {
+      advanceClock(1);
+      const [template] = menu.sendToBrowserProcess.mostRecentCall.args;
+      return template[0].submenu;
+    };
+
+    beforeEach(() => {
+      menu.add([
+        {
+          label: 'A',
+          submenu: [
+            { label: 'B', type: 'checkbox', command: 'b' },
+            { label: 'C', type: 'checkbox', command: 'c' },
+            { type: 'separator' },
+            { label: 'D', command: 'd' },
+          ],
+        },
+      ]);
+    });
+
+    it('says which items have a checkmark', function () {
+      menu.setChecked('c', true);
+      expect(sentItems().map(({ checked }) => checked)).toEqual([
+        false,
+        true,
+        undefined,
+        undefined,
+      ]);
+      menu.setChecked('b', true);
+      menu.setChecked('c', false);
+      expect(sentItems().map(({ checked }) => checked)).toEqual([
+        true,
+        false,
+        undefined,
+        undefined,
+      ]);
+    });
+
+    it('only updates the menu when something changes', function () {
+      menu.setChecked('c', true);
+      sentItems();
+      const { callCount } = menu.sendToBrowserProcess;
+      menu.setChecked('c', true);
+      menu.setChecked('b', false);
+      advanceClock(1);
+      expect(menu.sendToBrowserProcess.callCount).toBe(callCount);
+    });
+  });
+
   describe('::add(items)', function () {
     it('can add new menus that can be removed with the returned disposable', function () {
       const disposable = menu.add([
