@@ -65,6 +65,7 @@ module.exports = class MenuManager {
     this.initialized = false;
     this.pendingUpdateOperation = null;
     this.template = [];
+    this.checkedCommands = new Set();
     this.keymapManager.onDidLoadBundledKeymaps(() => this.loadPlatformItems());
     this.packageManager.onDidActivateInitialPackages(() =>
       this.sortPackagesMenu(),
@@ -95,6 +96,8 @@ module.exports = class MenuManager {
   //   * `submenu` An optional {Array} of sub menu items.
   //   * `command` An optional {String} command to trigger when the item is
   //     clicked.
+  //   * `type` An optional {String}. `'separator'` for a line between items, or
+  //     `'checkbox'` for an item that can have a checkmark, see {::setChecked}.
   //
   //   * `id` (internal) A {String} containing the menu item's id.
   // Returns a {Disposable} on which `.dispose()` can be called to remove the
@@ -123,6 +126,34 @@ module.exports = class MenuManager {
   clear() {
     this.template = [];
     return this.update();
+  }
+
+  // Public: Set whether the items of type `'checkbox'` that trigger a command have
+  // a checkmark.
+  //
+  // * `command` The {String} command.
+  // * `checked` A {Boolean}.
+  setChecked(command, checked) {
+    if (this.checkedCommands.has(command) === checked) return;
+    if (checked) {
+      this.checkedCommands.add(command);
+    } else {
+      this.checkedCommands.delete(command);
+    }
+    this.update();
+  }
+
+  // Returns a copy of the given items that says which ones have a checkmark.
+  addCheckmarks(items) {
+    return items.map((item) => {
+      if (item.submenu) {
+        return { ...item, submenu: this.addCheckmarks(item.submenu) };
+      }
+      if (item.type === 'checkbox') {
+        return { ...item, checked: this.checkedCommands.has(item.command) };
+      }
+      return item;
+    });
   }
 
   // Should the binding for the given selector be included in the menu
@@ -227,7 +258,10 @@ module.exports = class MenuManager {
         keystrokesByCommand[binding.command].unshift(binding.keystrokes);
       }
 
-      return this.sendToBrowserProcess(this.template, keystrokesByCommand);
+      return this.sendToBrowserProcess(
+        this.addCheckmarks(this.template),
+        keystrokesByCommand,
+      );
     }, 1));
   }
 

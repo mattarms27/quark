@@ -587,9 +587,6 @@ module.exports = function ({
       'editor:toggle-soft-tabs'() {
         return this.toggleSoftTabs();
       },
-      'editor:toggle-soft-wrap'() {
-        return this.toggleSoftWrapped();
-      },
       'editor:fold-all'() {
         return this.foldAll();
       },
