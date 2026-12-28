@@ -20,7 +20,7 @@ module.exports = {
   consumeSidecar(sidecar) {
     const tool = sidecar.addTool({
       id: 'chat',
-      name: 'AI Chat',
+      name: 'Agents',
       icon: 'comment-discussion',
       killWarning:
         'The agent will stop working, and this chat will be closed. Changes that it has made to files stay.',

@@ -1,6 +1,6 @@
 # Agent sidecar chat
 
-Adds a chat with a coding agent to the [sidecar](../agent-sidecar). For now that is Claude Code.
+Adds **Agents** to the [sidecar](../agent-sidecar), a chat with a coding agent. For now that is Claude Code.
 
 The chat runs the `claude` command that is installed on this computer, with the account that it is signed in to. Quark doesn't handle credentials, and it hides `ANTHROPIC_API_KEY` from the command unless a setting says otherwise, because using a key is billed separately.
 
