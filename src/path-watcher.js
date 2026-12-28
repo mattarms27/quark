@@ -181,7 +181,7 @@ class AtomNativeWatcher extends NativeWatcher {
     };
 
     this.subs.add(
-      atom.workspace.observeTextEditors(async (editor) => {
+      global.atom.workspace.observeTextEditors(async (editor) => {
         let realPath = await getRealPath(editor.getPath());
         if (!realPath || !realPath.startsWith(this.normalizedPath)) {
           return;
@@ -224,7 +224,8 @@ class AtomNativeWatcher extends NativeWatcher {
     );
 
     // Giant-ass brittle hack to hook files (and eventually directories) created from the TreeView.
-    const treeViewPackage = await atom.packages.getLoadedPackage('tree-view');
+    const treeViewPackage =
+      await global.atom.packages.getLoadedPackage('tree-view');
     if (!treeViewPackage) return;
     await treeViewPackage.activationPromise;
     const treeViewModule = treeViewPackage.mainModule;
@@ -233,7 +234,7 @@ class AtomNativeWatcher extends NativeWatcher {
 
     const isOpenInEditor = async (eventPath) => {
       const openPaths = await Promise.all(
-        atom.workspace
+        global.atom.workspace
           .getTextEditors()
           .map((editor) => getRealPath(editor.getPath())),
       );
@@ -595,10 +596,16 @@ class PathWatcherManager {
   // Private: Access the currently active manager instance, creating one if necessary.
   static active() {
     if (!this.activeManager) {
+      // The main process has no windows to emulate events with, so the setting
+      // makes no difference there. It uses this to watch the settings themselves.
+      if (process.type === 'browser') {
+        this.activeManager = new PathWatcherManager('native');
+        return this.activeManager;
+      }
       this.activeManager = new PathWatcherManager(
-        atom.config.get('core.fileSystemWatcher'),
+        global.atom.config.get('core.fileSystemWatcher'),
       );
-      this.sub = atom.config.onDidChange(
+      this.sub = global.atom.config.onDidChange(
         'core.fileSystemWatcher',
         ({ newValue }) => {
           this.transitionTo(newValue);

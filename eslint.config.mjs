@@ -46,6 +46,8 @@ const SHARED = [
   'src/ipc-helpers.js',
   'src/menu-helpers.js',
   'src/module-utils.js',
+  'src/native-watcher-registry.js',
+  'src/path-watcher.js',
   'src/scope-descriptor.js',
   'src/startup-time.js',
   'src/storage-folder.js',
