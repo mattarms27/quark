@@ -10,6 +10,7 @@ describe('WrapGuideElement', function () {
     workspaceElement.style.width = '1500px';
 
     jasmine.attachToDOM(workspaceElement);
+    atom.config.set('editor.softWrap', true);
 
     waitsForPromise(() => atom.packages.activatePackage('wrap-guide'));
 
@@ -49,8 +50,14 @@ describe('WrapGuideElement', function () {
       atom.workspace.getActivePane().splitRight({ copyActiveItem: true });
       expect(atom.workspace.getTextEditors().length).toBe(2);
       expect(getWrapGuides().length).toBe(2);
-      expect(getLeftPosition(getWrapGuides()[0][0])).toBeGreaterThan(0);
-      return expect(getLeftPosition(getWrapGuides()[1][0])).toBeGreaterThan(0);
+
+      // The new editor gets its settings a moment later.
+      waitsFor(() => getWrapGuides()[1].length > 0);
+
+      return runs(function () {
+        expect(getLeftPosition(getWrapGuides()[0][0])).toBeGreaterThan(0);
+        expect(getLeftPosition(getWrapGuides()[1][0])).toBeGreaterThan(0);
+      });
     });
 
     it('positions the guide at the configured column', function () {
@@ -82,16 +89,21 @@ describe('WrapGuideElement', function () {
         atom.workspace.getActivePane().splitRight({ copyActiveItem: true });
         expect(atom.workspace.getTextEditors().length).toBe(2);
         expect(getWrapGuides().length).toBe(2);
-        const pane1_positions = getLeftPositions(getWrapGuides()[0]);
-        expect(pane1_positions.length).toBe(columns.length);
-        expect(pane1_positions[0]).toBeGreaterThan(0);
-        expect(pane1_positions[1]).toBeGreaterThan(pane1_positions[0]);
-        expect(pane1_positions[2]).toBeGreaterThan(pane1_positions[1]);
-        const pane2_positions = getLeftPositions(getWrapGuides()[1]);
-        expect(pane2_positions.length).toBe(pane1_positions.length);
-        expect(pane2_positions[0]).toBe(pane1_positions[0]);
-        expect(pane2_positions[1]).toBe(pane1_positions[1]);
-        return expect(pane2_positions[2]).toBe(pane1_positions[2]);
+
+        waitsFor(() => getWrapGuides()[1].length > 0);
+
+        return runs(function () {
+          const pane1_positions = getLeftPositions(getWrapGuides()[0]);
+          expect(pane1_positions.length).toBe(columns.length);
+          expect(pane1_positions[0]).toBeGreaterThan(0);
+          expect(pane1_positions[1]).toBeGreaterThan(pane1_positions[0]);
+          expect(pane1_positions[2]).toBeGreaterThan(pane1_positions[1]);
+          const pane2_positions = getLeftPositions(getWrapGuides()[1]);
+          expect(pane2_positions.length).toBe(pane1_positions.length);
+          expect(pane2_positions[0]).toBe(pane1_positions[0]);
+          expect(pane2_positions[1]).toBe(pane1_positions[1]);
+          return expect(pane2_positions[2]).toBe(pane1_positions[2]);
+        });
       });
     });
 
@@ -117,6 +129,40 @@ describe('WrapGuideElement', function () {
         }
         return expect(wrapGuide).toBeVisible();
       });
+    });
+  });
+
+  describe('when soft wrap changes', function () {
+    it('is only shown while it is on for the editor', function () {
+      expect(wrapGuide).toBeVisible();
+
+      editor.toggleSoftWrapped();
+      expect(wrapGuide).not.toBeVisible();
+
+      editor.toggleSoftWrapped();
+      expect(wrapGuide).toBeVisible();
+      expect(getLeftPosition(wrapGuide.firstChild)).toBeGreaterThan(0);
+    });
+
+    it('follows the setting', function () {
+      atom.config.set('editor.softWrap', false);
+      expect(wrapGuide).not.toBeVisible();
+      atom.config.set('editor.softWrap', true, { scopeSelector: '.source.js' });
+      expect(wrapGuide).toBeVisible();
+    });
+
+    it('stays hidden when something else changes while it is off', function () {
+      editor.setSoftWrapped(false);
+      atom.config.set('editor.preferredLineLength', 100);
+      atom.config.set('wrap-guide.columns', [10, 20]);
+      expect(wrapGuide).not.toBeVisible();
+    });
+
+    it('stays hidden when it is disabled in the settings', function () {
+      atom.config.set('wrap-guide.enabled', false);
+      editor.setSoftWrapped(false);
+      editor.setSoftWrapped(true);
+      expect(wrapGuide).not.toBeVisible();
     });
   });
 
@@ -273,20 +319,22 @@ describe('WrapGuideElement', function () {
     });
   });
 
-  describe("when the editor's scroll left changes", () =>
-    it('updates the wrap guide position to a relative position on screen', function () {
+  describe('when a scrolled editor is soft-wrapped', () =>
+    it('puts the guide where it belongs without scrolling', function () {
+      const initial = getLeftPosition(wrapGuide.firstChild);
+      editor.setSoftWrapped(false);
       editor.setText('a long line which causes the editor to scroll');
       editorElement.style.width = '100px';
 
       waitsFor(() => editorElement.component.getMaxScrollLeft() > 10);
 
-      return runs(function () {
-        const initial = getLeftPosition(wrapGuide.firstChild);
-        expect(initial).toBeGreaterThan(0);
+      runs(function () {
         editorElement.setScrollLeft(10);
-        expect(getLeftPosition(wrapGuide.firstChild)).toBe(initial - 10);
-        return expect(wrapGuide.firstChild).toBeVisible();
+        expect(editorElement.getScrollLeft()).toBe(10);
+        editor.setSoftWrapped(true);
       });
+
+      waitsFor(() => getLeftPosition(wrapGuide.firstChild) === initial);
     }));
 
   describe("when the editor's grammar changes", function () {

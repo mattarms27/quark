@@ -43,6 +43,9 @@ module.exports = class WrapGuideElement {
     );
     this.subscriptions.add(this.editor.onDidChangePath(updateGuideCallback));
     this.subscriptions.add(
+      this.editor.onDidChangeSoftWrapped(updateGuideCallback),
+    );
+    this.subscriptions.add(
       this.editor.onDidChangeGrammar(() => {
         this.configSubscriptions.dispose();
         this.handleConfigEvents();
@@ -141,7 +144,11 @@ module.exports = class WrapGuideElement {
     return [this.getDefaultColumn()];
   }
 
+  // Lines aren't kept within a certain length unless they are wrapped, so the guide
+  // would only be in the way of the text.
   isEnabled() {
+    if (!this.editor.isSoftWrapped()) return false;
+
     let left;
     return (left = atom.config.get('wrap-guide.enabled', {
       scope: this.editor.getRootScopeDescriptor(),

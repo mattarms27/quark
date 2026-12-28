@@ -6,6 +6,7 @@ const {
   ffit,
   afterEach,
   beforeEach,
+  conditionPromise,
 } = require('./async-spec-helpers');
 
 describe('Wrap Guide', () => {
@@ -14,6 +15,8 @@ describe('Wrap Guide', () => {
     wrapGuide = [];
 
   beforeEach(async () => {
+    jasmine.useRealClock();
+    atom.config.set('editor.softWrap', true);
     await atom.packages.activatePackage('wrap-guide');
 
     editor = await atom.workspace.open('sample.js');
@@ -24,14 +27,15 @@ describe('Wrap Guide', () => {
   });
 
   describe('package activation', () => {
-    it('appends a wrap guide to all existing and new editors', () => {
+    it('appends a wrap guide to all existing and new editors', async () => {
       expect(atom.workspace.getTextEditors().length).toBe(1);
       expect(getWrapGuides().length).toBe(1);
       expect(getLeftPosition(getWrapGuides()[0])).toBeGreaterThan(0);
 
       atom.workspace.getActivePane().splitRight({ copyActiveItem: true });
       expect(atom.workspace.getTextEditors().length).toBe(2);
-      expect(getWrapGuides().length).toBe(2);
+      // The new editor gets its settings a moment later.
+      await conditionPromise(() => getWrapGuides().length === 2);
       expect(getLeftPosition(getWrapGuides()[0])).toBeGreaterThan(0);
       expect(getLeftPosition(getWrapGuides()[1])).toBeGreaterThan(0);
     });
@@ -44,6 +48,15 @@ describe('Wrap Guide', () => {
       ).toBeLessThan(1);
       expect(wrapGuide.firstChild).toBeVisible();
     });
+  });
+
+  it('is hidden by default', async () => {
+    atom.config.unset('editor.softWrap');
+    editor = await atom.workspace.open('sample.txt');
+    expect(editor.isSoftWrapped()).toBe(false);
+    expect(
+      editor.getElement().querySelector('.wrap-guide-container'),
+    ).not.toBeVisible();
   });
 
   describe('package deactivation', () => {
