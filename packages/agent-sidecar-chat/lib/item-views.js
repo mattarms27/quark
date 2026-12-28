@@ -3,6 +3,7 @@ const { EDIT_TOOLS } = require('./session');
 const renderDiff = require('./diff-view');
 const h = require('./dom');
 const renderMarkdown = require('./markdown');
+const buildSpinner = require('./spinner');
 
 const { countChanges } = renderDiff;
 
@@ -142,6 +143,12 @@ class ToolView {
     this.status.className = `agent-chat-tool-status ${status}${
       icons[status] ? ` icon icon-${icons[status]}` : ''
     }`;
+    const isBusy = status === 'writing' || status === 'running';
+    if (!isBusy) {
+      this.status.replaceChildren();
+    } else if (!this.status.firstChild) {
+      this.status.append(buildSpinner());
+    }
 
     const content = this.open ? this.renderBody() : null;
     this.body.hidden = !content;

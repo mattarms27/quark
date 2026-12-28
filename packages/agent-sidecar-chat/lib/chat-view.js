@@ -1,11 +1,14 @@
 const path = require('path');
 const { CompositeDisposable } = require('atom');
 const agents = require('./agents');
+const ChangeTracker = require('./change-tracker');
 const Composer = require('./composer');
 const ContextPanel = require('./context-panel');
 const h = require('./dom');
 const buildItemView = require('./item-views');
+const { getVisiblePaths, glow } = require('./file-glow');
 const LiveEdits = require('./live-edits');
+const buildSpinner = require('./spinner');
 const preferences = require('./preferences');
 const { formatTokens } = require('./session');
 const SettingsPanel = require('./settings-panel');
@@ -24,12 +27,14 @@ const LOCAL_COMMANDS = [
 ];
 
 module.exports = class ChatView {
-  constructor({ getFolder, state, toggleMenu, confirm }) {
+  constructor({ getFolder, getTreeView, state, toggleMenu, confirm }) {
     this.getFolder = getFolder;
+    this.getTreeView = getTreeView;
     this.toggleMenu = toggleMenu;
     this.confirm = confirm;
     this.agent = agents.get((state && state.agent) || preferences.get().agent);
     this.liveEdits = new LiveEdits();
+    this.changeTracker = new ChangeTracker();
     this.itemViews = new Map();
     this.changedItems = new Set();
 
@@ -87,6 +92,7 @@ module.exports = class ChatView {
     this.closeSession();
     this.composer.destroy();
     this.liveEdits.destroy();
+    this.changeTracker.destroy();
   }
 
   serialize() {
@@ -216,9 +222,13 @@ module.exports = class ChatView {
       settings: agents.getPreferences(Session),
     });
     this.sessionSubscriptions = new CompositeDisposable(
-      this.session.onDidChangeItem((item) => this.itemDidChange(item)),
+      this.session.onDidChangeItem((item) => {
+        this.changeTracker.itemDidChange(item);
+        this.itemDidChange(item);
+      }),
       this.session.onDidChangeState(() => this.renderState()),
       this.session.onDidEditFile(async ({ path, item }) => {
+        this.changeTracker.didEditFile(path, item);
         const updated = await this.liveEdits.refresh(path);
         if (!updated && this.session) {
           this.session.updateItem(item, { unsaved: true });
@@ -443,8 +453,10 @@ module.exports = class ChatView {
     const isWorking = state.status === 'working';
     if (isWorking) {
       this.liveEdits.start();
+      if (!this.wasWorking) this.changeTracker.start(getVisiblePaths());
     } else if (this.wasWorking) {
       this.liveEdits.stop();
+      this.showChanges();
     }
     this.wasWorking = isWorking;
 
@@ -479,6 +491,12 @@ module.exports = class ChatView {
     this.renderStatus(state);
   }
 
+  // Point out the files that the agent has changed.
+  async showChanges() {
+    const changes = await this.changeTracker.finish();
+    await glow(this.getTreeView(), changes);
+  }
+
   renderStatus({ status, activity, error, code }) {
     this.status.className = `agent-chat-status ${status}`;
     if (status === 'failed') {
@@ -495,7 +513,12 @@ module.exports = class ChatView {
         starting: `Starting ${this.agent.label}`,
         working: activity || 'Working',
       }[status];
-      this.status.textContent = text || '';
+      // Keep what is there, so that the spinner goes on.
+      if (!this.statusText || !this.status.contains(this.statusText)) {
+        this.statusText = h('span');
+        this.status.replaceChildren(this.statusText, buildSpinner());
+      }
+      this.statusText.textContent = text || '';
     }
     this.status.hidden = status === 'ready' || status === 'stopped';
   }

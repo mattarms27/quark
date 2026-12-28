@@ -356,6 +356,59 @@ describe('AI chat', () => {
     });
   });
 
+  describe('while and after it works', () => {
+    it('shows a spinner that keeps going', async () => {
+      await open();
+      expect(find('.agent-chat-status').hidden).toBe(true);
+      type('wait');
+      await until('it runs', () => find('.agent-chat-tool-status.running'));
+      const [step, status] = findAll('.agent-chat-spinner');
+      expect(step.closest('.agent-chat-tool-status')).toExist();
+      expect(status.closest('.agent-chat-status')).toExist();
+
+      chat().session.setState({ activity: 'Something else' });
+      expect(find('.agent-chat-status').textContent).toBe('Something else');
+      expect(find('.agent-chat-status .agent-chat-spinner')).toBe(status);
+
+      chat().session.interrupt();
+      await until('it stopped', isReady);
+      expect(find('.agent-chat-tool-status .agent-chat-spinner')).not.toExist();
+      expect(find('.agent-chat-status').hidden).toBe(true);
+    });
+
+    it('makes the files glow that it has changed', async () => {
+      for (const name of ['longer.txt', 'shorter.txt', 'old.txt', 'same.txt']) {
+        fs.writeFileSync(path.join(directory, name), 'a');
+      }
+      fs.mkdirSync(path.join(directory, 'old'));
+      fs.writeFileSync(path.join(directory, 'old', 'x'), '');
+      const { mainModule } = await atom.packages.activatePackage('tree-view');
+      await mainModule.treeViewOpenPromise;
+      await open();
+      const glowing = () =>
+        [...workspaceElement.querySelectorAll('.tree-view .agent-file-glow')]
+          .map((glow) => {
+            const name = path.basename(glow.parentElement.getPath());
+            return `${name} ${glow.classList[1]}`;
+          })
+          // Written by the stand-in for these specs.
+          .filter((name) => !name.startsWith('log'))
+          .sort();
+
+      type('tidy');
+      await until('it is done', isReady);
+      await until('files glow', () => glowing().length > 0);
+      expect(glowing()).toEqual([
+        'longer.txt added',
+        'new.txt added',
+        'old removed',
+        'old.txt removed',
+        'shorter.txt removed',
+      ]);
+      await atom.packages.deactivatePackage('tree-view');
+    });
+  });
+
   describe('requests', () => {
     it('offers to always allow a command', async () => {
       await open();

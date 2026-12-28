@@ -1,4 +1,4 @@
-const { CompositeDisposable } = require('atom');
+const { CompositeDisposable, Disposable } = require('atom');
 const ChatView = require('./chat-view');
 
 module.exports = {
@@ -6,6 +6,7 @@ module.exports = {
     this.subscriptions = new CompositeDisposable();
     this.state = (state && state.chat) || null;
     this.view = null;
+    this.treeView = null;
   },
 
   deactivate() {
@@ -30,9 +31,17 @@ module.exports = {
     return tool;
   },
 
+  consumeTreeView(treeView) {
+    this.treeView = treeView;
+    return new Disposable(() => {
+      this.treeView = null;
+    });
+  },
+
   createView({ toggleMenu, confirm }) {
     const view = new ChatView({
       getFolder,
+      getTreeView: () => this.treeView,
       state: this.state,
       toggleMenu,
       confirm,

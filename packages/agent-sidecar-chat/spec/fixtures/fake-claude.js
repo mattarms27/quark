@@ -167,6 +167,33 @@ const scenarios = {
       text: 'The greeting now depends on the time of day:\n\n- **Before noon** it says "Good morning".\n- Without a name it greets `whoever you are`.\n\n```js\ngreet(\'Ada\'); // Good morning, Ada!\n```'
     });
   },
+  // Change files in every way: two with a tool, the others with a command.
+  async tidy() {
+    const change = async (name, removed, added) => {
+      const id = `tool-${nextId++}`;
+      const file = path.join(process.cwd(), name);
+      await say({ type: 'tool_use', id, name: 'Write', input: { file_path: file, content: added.join('\n') } });
+      if (DELAY) await wait(800);
+      fs.writeFileSync(file, added.join('\n'));
+      finishTool(id, 'Done.', false, {
+        structuredPatch: [{ lines: [...removed.map(line => `-${line}`), ...added.map(line => `+${line}`)] }]
+      });
+    };
+    await change('longer.txt', ['a'], ['a', 'b', 'c']);
+    await change('shorter.txt', ['a', 'b', 'c'], ['a']);
+
+    const id = `tool-${nextId++}`;
+    await say({ type: 'tool_use', id, name: 'Bash', input: { command: 'rm -r old old.txt && touch new.txt' } });
+    await wait(DELAY ? 1500 : 50);
+    fs.rmSync('old', { recursive: true });
+    fs.rmSync('old.txt');
+    fs.writeFileSync('new.txt', 'new');
+    fs.writeFileSync('temporary.txt', '');
+    fs.rmSync('temporary.txt');
+    await wait(50);
+    finishTool(id, '', false);
+    await say({ type: 'text', text: 'It is tidy now.' });
+  },
   async run() {
     const id = `tool-${nextId++}`;
     const input = { command: 'npm test', description: 'Run the tests' };
