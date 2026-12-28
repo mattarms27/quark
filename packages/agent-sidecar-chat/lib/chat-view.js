@@ -46,8 +46,8 @@ const LOCAL_COMMANDS = [
 ];
 
 module.exports = class ChatView {
-  constructor({ cwd, state, toggleMenu }) {
-    this.cwd = cwd;
+  constructor({ getFolder, state, toggleMenu }) {
+    this.getFolder = getFolder;
     this.toggleMenu = toggleMenu;
     this.liveEdits = new LiveEdits();
     this.itemViews = new Map();
@@ -58,6 +58,7 @@ module.exports = class ChatView {
       onClick: event => this.handleClick(event)
     });
     this.status = h('div.agent-chat-status', { hidden: true });
+    this.folderNotice = h('div.agent-chat-folder-notice', { hidden: true });
     this.composer = new Composer({
       getCommands: () => this.getCommands(),
       onSubmit: text => this.submit(text)
@@ -67,6 +68,7 @@ module.exports = class ChatView {
       'div.agent-chat-main',
       null,
       this.log,
+      this.folderNotice,
       this.status,
       this.composer.element,
       this.footer
@@ -74,6 +76,7 @@ module.exports = class ChatView {
     this.element = h('div.agent-chat', null, this.main);
 
     this.subscriptions = new CompositeDisposable(
+      atom.project.onDidChangePaths(paths => this.projectDidChange(paths)),
       atom.commands.add(this.element, {
         'agent-sidecar-chat:stop': event => {
           if (this.session && this.session.state.status === 'working') {
@@ -95,12 +98,7 @@ module.exports = class ChatView {
       })
     );
 
-    const { trustedFolders = [] } = preferences.get();
-    if (trustedFolders.includes(cwd)) {
-      this.openSession(state && state.cwd === cwd ? state : null);
-    } else {
-      this.askForTrust();
-    }
+    this.openFolder(state);
   }
 
   destroy() {
@@ -118,8 +116,8 @@ module.exports = class ChatView {
   }
 
   focus() {
-    if (this.trustButton) {
-      this.trustButton.focus();
+    if (this.start) {
+      this.start.querySelector('button').focus();
     } else {
       this.composer.focus();
     }
@@ -129,27 +127,86 @@ module.exports = class ChatView {
   Section: Sessions
   */
 
+  // Begin in the folder of the project. The agent never works anywhere else, so
+  // this waits for a folder if there is none.
+  openFolder(state) {
+    this.closePanel();
+    this.closeSession();
+    this.hideStart();
+    this.folderNotice.hidden = true;
+
+    this.cwd = this.getFolder();
+    const { trustedFolders = [] } = preferences.get();
+    if (!this.cwd) {
+      this.askForFolder();
+    } else if (!trustedFolders.includes(this.cwd)) {
+      this.askForTrust();
+    } else {
+      this.openSession(state && state.cwd === this.cwd ? state : null);
+    }
+  }
+
+  projectDidChange(paths) {
+    if (this.cwd && paths.includes(this.cwd)) {
+      this.folderNotice.hidden = true;
+      return;
+    }
+
+    const hasConversation = this.session && this.session.items.length > 0;
+    if (!hasConversation) {
+      const hadFocus = this.element.contains(document.activeElement);
+      this.openFolder();
+      if (hadFocus) this.focus();
+      return;
+    }
+
+    // The conversation is about the folder that it began in.
+    const folder = this.getFolder();
+    this.folderNotice.hidden = !folder;
+    if (!folder) return;
+    this.folderNotice.replaceChildren(
+      h(
+        'span',
+        { title: this.cwd },
+        `This chat still works in ${path.basename(this.cwd)}.`
+      ),
+      h(
+        'button.btn',
+        { onClick: () => this.newChat() },
+        `New chat in ${path.basename(folder)}`
+      )
+    );
+  }
+
+  askForFolder() {
+    this.showStart(
+      h('div.agent-chat-empty-title', null, 'Which folder are we working in?'),
+      h('p', null, 'Open a project folder to start a chat.'),
+      h(
+        'button.btn.btn-primary',
+        { onClick: () => atom.addProjectFolder() },
+        'Open a folder'
+      )
+    );
+  }
+
+  // Show something else until a session can begin.
+  showStart(...children) {
+    this.start = h('div.agent-chat-start', null, children);
+    this.main.hidden = true;
+    this.element.append(this.start);
+  }
+
+  hideStart() {
+    if (this.start) this.start.remove();
+    this.start = null;
+    this.main.hidden = false;
+  }
+
   // Claude Code reads settings from the folder that it is started in, which can
   // make it run commands.
   askForTrust() {
-    this.trustButton = h(
-      'button.btn.btn-primary',
-      {
-        onClick: () => {
-          const { trustedFolders = [] } = preferences.get();
-          preferences.set({ trustedFolders: [...trustedFolders, this.cwd] });
-          this.trust.remove();
-          this.trustButton = null;
-          this.main.hidden = false;
-          this.openSession(null);
-          this.focus();
-        }
-      },
-      'Trust this folder'
-    );
-    this.trust = h(
-      'div.agent-chat-trust',
-      null,
+    this.showStart(
       h('div.agent-chat-empty-title', null, 'Do you trust this folder?'),
       h('div.agent-chat-path', null, this.cwd),
       h(
@@ -157,10 +214,20 @@ module.exports = class ChatView {
         null,
         'Claude Code can read, change and run files here. It also uses the settings, hooks and MCP servers that the folder contains, so only go on if you trust where it came from.'
       ),
-      this.trustButton
+      h(
+        'button.btn.btn-primary',
+        {
+          onClick: () => {
+            const { trustedFolders = [] } = preferences.get();
+            preferences.set({ trustedFolders: [...trustedFolders, this.cwd] });
+            this.hideStart();
+            this.openSession(null);
+            this.focus();
+          }
+        },
+        'Trust this folder'
+      )
     );
-    this.main.hidden = true;
-    this.element.append(this.trust);
   }
 
   openSession(state) {
@@ -207,11 +274,8 @@ module.exports = class ChatView {
   }
 
   newChat() {
-    if (!this.session) return;
-    this.closePanel();
-    this.closeSession();
-    this.openSession(null);
-    this.composer.focus();
+    this.openFolder();
+    this.focus();
   }
 
   submit(text) {

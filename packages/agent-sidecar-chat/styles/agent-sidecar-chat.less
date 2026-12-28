@@ -48,7 +48,7 @@
 }
 
 .agent-chat-empty,
-.agent-chat-trust {
+.agent-chat-start {
   padding: 20% 20px 20px;
   text-align: center;
 
@@ -411,6 +411,23 @@
 }
 
 // Composer ----------------------
+
+.agent-chat-folder-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: @agent-chat-border;
+  overflow-wrap: anywhere;
+
+  &[hidden] {
+    display: none;
+  }
+  .btn {
+    flex: none;
+  }
+}
 
 .agent-chat-status {
   display: flex;

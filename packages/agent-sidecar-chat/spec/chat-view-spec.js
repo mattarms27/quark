@@ -86,7 +86,7 @@ describe('AI chat', () => {
     it('asks whether to trust a folder before anything is run there', async () => {
       await open({ trust: false });
       expect(element().textContent).toContain(directory);
-      expect(chat().session).toBeUndefined();
+      expect(chat().session).toBeFalsy();
       expect(getLog()).toEqual([]);
 
       findButton('Trust this folder').click();
@@ -127,6 +127,62 @@ describe('AI chat', () => {
       findButton('Trust this folder').click();
       await until('it failed', () => state().status === 'failed');
       expect(find('.agent-chat-status').textContent).toContain('exist');
+    });
+  });
+
+  describe('the folder', () => {
+    let other;
+
+    beforeEach(() => {
+      other = path.join(directory, 'other');
+      fs.mkdirSync(other);
+      localStorage.setItem(
+        'agent-sidecar-chat',
+        JSON.stringify({ trustedFolders: [directory, other] })
+      );
+    });
+
+    const starts = () =>
+      getLog()
+        .filter(({ args }) => args)
+        .map(({ cwd }) => cwd);
+
+    it('waits for a folder instead of using another one', async () => {
+      atom.project.setPaths([]);
+      await open({ trust: false });
+      expect(chat().session).toBeFalsy();
+      expect(findButton('Open a folder')).toBeDefined();
+      expect(starts()).toEqual([]);
+
+      atom.project.addPath(directory);
+      await until('it is ready', () => chat().session && isReady());
+      expect(findButton('Open a folder')).toBeUndefined();
+      expect(starts()).toEqual([directory]);
+    });
+
+    it('follows the project while there is no conversation', async () => {
+      await open({ trust: false });
+      await until('it is ready', isReady);
+      atom.project.setPaths([other]);
+      await until('it is ready', isReady);
+      expect(starts()).toEqual([directory, other]);
+
+      atom.project.addPath(directory);
+      expect(chat().cwd).toBe(other);
+    });
+
+    it('offers a new chat if there is a conversation already', async () => {
+      await open({ trust: false });
+      await until('it is ready', isReady);
+      await send('hello');
+      atom.project.setPaths([other]);
+      expect(chat().cwd).toBe(directory);
+      expect(findAll('.agent-chat-user').length).toBe(1);
+
+      findButton('New chat in other').click();
+      await until('it is ready', isReady);
+      expect(starts()).toEqual([directory, other]);
+      expect(find('.agent-chat-folder-notice').hidden).toBe(true);
     });
   });
 

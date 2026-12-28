@@ -1,4 +1,3 @@
-const os = require('os');
 const { CompositeDisposable } = require('atom');
 const ChatView = require('./chat-view');
 
@@ -33,7 +32,7 @@ module.exports = {
 
   createView({ toggleMenu }) {
     const view = new ChatView({
-      cwd: getWorkingDirectory(),
+      getFolder,
       state: this.state,
       toggleMenu
     });
@@ -49,11 +48,11 @@ module.exports = {
   }
 };
 
-// The project folder of the current file, or else the first one.
-function getWorkingDirectory() {
+// The project folder of the current file, or else the first one. There may be none.
+function getFolder() {
   const editor = atom.workspace.getActiveTextEditor();
   const [projectPath] = atom.project.relativizePath(
     (editor && editor.getPath()) || ''
   );
-  return projectPath || atom.project.getPaths()[0] || os.homedir();
+  return projectPath || atom.project.getPaths()[0] || null;
 }
