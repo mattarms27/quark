@@ -1,7 +1,7 @@
 @import "ui-variables";
 
-// Room for the "Tools" button at the end of the tab bar.
-@agent-sidecar-button-width: 8em;
+// Room for the buttons at the end of the tab bar, which `tool-bar.js` measures.
+@agent-sidecar-tool-bar-width: ~"var(--agent-sidecar-tool-bar-width, 8em)";
 
 .agent-sidecar {
   position: relative;
@@ -48,7 +48,7 @@
     position: absolute;
     top: 0;
     right: 0;
-    width: @agent-sidecar-button-width;
+    width: @agent-sidecar-tool-bar-width;
   }
 
   // Show only the buttons if the pane has no tab bar either.
@@ -59,7 +59,7 @@
 }
 
 atom-pane > .tab-bar:has(~ .agent-sidecar-tool-bar) {
-  margin-right: @agent-sidecar-button-width;
+  margin-right: @agent-sidecar-tool-bar-width;
 }
 
 .agent-sidecar-buttons {
@@ -73,6 +73,7 @@ atom-pane > .tab-bar:has(~ .agent-sidecar-tool-bar) {
 
   button {
     display: flex;
+    flex: none;
     align-items: center;
     height: 2em;
     padding: 0 .6em;
@@ -96,6 +97,17 @@ atom-pane > .tab-bar:has(~ .agent-sidecar-tool-bar) {
     &[hidden] {
       display: none;
     }
+  }
+
+  // Make room for the open tool if the sidecar is narrow.
+  .agent-sidecar & .agent-sidecar-extra-menu-button {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .agent-sidecar-button-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .icon::before {
@@ -216,6 +228,84 @@ atom-pane > .tab-bar:has(~ .agent-sidecar-tool-bar) {
     width: auto;
     margin: 0;
     font-size: .9em;
+  }
+}
+
+// An item with a button of its own at the end.
+.agent-sidecar-menu-row {
+  position: relative;
+
+  &:hover > .agent-sidecar-menu-item:not(:disabled),
+  &:focus-within > .agent-sidecar-menu-item {
+    color: @text-color-highlight;
+    background-color: @background-color-highlight;
+  }
+
+  > .agent-sidecar-menu-item:not(:last-child) {
+    padding-right: 2.75em;
+  }
+}
+
+.agent-sidecar-menu-action {
+  position: absolute;
+  top: 50%;
+  right: .4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 2em;
+  padding: 0;
+  border: none;
+  border-radius: @component-border-radius;
+  background: none;
+  color: @text-color-subtle;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(-50%);
+
+  .agent-sidecar-menu-row:hover > &,
+  .agent-sidecar-menu-row:focus-within > & {
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus {
+    outline: none;
+    color: @text-color-highlight;
+    background-color: @background-color-selected;
+  }
+
+  &::before {
+    width: auto;
+    height: auto;
+    margin: 0;
+    font-size: 1.1em;
+  }
+}
+
+.agent-sidecar-menu-footer {
+  position: sticky;
+  bottom: -4px; // cover the padding of the menu
+  margin-bottom: -4px;
+  padding-bottom: 4px;
+  background-color: @overlay-background-color;
+
+  &:not(:first-child) {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid @overlay-border-color;
+  }
+}
+
+.agent-sidecar-menu-truncated {
+  min-width: 0;
+
+  > span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

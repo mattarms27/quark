@@ -13,12 +13,19 @@ let current = null;
 //   * `label` The text of the item.
 //   * `icon` (optional) The name of an icon.
 //   * `description` (optional) A second line of text.
+//   * `truncate` (optional) Whether to keep the label and the description on one
+//     line each. What doesn't fit is shown in a tooltip.
 //   * `status` (optional) Text at the end of the item.
 //   * `active` (optional) Whether this is the current choice.
 //   * `disabled` (optional) Whether it can't be chosen.
 //   * `onSelect` Called when the item is chosen.
 //   * `items` (optional) The items of a submenu, instead of `onSelect`. This can
 //     also be a {Function} that returns them or a {Promise} for them.
+//   * `action` (optional) Something else to do with the item, shown as a button at
+//     its end while the mouse is on it. An {Object} with an `icon`, a `label` for
+//     the tooltip and `onSelect`.
+//   * `footer` (optional) Whether this stays below the other items when those
+//     have to be scrolled. Only for the last item.
 // * `align` (optional) The side of the button to line up with, `'right'` by
 //   default or `'left'`.
 class Menu {
@@ -48,12 +55,14 @@ class Menu {
   setItems(items) {
     this.entries = items;
     this.items = items.map(item => this.buildItem(item));
-    this.element.replaceChildren(...this.items);
+    this.rows = this.items.map((item, i) => this.buildRow(items[i], item));
+    this.element.replaceChildren(...this.rows);
     this.place();
   }
 
   buildItem(entry) {
     const { label, icon, description, status, active, disabled, items } = entry;
+    const { truncate } = entry;
     const item = document.createElement('button');
     item.classList.add('agent-sidecar-menu-item');
     item.classList.toggle('active', Boolean(active));
@@ -61,6 +70,10 @@ class Menu {
     item.setAttribute('role', 'menuitem');
 
     const text = document.createElement('span');
+    if (truncate) {
+      text.classList.add('agent-sidecar-menu-truncated');
+      item.title = description ? `${label}\n${description}` : label;
+    }
     const name = document.createElement('span');
     name.textContent = label;
     if (icon) name.classList.add('icon', `icon-${icon}`);
@@ -107,6 +120,40 @@ class Menu {
       }, HOVER_DELAY);
     });
     return item;
+  }
+
+  // The element for an item in the menu, which is the item itself unless there is
+  // more to it.
+  buildRow({ action, footer }, item) {
+    if (!action && !footer) return item;
+
+    const row = document.createElement('div');
+    row.classList.add('agent-sidecar-menu-row');
+    row.classList.toggle('agent-sidecar-menu-footer', Boolean(footer));
+    row.setAttribute('role', 'none');
+    row.append(item);
+    if (action) {
+      const button = document.createElement('button');
+      button.classList.add('agent-sidecar-menu-action');
+      button.classList.add('icon', `icon-${action.icon}`);
+      button.title = action.label;
+      button.tabIndex = -1;
+      button.setAttribute('role', 'menuitem');
+      button.setAttribute('aria-label', action.label);
+      // Highlight only one item, also if the mouse gets here from elsewhere.
+      button.addEventListener('mouseenter', () => item.focus());
+      button.addEventListener('click', () => {
+        this.root.hide();
+        action.onSelect();
+      });
+      row.append(button);
+    }
+    return row;
+  }
+
+  // The index of the item that has the focus, or whose action has it.
+  getFocusedIndex() {
+    return this.rows.findIndex(row => row.contains(document.activeElement));
   }
 
   showSubmenu(entry, item, { focus = false } = {}) {
@@ -211,17 +258,24 @@ class Menu {
         'core:move-down': handle(() => this.moveFocus(1)),
         'core:move-up': handle(() => this.moveFocus(-1)),
         'core:move-right': handle(() => {
-          const index = this.items.indexOf(document.activeElement);
+          const index = this.getFocusedIndex();
           const entry = this.entries[index];
           if (entry && entry.items) {
             this.showSubmenu(entry, this.items[index], { focus: true });
+          } else if (entry && entry.action) {
+            this.rows[index].lastElementChild.focus();
           }
         }),
         'core:move-left': handle(() => {
-          if (this.parent) this.goBack();
+          const item = this.items[this.getFocusedIndex()];
+          if (item && item !== document.activeElement) {
+            item.focus();
+          } else if (this.parent) {
+            this.goBack();
+          }
         }),
         'core:confirm': handle(() => {
-          if (this.items.includes(document.activeElement)) {
+          if (this.getFocusedIndex() >= 0) {
             document.activeElement.click();
           }
         }),
@@ -259,7 +313,7 @@ class Menu {
   moveFocus(offset) {
     const items = this.items.filter(item => !item.disabled);
     if (items.length === 0) return;
-    const index = items.indexOf(document.activeElement);
+    const index = items.indexOf(this.items[this.getFocusedIndex()]);
     items[(index + offset + items.length) % items.length].focus();
     // It belongs to the item that had the focus before.
     this.hideSubmenu();

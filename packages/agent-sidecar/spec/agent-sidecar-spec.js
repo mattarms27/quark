@@ -16,6 +16,13 @@ describe('Agent sidecar', () => {
   const isOpen = () => find('.agent-sidecar').offsetWidth > 0;
   const paneElementWithToolBar = () => toolBar().closest('atom-pane');
 
+  // Specs replace the timers, but not this.
+  const until = async condition => {
+    for (let frames = 0; !condition(); frames++) {
+      if (frames > 300) throw new Error('This took too long');
+      await new Promise(requestAnimationFrame);
+    }
+  };
   const buildTool = (id, name) => ({
     id,
     name,
@@ -190,6 +197,154 @@ describe('Agent sidecar', () => {
       expect(labels(menus()[1])).toEqual(['Late']);
       expect(document.activeElement.textContent).toBe('Late');
     });
+  });
+
+  describe('another menu', () => {
+    const extraButton = () => find('.agent-sidecar-extra-menu-button');
+    const run = command =>
+      atom.commands.dispatch(document.activeElement, command);
+    let chosen, menu;
+
+    beforeEach(() => {
+      chosen = [];
+      menu = sidecar.addMenu({
+        id: 'fruit',
+        name: 'Fruit',
+        icon: 'zap',
+        getItems: () => [
+          {
+            label: 'Apple',
+            description: 'Red',
+            truncate: true,
+            onSelect: () => chosen.push('Apple'),
+            action: {
+              icon: 'pencil',
+              label: 'Edit Apple',
+              onSelect: () => chosen.push('Edit Apple')
+            }
+          },
+          { label: 'Add', footer: true, onSelect: () => chosen.push('Add') }
+        ]
+      });
+    });
+
+    it('has a button to the left of the one with the tools', () => {
+      expect(extraButton().textContent).toBe('Fruit');
+      expect(extraButton().nextElementSibling).toBe(menuButton());
+      extraButton().click();
+      expect(menuItems().map(item => item.textContent)).toEqual([
+        'AppleRed',
+        'Add'
+      ]);
+      expect(menuItems()[0].title).toBe('Apple\nRed');
+      menuItems()[0].click();
+      expect(chosen).toEqual(['Apple']);
+      expect(find('.agent-sidecar-menu')).not.toExist();
+    });
+
+    it('stays there while a tool is open', () => {
+      openFromMenu(0);
+      expect(menuButton().textContent).toBe('Tool one');
+      expect(extraButton().nextElementSibling).toBe(menuButton());
+    });
+
+    it('replaces the menu with the tools', () => {
+      menuButton().click();
+      extraButton().click();
+      expect(workspaceElement.querySelectorAll('.agent-sidecar-menu').length).toBe(1);
+      expect(menuItems().length).toBe(2);
+      expect(menuItems()[1].textContent).toBe('Add');
+    });
+
+    it('can have another action for an item', () => {
+      extraButton().click();
+      const action = find('.agent-sidecar-menu-action');
+      expect(action.title).toBe('Edit Apple');
+      action.click();
+      expect(chosen).toEqual(['Edit Apple']);
+      expect(find('.agent-sidecar-menu')).not.toExist();
+    });
+
+    it('can be used with the keyboard', () => {
+      atom.commands.dispatch(workspaceElement, 'agent-sidecar:show-fruit');
+      expect(document.activeElement).toBe(menuItems()[0]);
+      run('core:move-right');
+      expect(document.activeElement.title).toBe('Edit Apple');
+      run('core:move-left');
+      expect(document.activeElement).toBe(menuItems()[0]);
+      run('core:move-right');
+      run('core:move-down');
+      expect(document.activeElement).toBe(menuItems()[1]);
+      run('core:move-up');
+      run('core:move-right');
+      run('core:confirm');
+      expect(chosen).toEqual(['Edit Apple']);
+    });
+
+    it('gets the room it needs in the tab bar', async () => {
+      const room = () =>
+        parseFloat(
+          workspaceElement.style.getPropertyValue(
+            '--agent-sidecar-tool-bar-width'
+          )
+        );
+      const needed = () => {
+        const { right } = toolBar().getBoundingClientRect();
+        return right - extraButton().getBoundingClientRect().left;
+      };
+      await until(() => room() >= needed() && room() < needed() + 10);
+      const before = room();
+      menu.dispose();
+      expect(room()).toBeLessThan(before);
+    });
+
+    it('can be removed', () => {
+      extraButton().click();
+      menu.dispose();
+      expect(extraButton()).not.toExist();
+      expect(find('.agent-sidecar-menu')).not.toExist();
+    });
+  });
+
+  describe('asking something', () => {
+    let answers;
+    const ask = () =>
+      sidecar.confirm({
+        title: 'Sure?',
+        message: 'Really?',
+        confirmLabel: 'Yes',
+        onConfirm: () => answers.push('yes'),
+        onCancel: () => answers.push('no')
+      });
+
+    beforeEach(() => {
+      answers = [];
+    });
+
+    it('calls back once with the answer', () => {
+      openFromMenu(0);
+      ask();
+      confirmationButton('Yes').click();
+      expect(answers).toEqual(['yes']);
+      ask();
+      confirmationButton('Cancel').click();
+      expect(answers).toEqual(['yes', 'no']);
+    });
+
+    it('counts as cancelled when the tool is closed, or none is open', () => {
+      openFromMenu(0);
+      ask();
+      closeButton().click();
+      expect(answers).toEqual(['no']);
+      ask();
+      expect(answers).toEqual(['no', 'no']);
+    });
+  });
+
+  it('lets the package of a tool open it', () => {
+    const tool = sidecar.addTool(buildTool('three', 'Tool three'));
+    tool.open();
+    expect(menuButton().textContent).toBe('Tool three');
   });
 
   describe('opening and closing a tool', () => {

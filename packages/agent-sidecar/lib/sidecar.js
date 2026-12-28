@@ -71,7 +71,8 @@ module.exports = class Sidecar {
 
   // Add a tool to the menu. The README describes what a tool looks like.
   //
-  // Returns a {Disposable} that removes the tool and ends its session.
+  // Returns a {Disposable} that removes the tool and ends its session. It also has
+  // a method `open` that shows the tool.
   addTool(tool) {
     if (this.tools.has(tool.id)) {
       throw new Error(`There already is a sidecar tool called '${tool.id}'`);
@@ -87,12 +88,14 @@ module.exports = class Sidecar {
       this.open(tool, { focus: false });
     }
 
-    return new Disposable(() => {
+    const disposable = new Disposable(() => {
       command.dispose();
       if (this.destroyed) return;
       this.endSession(tool);
       this.tools.delete(tool.id);
     });
+    disposable.open = () => this.open(tool);
+    return disposable;
   }
 
   getTools() {
@@ -155,15 +158,20 @@ module.exports = class Sidecar {
   }
 
   // Ask a question on top of the active tool. `confirmation.js` describes the
-  // options, and `onConfirm` is called if the user agrees.
-  confirm({ onConfirm, ...options }) {
-    if (!this.activeTool) return;
+  // options, and `onConfirm` is called if the user agrees. Otherwise, `onCancel` is
+  // called if there is one, also when the tool is closed in the meantime.
+  confirm({ onConfirm, onCancel = () => {}, ...options }) {
+    if (!this.activeTool) {
+      onCancel();
+      return;
+    }
 
     if (!this.confirmation) {
       const view = this.views.get(this.activeTool.id);
       this.confirmation = new Confirmation({
         ...options,
         onConfirm: () => {
+          this.confirmation.onDismiss = null;
           this.dismissConfirmation();
           onConfirm();
         },
@@ -172,6 +180,7 @@ module.exports = class Sidecar {
           view.focus();
         }
       });
+      this.confirmation.onDismiss = onCancel;
       // Keep the focus out of the tool behind the confirmation.
       view.element.inert = true;
       this.viewport.append(this.confirmation.element);
@@ -181,9 +190,11 @@ module.exports = class Sidecar {
 
   dismissConfirmation() {
     if (!this.confirmation) return;
+    const { onDismiss } = this.confirmation;
     this.confirmation.destroy();
     this.confirmation = null;
     for (const view of this.views.values()) view.element.inert = false;
+    if (onDismiss) onDismiss();
   }
 
   // End a tool's session and, if it is the one being shown, close the sidecar.
