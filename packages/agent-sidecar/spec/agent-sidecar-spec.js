@@ -93,6 +93,105 @@ describe('Agent sidecar', () => {
     });
   });
 
+  describe('a menu with submenus', () => {
+    const menus = () => [
+      ...workspaceElement.querySelectorAll('.agent-sidecar-menu')
+    ];
+    const labels = menu => [...menu.children].map(item => item.textContent);
+    const run = command =>
+      atom.commands.dispatch(document.activeElement, command);
+    let chosen, resolve;
+
+    beforeEach(() => {
+      chosen = [];
+      const item = (label, active) => ({
+        label,
+        active,
+        onSelect: () => chosen.push(label)
+      });
+      sidecar.toggleMenu({
+        button: menuButton(),
+        items: [
+          { label: 'Fruit', items: [item('Apple'), item('Pear')] },
+          {
+            label: 'Vegetables',
+            active: true,
+            items: () => [item('Leek'), item('Kale', true)]
+          },
+          {
+            label: 'Later',
+            items: () =>
+              new Promise(resolvePromise => {
+                resolve = () => resolvePromise([item('Late')]);
+              })
+          },
+          item('Nothing')
+        ]
+      });
+    });
+
+    it('shows the submenu with the current choice', () => {
+      expect(menus().map(labels)).toEqual([
+        ['Fruit', 'Vegetables', 'Later', 'Nothing'],
+        ['Leek', 'Kale']
+      ]);
+      expect(document.activeElement.textContent).toBe('Vegetables');
+    });
+
+    it('can be used with the keyboard', () => {
+      run('core:move-right');
+      expect(document.activeElement.textContent).toBe('Kale');
+      run('core:move-left');
+      expect(document.activeElement.textContent).toBe('Vegetables');
+      expect(menus().length).toBe(1);
+
+      run('core:move-up');
+      run('core:confirm');
+      expect(labels(menus()[1])).toEqual(['Apple', 'Pear']);
+      run('core:move-down');
+      run('core:confirm');
+      expect(chosen).toEqual(['Pear']);
+      expect(menus().length).toBe(0);
+    });
+
+    it('closes one menu after the other on escape', () => {
+      run('core:move-right');
+      run('core:cancel');
+      expect(menus().length).toBe(1);
+      run('core:cancel');
+      expect(menus().length).toBe(0);
+    });
+
+    it('shows a submenu when the mouse stays on its item', () => {
+      menus()[0].children[0].dispatchEvent(new MouseEvent('mouseenter'));
+      expect(labels(menus()[1])).toEqual(['Leek', 'Kale']);
+      advanceClock(200);
+      expect(labels(menus()[1])).toEqual(['Apple', 'Pear']);
+      menus()[0].children[3].dispatchEvent(new MouseEvent('mouseenter'));
+      advanceClock(200);
+      expect(menus().length).toBe(1);
+    });
+
+    it('stays open while something in a submenu is clicked', () => {
+      const [, submenu] = menus();
+      submenu.children[0].dispatchEvent(
+        new MouseEvent('mousedown', { bubbles: true })
+      );
+      expect(menus().length).toBe(2);
+      submenu.children[0].click();
+      expect(chosen).toEqual(['Leek']);
+    });
+
+    it('waits for items that are not known yet', async () => {
+      menus()[0].children[2].click();
+      expect(labels(menus()[1])).toEqual(['Loading…']);
+      resolve();
+      for (let i = 0; i < 5; i++) await Promise.resolve();
+      expect(labels(menus()[1])).toEqual(['Late']);
+      expect(document.activeElement.textContent).toBe('Late');
+    });
+  });
+
   describe('opening and closing a tool', () => {
     it('shows the name of the tool and a close button', () => {
       openFromMenu(0);

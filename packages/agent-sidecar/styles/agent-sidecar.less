@@ -199,8 +199,23 @@ atom-pane > .tab-bar:has(~ .agent-sidecar-tool-bar) {
     background-color: @background-color-highlight;
   }
 
-  &.active {
+  &.active,
+  &[aria-expanded="true"] {
     color: @text-color-highlight;
+  }
+
+  &[aria-expanded="true"] {
+    background-color: @background-color-highlight;
+  }
+
+  &:disabled {
+    color: @text-color-subtle;
+  }
+
+  .icon-chevron-right::before {
+    width: auto;
+    margin: 0;
+    font-size: .9em;
   }
 }
 
