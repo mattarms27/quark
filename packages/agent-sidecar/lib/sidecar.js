@@ -1,5 +1,5 @@
 const { CompositeDisposable, Disposable } = require('atom');
-const KillConfirmation = require('./kill-confirmation');
+const Confirmation = require('./confirmation');
 const ToolBar = require('./tool-bar');
 
 const MINIMUM_WIDTH = 240;
@@ -144,14 +144,29 @@ module.exports = class Sidecar {
 
   // Ask before ending the session of the active tool.
   confirmKill() {
+    const tool = this.activeTool;
+    if (!tool) return;
+    this.confirm({
+      title: 'Kill session?',
+      message: tool.killWarning || `${tool.name} will be closed.`,
+      confirmLabel: 'Kill Session',
+      onConfirm: () => this.endSession(tool)
+    });
+  }
+
+  // Ask a question on top of the active tool. `confirmation.js` describes the
+  // options, and `onConfirm` is called if the user agrees.
+  confirm({ onConfirm, ...options }) {
     if (!this.activeTool) return;
 
     if (!this.confirmation) {
-      const tool = this.activeTool;
-      const view = this.views.get(tool.id);
-      this.confirmation = new KillConfirmation({
-        message: tool.killWarning || `${tool.name} will be closed.`,
-        onConfirm: () => this.endSession(tool),
+      const view = this.views.get(this.activeTool.id);
+      this.confirmation = new Confirmation({
+        ...options,
+        onConfirm: () => {
+          this.dismissConfirmation();
+          onConfirm();
+        },
         onCancel: () => {
           this.dismissConfirmation();
           view.focus();

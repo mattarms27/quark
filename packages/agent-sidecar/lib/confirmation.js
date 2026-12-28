@@ -1,8 +1,19 @@
 const { CompositeDisposable } = require('atom');
 
-// Asks whether to end a session, on top of the tool it belongs to.
-module.exports = class KillConfirmation {
-  constructor({ message, onConfirm, onCancel }) {
+// Asks whether to do something that can't be undone, on top of a tool.
+//
+// * `title` and `message` The question and what one should know about it.
+// * `confirmLabel` The text of the button to go ahead.
+// * `cancelLabel` (optional) The text of the other button.
+module.exports = class Confirmation {
+  constructor({
+    title: question,
+    message,
+    confirmLabel,
+    cancelLabel = 'Cancel',
+    onConfirm,
+    onCancel
+  }) {
     this.element = document.createElement('div');
     this.element.classList.add('agent-sidecar-confirmation');
 
@@ -15,17 +26,17 @@ module.exports = class KillConfirmation {
     const title = document.createElement('div');
     title.id = 'agent-sidecar-dialog-title';
     title.classList.add('agent-sidecar-dialog-title');
-    title.textContent = 'Kill session?';
+    title.textContent = question;
     const text = document.createElement('p');
     text.id = 'agent-sidecar-dialog-message';
     text.textContent = message;
 
-    this.cancelButton = buildButton('Cancel', onCancel);
-    this.killButton = buildButton('Kill Session', onConfirm);
-    this.killButton.classList.add('btn-error');
+    this.cancelButton = buildButton(cancelLabel, onCancel);
+    const confirmButton = buildButton(confirmLabel, onConfirm);
+    confirmButton.classList.add('btn-error');
     const buttons = document.createElement('div');
     buttons.classList.add('agent-sidecar-dialog-buttons');
-    buttons.append(this.cancelButton, this.killButton);
+    buttons.append(this.cancelButton, confirmButton);
 
     dialog.append(title, text, buttons);
     this.element.append(dialog);
@@ -45,7 +56,7 @@ module.exports = class KillConfirmation {
     this.element.remove();
   }
 
-  // Cancelling is the default, since killing can't be undone.
+  // Cancelling is the default, since the other one can't be undone.
   focus() {
     this.cancelButton.focus();
   }

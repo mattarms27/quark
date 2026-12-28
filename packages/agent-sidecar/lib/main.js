@@ -18,6 +18,7 @@ module.exports = {
   provideSidecar() {
     return {
       addTool: tool => this.sidecar.addTool(tool),
+      confirm: options => this.sidecar.confirm(options),
       toggleMenu
     };
   }
