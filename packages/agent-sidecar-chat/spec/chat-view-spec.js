@@ -360,6 +360,35 @@ describe('AI chat', () => {
     });
   });
 
+  describe('the field for messages', () => {
+    it('wraps long lines and grows, whatever the settings for code are', async () => {
+      atom.config.set('editor.softWrap', false);
+      atom.config.set('editor.scrollPastEnd', true);
+      await open();
+      const { editor } = chat().composer;
+      const height = () => editor.getElement().offsetHeight;
+      const line = 'Some words that do not fit into a single line of it. ';
+      const initial = height();
+
+      editor.insertText(line.repeat(5));
+      await until('it has grown', () => height() > initial);
+      expect(editor.getLineCount()).toBe(1);
+      expect(editor.getScreenLineCount()).toBeGreaterThan(2);
+      expect(editor.getElement().getScrollLeft()).toBe(0);
+
+      // It stops growing and scrolls instead.
+      editor.insertText(line.repeat(40));
+      await until(
+        'it has its full height',
+        () => height() === 10 * editor.getLineHeightInPixels()
+      );
+      expect(editor.getScreenLineCount()).toBeGreaterThan(10);
+
+      editor.setText('');
+      await until('it has shrunk', () => height() === initial);
+    });
+  });
+
   describe('slash commands', () => {
     const suggestions = () =>
       findAll('.agent-chat-suggestion-name').map(e => e.textContent);

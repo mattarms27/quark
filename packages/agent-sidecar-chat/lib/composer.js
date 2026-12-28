@@ -1,4 +1,4 @@
-const { CompositeDisposable, Disposable } = require('atom');
+const { CompositeDisposable, Disposable, TextEditor } = require('atom');
 const h = require('./dom');
 
 const MAXIMUM_LINES = 10;
@@ -11,7 +11,9 @@ module.exports = class Composer {
     this.onSubmit = onSubmit;
     this.suggestions = [];
 
-    this.editor = atom.workspace.buildTextEditor({
+    // An editor from `atom.workspace.buildTextEditor` would use the settings for
+    // code, which turn wrapping off by default.
+    this.editor = new TextEditor({
       autoHeight: false,
       lineNumberGutterVisible: false,
       placeholderText: 'Ask for a change, or type / for commands',
