@@ -8,7 +8,7 @@ const refreshed = new Set();
 
 exports.all = () => agents;
 
-exports.get = id => agents.find(agent => agent.id === id) || agents[0];
+exports.get = (id) => agents.find((agent) => agent.id === id) || agents[0];
 
 exports.getPreferences = ({ id }) => {
   const { agents: all = {}, model, effort, compactAt } = preferences.get();
@@ -33,7 +33,7 @@ exports.getModels = (agent, { cwd }) => {
   const { models } = exports.getPreferences(agent);
   if (refreshed.has(agent.id) && models) return models;
 
-  const promise = agent.listModels({ cwd }).then(models => {
+  const promise = agent.listModels({ cwd }).then((models) => {
     exports.setModels(agent, models);
     return models;
   });

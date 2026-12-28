@@ -9,7 +9,7 @@ module.exports = {
     this.commandDisposable = atom.commands.add(
       'atom-text-editor',
       'link:open',
-      () => this.openLink()
+      () => this.openLink(),
     );
   },
 
@@ -56,7 +56,7 @@ module.exports = {
     if (
       token &&
       token.value &&
-      token.scopes.some(scope => LINK_SCOPE_REGEX.test(scope))
+      token.scopes.some((scope) => LINK_SCOPE_REGEX.test(scope))
     ) {
       return token.value;
     }
@@ -77,16 +77,19 @@ module.exports = {
     let link = linkName;
     const regex = new RegExp(
       `^\\s*\\[${_.escapeRegExp(linkName)}\\]\\s*:\\s*(.+)$`,
-      'g'
+      'g',
     );
     editor.backwardsScanInBufferRange(
       regex,
-      [[0, 0], [Infinity, Infinity]],
+      [
+        [0, 0],
+        [Infinity, Infinity],
+      ],
       ({ match, stop }) => {
         link = match[1];
         stop();
-      }
+      },
     );
     return link;
-  }
+  },
 };

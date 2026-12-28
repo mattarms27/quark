@@ -69,7 +69,6 @@ module.exports = NotificationElement = (function () {
           { once: true },
         );
       }
-
     }
 
     getModel() {
@@ -138,9 +137,7 @@ module.exports = NotificationElement = (function () {
         metaContainer = this.element.querySelector('.meta');
         metaContainer.appendChild(TemplateHelper.render(this.metaTemplate));
         const description = this.element.querySelector('.description');
-        description.innerHTML = DOMPurify.sanitize(
-          marked.parse(metaContent),
-        );
+        description.innerHTML = DOMPurify.sanitize(marked.parse(metaContent));
       }
 
       if (options.buttons && options.buttons.length > 0) {

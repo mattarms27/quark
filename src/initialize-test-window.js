@@ -9,11 +9,11 @@ function cloneObject(object) {
   return clone;
 }
 
-module.exports = async function() {
+module.exports = async function () {
   const remote = require('@electron/remote');
   const getWindowLoadSettings = require('./get-window-load-settings');
 
-  const exitWithStatusCode = function(status) {
+  const exitWithStatusCode = function (status) {
     remote.app.emit('will-quit');
     remote.process.exit(status);
   };
@@ -36,7 +36,7 @@ module.exports = async function() {
       headless,
       logFile,
       testPaths,
-      env
+      env,
     } = getWindowLoadSettings();
 
     if (headless) {
@@ -45,7 +45,7 @@ module.exports = async function() {
 
       Object.defineProperties(process, {
         stdout: { value: remote.process.stdout },
-        stderr: { value: remote.process.stderr }
+        stderr: { value: remote.process.stderr },
       });
 
       console.log = (...args) =>
@@ -58,7 +58,7 @@ module.exports = async function() {
       remote.getCurrentWindow().show();
     }
 
-    const handleKeydown = function(event) {
+    const handleKeydown = function (event) {
       // Reload: cmd-r / ctrl-r
       if ((event.metaKey || event.ctrlKey) && event.keyCode === 82) {
         ipcHelpers.call('window-method', 'reload');
@@ -100,7 +100,7 @@ module.exports = async function() {
           packageRoot,
           packageMetadata.name,
           packageMetadata,
-          packageMetadata.atomTranspilers
+          packageMetadata.atomTranspilers,
         );
       }
     }
@@ -109,12 +109,12 @@ module.exports = async function() {
 
     const clipboard = new Clipboard();
     TextEditor.setClipboard(clipboard);
-    TextEditor.viewForItem = item => atom.views.getView(item);
+    TextEditor.viewForItem = (item) => atom.views.getView(item);
 
     const testRunner = requireModule(testRunnerPath);
     const legacyTestRunner = require(legacyTestRunnerPath);
     const buildDefaultApplicationDelegate = () => new ApplicationDelegate();
-    const buildAtomEnvironment = function(params) {
+    const buildAtomEnvironment = function (params) {
       params = cloneObject(params);
       if (!params.hasOwnProperty('clipboard')) {
         params.clipboard = clipboard;
@@ -134,7 +134,7 @@ module.exports = async function() {
       testPaths,
       buildAtomEnvironment,
       buildDefaultApplicationDelegate,
-      legacyTestRunner
+      legacyTestRunner,
     });
 
     if (getWindowLoadSettings().headless) {

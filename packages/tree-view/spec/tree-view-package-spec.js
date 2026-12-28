@@ -73,9 +73,7 @@ describe('TreeView', function () {
   beforeEach(() => {
     spyOn(webUtils, 'getPathForFile').andCallFake(({ path }) => path);
     // Don't fill up the trash of whoever runs the specs
-    spyOn(shell, 'trashItem').andCallFake(async (path) =>
-      fs.removeSync(path),
-    );
+    spyOn(shell, 'trashItem').andCallFake(async (path) => fs.removeSync(path));
   });
 
   const selectEntry = (pathToSelect) =>
@@ -1024,7 +1022,9 @@ describe('TreeView', function () {
 
         const children = root1.querySelectorAll('.directory');
         expect(children.length).toBeGreaterThan(0);
-        return Array.from(children).map((child) => expect(child).toHaveClass('expanded'));
+        return Array.from(children).map((child) =>
+          expect(child).toHaveClass('expanded'),
+        );
       }));
 
     return describe('when the directory is expanded', function () {
@@ -1572,7 +1572,9 @@ describe('TreeView', function () {
 
           const children = root1.querySelectorAll('.directory');
           expect(children.length).toBeGreaterThan(0);
-          return Array.from(children).map((child) => expect(child).toHaveClass('expanded'));
+          return Array.from(children).map((child) =>
+            expect(child).toHaveClass('expanded'),
+          );
         }));
 
       return describe('when a file is selected and ordered to recursively expand', () =>
@@ -5143,7 +5145,8 @@ describe('TreeView', function () {
 
           waitsFor(
             'onEntryDeleted to be called',
-            () => callback.mostRecentCall.args?.[0].pathToDelete === pathToDelete,
+            () =>
+              callback.mostRecentCall.args?.[0].pathToDelete === pathToDelete,
           );
 
           return runs(() =>

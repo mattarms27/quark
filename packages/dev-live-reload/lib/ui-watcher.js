@@ -39,20 +39,20 @@ module.exports = class UIWatcher {
         for (const theme of atom.themes.getActiveThemes()) {
           this.watchTheme(theme);
         }
-      })
+      }),
     );
 
     this.subscriptions.add(
-      atom.packages.onDidActivatePackage(pack => this.watchPackage(pack))
+      atom.packages.onDidActivatePackage((pack) => this.watchPackage(pack)),
     );
 
     this.subscriptions.add(
-      atom.packages.onDidDeactivatePackage(pack => {
+      atom.packages.onDidDeactivatePackage((pack) => {
         // This only handles packages - onDidChangeActiveThemes handles themes
         const watcher = this.watchedPackages.get(pack.name);
         if (watcher) watcher.destroy();
         this.watchedPackages.delete(pack.name);
-      })
+      }),
     );
   }
 
@@ -60,7 +60,7 @@ module.exports = class UIWatcher {
     if (PackageWatcher.supportsPackage(theme, 'theme')) {
       this.watchedThemes.set(
         theme.name,
-        this.createWatcher(new PackageWatcher(theme))
+        this.createWatcher(new PackageWatcher(theme)),
       );
     }
   }
@@ -69,7 +69,7 @@ module.exports = class UIWatcher {
     if (PackageWatcher.supportsPackage(pack, 'atom')) {
       this.watchedPackages.set(
         pack.name,
-        this.createWatcher(new PackageWatcher(pack))
+        this.createWatcher(new PackageWatcher(pack)),
       );
     }
   }
@@ -80,7 +80,7 @@ module.exports = class UIWatcher {
       this.reloadAll();
     });
     watcher.onDidDestroy(() =>
-      this.watchers.splice(this.watchers.indexOf(watcher), 1)
+      this.watchers.splice(this.watchers.indexOf(watcher), 1),
     );
     this.watchers.push(watcher);
     return watcher;

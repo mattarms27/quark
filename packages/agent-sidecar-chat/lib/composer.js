@@ -17,28 +17,28 @@ module.exports = class Composer {
       autoHeight: false,
       lineNumberGutterVisible: false,
       placeholderText: 'Ask for a change, or type / for commands',
-      softWrapped: true
+      softWrapped: true,
     });
     this.list = h('div.agent-chat-suggestions', {
       hidden: true,
       role: 'listbox',
       // Keep the focus in the editor.
-      onMousedown: event => event.preventDefault()
+      onMousedown: (event) => event.preventDefault(),
     });
     this.element = h(
       'div.agent-chat-composer',
       null,
       this.list,
-      this.editor.getElement()
+      this.editor.getElement(),
     );
 
-    const handle = callback => event => {
+    const handle = (callback) => (event) => {
       event.stopPropagation();
       callback();
     };
     // Changing sizes while they are being observed is an error.
     const resizeObserver = new ResizeObserver(() =>
-      requestAnimationFrame(() => this.updateHeight())
+      requestAnimationFrame(() => this.updateHeight()),
     );
     resizeObserver.observe(this.element);
     this.subscriptions = new CompositeDisposable(
@@ -51,8 +51,8 @@ module.exports = class Composer {
         'agent-sidecar-chat:next-suggestion': handle(() => this.select(1)),
         'agent-sidecar-chat:previous-suggestion': handle(() => this.select(-1)),
         'agent-sidecar-chat:accept-suggestion': handle(() => this.accept()),
-        'agent-sidecar-chat:hide-suggestions': handle(() => this.hide())
-      })
+        'agent-sidecar-chat:hide-suggestions': handle(() => this.hide()),
+      }),
     );
   }
 
@@ -76,7 +76,7 @@ module.exports = class Composer {
     if (!lineHeight) return;
     const lines = Math.min(
       MAXIMUM_LINES,
-      Math.max(2, this.editor.getScreenLineCount())
+      Math.max(2, this.editor.getScreenLineCount()),
     );
     this.editor.getElement().style.height = `${lines * lineHeight}px`;
   }
@@ -90,7 +90,7 @@ module.exports = class Composer {
     }
     const search = query.toLowerCase();
     const matches = this.getCommands()
-      .map(command => ({ command, rank: rankCommand(command, search) }))
+      .map((command) => ({ command, rank: rankCommand(command, search) }))
       .filter(({ rank }) => rank !== null)
       .sort((a, b) => a.rank - b.rank)
       .map(({ command }) => command);
@@ -114,18 +114,26 @@ module.exports = class Composer {
             onClick: () => {
               this.selected = index;
               this.accept();
-            }
+            },
           },
           h(
             'span.agent-chat-suggestion-name',
             null,
             `/${command.name}`,
             command.argumentHint &&
-              h('span.agent-chat-suggestion-hint', null, ` ${command.argumentHint}`)
+              h(
+                'span.agent-chat-suggestion-hint',
+                null,
+                ` ${command.argumentHint}`,
+              ),
           ),
-          h('span.agent-chat-suggestion-description', null, command.description)
-        )
-      )
+          h(
+            'span.agent-chat-suggestion-description',
+            null,
+            command.description,
+          ),
+        ),
+      ),
     );
     const selected = this.list.children[this.selected];
     if (selected) selected.scrollIntoView({ block: 'nearest' });
@@ -154,9 +162,9 @@ module.exports = class Composer {
 };
 
 function rankCommand({ name, aliases = [] }, search) {
-  const names = [name, ...aliases].map(name => name.toLowerCase());
+  const names = [name, ...aliases].map((name) => name.toLowerCase());
   if (names.includes(search)) return 0;
   if (names[0].startsWith(search)) return 1;
-  if (names.some(name => name.startsWith(search))) return 2;
-  return names.some(name => name.includes(search)) ? 3 : null;
+  if (names.some((name) => name.startsWith(search))) return 2;
+  return names.some((name) => name.includes(search)) ? 3 : null;
 }

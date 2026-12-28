@@ -26,7 +26,7 @@ module.exports = class PanelContainer {
     if (!this.element) {
       this.element = createPanelContainerElement().initialize(
         this,
-        this.viewRegistry
+        this.viewRegistry,
       );
     }
     return this.element;

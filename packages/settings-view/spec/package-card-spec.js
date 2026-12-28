@@ -127,7 +127,6 @@ describe('PackageCard', function () {
       jasmine.attachToDOM(card.element);
       return expect(card.refs.packageActionButtonGroup).not.toBeVisible();
     });
-
   });
 
   describe('when the package is installed', function () {
@@ -283,7 +282,6 @@ describe('PackageCard', function () {
       });
 
       return it('notifies that the package has been replaced, shows uninstallButton', function () {
-
         expect(card.element).toHaveClass('deprecated');
         expect(card.refs.packageMessage.textContent).toContain(
           'have been added to core',
@@ -315,7 +313,6 @@ describe('PackageCard', function () {
       });
 
       return it('notifies that the package has been replaced, shows uninstallButton', function () {
-
         expect(card.element).toHaveClass('deprecated');
         expect(card.refs.packageMessage.textContent).toContain(
           'has been replaced by language-test',

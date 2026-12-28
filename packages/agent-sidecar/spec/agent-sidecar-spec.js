@@ -1,23 +1,23 @@
 describe('Agent sidecar', () => {
   let workspaceElement, mainModule, sidecar, views;
 
-  const find = selector => workspaceElement.querySelector(selector);
+  const find = (selector) => workspaceElement.querySelector(selector);
   const toolBar = () => find('.agent-sidecar-tool-bar');
   const menuButton = () => find('.agent-sidecar-menu-button');
   const closeButton = () => find('.agent-sidecar-close');
   const menuItems = () => [
-    ...workspaceElement.querySelectorAll('.agent-sidecar-menu-item')
+    ...workspaceElement.querySelectorAll('.agent-sidecar-menu-item'),
   ];
   const confirmation = () => find('.agent-sidecar-confirmation');
-  const confirmationButton = label =>
+  const confirmationButton = (label) =>
     [...confirmation().querySelectorAll('button')].find(
-      button => button.textContent === label
+      (button) => button.textContent === label,
     );
   const isOpen = () => find('.agent-sidecar').offsetWidth > 0;
   const paneElementWithToolBar = () => toolBar().closest('atom-pane');
 
   // Specs replace the timers, but not this.
-  const until = async condition => {
+  const until = async (condition) => {
     for (let frames = 0; !condition(); frames++) {
       if (frames > 300) throw new Error('This took too long');
       await new Promise(requestAnimationFrame);
@@ -33,13 +33,13 @@ describe('Agent sidecar', () => {
         element,
         endSession,
         focus: () => element.focus(),
-        destroy: jasmine.createSpy('destroy')
+        destroy: jasmine.createSpy('destroy'),
       };
       views.push(view);
       return view;
-    }
+    },
   });
-  const openFromMenu = index => {
+  const openFromMenu = (index) => {
     menuButton().click();
     menuItems()[index].click();
   };
@@ -64,9 +64,9 @@ describe('Agent sidecar', () => {
       expect(isOpen()).toBe(false);
 
       menuButton().click();
-      expect(menuItems().map(item => item.textContent)).toEqual([
+      expect(menuItems().map((item) => item.textContent)).toEqual([
         'Tool one',
-        'Tool two'
+        'Tool two',
       ]);
 
       menuButton().click();
@@ -94,7 +94,7 @@ describe('Agent sidecar', () => {
 
       menuButton().click();
       workspaceElement.dispatchEvent(
-        new MouseEvent('mousedown', { bubbles: true })
+        new MouseEvent('mousedown', { bubbles: true }),
       );
       expect(find('.agent-sidecar-menu')).not.toExist();
     });
@@ -102,10 +102,10 @@ describe('Agent sidecar', () => {
 
   describe('a menu with submenus', () => {
     const menus = () => [
-      ...workspaceElement.querySelectorAll('.agent-sidecar-menu')
+      ...workspaceElement.querySelectorAll('.agent-sidecar-menu'),
     ];
-    const labels = menu => [...menu.children].map(item => item.textContent);
-    const run = command =>
+    const labels = (menu) => [...menu.children].map((item) => item.textContent);
+    const run = (command) =>
       atom.commands.dispatch(document.activeElement, command);
     let chosen, resolve;
 
@@ -114,7 +114,7 @@ describe('Agent sidecar', () => {
       const item = (label, active) => ({
         label,
         active,
-        onSelect: () => chosen.push(label)
+        onSelect: () => chosen.push(label),
       });
       sidecar.toggleMenu({
         button: menuButton(),
@@ -123,24 +123,24 @@ describe('Agent sidecar', () => {
           {
             label: 'Vegetables',
             active: true,
-            items: () => [item('Leek'), item('Kale', true)]
+            items: () => [item('Leek'), item('Kale', true)],
           },
           {
             label: 'Later',
             items: () =>
-              new Promise(resolvePromise => {
+              new Promise((resolvePromise) => {
                 resolve = () => resolvePromise([item('Late')]);
-              })
+              }),
           },
-          item('Nothing')
-        ]
+          item('Nothing'),
+        ],
       });
     });
 
     it('shows the submenu with the current choice', () => {
       expect(menus().map(labels)).toEqual([
         ['Fruit', 'Vegetables', 'Later', 'Nothing'],
-        ['Leek', 'Kale']
+        ['Leek', 'Kale'],
       ]);
       expect(document.activeElement.textContent).toBe('Vegetables');
     });
@@ -182,7 +182,7 @@ describe('Agent sidecar', () => {
     it('stays open while something in a submenu is clicked', () => {
       const [, submenu] = menus();
       submenu.children[0].dispatchEvent(
-        new MouseEvent('mousedown', { bubbles: true })
+        new MouseEvent('mousedown', { bubbles: true }),
       );
       expect(menus().length).toBe(2);
       submenu.children[0].click();
@@ -201,7 +201,7 @@ describe('Agent sidecar', () => {
 
   describe('another menu', () => {
     const extraButton = () => find('.agent-sidecar-extra-menu-button');
-    const run = command =>
+    const run = (command) =>
       atom.commands.dispatch(document.activeElement, command);
     let chosen, menu;
 
@@ -220,11 +220,11 @@ describe('Agent sidecar', () => {
             action: {
               icon: 'pencil',
               label: 'Edit Apple',
-              onSelect: () => chosen.push('Edit Apple')
-            }
+              onSelect: () => chosen.push('Edit Apple'),
+            },
           },
-          { label: 'Add', footer: true, onSelect: () => chosen.push('Add') }
-        ]
+          { label: 'Add', footer: true, onSelect: () => chosen.push('Add') },
+        ],
       });
     });
 
@@ -232,9 +232,9 @@ describe('Agent sidecar', () => {
       expect(extraButton().textContent).toBe('Fruit');
       expect(extraButton().nextElementSibling).toBe(menuButton());
       extraButton().click();
-      expect(menuItems().map(item => item.textContent)).toEqual([
+      expect(menuItems().map((item) => item.textContent)).toEqual([
         'AppleRed',
-        'Add'
+        'Add',
       ]);
       expect(menuItems()[0].title).toBe('Apple\nRed');
       menuItems()[0].click();
@@ -251,7 +251,9 @@ describe('Agent sidecar', () => {
     it('replaces the menu with the tools', () => {
       menuButton().click();
       extraButton().click();
-      expect(workspaceElement.querySelectorAll('.agent-sidecar-menu').length).toBe(1);
+      expect(
+        workspaceElement.querySelectorAll('.agent-sidecar-menu').length,
+      ).toBe(1);
       expect(menuItems().length).toBe(2);
       expect(menuItems()[1].textContent).toBe('Add');
     });
@@ -285,8 +287,8 @@ describe('Agent sidecar', () => {
       const room = () =>
         parseFloat(
           workspaceElement.style.getPropertyValue(
-            '--agent-sidecar-tool-bar-width'
-          )
+            '--agent-sidecar-tool-bar-width',
+          ),
         );
       const needed = () => {
         const { right } = toolBar().getBoundingClientRect();
@@ -314,7 +316,7 @@ describe('Agent sidecar', () => {
         message: 'Really?',
         confirmLabel: 'Yes',
         onConfirm: () => answers.push('yes'),
-        onCancel: () => answers.push('no')
+        onCancel: () => answers.push('no'),
       });
 
     beforeEach(() => {
@@ -405,7 +407,6 @@ describe('Agent sidecar', () => {
         .map(({ label }) => label);
       expect(labels[0]).toBe('Kill Session');
       expect(labels).not.toContain('Close Tab');
-
     });
 
     describe('with the command', () => {
@@ -417,7 +418,9 @@ describe('Agent sidecar', () => {
         kill();
         expect(views[0].destroy).not.toHaveBeenCalled();
         expect(confirmation().closest('.agent-sidecar-viewport')).toExist();
-        expect(confirmation().textContent).toContain('Tool one will be closed.');
+        expect(confirmation().textContent).toContain(
+          'Tool one will be closed.',
+        );
         expect(views[0].element.inert).toBe(true);
 
         confirmationButton('Kill Session').click();
@@ -457,8 +460,8 @@ describe('Agent sidecar', () => {
         kill();
         atom.keymaps.handleKeyboardEvent(
           atom.keymaps.constructor.buildKeydownEvent('escape', {
-            target: document.activeElement
-          })
+            target: document.activeElement,
+          }),
         );
         expect(confirmation()).not.toExist();
         expect(views[0].destroy).not.toHaveBeenCalled();
@@ -469,7 +472,8 @@ describe('Agent sidecar', () => {
         kill();
         kill();
         expect(
-          workspaceElement.querySelectorAll('.agent-sidecar-confirmation').length
+          workspaceElement.querySelectorAll('.agent-sidecar-confirmation')
+            .length,
         ).toBe(1);
       });
 

@@ -12,7 +12,7 @@ module.exports = function renderMarkdown(text, { highlight = true } = {}) {
   const fragment = purify.sanitize(marked.parse(text, { gfm: true }), {
     RETURN_DOM_FRAGMENT: true,
     FORBID_TAGS: ['img', 'picture', 'video', 'audio', 'svg', 'style', 'form'],
-    FORBID_ATTR: ['style', 'class', 'id', 'background']
+    FORBID_ATTR: ['style', 'class', 'id', 'background'],
   });
   return highlight ? highlightCode(fragment, text) : fragment;
 };
@@ -20,7 +20,7 @@ module.exports = function renderMarkdown(text, { highlight = true } = {}) {
 function highlightCode(fragment, text) {
   // Sanitizing removed the languages, so take them from the source.
   const languages = [];
-  marked.walkTokens(marked.lexer(text), token => {
+  marked.walkTokens(marked.lexer(text), (token) => {
     if (token.type === 'code') languages.push(token.lang);
   });
   [...fragment.querySelectorAll('pre > code')].forEach((code, index) => {
@@ -33,8 +33,8 @@ function highlightCode(fragment, text) {
       for (const { value, scopes } of tokens) {
         const span = document.createElement('span');
         span.className = scopes
-          .flatMap(scope => scope.split('.'))
-          .map(name => `syntax--${name}`)
+          .flatMap((scope) => scope.split('.'))
+          .map((name) => `syntax--${name}`)
           .join(' ');
         span.textContent = value;
         code.append(span);
@@ -53,8 +53,8 @@ function getGrammar(language) {
   return atom.grammars.textmateRegistry
     .getGrammars()
     .find(
-      grammar =>
+      (grammar) =>
         (grammar.name || '').toLowerCase() === name ||
-        (grammar.fileTypes || []).includes(extension)
+        (grammar.fileTypes || []).includes(extension),
     );
 }

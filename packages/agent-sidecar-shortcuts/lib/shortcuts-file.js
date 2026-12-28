@@ -19,18 +19,18 @@ module.exports = class ShortcutsFile {
   }
 
   add({ name, command }) {
-    this.change(shortcuts => shortcuts.push({ name, command }));
+    this.change((shortcuts) => shortcuts.push({ name, command }));
   }
 
   update(shortcut, { name, command }) {
-    this.change(shortcuts =>
-      Object.assign(find(shortcuts, shortcut), { name, command })
+    this.change((shortcuts) =>
+      Object.assign(find(shortcuts, shortcut), { name, command }),
     );
   }
 
   remove(shortcut) {
-    this.change(shortcuts =>
-      shortcuts.splice(shortcuts.indexOf(find(shortcuts, shortcut)), 1)
+    this.change((shortcuts) =>
+      shortcuts.splice(shortcuts.indexOf(find(shortcuts, shortcut)), 1),
     );
   }
 
@@ -63,7 +63,7 @@ module.exports = class ShortcutsFile {
 };
 
 function getProblem(shortcut) {
-  const isText = value => typeof value === 'string' && value.trim() !== '';
+  const isText = (value) => typeof value === 'string' && value.trim() !== '';
   if (!shortcut || !isText(shortcut.name)) return 'has no name';
   if (!isText(shortcut.command)) return 'has no command';
   // These would do something else than being typed. A line break, for example, runs
@@ -77,7 +77,7 @@ function getProblem(shortcut) {
 // Find a shortcut that was read earlier.
 function find(shortcuts, { name, command }) {
   const shortcut = shortcuts.find(
-    other => other.name === name && other.command === command
+    (other) => other.name === name && other.command === command,
   );
   if (!shortcut) {
     throw new Error('This shortcut was changed or deleted in the meantime.');

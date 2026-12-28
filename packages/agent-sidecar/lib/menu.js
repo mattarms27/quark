@@ -54,7 +54,7 @@ class Menu {
 
   setItems(items) {
     this.entries = items;
-    this.items = items.map(item => this.buildItem(item));
+    this.items = items.map((item) => this.buildItem(item));
     this.rows = this.items.map((item, i) => this.buildRow(items[i], item));
     this.element.replaceChildren(...this.rows);
     this.place();
@@ -153,7 +153,7 @@ class Menu {
 
   // The index of the item that has the focus, or whose action has it.
   getFocusedIndex() {
-    return this.rows.findIndex(row => row.contains(document.activeElement));
+    return this.rows.findIndex((row) => row.contains(document.activeElement));
   }
 
   showSubmenu(entry, item, { focus = false } = {}) {
@@ -167,15 +167,19 @@ class Menu {
         button: this.button,
         parent: this,
         parentItem: item,
-        items: isLoading ? [{ label: 'Loading…', disabled: true }] : items
+        items: isLoading ? [{ label: 'Loading…', disabled: true }] : items,
       });
       this.submenu = submenu;
       if (isLoading) {
         items
-          .catch(error => [
-            { label: 'Not available', description: error.message, disabled: true }
+          .catch((error) => [
+            {
+              label: 'Not available',
+              description: error.message,
+              disabled: true,
+            },
           ])
-          .then(items => {
+          .then((items) => {
             if (submenu.isHidden) return;
             const hadFocus = submenu.element.contains(document.activeElement);
             submenu.setItems(items);
@@ -193,7 +197,7 @@ class Menu {
   // Focus the current choice, or the first one.
   focus() {
     const active = this.items[this.entries.findIndex(({ active }) => active)];
-    const first = this.items.find(item => !item.disabled);
+    const first = this.items.find((item) => !item.disabled);
     (active || first || this.element).focus();
   }
 
@@ -249,7 +253,7 @@ class Menu {
   }
 
   subscribe() {
-    const handle = callback => event => {
+    const handle = (callback) => (event) => {
       event.stopPropagation();
       callback();
     };
@@ -286,13 +290,13 @@ class Menu {
             this.hide();
             this.previousFocus.focus();
           }
-        })
-      })
+        }),
+      }),
     );
     if (this.parent) return subscriptions;
 
     const hide = () => this.hide();
-    const hideOnOutsideClick = event => {
+    const hideOnOutsideClick = (event) => {
       if (!this.contains(event.target) && !this.button.contains(event.target)) {
         this.hide();
       }
@@ -305,13 +309,13 @@ class Menu {
         window.removeEventListener('mousedown', hideOnOutsideClick, true);
         window.removeEventListener('resize', hide);
         window.removeEventListener('blur', hide);
-      })
+      }),
     );
     return subscriptions;
   }
 
   moveFocus(offset) {
-    const items = this.items.filter(item => !item.disabled);
+    const items = this.items.filter((item) => !item.disabled);
     if (items.length === 0) return;
     const index = items.indexOf(this.items[this.getFocusedIndex()]);
     items[(index + offset + items.length) % items.length].focus();
@@ -339,7 +343,7 @@ class Menu {
 }
 
 // Show a menu, or hide it if the button's menu is open already.
-exports.toggleMenu = options => {
+exports.toggleMenu = (options) => {
   const isOpen = current && current.button === options.button;
   exports.hideMenu();
   if (isOpen) return;

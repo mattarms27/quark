@@ -149,7 +149,6 @@ describe('InstalledPackagesPanel', function () {
         ).length,
       ).toBe(0);
     });
-
   });
 
   it('reloads the list when a package is uninstalled', function () {

@@ -6,7 +6,7 @@ const TRANSFORMS = ['typescript', 'imports'];
 
 exports.shouldCompile = () => true;
 
-exports.getCachePath = sourceCode =>
+exports.getCachePath = (sourceCode) =>
   sucrase.getCachePath('ts', TRANSFORMS, sourceCode);
 
 exports.compile = (sourceCode, filePath) =>

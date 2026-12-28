@@ -17,13 +17,13 @@ exports.findCommand = ({ name, configured, directories = [] }) => {
   return [
     ...(process.env.PATH || '').split(path.delimiter),
     path.join(os.homedir(), '.local', 'bin'),
-    ...directories.map(directory => directory.replace(/^~/, os.homedir())),
+    ...directories.map((directory) => directory.replace(/^~/, os.homedir())),
     '/opt/homebrew/bin',
-    '/usr/local/bin'
+    '/usr/local/bin',
   ]
-    .filter(directory => path.isAbsolute(directory))
-    .map(directory => path.join(directory, fileName))
-    .find(file => {
+    .filter((directory) => path.isAbsolute(directory))
+    .map((directory) => path.join(directory, fileName))
+    .find((file) => {
       try {
         fs.accessSync(file, fs.constants.X_OK);
         return fs.statSync(file).isFile();
@@ -35,9 +35,7 @@ exports.findCommand = ({ name, configured, directories = [] }) => {
 
 // The environment of the editor, without what the editor and `pnpm start` added.
 exports.getEnvironment = () => {
-  const hidden = [
-    /^(ATOM_|ELECTRON_|npm_|NODE_(ENV|PATH|OPTIONS)$|INIT_CWD$)/
-  ];
+  const hidden = [/^(ATOM_|ELECTRON_|npm_|NODE_(ENV|PATH|OPTIONS)$|INIT_CWD$)/];
   if (!atom.config.get('agent-sidecar-chat.useApiKey')) {
     hidden.push(/^ANTHROPIC_(API_KEY|AUTH_TOKEN)$/);
   }
@@ -47,7 +45,7 @@ exports.getEnvironment = () => {
   }
   return Object.fromEntries(
     Object.entries(process.env).filter(
-      ([name]) => !hidden.some(pattern => pattern.test(name))
-    )
+      ([name]) => !hidden.some((pattern) => pattern.test(name)),
+    ),
   );
 };

@@ -22,7 +22,7 @@ const TOOLS = {
   TodoWrite: ['To do', 'checklist'],
   WebFetch: ['Open', 'globe'],
   WebSearch: ['Search the web', 'globe'],
-  Write: ['Write', 'pencil']
+  Write: ['Write', 'pencil'],
 };
 
 // Build the view of an item of a session.
@@ -36,7 +36,7 @@ module.exports = function buildItemView(item, session) {
     thinking: ThinkingView,
     tool: ToolView,
     request: RequestView,
-    notice: NoticeView
+    notice: NoticeView,
   }[item.type];
   const view = new View(item, session);
   view.element.classList.add('agent-chat-item');
@@ -60,7 +60,9 @@ class TextView {
 
   update() {
     const { text, streaming } = this.item;
-    this.element.replaceChildren(renderMarkdown(text, { highlight: !streaming }));
+    this.element.replaceChildren(
+      renderMarkdown(text, { highlight: !streaming }),
+    );
     this.element.classList.toggle('streaming', Boolean(streaming));
   }
 }
@@ -70,13 +72,18 @@ class ThinkingView {
     this.item = item;
     this.label = h('summary');
     this.body = h('div.agent-chat-text');
-    this.element = h('details.agent-chat-thinking', null, this.label, this.body);
+    this.element = h(
+      'details.agent-chat-thinking',
+      null,
+      this.label,
+      this.body,
+    );
   }
 
   update() {
     this.label.textContent = this.item.streaming ? 'Thinking…' : 'Thoughts';
     this.body.replaceChildren(
-      renderMarkdown(this.item.text, { highlight: false })
+      renderMarkdown(this.item.text, { highlight: false }),
     );
   }
 }
@@ -99,7 +106,7 @@ class ToolView {
       h(`span.icon.icon-${icon}`, null, name),
       this.detail,
       this.counts,
-      this.status
+      this.status,
     );
     this.body = h('div.agent-chat-tool-body');
     this.element = h('div.agent-chat-tool', null, this.header, this.body);
@@ -117,17 +124,18 @@ class ToolView {
     this.detail.replaceChildren(
       file
         ? buildFileLink(file, this.session.cwd)
-        : getToolDetail(this.item.name, input)
+        : getToolDetail(this.item.name, input),
     );
 
     const { added, removed } = countChanges(patch);
-    const written = isNew && input.content ? input.content.split('\n').length : 0;
+    const written =
+      isNew && input.content ? input.content.split('\n').length : 0;
     this.counts.replaceChildren(
       ...[
         (added || written) > 0 && h('span.added', null, `+${added || written}`),
         removed > 0 && h('span.removed', null, `−${removed}`),
-        steps > 0 && h('span', null, steps === 1 ? '1 step' : `${steps} steps`)
-      ].filter(Boolean)
+        steps > 0 && h('span', null, steps === 1 ? '1 step' : `${steps} steps`),
+      ].filter(Boolean),
     );
 
     const icons = { done: 'check', failed: 'x' };
@@ -150,23 +158,25 @@ class ToolView {
         'ul.agent-chat-todos',
         null,
         input.todos.map(({ content, status }) =>
-          h(`li.${status.replace('_', '-')}`, null, content)
-        )
+          h(`li.${status.replace('_', '-')}`, null, content),
+        ),
       );
     }
 
     const failure =
-      status === 'failed' && output && h('pre.agent-chat-output.error', null, output);
+      status === 'failed' &&
+      output &&
+      h('pre.agent-chat-output.error', null, output);
     if (this.isEdit) {
       const parts = [
         unsaved &&
           h(
             'div.agent-chat-warning',
             null,
-            'This file has unsaved changes in the editor, so the editor still shows those.'
+            'This file has unsaved changes in the editor, so the editor still shows those.',
           ),
         renderDiff(this.item),
-        failure
+        failure,
       ].filter(Boolean);
       return parts.length > 0 ? parts : null;
     }
@@ -177,7 +187,7 @@ class ToolView {
       command && h('pre.agent-chat-output', null, `$ ${command}`),
       parameters &&
         h('pre.agent-chat-output', null, JSON.stringify(input, null, 2)),
-      failure || (output && h('pre.agent-chat-output', null, output))
+      failure || (output && h('pre.agent-chat-output', null, output)),
     ].filter(Boolean);
   }
 }
@@ -198,7 +208,7 @@ class RequestView {
     const render = {
       permission: () => this.renderPermission(),
       plan: () => this.renderPlan(),
-      question: () => this.renderQuestions()
+      question: () => this.renderQuestions(),
     }[this.item.kind];
     this.element.replaceChildren(...render().filter(Boolean));
   }
@@ -218,9 +228,13 @@ class RequestView {
       ? [
           `${getToolLabel(toolName)[0]} `,
           buildFileLink(file, this.session.cwd),
-          '?'
+          '?',
         ]
-      : [toolName === 'Bash' ? 'Run this command?' : `Use ${getToolLabel(toolName)[0]}?`];
+      : [
+          toolName === 'Bash'
+            ? 'Run this command?'
+            : `Use ${getToolLabel(toolName)[0]}?`,
+        ];
     const detail = file
       ? null
       : input.command || JSON.stringify(input, null, 2);
@@ -235,24 +249,32 @@ class RequestView {
         : h(
             'div.agent-chat-buttons',
             null,
-            button('Allow', () => this.answer('Allowed', { allow: true }), 'primary'),
+            button(
+              'Allow',
+              () => this.answer('Allowed', { allow: true }),
+              'primary',
+            ),
             always &&
               button(always, () =>
-                this.answer('Always allowed', { allow: true, always: true })
+                this.answer('Always allowed', { allow: true, always: true }),
               ),
-            button('Deny', () => this.answer('Denied'))
-          )
+            button('Deny', () => this.answer('Denied')),
+          ),
     ];
   }
 
   renderPlan() {
     const { input, answer } = this.item;
-    const accept = mode => () =>
+    const accept = (mode) => () =>
       this.answer('Plan accepted', { allow: true, mode });
     return [
       h('div.agent-chat-request-title', null, 'Go ahead with this plan?'),
       input.plan &&
-        h('div.agent-chat-text.agent-chat-plan', null, renderMarkdown(input.plan)),
+        h(
+          'div.agent-chat-text.agent-chat-plan',
+          null,
+          renderMarkdown(input.plan),
+        ),
       answer
         ? this.renderAnswer()
         : h(
@@ -262,10 +284,10 @@ class RequestView {
             button('Accept and ask before edits', accept('default')),
             button('Keep planning', () =>
               this.answer('Kept planning', {
-                message: 'The user wants to keep planning.'
-              })
-            )
-          )
+                message: 'The user wants to keep planning.',
+              }),
+            ),
+          ),
     ];
   }
 
@@ -274,17 +296,17 @@ class RequestView {
     if (answer) {
       return [
         ...questions.map(({ question }) =>
-          h('div.agent-chat-request-title', null, question)
+          h('div.agent-chat-request-title', null, question),
         ),
-        this.renderAnswer()
+        this.renderAnswer(),
       ];
     }
 
     const choices = questions.map(() => new Set());
     const others = [];
-    const getAnswer = index => ({
+    const getAnswer = (index) => ({
       selected: [...choices[index]],
-      other: others[index].value.trim()
+      other: others[index].value.trim(),
     });
     const hasAnswer = (_, index) => {
       const { selected, other } = getAnswer(index);
@@ -295,54 +317,57 @@ class RequestView {
       () => {
         const answers = questions.map((_, index) => getAnswer(index));
         const text = answers.map(({ selected, other }) =>
-          [...selected, other].filter(Boolean).join(', ')
+          [...selected, other].filter(Boolean).join(', '),
         );
         this.answer(text.join(' · '), { allow: true, answers });
       },
-      'primary'
+      'primary',
     );
     const refresh = () => {
       submit.disabled = !questions.every(hasAnswer);
     };
 
-    const elements = questions.map(({ question, options, multiSelect }, index) => {
-      const buttons = options.map(({ label, description }) => {
-        const element = h(
-          'button.agent-chat-option',
-          {
-            'aria-pressed': 'false',
-            onClick: () => {
-              const selected = !choices[index].has(label);
-              if (!multiSelect) choices[index].clear();
-              choices[index][selected ? 'add' : 'delete'](label);
-              for (const other of buttons) {
-                other.setAttribute(
-                  'aria-pressed',
-                  String(choices[index].has(other.dataset.label))
-                );
-              }
-              refresh();
-            }
-          },
-          h('span', null, label),
-          description && h('span.agent-chat-option-description', null, description)
+    const elements = questions.map(
+      ({ question, options, multiSelect }, index) => {
+        const buttons = options.map(({ label, description }) => {
+          const element = h(
+            'button.agent-chat-option',
+            {
+              'aria-pressed': 'false',
+              onClick: () => {
+                const selected = !choices[index].has(label);
+                if (!multiSelect) choices[index].clear();
+                choices[index][selected ? 'add' : 'delete'](label);
+                for (const other of buttons) {
+                  other.setAttribute(
+                    'aria-pressed',
+                    String(choices[index].has(other.dataset.label)),
+                  );
+                }
+                refresh();
+              },
+            },
+            h('span', null, label),
+            description &&
+              h('span.agent-chat-option-description', null, description),
+          );
+          element.dataset.label = label;
+          return element;
+        });
+        others[index] = h('input.input-text.native-key-bindings', {
+          type: 'text',
+          placeholder: options.length > 0 ? 'Something else' : 'Your answer',
+          onInput: refresh,
+        });
+        return h(
+          'div.agent-chat-question',
+          null,
+          h('div.agent-chat-request-title', null, question),
+          buttons,
+          others[index],
         );
-        element.dataset.label = label;
-        return element;
-      });
-      others[index] = h('input.input-text.native-key-bindings', {
-        type: 'text',
-        placeholder: options.length > 0 ? 'Something else' : 'Your answer',
-        onInput: refresh
-      });
-      return h(
-        'div.agent-chat-question',
-        null,
-        h('div.agent-chat-request-title', null, question),
-        buttons,
-        others[index]
-      );
-    });
+      },
+    );
     refresh();
     return [...elements, h('div.agent-chat-buttons', null, submit)];
   }
@@ -362,10 +387,10 @@ class NoticeView {
           button('Open the terminal', () =>
             atom.commands.dispatch(
               atom.workspace.getElement(),
-              'agent-sidecar:open-terminal'
-            )
-          )
-        )
+              'agent-sidecar:open-terminal',
+            ),
+          ),
+        ),
       );
     }
   }
@@ -384,13 +409,13 @@ function buildFileLink(file, cwd) {
     'a.agent-chat-file',
     {
       title: file,
-      onClick: event => {
+      onClick: (event) => {
         event.preventDefault();
         event.stopPropagation();
         atom.workspace.open(file);
-      }
+      },
     },
-    isInside ? relative : file
+    isInside ? relative : file,
   );
 }
 
@@ -409,6 +434,6 @@ function getToolDetail(name, input) {
       input.url ||
       input.skill ||
       input.path ||
-      ''
+      '',
   );
 }

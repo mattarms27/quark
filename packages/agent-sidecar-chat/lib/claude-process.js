@@ -20,8 +20,8 @@ module.exports = class ClaudeProcess extends JsonProcess {
         '--verbose',
         '--permission-prompt-tool',
         'stdio',
-        ...args
-      ]
+        ...args,
+      ],
     });
   }
 
@@ -39,7 +39,7 @@ module.exports = class ClaudeProcess extends JsonProcess {
     } else if (message.type === 'control_request') {
       this.emitter.emit('request', {
         id: message.request_id,
-        ...message.request
+        ...message.request,
       });
     } else if (message.type === 'control_cancel_request') {
       this.emitter.emit('cancel-request', message.request_id);
@@ -52,24 +52,24 @@ module.exports = class ClaudeProcess extends JsonProcess {
   //
   // Returns a {Promise} for the response.
   request(request) {
-    return this.sendRequest(id => ({
+    return this.sendRequest((id) => ({
       type: 'control_request',
       request_id: String(id),
-      request
+      request,
     }));
   }
 
   respond(id, response) {
     this.send({
       type: 'control_response',
-      response: { subtype: 'success', request_id: id, response }
+      response: { subtype: 'success', request_id: id, response },
     });
   }
 
   respondWithError(id, error) {
     this.send({
       type: 'control_response',
-      response: { subtype: 'error', request_id: id, error }
+      response: { subtype: 'error', request_id: id, error },
     });
   }
 };

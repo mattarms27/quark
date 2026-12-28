@@ -17,11 +17,11 @@ module.exports = class Shell {
     this.startedAt = Date.now();
 
     this.task = new Task(require.resolve('./shell-process'));
-    this.task.on('shell:data', data =>
-      this.onData(data, () => this.send('acknowledge', data.length))
+    this.task.on('shell:data', (data) =>
+      this.onData(data, () => this.send('acknowledge', data.length)),
     );
     this.task.on('shell:state', (id, state) => this.resolveState(id, state));
-    this.task.on('shell:exit', result => {
+    this.task.on('shell:exit', (result) => {
       this.kill();
       this.onExit(result);
     });
@@ -39,7 +39,7 @@ module.exports = class Shell {
   // Ask what the shell is doing. `shell-state.js` describes the answer, which is
   // null if the shell isn't running.
   getState() {
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       if (!this.task) return resolve(null);
       const id = ++this.lastRequestId;
       this.stateRequests.set(id, resolve);

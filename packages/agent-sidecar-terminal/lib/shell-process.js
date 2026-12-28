@@ -7,7 +7,7 @@ const { getShellState } = require('./shell-state');
 const MAXIMUM_PENDING = 500000;
 const BATCH_INTERVAL = 5;
 
-module.exports = function({ cwd, cols, rows }) {
+module.exports = function ({ cwd, cols, rows }) {
   this.async();
 
   // The window was closed, reloaded or has crashed.
@@ -21,7 +21,7 @@ module.exports = function({ cwd, cols, rows }) {
       cwd: cwd && fs.existsSync(cwd) ? cwd : os.homedir(),
       env: getEnvironment(),
       cols,
-      rows
+      rows,
     });
   } catch (error) {
     emit('shell:exit', { error: error.message });
@@ -38,7 +38,7 @@ module.exports = function({ cwd, cols, rows }) {
     output = '';
   };
 
-  shell.onData(data => {
+  shell.onData((data) => {
     output += data;
     pending += data.length;
     if (pending > MAXIMUM_PENDING) shell.pause();
@@ -50,20 +50,20 @@ module.exports = function({ cwd, cols, rows }) {
   });
 
   const handlers = {
-    write: data => shell.write(data),
+    write: (data) => shell.write(data),
     resize: (cols, rows) => shell.resize(cols, rows),
-    acknowledge: length => {
+    acknowledge: (length) => {
       pending -= length;
       if (pending < MAXIMUM_PENDING / 2) shell.resume();
     },
-    getState: async id => emit('shell:state', id, await getShellState(shell)),
+    getState: async (id) => emit('shell:state', id, await getShellState(shell)),
     signal: (processGroup, signal) => {
       try {
         process.kill(-processGroup, signal);
       } catch (error) {
         // It has ended already.
       }
-    }
+    },
   };
   process.on('message', ({ event, args }) => {
     if (handlers[event]) handlers[event](...args);
@@ -79,13 +79,17 @@ function getShell() {
 function getEnvironment() {
   const env = {};
   for (const [name, value] of Object.entries(process.env)) {
-    if (!/^(ATOM_|ELECTRON_|npm_|NODE_(ENV|PATH)$|INIT_CWD$|userAgent$)/.test(name)) {
+    if (
+      !/^(ATOM_|ELECTRON_|npm_|NODE_(ENV|PATH)$|INIT_CWD$|userAgent$)/.test(
+        name,
+      )
+    ) {
       env[name] = value;
     }
   }
   return {
     ...env,
     COLORTERM: 'truecolor',
-    TERM_PROGRAM: 'Quark'
+    TERM_PROGRAM: 'Quark',
   };
 }

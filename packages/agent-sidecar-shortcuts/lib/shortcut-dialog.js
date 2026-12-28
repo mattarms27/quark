@@ -38,12 +38,12 @@ module.exports = class ShortcutDialog {
       buttons.append(deleteButton);
     }
     const saveButton = buildButton(shortcut ? 'Save' : 'Add', () =>
-      this.save()
+      this.save(),
     );
     saveButton.classList.add('btn-primary');
     buttons.append(
       buildButton('Cancel', () => this.close()),
-      saveButton
+      saveButton,
     );
 
     this.element.append(
@@ -51,10 +51,10 @@ module.exports = class ShortcutDialog {
       buildField('Name', this.nameEditor),
       buildField('Command', this.commandEditor),
       this.error,
-      buttons
+      buttons,
     );
 
-    const handle = callback => event => {
+    const handle = (callback) => (event) => {
       event.stopPropagation();
       callback();
     };
@@ -63,8 +63,8 @@ module.exports = class ShortcutDialog {
         'core:confirm': handle(() => this.save()),
         'core:cancel': handle(() => this.close()),
         'core:focus-next': handle(() => this.moveFocus(1)),
-        'core:focus-previous': handle(() => this.moveFocus(-1))
-      })
+        'core:focus-previous': handle(() => this.moveFocus(-1)),
+      }),
     );
     this.panel = atom.workspace.addModalPanel({ item: this.element });
     this.nameEditor.getElement().focus();
@@ -74,10 +74,10 @@ module.exports = class ShortcutDialog {
   // The browser would skip the text fields, which can't be reached with tab.
   moveFocus(offset) {
     const elements = [
-      ...this.element.querySelectorAll('atom-text-editor, button')
+      ...this.element.querySelectorAll('atom-text-editor, button'),
     ];
-    const index = elements.findIndex(element =>
-      element.contains(document.activeElement)
+    const index = elements.findIndex((element) =>
+      element.contains(document.activeElement),
     );
     elements[(index + offset + elements.length) % elements.length].focus();
   }

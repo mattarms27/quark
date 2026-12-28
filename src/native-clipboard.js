@@ -5,5 +5,5 @@ const { ipcRenderer } = require('electron');
 // main process has an answer.
 module.exports = {
   readText: () => ipcRenderer.sendSync('clipboard:read-text'),
-  writeText: text => ipcRenderer.sendSync('clipboard:write-text', text)
+  writeText: (text) => ipcRenderer.sendSync('clipboard:write-text', text),
 };

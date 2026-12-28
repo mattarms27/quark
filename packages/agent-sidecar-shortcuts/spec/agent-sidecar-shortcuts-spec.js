@@ -5,40 +5,42 @@ const path = require('path');
 describe('Agent sidecar shortcuts', () => {
   let workspaceElement, directory, mainModule, terminal;
 
-  const find = selector => workspaceElement.querySelector(selector);
-  const findAll = selector => [...workspaceElement.querySelectorAll(selector)];
+  const find = (selector) => workspaceElement.querySelector(selector);
+  const findAll = (selector) => [
+    ...workspaceElement.querySelectorAll(selector),
+  ];
   const menuButton = () => find('.agent-sidecar-extra-menu-button');
   const items = () => findAll('.agent-sidecar-menu-item');
-  const lines = item =>
-    [...item.firstElementChild.children].map(line => line.textContent);
+  const lines = (item) =>
+    [...item.firstElementChild.children].map((line) => line.textContent);
   const openMenu = () => {
     menuButton().click();
     return items().map(lines);
   };
   const dialog = () => find('.agent-sidecar-shortcut-dialog');
   const editors = () =>
-    [...dialog().querySelectorAll('atom-text-editor')].map(element =>
-      element.getModel()
+    [...dialog().querySelectorAll('atom-text-editor')].map((element) =>
+      element.getModel(),
     );
   const fill = (name, command) => {
     editors()[0].setText(name);
     editors()[1].setText(command);
   };
-  const button = label =>
+  const button = (label) =>
     [...dialog().querySelectorAll('button')].find(
-      button => button.textContent === label
+      (button) => button.textContent === label,
     );
   const file = () => path.join(directory, '.quark', 'shortcuts.json');
   const read = () => JSON.parse(fs.readFileSync(file(), 'utf8'));
-  const write = content => {
+  const write = (content) => {
     fs.mkdirSync(path.dirname(file()), { recursive: true });
     fs.writeFileSync(
       file(),
-      typeof content === 'string' ? content : JSON.stringify(content)
+      typeof content === 'string' ? content : JSON.stringify(content),
     );
   };
   // Specs replace the timers, but not this.
-  const until = async condition => {
+  const until = async (condition) => {
     for (let frames = 0; !condition(); frames++) {
       if (frames > 300) throw new Error('This took too long');
       await new Promise(requestAnimationFrame);
@@ -49,7 +51,7 @@ describe('Agent sidecar shortcuts', () => {
 
   beforeEach(async () => {
     directory = fs.realpathSync(
-      fs.mkdtempSync(path.join(os.tmpdir(), 'shortcuts-'))
+      fs.mkdtempSync(path.join(os.tmpdir(), 'shortcuts-')),
     );
     atom.project.setPaths([directory]);
     workspaceElement = atom.workspace.getElement();
@@ -57,9 +59,11 @@ describe('Agent sidecar shortcuts', () => {
 
     await atom.packages.activatePackage('agent-sidecar');
     ({ mainModule } = await atom.packages.activatePackage(
-      'agent-sidecar-shortcuts'
+      'agent-sidecar-shortcuts',
     ));
-    terminal = { run: jasmine.createSpy('run').andReturn(Promise.resolve(true)) };
+    terminal = {
+      run: jasmine.createSpy('run').andReturn(Promise.resolve(true)),
+    };
     mainModule.consumeTerminal(terminal);
   });
 
@@ -85,7 +89,7 @@ describe('Agent sidecar shortcuts', () => {
     expect(read()).toEqual({ shortcuts: [DEV] });
     expect(openMenu()).toEqual([
       ['Dev server', 'pnpm dev'],
-      ['Add command shortcut']
+      ['Add command shortcut'],
     ]);
   });
 
@@ -102,7 +106,9 @@ describe('Agent sidecar shortcuts', () => {
     fill('Dev server', ' ');
     button('Add').click();
     expect(dialog().textContent).toContain('needs a command');
-    expect(editors()[1].getElement().contains(document.activeElement)).toBe(true);
+    expect(editors()[1].getElement().contains(document.activeElement)).toBe(
+      true,
+    );
     fill('', 'pnpm dev');
     button('Add').click();
     expect(dialog().textContent).toContain('needs a name');
@@ -110,12 +116,12 @@ describe('Agent sidecar shortcuts', () => {
   });
 
   it('moves between the fields and the buttons with tab', () => {
-    const press = key => {
+    const press = (key) => {
       document.activeElement.dispatchEvent(
         atom.keymaps.constructor.buildKeydownEvent(key.split('-').pop(), {
           shift: key.startsWith('shift-'),
-          target: document.activeElement
-        })
+          target: document.activeElement,
+        }),
       );
       const focused = document.activeElement;
       const editor = focused.closest('atom-text-editor');
@@ -145,7 +151,7 @@ describe('Agent sidecar shortcuts', () => {
     items()[1].click();
     expect(terminal.run).toHaveBeenCalledWith({
       command: 'rm -rf .next',
-      cwd: directory
+      cwd: directory,
     });
   });
 
@@ -155,27 +161,27 @@ describe('Agent sidecar shortcuts', () => {
     openMenu();
     items()[0].click();
     await Promise.resolve().then(() => {});
-    await new Promise(resolve => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
     const [notification] = atom.notifications.getNotifications();
     expect(notification.getMessage()).toContain('Dev server');
     expect(notification.getDetail()).toBe('Too busy.');
   });
 
   describe('editing', () => {
-    const edit = index => {
+    const edit = (index) => {
       openMenu();
       findAll('.agent-sidecar-menu-action')[index].click();
     };
 
     beforeEach(() =>
-      write({ note: 'Hi', shortcuts: [DEV, { ...CLEAN, color: 'red' }] })
+      write({ note: 'Hi', shortcuts: [DEV, { ...CLEAN, color: 'red' }] }),
     );
 
     it('changes the name and the command, and nothing else', () => {
       edit(1);
-      expect(editors().map(editor => editor.getText())).toEqual([
+      expect(editors().map((editor) => editor.getText())).toEqual([
         'Clear cache',
-        'rm -rf .next'
+        'rm -rf .next',
       ]);
       fill('Clear all', 'rm -rf .next dist');
       button('Save').click();
@@ -183,8 +189,8 @@ describe('Agent sidecar shortcuts', () => {
         note: 'Hi',
         shortcuts: [
           DEV,
-          { name: 'Clear all', command: 'rm -rf .next dist', color: 'red' }
-        ]
+          { name: 'Clear all', command: 'rm -rf .next dist', color: 'red' },
+        ],
       });
       expect(terminal.run).not.toHaveBeenCalled();
     });
@@ -212,7 +218,7 @@ describe('Agent sidecar shortcuts', () => {
         '{ "shortcuts": [',
         '[]',
         '{ "shortcuts": [{ "name": "Dev" }] }',
-        '{ "shortcuts": [{ "name": "Dev", "command": "ls\\nrm -rf /" }] }'
+        '{ "shortcuts": [{ "name": "Dev", "command": "ls\\nrm -rf /" }] }',
       ]) {
         write(content);
         const menu = openMenu();
@@ -250,7 +256,7 @@ describe('Agent sidecar shortcuts', () => {
     atom.project.setPaths([directory, other]);
     expect(openMenu()[1]).toEqual([
       'Add command shortcut',
-      `To ${path.basename(directory)}`
+      `To ${path.basename(directory)}`,
     ]);
     menuButton().click();
 

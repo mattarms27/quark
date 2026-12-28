@@ -24,7 +24,7 @@ const CONFUSING = [
   'self',
   'status',
   'stop',
-  'top'
+  'top',
 ];
 
 const windowGlobals = { ...globals.browser, atom: 'readonly' };
@@ -51,7 +51,7 @@ const SHARED = [
   'src/storage-folder.js',
   'src/sucrase.js',
   'src/text-utils.js',
-  'src/typescript.js'
+  'src/typescript.js',
 ];
 
 // Modules that run in a process of their own, see `src/task.js`.
@@ -60,12 +60,12 @@ const TASKS = [
   'src/scan-handler.js',
   'src/task-bootstrap.js',
   'packages/*/lib/*-handler.js',
-  'packages/agent-sidecar-terminal/lib/shell-process.js'
+  'packages/agent-sidecar-terminal/lib/shell-process.js',
 ];
 
 const SPECS = ['spec/**', 'packages/*/spec/**', 'packages/*/test/**'];
 
-const unusedVariables = varsIgnorePattern => [
+const unusedVariables = (varsIgnorePattern) => [
   'error',
   {
     args: 'none',
@@ -73,8 +73,8 @@ const unusedVariables = varsIgnorePattern => [
     ignoreRestSiblings: true,
     // Names of parts that aren't used say what is being skipped.
     destructuredArrayIgnorePattern: '.',
-    varsIgnorePattern
-  }
+    varsIgnorePattern,
+  },
 ];
 
 export default [
@@ -85,8 +85,8 @@ export default [
       'electron/',
       'out/',
       'vendor/',
-      'packages/snippets/lib/snippet-body.js' // generated
-    ]
+      'packages/snippets/lib/snippet-body.js', // generated
+    ],
   },
   js.configs.recommended,
   {
@@ -96,7 +96,7 @@ export default [
       // Some files use `import` and others `require`. This parses both.
       sourceType: 'module',
       parserOptions: { ecmaFeatures: { jsx: true } },
-      globals: globals.node
+      globals: globals.node,
     },
     linterOptions: { reportUnusedDisableDirectives: 'error' },
     rules: {
@@ -107,8 +107,8 @@ export default [
       // These find harmless habits of older code rather than mistakes.
       'no-prototype-builtins': 'off',
       'no-useless-assignment': 'off',
-      'no-useless-escape': 'off'
-    }
+      'no-useless-escape': 'off',
+    },
   },
   {
     ignores: [
@@ -116,13 +116,13 @@ export default [
       'src/main-process/**',
       'spec/main-process/**',
       ...SHARED,
-      ...TASKS
+      ...TASKS,
     ],
-    languageOptions: { globals: windowGlobals }
+    languageOptions: { globals: windowGlobals },
   },
   {
     files: TASKS,
-    languageOptions: { globals: { emit: 'readonly' } }
+    languageOptions: { globals: { emit: 'readonly' } },
   },
   {
     files: SPECS,
@@ -131,24 +131,26 @@ export default [
       globals: {
         ...globals.jasmine,
         advanceClock: 'readonly',
-        waitsForPromise: 'readonly'
-      }
+        waitsForPromise: 'readonly',
+      },
     },
     rules: {
       // Specs get their versions of these from a helper, often all at once.
-      'no-unused-vars': unusedVariables('^(etch|\\$|f*it|beforeEach|afterEach)$'),
+      'no-unused-vars': unusedVariables(
+        '^(etch|\\$|f*it|beforeEach|afterEach)$',
+      ),
       'no-unassigned-vars': 'off',
       'no-restricted-syntax': [
         'error',
         {
           selector: 'CallExpression[callee.name=/^f+(it|describe)$/]',
-          message: 'This would skip all other specs.'
-        }
-      ]
-    }
+          message: 'This would skip all other specs.',
+        },
+      ],
+    },
   },
   {
     files: ['spec/main-process/**'],
-    languageOptions: { globals: globals.mocha }
-  }
+    languageOptions: { globals: globals.mocha },
+  },
 ];

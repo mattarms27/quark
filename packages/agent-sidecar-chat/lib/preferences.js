@@ -9,6 +9,6 @@ exports.get = () => {
   }
 };
 
-exports.set = changes => {
+exports.set = (changes) => {
   localStorage.setItem(KEY, JSON.stringify({ ...exports.get(), ...changes }));
 };

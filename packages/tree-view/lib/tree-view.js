@@ -1841,9 +1841,13 @@ module.exports = class TreeView {
           const result1 = [];
           for (var file of e.dataTransfer.files) {
             if ((process.platform === 'darwin' && e.metaKey) || e.ctrlKey) {
-              result1.push(this.copyEntry(webUtils.getPathForFile(file), newDirectoryPath));
+              result1.push(
+                this.copyEntry(webUtils.getPathForFile(file), newDirectoryPath),
+              );
             } else {
-              if (!this.moveEntry(webUtils.getPathForFile(file), newDirectoryPath)) {
+              if (
+                !this.moveEntry(webUtils.getPathForFile(file), newDirectoryPath)
+              ) {
                 break;
               } else {
                 result1.push(undefined);

@@ -4,7 +4,8 @@
 // and the new text of an edit while it is being written.
 module.exports = function parsePartialStrings(json) {
   const result = {};
-  const pattern = /"((?:[^"\\]|\\.)*)"\s*:\s*(?:"((?:[^"\\]|\\.)*)("?)|(true|false|null|-?[\d.eE+-]+))/gsy;
+  const pattern =
+    /"((?:[^"\\]|\\.)*)"\s*:\s*(?:"((?:[^"\\]|\\.)*)("?)|(true|false|null|-?[\d.eE+-]+))/gsy;
   let position = json.indexOf('{') + 1;
   if (position === 0) return result;
 
@@ -15,8 +16,7 @@ module.exports = function parsePartialStrings(json) {
     // Objects and arrays aren't needed for anything that is shown early.
     if (!match) break;
     const [, key, string, , literal] = match;
-    result[unescape(key)] =
-      string === undefined ? literal : unescape(string);
+    result[unescape(key)] = string === undefined ? literal : unescape(string);
     position = pattern.lastIndex;
   }
   return result;
@@ -24,8 +24,8 @@ module.exports = function parsePartialStrings(json) {
 
 function unescape(string) {
   // An escape sequence can be cut off at the end.
-  const complete = string.replace(/\\(u[\da-fA-F]{0,3})?$/, match =>
-    /^\\$/.test(match) && isEscaped(string) ? match : ''
+  const complete = string.replace(/\\(u[\da-fA-F]{0,3})?$/, (match) =>
+    /^\\$/.test(match) && isEscaped(string) ? match : '',
   );
   try {
     return JSON.parse(`"${complete.replace(/[\n\r\t]/g, ' ')}"`);

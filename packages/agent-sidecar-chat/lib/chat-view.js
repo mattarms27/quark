@@ -19,8 +19,8 @@ const LOCAL_COMMANDS = [
   {
     name: 'settings',
     aliases: ['config', 'permissions', 'effort'],
-    description: 'Change the settings of the chat'
-  }
+    description: 'Change the settings of the chat',
+  },
 ];
 
 module.exports = class ChatView {
@@ -35,13 +35,13 @@ module.exports = class ChatView {
 
     this.log = h('div.agent-chat-log', {
       tabIndex: -1,
-      onClick: event => this.handleClick(event)
+      onClick: (event) => this.handleClick(event),
     });
     this.status = h('div.agent-chat-status', { hidden: true });
     this.folderNotice = h('div.agent-chat-folder-notice', { hidden: true });
     this.composer = new Composer({
       getCommands: () => this.getCommands(),
-      onSubmit: text => this.submit(text)
+      onSubmit: (text) => this.submit(text),
     });
     this.footer = this.buildFooter();
     this.main = h(
@@ -51,14 +51,14 @@ module.exports = class ChatView {
       this.folderNotice,
       this.status,
       this.composer.element,
-      this.footer
+      this.footer,
     );
     this.element = h('div.agent-chat', null, this.main);
 
     this.subscriptions = new CompositeDisposable(
-      atom.project.onDidChangePaths(paths => this.projectDidChange(paths)),
+      atom.project.onDidChangePaths((paths) => this.projectDidChange(paths)),
       atom.commands.add(this.element, {
-        'agent-sidecar-chat:stop': event => {
+        'agent-sidecar-chat:stop': (event) => {
           if (this.session && this.session.state.status === 'working') {
             this.session.interrupt();
           } else {
@@ -66,7 +66,7 @@ module.exports = class ChatView {
           }
         },
         'agent-sidecar-chat:new-chat': () => this.newChat(),
-        'core:copy': event => {
+        'core:copy': (event) => {
           // The text of messages can be selected, unlike that of most panels.
           const selection = window.getSelection().toString();
           if (event.target.closest('atom-text-editor') || !selection) {
@@ -74,8 +74,8 @@ module.exports = class ChatView {
           } else {
             atom.clipboard.write(selection);
           }
-        }
-      })
+        },
+      }),
     );
 
     this.openFolder(state);
@@ -148,13 +148,13 @@ module.exports = class ChatView {
       h(
         'span',
         { title: this.cwd },
-        `This chat still works in ${path.basename(this.cwd)}.`
+        `This chat still works in ${path.basename(this.cwd)}.`,
       ),
       h(
         'button.btn',
         { onClick: () => this.newChat() },
-        `New chat in ${path.basename(folder)}`
-      )
+        `New chat in ${path.basename(folder)}`,
+      ),
     );
   }
 
@@ -165,8 +165,8 @@ module.exports = class ChatView {
       h(
         'button.btn.btn-primary',
         { onClick: () => atom.addProjectFolder() },
-        'Open a folder'
-      )
+        'Open a folder',
+      ),
     );
   }
 
@@ -199,10 +199,10 @@ module.exports = class ChatView {
             this.hideStart();
             this.openSession(null);
             this.focus();
-          }
+          },
         },
-        'Trust this folder'
-      )
+        'Trust this folder',
+      ),
     );
   }
 
@@ -213,17 +213,17 @@ module.exports = class ChatView {
       cwd: this.cwd,
       items: (isSameAgent && state.items) || [],
       sessionId: isSameAgent ? state.sessionId : null,
-      settings: agents.getPreferences(Session)
+      settings: agents.getPreferences(Session),
     });
     this.sessionSubscriptions = new CompositeDisposable(
-      this.session.onDidChangeItem(item => this.itemDidChange(item)),
+      this.session.onDidChangeItem((item) => this.itemDidChange(item)),
       this.session.onDidChangeState(() => this.renderState()),
       this.session.onDidEditFile(async ({ path, item }) => {
         const updated = await this.liveEdits.refresh(path);
         if (!updated && this.session) {
           this.session.updateItem(item, { unsaved: true });
         }
-      })
+      }),
     );
 
     this.itemViews.clear();
@@ -231,7 +231,7 @@ module.exports = class ChatView {
       'div.agent-chat-empty',
       null,
       h('div.agent-chat-empty-title', null, 'What are we working on?'),
-      h('div.agent-chat-path', { title: this.cwd }, path.basename(this.cwd))
+      h('div.agent-chat-path', { title: this.cwd }, path.basename(this.cwd)),
     );
     this.log.replaceChildren(this.empty);
     for (const item of this.session.items) this.itemDidChange(item);
@@ -278,14 +278,14 @@ module.exports = class ChatView {
           ? `${warning.message} It also can't see this chat, so it starts a new one.`
           : warning.message,
         cancelLabel: 'Never mind',
-        onConfirm: change
+        onConfirm: change,
       });
     } else if (hasConversation) {
       this.confirm({
         title: `Start a new chat with ${label}?`,
         message: `${label} can't see what was said in this chat, so it starts from scratch.`,
         confirmLabel: 'Start a new chat',
-        onConfirm: change
+        onConfirm: change,
       });
     } else {
       change();
@@ -296,8 +296,8 @@ module.exports = class ChatView {
     if (!this.session) return false;
     const [, name, argument] = text.match(/^\/(\S+)\s*([^]*)$/) || [];
     const command = LOCAL_COMMANDS.find(
-      command =>
-        command.name === name || (command.aliases || []).includes(name)
+      (command) =>
+        command.name === name || (command.aliases || []).includes(name),
     );
     // The agent takes care of commands with an argument, like `/model opus`.
     if (command && !argument) {
@@ -306,7 +306,7 @@ module.exports = class ChatView {
         context: () => this.openContext(),
         mcp: () => this.openSettings(),
         model: () => this.openModelMenu(),
-        settings: () => this.openSettings()
+        settings: () => this.openSettings(),
       };
       // The composer is cleared first, because this can move the focus.
       setTimeout(actions[command.name]);
@@ -323,11 +323,11 @@ module.exports = class ChatView {
     const { commands } = this.session ? this.session.state : { commands: [] };
     const local = LOCAL_COMMANDS.flatMap(({ name, aliases = [] }) => [
       name,
-      ...aliases
+      ...aliases,
     ]);
     return [
       ...LOCAL_COMMANDS,
-      ...commands.filter(({ name }) => !local.includes(name))
+      ...commands.filter(({ name }) => !local.includes(name)),
     ].sort((a, b) => a.name.localeCompare(b.name));
   }
 
@@ -380,9 +380,11 @@ module.exports = class ChatView {
     // A link to a file, possibly with the number of a line.
     event.preventDefault();
     event.stopPropagation();
-    const [, file, line] = decodeURIComponent(href).match(/^(.*?)(?:[:#]L?(\d+).*)?$/);
+    const [, file, line] = decodeURIComponent(href).match(
+      /^(.*?)(?:[:#]L?(\d+).*)?$/,
+    );
     atom.workspace.open(path.resolve(this.cwd, file), {
-      initialLine: line ? Number(line) - 1 : undefined
+      initialLine: line ? Number(line) - 1 : undefined,
     });
   }
 
@@ -394,13 +396,13 @@ module.exports = class ChatView {
     const menuButton = (name, onClick) =>
       h(`button.agent-chat-menu-button.${name}`, {
         'aria-haspopup': 'menu',
-        onClick
+        onClick,
       });
     this.modelButton = menuButton('model', () => this.openModelMenu());
     this.modeButton = menuButton('mode', () => this.openModeMenu());
     this.contextButton = h('button.agent-chat-menu-button.context', {
       title: 'Context',
-      onClick: () => this.openContext()
+      onClick: () => this.openContext(),
     });
     this.sendButton = h('button.btn.agent-chat-send', {
       onClick: () => {
@@ -409,7 +411,7 @@ module.exports = class ChatView {
         } else {
           this.composer.submit();
         }
-      }
+      },
     });
     return h(
       'div.agent-chat-footer',
@@ -421,14 +423,14 @@ module.exports = class ChatView {
       h('button.agent-chat-icon-button.icon.icon-plus', {
         'aria-label': 'New chat',
         title: 'New chat',
-        onClick: () => this.newChat()
+        onClick: () => this.newChat(),
       }),
       h('button.agent-chat-icon-button.icon.icon-gear', {
         'aria-label': 'Settings',
         title: 'Settings',
-        onClick: () => this.openSettings()
+        onClick: () => this.openSettings(),
       }),
-      this.sendButton
+      this.sendButton,
     );
   }
 
@@ -451,7 +453,7 @@ module.exports = class ChatView {
     const { label: agentLabel } = this.agent;
     setMenuLabel(
       this.modelButton,
-      model && model.value !== 'default' ? model.displayName : agentLabel
+      model && model.value !== 'default' ? model.displayName : agentLabel,
     );
     setMenuLabel(this.modeButton, mode ? mode.label : 'Mode');
     this.modeButton.hidden = state.modes.length === 0;
@@ -486,12 +488,12 @@ module.exports = class ChatView {
           : '';
       this.status.replaceChildren(
         h('span', null, error + hint),
-        h('button.btn', { onClick: () => this.session.start() }, 'Try again')
+        h('button.btn', { onClick: () => this.session.start() }, 'Try again'),
       );
     } else {
       const text = {
         starting: `Starting ${this.agent.label}`,
-        working: activity || 'Working'
+        working: activity || 'Working',
       }[status];
       this.status.textContent = text || '';
     }
@@ -517,7 +519,7 @@ module.exports = class ChatView {
     this.toggleMenu({
       button: this.modelButton,
       align: 'left',
-      items: agents.all().map(agent => {
+      items: agents.all().map((agent) => {
         const isCurrent = agent === this.agent;
         const isInstalled = Boolean(agent.getCommand());
         return {
@@ -535,10 +537,10 @@ module.exports = class ChatView {
             const known = agents.getModels(agent, { cwd: this.cwd });
             return Array.isArray(known)
               ? this.buildModelItems(agent, known)
-              : known.then(models => this.buildModelItems(agent, models));
-          }
+              : known.then((models) => this.buildModelItems(agent, models));
+          },
         };
-      })
+      }),
     });
   }
 
@@ -548,23 +550,23 @@ module.exports = class ChatView {
       agent === this.agent
         ? this.session.state.model
         : agents.getPreferences(agent).model;
-    const build = models =>
+    const build = (models) =>
       models.map(({ value, displayName, description }) => ({
         label: displayName,
         description,
         active: value === current,
-        onSelect: () => this.chooseModel(agent, value)
+        onSelect: () => this.chooseModel(agent, value),
       }));
 
     // Agents that can use many providers have another submenu for each of them.
     const groups = [...new Set(models.map(({ group }) => group))];
     if (groups.length === 1) return build(models);
-    return groups.map(group => {
-      const items = build(models.filter(model => model.group === group));
+    return groups.map((group) => {
+      const items = build(models.filter((model) => model.group === group));
       return {
         label: group,
         active: items.some(({ active }) => active),
-        items
+        items,
       };
     });
   }
@@ -577,8 +579,8 @@ module.exports = class ChatView {
         label,
         description,
         active: value === this.session.state.mode,
-        onSelect: () => this.change('mode', value)
-      }))
+        onSelect: () => this.change('mode', value),
+      })),
     });
   }
 
@@ -591,9 +593,9 @@ module.exports = class ChatView {
           this.closePanel();
           this.stickToEnd = true;
           this.session.compact();
-        }
+        },
       },
-      this.main
+      this.main,
     );
   }
 
@@ -601,7 +603,7 @@ module.exports = class ChatView {
     this.togglePanel(
       SettingsPanel,
       { onChange: (name, value) => this.change(name, value) },
-      this.element
+      this.element,
     );
   }
 
@@ -615,7 +617,7 @@ module.exports = class ChatView {
         this.closePanel();
         this.composer.focus();
       },
-      ...options
+      ...options,
     });
     if (parent === this.main) {
       this.main.insertBefore(this.panel.element, this.composer.element);
@@ -637,6 +639,6 @@ function setMenuLabel(button, label) {
   button.dataset.label = label;
   button.replaceChildren(
     h('span', null, label),
-    h('span.icon.icon-chevron-down')
+    h('span.icon.icon-chevron-down'),
   );
 }

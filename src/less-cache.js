@@ -13,7 +13,7 @@ module.exports = class LessCache {
     this.cacheDir = path.join(process.env.ATOM_HOME, 'compile-cache', 'less');
     this.lessSearchPaths = [
       path.join(resourcePath, 'static', 'variables'),
-      path.join(resourcePath, 'static')
+      path.join(resourcePath, 'static'),
     ];
     this.stats = { hits: 0, misses: 0 };
     this.setImportPaths(importPaths);
@@ -26,7 +26,7 @@ module.exports = class LessCache {
   read(stylesheetPath) {
     return this.cssForFile(
       stylesheetPath,
-      fs.readFileSync(stylesheetPath, 'utf8')
+      fs.readFileSync(stylesheetPath, 'utf8'),
     );
   }
 
@@ -58,12 +58,12 @@ module.exports = class LessCache {
         syncImport: true,
         paths: this.importPaths,
         // Themes were written for Less 2, which evaluated all math.
-        math: 'always'
+        math: 'always',
       },
       (error, output) => {
         if (error) throw error;
         result = output;
-      }
+      },
     );
     return result;
   }
@@ -80,7 +80,7 @@ module.exports = class LessCache {
       const { css, imports } = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
       const isFresh = imports.every(
         ([importPath, importDigest]) =>
-          digest(fs.readFileSync(importPath, 'utf8')) === importDigest
+          digest(fs.readFileSync(importPath, 'utf8')) === importDigest,
       );
       return isFresh ? css : null;
     } catch (error) {
@@ -89,7 +89,7 @@ module.exports = class LessCache {
   }
 
   writeCache(cachePath, css, imports) {
-    const entries = imports.map(importPath => {
+    const entries = imports.map((importPath) => {
       const absolutePath = path.resolve(importPath);
       return [absolutePath, digest(fs.readFileSync(absolutePath, 'utf8'))];
     });
@@ -99,8 +99,5 @@ module.exports = class LessCache {
 };
 
 function digest(content) {
-  return crypto
-    .createHash('sha1')
-    .update(content, 'utf8')
-    .digest('hex');
+  return crypto.createHash('sha1').update(content, 'utf8').digest('hex');
 }

@@ -1,242 +1,242 @@
-const { TextEditor } = require('atom')
-const path = require('path')
-const createDOMPurify = require('dompurify')
-const emoji = require('emoji-images')
-const fs = require('fs-plus')
-let marked = null // Defer until used
-let renderer = null
-let yamlFrontMatter = null
+const { TextEditor } = require('atom');
+const path = require('path');
+const createDOMPurify = require('dompurify');
+const emoji = require('emoji-images');
+const fs = require('fs-plus');
+let marked = null; // Defer until used
+let renderer = null;
+let yamlFrontMatter = null;
 
-const { scopeForFenceName } = require('./extension-helper')
-const { resourcePath } = atom.getLoadSettings()
-const packagePath = path.dirname(__dirname)
+const { scopeForFenceName } = require('./extension-helper');
+const { resourcePath } = atom.getLoadSettings();
+const packagePath = path.dirname(__dirname);
 
 const emojiFolder = path.join(
   path.dirname(require.resolve('emoji-images')),
-  'pngs'
-)
+  'pngs',
+);
 
 exports.toDOMFragment = async function (text, filePath, grammar, callback) {
   if (text == null) {
-    text = ''
+    text = '';
   }
 
-  const domFragment = render(text, filePath)
+  const domFragment = render(text, filePath);
 
-  await highlightCodeBlocks(domFragment, grammar, makeAtomEditorNonInteractive)
+  await highlightCodeBlocks(domFragment, grammar, makeAtomEditorNonInteractive);
 
-  return domFragment
-}
+  return domFragment;
+};
 
 exports.toHTML = async function (text, filePath, grammar) {
   if (text == null) {
-    text = ''
+    text = '';
   }
 
-  const domFragment = render(text, filePath)
-  const div = document.createElement('div')
+  const domFragment = render(text, filePath);
+  const div = document.createElement('div');
 
-  div.appendChild(domFragment)
-  document.body.appendChild(div)
+  div.appendChild(domFragment);
+  document.body.appendChild(div);
 
-  await highlightCodeBlocks(div, grammar, convertAtomEditorToStandardElement)
+  await highlightCodeBlocks(div, grammar, convertAtomEditorToStandardElement);
 
-  const result = div.innerHTML
-  div.remove()
+  const result = div.innerHTML;
+  div.remove();
 
-  return result
-}
+  return result;
+};
 
 var render = function (text, filePath) {
   if (marked == null || yamlFrontMatter == null) {
-    marked = require('marked').marked
-    yamlFrontMatter = require('yaml-front-matter')
+    marked = require('marked').marked;
+    yamlFrontMatter = require('yaml-front-matter');
 
-    renderer = new marked.Renderer()
+    renderer = new marked.Renderer();
     renderer.listitem = function (item) {
-      const html = marked.Renderer.prototype.listitem.call(this, item)
+      const html = marked.Renderer.prototype.listitem.call(this, item);
       return item.task
         ? html.replace('<li>', '<li class="task-list-item">')
-        : html
-    }
+        : html;
+    };
     renderer.heading = function ({ tokens, depth, text }) {
       const id = text
         .toLowerCase()
         .trim()
         .replace(/[^\p{L}\p{N}\s_-]/gu, '')
-        .replace(/\s/g, '-')
-      const contents = this.parser.parseInline(tokens)
-      return `<h${depth} id="${id}">${contents}</h${depth}>\n`
-    }
+        .replace(/\s/g, '-');
+      const contents = this.parser.parseInline(tokens);
+      return `<h${depth} id="${id}">${contents}</h${depth}>\n`;
+    };
   }
 
-  const { __content, ...vars } = yamlFrontMatter.loadFront(text)
+  const { __content, ...vars } = yamlFrontMatter.loadFront(text);
 
   let html = marked.parse(renderYamlTable(vars) + __content, {
     breaks: atom.config.get('markdown-preview.breakOnSingleNewline'),
-    renderer
-  })
+    renderer,
+  });
 
   html = createDOMPurify().sanitize(emoji(html, emojiFolder, 20), {
     ALLOW_UNKNOWN_PROTOCOLS: atom.config.get(
-      'markdown-preview.allowUnsafeProtocols'
-    )
-  })
+      'markdown-preview.allowUnsafeProtocols',
+    ),
+  });
 
-  const template = document.createElement('template')
-  template.innerHTML = html.trim()
-  const fragment = template.content.cloneNode(true)
+  const template = document.createElement('template');
+  template.innerHTML = html.trim();
+  const fragment = template.content.cloneNode(true);
 
   // emoji-images is too aggressive, so replace images in monospace tags with the actual emoji text.
   for (const image of fragment.querySelectorAll('pre img, code img')) {
-    image.replaceWith(image.title)
+    image.replaceWith(image.title);
   }
 
-  resolveImagePaths(fragment, filePath)
+  resolveImagePaths(fragment, filePath);
 
-  return fragment
-}
+  return fragment;
+};
 
-function renderYamlTable (variables) {
-  const entries = Object.entries(variables)
+function renderYamlTable(variables) {
+  const entries = Object.entries(variables);
 
   if (!entries.length) {
-    return ''
+    return '';
   }
 
   const markdownRows = [
-    entries.map(entry => entry[0]),
-    entries.map(entry => '--'),
-    entries.map(entry => entry[1])
-  ]
+    entries.map((entry) => entry[0]),
+    entries.map((entry) => '--'),
+    entries.map((entry) => entry[1]),
+  ];
 
   return (
-    markdownRows.map(row => '| ' + row.join(' | ') + ' |').join('\n') + '\n'
-  )
+    markdownRows.map((row) => '| ' + row.join(' | ') + ' |').join('\n') + '\n'
+  );
 }
 
 var resolveImagePaths = function (element, filePath) {
-  const [rootDirectory] = atom.project.relativizePath(filePath)
+  const [rootDirectory] = atom.project.relativizePath(filePath);
 
-  const result = []
+  const result = [];
   for (const img of element.querySelectorAll('img')) {
     // We use the raw attribute instead of the .src property because the value
     // of the property seems to be transformed in some cases.
-    let src
+    let src;
 
     if ((src = img.getAttribute('src'))) {
       if (src.match(/^(https?|atom):\/\//)) {
-        continue
+        continue;
       }
       if (src.startsWith(process.resourcesPath)) {
-        continue
+        continue;
       }
       if (src.startsWith(resourcePath)) {
-        continue
+        continue;
       }
       if (src.startsWith(packagePath)) {
-        continue
+        continue;
       }
 
       if (src[0] === '/') {
         if (!fs.isFileSync(src)) {
           if (rootDirectory) {
-            result.push((img.src = path.join(rootDirectory, src.substring(1))))
+            result.push((img.src = path.join(rootDirectory, src.substring(1))));
           } else {
-            result.push(undefined)
+            result.push(undefined);
           }
         } else {
-          result.push(undefined)
+          result.push(undefined);
         }
       } else {
-        result.push((img.src = path.resolve(path.dirname(filePath), src)))
+        result.push((img.src = path.resolve(path.dirname(filePath), src)));
       }
     } else {
-      result.push(undefined)
+      result.push(undefined);
     }
   }
 
-  return result
-}
+  return result;
+};
 
 var highlightCodeBlocks = function (domFragment, grammar, editorCallback) {
-  let defaultLanguage, fontFamily
+  let defaultLanguage, fontFamily;
   if (
     (grammar != null ? grammar.scopeName : undefined) === 'source.litcoffee'
   ) {
-    defaultLanguage = 'coffee'
+    defaultLanguage = 'coffee';
   } else {
-    defaultLanguage = 'text'
+    defaultLanguage = 'text';
   }
 
   if ((fontFamily = atom.config.get('editor.fontFamily'))) {
     for (const codeElement of domFragment.querySelectorAll('code')) {
-      codeElement.style.fontFamily = fontFamily
+      codeElement.style.fontFamily = fontFamily;
     }
   }
 
-  const promises = []
+  const promises = [];
   for (const preElement of domFragment.querySelectorAll('pre')) {
     const codeBlock =
       preElement.firstElementChild != null
         ? preElement.firstElementChild
-        : preElement
-    const className = codeBlock.getAttribute('class')
+        : preElement;
+    const className = codeBlock.getAttribute('class');
     const fenceName =
-      className != null ? className.replace(/^language-/, '') : defaultLanguage
+      className != null ? className.replace(/^language-/, '') : defaultLanguage;
 
     const editor = new TextEditor({
       readonly: true,
-      keyboardInputEnabled: false
-    })
-    const editorElement = editor.getElement()
+      keyboardInputEnabled: false,
+    });
+    const editorElement = editor.getElement();
 
-    preElement.classList.add('editor-colors', `lang-${fenceName}`)
-    editorElement.setUpdatedSynchronously(true)
-    preElement.innerHTML = ''
-    preElement.parentNode.insertBefore(editorElement, preElement)
-    editor.setText(codeBlock.textContent.replace(/\r?\n$/, ''))
-    atom.grammars.assignLanguageMode(editor, scopeForFenceName(fenceName))
-    editor.setVisible(true)
+    preElement.classList.add('editor-colors', `lang-${fenceName}`);
+    editorElement.setUpdatedSynchronously(true);
+    preElement.innerHTML = '';
+    preElement.parentNode.insertBefore(editorElement, preElement);
+    editor.setText(codeBlock.textContent.replace(/\r?\n$/, ''));
+    atom.grammars.assignLanguageMode(editor, scopeForFenceName(fenceName));
+    editor.setVisible(true);
 
-    promises.push(editorCallback(editorElement, preElement))
+    promises.push(editorCallback(editorElement, preElement));
   }
-  return Promise.all(promises)
-}
+  return Promise.all(promises);
+};
 
 var makeAtomEditorNonInteractive = function (editorElement, preElement) {
-  preElement.remove()
-  editorElement.setAttributeNode(document.createAttribute('gutter-hidden')) // Hide gutter
-  editorElement.removeAttribute('tabindex') // Make read-only
+  preElement.remove();
+  editorElement.setAttributeNode(document.createAttribute('gutter-hidden')); // Hide gutter
+  editorElement.removeAttribute('tabindex'); // Make read-only
 
   // Remove line decorations from code blocks.
   for (const cursorLineDecoration of editorElement.getModel()
     .cursorLineDecorations) {
-    cursorLineDecoration.destroy()
+    cursorLineDecoration.destroy();
   }
-}
+};
 
 var convertAtomEditorToStandardElement = (editorElement, preElement) => {
   return new Promise(function (resolve) {
-    const editor = editorElement.getModel()
+    const editor = editorElement.getModel();
     const done = () =>
       editor.component.getNextUpdatePromise().then(function () {
         for (const line of editorElement.querySelectorAll(
-          '.line:not(.dummy)'
+          '.line:not(.dummy)',
         )) {
-          const line2 = document.createElement('div')
-          line2.className = 'line'
-          line2.innerHTML = line.firstChild.innerHTML
-          preElement.appendChild(line2)
+          const line2 = document.createElement('div');
+          line2.className = 'line';
+          line2.innerHTML = line.firstChild.innerHTML;
+          preElement.appendChild(line2);
         }
-        editorElement.remove()
-        resolve()
-      })
-    const languageMode = editor.getBuffer().getLanguageMode()
+        editorElement.remove();
+        resolve();
+      });
+    const languageMode = editor.getBuffer().getLanguageMode();
     if (languageMode.fullyTokenized || languageMode.tree) {
-      done()
+      done();
     } else {
-      editor.onDidTokenize(done)
+      editor.onDidTokenize(done);
     }
-  })
-}
+  });
+};

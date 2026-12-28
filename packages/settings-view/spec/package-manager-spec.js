@@ -112,7 +112,9 @@ describe('PackageManager', () => {
     });
 
     it('reports a failure', () => {
-      spyOn(shell, 'trashItem').andReturn(Promise.reject(new Error('no trash')));
+      spyOn(shell, 'trashItem').andReturn(
+        Promise.reject(new Error('no trash')),
+      );
       waitsForPromise({ shouldReject: true }, () =>
         packageManager.uninstall({ name: 'some-package' }),
       );

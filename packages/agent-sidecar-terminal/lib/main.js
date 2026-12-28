@@ -7,8 +7,8 @@ module.exports = {
     this.subscriptions = new CompositeDisposable(
       atom.styles.addStyleSheet(
         fs.readFileSync(require.resolve('@xterm/xterm/css/xterm.css'), 'utf8'),
-        { sourcePath: 'agent-sidecar-terminal-xterm', priority: -1 }
-      )
+        { sourcePath: 'agent-sidecar-terminal-xterm', priority: -1 },
+      ),
     );
   },
 
@@ -26,14 +26,14 @@ module.exports = {
       createView: ({ endSession }) => {
         this.view = new TerminalView({
           endSession,
-          confirm: options => {
+          confirm: (options) => {
             // It may have been closed since, or be behind another tool.
             tool.open();
             sidecar.confirm(options);
-          }
+          },
         });
         return this.view;
-      }
+      },
     });
     this.openTerminal = () => {
       // Start over if only the message why the last shell ended is left.
@@ -64,7 +64,7 @@ module.exports = {
       run: async ({ command, cwd }) => {
         if (!this.openTerminal) return false;
         return this.openTerminal().run({ command, cwd });
-      }
+      },
     };
-  }
+  },
 };

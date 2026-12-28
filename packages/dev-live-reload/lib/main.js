@@ -6,7 +6,7 @@ module.exports = {
       this.startWatching();
     } else {
       this.activatedDisposable = atom.packages.onDidActivateInitialPackages(
-        () => this.startWatching()
+        () => this.startWatching(),
       );
     }
   },
@@ -23,8 +23,8 @@ module.exports = {
     this.commandDisposable = atom.commands.add(
       'atom-workspace',
       'dev-live-reload:reload-all',
-      () => this.uiWatcher.reloadAll()
+      () => this.uiWatcher.reloadAll(),
     );
     if (this.activatedDisposable) this.activatedDisposable.dispose();
-  }
+  },
 };

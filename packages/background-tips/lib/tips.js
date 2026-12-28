@@ -6,5 +6,5 @@ module.exports = [
   'You can focus the Tree View with {tree-view:toggle-focus}',
   'You can split a pane with {pane:split-right-and-copy-active-item}',
   'You can jump to a method in the editor using {symbols-view:toggle-file-symbols}',
-  'You can turn packages on and off and change the theme in the Settings View {settings-view:open}'
-]
+  'You can turn packages on and off and change the theme in the Settings View {settings-view:open}',
+];

@@ -15,7 +15,7 @@ exports.getQuestions = ({ properties = {} } = {}) =>
         question: schema.description || schema.title || key,
         multiSelect: schema.type === 'array',
         options: getOptions(items),
-        customKey: properties[`${key}_custom`] ? `${key}_custom` : null
+        customKey: properties[`${key}_custom`] ? `${key}_custom` : null,
       };
     });
 
@@ -24,7 +24,7 @@ exports.getContent = (questions, answers) => {
   questions.forEach(({ key, type, options, customKey, multiSelect }, index) => {
     const { selected, other } = answers[index];
     const values = selected.map(
-      label => options.find(option => option.label === label).value
+      (label) => options.find((option) => option.label === label).value,
     );
     if (multiSelect) {
       content[key] = other && !customKey ? [...values, other] : values;
@@ -42,14 +42,14 @@ function getOptions({ type, oneOf, anyOf, enum: values }) {
   if (type === 'boolean') {
     return [
       { label: 'Yes', value: true },
-      { label: 'No', value: false }
+      { label: 'No', value: false },
     ];
   }
-  if (values) return values.map(value => ({ label: String(value), value }));
-  return (oneOf || anyOf || []).map(option => ({
+  if (values) return values.map((value) => ({ label: String(value), value }));
+  return (oneOf || anyOf || []).map((option) => ({
     label: option.title || String(option.const),
     description: option.description,
-    value: option.const
+    value: option.const,
   }));
 }
 

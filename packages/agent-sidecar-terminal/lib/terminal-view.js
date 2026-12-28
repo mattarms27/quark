@@ -9,11 +9,11 @@ const COLORS = [
   'foreground',
   'cursor',
   'selection-background',
-  ...['', 'bright-'].flatMap(prefix =>
+  ...['', 'bright-'].flatMap((prefix) =>
     ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'].map(
-      color => prefix + color
-    )
-  )
+      (color) => prefix + color,
+    ),
+  ),
 ];
 
 const MAXIMUM_NAME_LENGTH = 60;
@@ -33,7 +33,7 @@ module.exports = class TerminalView {
       fontSize: atom.config.get('editor.fontSize'),
       // Keep text readable that uses a color close to the theme's background.
       minimumContrastRatio: 3,
-      scrollback: 10000
+      scrollback: 10000,
     });
     this.fitAddon = new FitAddon();
     this.terminal.loadAddon(this.fitAddon);
@@ -41,7 +41,7 @@ module.exports = class TerminalView {
     // Nothing can be measured before the element is in the document. The observer
     // is called as soon as it is, and whenever it's resized or shown again.
     this.resizeObserver = new ResizeObserver(() =>
-      requestAnimationFrame(() => this.layout())
+      requestAnimationFrame(() => this.layout()),
     );
     this.resizeObserver.observe(this.screen);
 
@@ -51,16 +51,20 @@ module.exports = class TerminalView {
       onExit: ({ exitCode, error }) => {
         this.hasEnded = true;
         if (error) {
-          this.terminal.write(`\r\nThe shell could not be started: ${error}\r\n`);
+          this.terminal.write(
+            `\r\nThe shell could not be started: ${error}\r\n`,
+          );
         } else if (exitCode !== 0 && !this.usedByUser) {
           // Closing would hide why it failed.
-          this.terminal.write(`\r\nThe shell exited with code ${exitCode}.\r\n`);
+          this.terminal.write(
+            `\r\nThe shell exited with code ${exitCode}.\r\n`,
+          );
         } else {
           endSession();
         }
-      }
+      },
     });
-    this.terminal.onData(data => {
+    this.terminal.onData((data) => {
       this.usedByUser = true;
       // Something else than the last command is running from now on.
       if (data.includes('\r')) this.lastCommand = null;
@@ -68,7 +72,7 @@ module.exports = class TerminalView {
     });
     // Anything typed while a command is being entered would end up in the middle of
     // it. Ctrl-C stops that, as always.
-    this.terminal.attachCustomKeyEventHandler(event => {
+    this.terminal.attachCustomKeyEventHandler((event) => {
       if (!this.isTypingCommand() || event.metaKey) return true;
       if (event.ctrlKey && event.key.toLowerCase() === 'c') {
         this.runner.cancel();
@@ -79,7 +83,7 @@ module.exports = class TerminalView {
     });
     this.terminal.onResize(({ cols, rows }) => this.shell.resize(cols, rows));
 
-    const handle = callback => event => {
+    const handle = (callback) => (event) => {
       event.stopPropagation();
       callback();
     };
@@ -92,7 +96,7 @@ module.exports = class TerminalView {
           }
         }),
         'core:select-all': handle(() => this.terminal.selectAll()),
-        'agent-sidecar-terminal:clear': handle(() => this.terminal.clear())
+        'agent-sidecar-terminal:clear': handle(() => this.terminal.clear()),
       }),
       atom.config.onDidChange('editor.fontFamily', ({ newValue }) => {
         this.terminal.options.fontFamily = newValue;
@@ -107,8 +111,8 @@ module.exports = class TerminalView {
       atom.themes.onDidChangeActiveThemes(() =>
         queueMicrotask(() => {
           if (!this.destroyed) this.updateColors();
-        })
-      )
+        }),
+      ),
     );
   }
 
@@ -155,7 +159,7 @@ module.exports = class TerminalView {
       command,
       cwd,
       isUsed: this.usedByUser,
-      confirmStop: program => this.confirmStop(this.lastCommand || program)
+      confirmStop: (program) => this.confirmStop(this.lastCommand || program),
     });
     this.runner = runner;
     try {
@@ -179,7 +183,7 @@ module.exports = class TerminalView {
       running.length > MAXIMUM_NAME_LENGTH
         ? `${running.slice(0, MAXIMUM_NAME_LENGTH)}…`
         : running;
-    return new Promise(resolve =>
+    return new Promise((resolve) =>
       this.confirm({
         title: 'Stop what is running?',
         message: `“${name}” is still running in the terminal. It has to be stopped before another command can run.`,
@@ -188,8 +192,8 @@ module.exports = class TerminalView {
           this.focus();
           resolve(true);
         },
-        onCancel: () => resolve(false)
-      })
+        onCancel: () => resolve(false),
+      }),
     );
   }
 
@@ -215,7 +219,7 @@ module.exports = class TerminalView {
 function getWorkingDirectory() {
   const editor = atom.workspace.getActiveTextEditor();
   const [projectPath] = atom.project.relativizePath(
-    (editor && editor.getPath()) || ''
+    (editor && editor.getPath()) || '',
   );
   return projectPath || atom.project.getPaths()[0] || null;
 }

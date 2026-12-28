@@ -319,7 +319,6 @@ describe('SettingsView', function () {
             }),
           );
         }));
-
     });
 
     describe('when atom.workspace.open() is used with a config URI', function () {
@@ -559,9 +558,11 @@ describe('SettingsView', function () {
             name: 'Keybindings',
             options: { uri: 'atom://config/keybindings/something' },
           });
-          return expect(KeybindingsPanel.prototype.beforeShow).toHaveBeenCalledWith(
-            { uri: 'atom://config/keybindings/something' },
-          );
+          return expect(
+            KeybindingsPanel.prototype.beforeShow,
+          ).toHaveBeenCalledWith({
+            uri: 'atom://config/keybindings/something',
+          });
         });
       });
 
@@ -594,9 +595,11 @@ describe('SettingsView', function () {
             name: 'Keybindings',
             options: { uri: 'atom://config/keybindings/something' },
           });
-          return expect(KeybindingsPanel.prototype.beforeShow).toHaveBeenCalledWith(
-            { uri: 'atom://config/keybindings/something' },
-          );
+          return expect(
+            KeybindingsPanel.prototype.beforeShow,
+          ).toHaveBeenCalledWith({
+            uri: 'atom://config/keybindings/something',
+          });
         });
       });
     });

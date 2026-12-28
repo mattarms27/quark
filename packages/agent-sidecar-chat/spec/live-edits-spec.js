@@ -11,7 +11,7 @@ describe('LiveEdits', () => {
   const newText = 'one\nzwei\nand something new\nthree\nfive\nsix 😀\r\n';
 
   // Change the file and wait until the editor has begun to show it.
-  const change = async text => {
+  const change = async (text) => {
     fs.writeFileSync(file, text);
     return liveEdits.refresh(file);
   };
@@ -22,12 +22,14 @@ describe('LiveEdits', () => {
     // The window that runs the specs is not visible.
     Object.defineProperty(document, 'hidden', {
       configurable: true,
-      value: false
+      value: false,
     });
     atom.config.set('agent-sidecar-chat.animateEdits', true);
     atom.config.set('agent-sidecar-chat.followEdits', true);
 
-    directory = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'edits-')));
+    directory = fs.realpathSync(
+      fs.mkdtempSync(path.join(os.tmpdir(), 'edits-')),
+    );
     file = path.join(directory, 'file.txt');
     fs.writeFileSync(file, oldText);
     jasmine.attachToDOM(atom.workspace.getElement());
@@ -69,7 +71,10 @@ describe('LiveEdits', () => {
   });
 
   it('shows many separate changes in the right places', async () => {
-    const lines = Array.from({ length: 200 }, (_, i) => `line ${i} of the file`);
+    const lines = Array.from(
+      { length: 200 },
+      (_, i) => `line ${i} of the file`,
+    );
     await change(lines.join('\n'));
     liveEdits.complete(buffer);
     const changed = lines.flatMap((line, i) => {
@@ -156,6 +161,8 @@ describe('LiveEdits', () => {
   });
 
   it('does not touch files that are not open', async () => {
-    expect(await liveEdits.refresh(path.join(directory, 'other.txt'))).toBe(true);
+    expect(await liveEdits.refresh(path.join(directory, 'other.txt'))).toBe(
+      true,
+    );
   });
 });

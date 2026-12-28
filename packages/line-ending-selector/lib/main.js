@@ -11,7 +11,7 @@ const LineEndingRegExp = /\r\n|\n/g;
 // the following regular expression is executed natively via the `substring` package,
 // where `\A` corresponds to the beginning of the string.
 // More info: https://github.com/atom/line-ending-selector/pull/56
- 
+
 const LFRegExp = /(\A|[^\r])\n/g;
 const CRLFRegExp = /\r\n/g;
 
@@ -30,7 +30,7 @@ export function activate() {
           // make a Selector object
           selector = new Selector([
             { name: 'LF', value: '\n' },
-            { name: 'CRLF', value: '\r\n' }
+            { name: 'CRLF', value: '\r\n' },
           ]);
           // Add disposable for selector
           selectorDisposable = new Disposable(() => selector.dispose());
@@ -40,16 +40,16 @@ export function activate() {
         selector.show();
       },
 
-      'line-ending-selector:convert-to-LF': event => {
+      'line-ending-selector:convert-to-LF': (event) => {
         const editorElement = event.target.closest('atom-text-editor');
         setLineEnding(editorElement.getModel(), '\n');
       },
 
-      'line-ending-selector:convert-to-CRLF': event => {
+      'line-ending-selector:convert-to-CRLF': (event) => {
         const editorElement = event.target.closest('atom-text-editor');
         setLineEnding(editorElement.getModel(), '\r\n');
-      }
-    })
+      },
+    }),
   );
 }
 
@@ -62,8 +62,8 @@ export function consumeStatusBar(statusBar) {
   let currentBufferDisposable = null;
   let tooltipDisposable = null;
 
-  const updateTile = _.debounce(buffer => {
-    getLineEndings(buffer).then(lineEndings => {
+  const updateTile = _.debounce((buffer) => {
+    getLineEndings(buffer).then((lineEndings) => {
       if (lineEndings.size === 0) {
         let defaultLineEnding = getDefaultLineEnding();
         buffer.setPreferredLineEnding(defaultLineEnding);
@@ -74,7 +74,7 @@ export function consumeStatusBar(statusBar) {
   }, 0);
 
   disposables.add(
-    atom.workspace.observeActiveTextEditor(editor => {
+    atom.workspace.observeActiveTextEditor((editor) => {
       if (currentBufferDisposable) currentBufferDisposable.dispose();
 
       if (editor && editor.getBuffer) {
@@ -105,23 +105,23 @@ export function consumeStatusBar(statusBar) {
       tooltipDisposable = atom.tooltips.add(statusBarItem.element, {
         title() {
           return `File uses ${statusBarItem.description()} line endings`;
-        }
+        },
       });
       disposables.add(tooltipDisposable);
-    })
+    }),
   );
 
   disposables.add(
     new Disposable(() => {
       if (currentBufferDisposable) currentBufferDisposable.dispose();
-    })
+    }),
   );
 
   statusBarItem.onClick(() => {
     const editor = atom.workspace.getActiveTextEditor();
     atom.commands.dispatch(
       atom.views.getView(editor),
-      'line-ending-selector:show'
+      'line-ending-selector:show',
     );
   });
 
@@ -149,10 +149,10 @@ function getLineEndings(buffer) {
         if (hasLF) result.add('\n');
         if (hasCRLF) result.add('\r\n');
         return result;
-      }
+      },
     );
   } else {
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       const result = new Set();
       for (let i = 0; i < buffer.getLineCount() - 1; i++) {
         result.add(buffer.lineEndingForRow(i));

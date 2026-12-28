@@ -12,13 +12,13 @@ const PREFIXES = [
   '"use babel"',
   "'use babel'",
   '/* @flow */',
-  '// @flow'
+  '// @flow',
 ];
 
-exports.shouldCompile = sourceCode =>
-  PREFIXES.some(prefix => sourceCode.startsWith(prefix));
+exports.shouldCompile = (sourceCode) =>
+  PREFIXES.some((prefix) => sourceCode.startsWith(prefix));
 
-exports.getCachePath = sourceCode =>
+exports.getCachePath = (sourceCode) =>
   sucrase.getCachePath('js', TRANSFORMS, sourceCode);
 
 exports.compile = (sourceCode, filePath) =>

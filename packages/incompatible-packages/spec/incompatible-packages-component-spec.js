@@ -15,8 +15,8 @@ describe('IncompatiblePackagesComponent', () => {
         isCompatible() {
           return false;
         },
-        rebuild: function() {
-          return new Promise(resolve => (this.resolveRebuild = resolve));
+        rebuild: function () {
+          return new Promise((resolve) => (this.resolveRebuild = resolve));
         },
         getBuildFailureOutput() {
           return null;
@@ -24,12 +24,12 @@ describe('IncompatiblePackagesComponent', () => {
         path: '/Users/joe/.atom/packages/incompatible-1',
         metadata: {
           repository: 'https://github.com/atom/incompatible-1',
-          version: '1.0.0'
+          version: '1.0.0',
         },
         incompatibleModules: [
           { name: 'x', version: '1.0.0', error: 'Expected version X, got Y' },
-          { name: 'y', version: '1.0.0', error: 'Expected version X, got Z' }
-        ]
+          { name: 'y', version: '1.0.0', error: 'Expected version X, got Z' },
+        ],
       },
       {
         name: 'incompatible-2',
@@ -37,7 +37,7 @@ describe('IncompatiblePackagesComponent', () => {
           return false;
         },
         rebuild() {
-          return new Promise(resolve => (this.resolveRebuild = resolve));
+          return new Promise((resolve) => (this.resolveRebuild = resolve));
         },
         getBuildFailureOutput() {
           return null;
@@ -45,11 +45,11 @@ describe('IncompatiblePackagesComponent', () => {
         path: '/Users/joe/.atom/packages/incompatible-2',
         metadata: {
           repository: 'https://github.com/atom/incompatible-2',
-          version: '1.0.0'
+          version: '1.0.0',
         },
         incompatibleModules: [
-          { name: 'z', version: '1.0.0', error: 'Expected version X, got Y' }
-        ]
+          { name: 'z', version: '1.0.0', error: 'Expected version X, got Y' },
+        ],
       },
       {
         name: 'compatible',
@@ -65,10 +65,10 @@ describe('IncompatiblePackagesComponent', () => {
         path: '/Users/joe/.atom/packages/b',
         metadata: {
           repository: 'https://github.com/atom/b',
-          version: '1.0.0'
+          version: '1.0.0',
         },
-        incompatibleModules: []
-      }
+        incompatibleModules: [],
+      },
     ];
   });
 
@@ -77,18 +77,18 @@ describe('IncompatiblePackagesComponent', () => {
       waitsForPromise(async () => {
         let component = new IncompatiblePackagesComponent({
           getActivePackages: () => [],
-          getLoadedPackages: () => packages
+          getLoadedPackages: () => packages,
         });
         let { element } = component;
 
         expect(
-          element.querySelectorAll('.incompatible-package').length
+          element.querySelectorAll('.incompatible-package').length,
         ).toEqual(0);
 
         await etchScheduler.getNextUpdatePromise();
 
         expect(
-          element.querySelectorAll('.incompatible-package').length
+          element.querySelectorAll('.incompatible-package').length,
         ).toBeGreaterThan(0);
       });
     });
@@ -102,14 +102,14 @@ describe('IncompatiblePackagesComponent', () => {
 
         let component = new IncompatiblePackagesComponent({
           getActivePackages: () => compatiblePackages,
-          getLoadedPackages: () => compatiblePackages
+          getLoadedPackages: () => compatiblePackages,
         });
         let { element } = component;
 
         await etchScheduler.getNextUpdatePromise();
 
         expect(element.querySelectorAll('.incompatible-package').length).toBe(
-          0
+          0,
         );
         expect(element.querySelector('button')).toBeNull();
       });
@@ -119,26 +119,26 @@ describe('IncompatiblePackagesComponent', () => {
   describe('when some packages previously failed to rebuild', () => {
     it('renders them with failed build status and error output', () => {
       waitsForPromise(async () => {
-        packages[1].getBuildFailureOutput = function() {
+        packages[1].getBuildFailureOutput = function () {
           return 'The build failed';
         };
 
         let component = new IncompatiblePackagesComponent({
           getActivePackages: () => packages,
-          getLoadedPackages: () => packages
+          getLoadedPackages: () => packages,
         });
         let { element } = component;
 
         await etchScheduler.getNextUpdatePromise();
         let packageElement = element.querySelector(
-          '.incompatible-package:nth-child(2)'
+          '.incompatible-package:nth-child(2)',
         );
 
         expect(packageElement.querySelector('.badge').textContent).toBe(
-          'Rebuild Failed'
+          'Rebuild Failed',
         );
         expect(packageElement.querySelector('pre').textContent).toBe(
-          'The build failed'
+          'The build failed',
         );
       });
     });
@@ -149,14 +149,14 @@ describe('IncompatiblePackagesComponent', () => {
       waitsForPromise(async () => {
         let component = new IncompatiblePackagesComponent({
           getActivePackages: () => packages,
-          getLoadedPackages: () => packages
+          getLoadedPackages: () => packages,
         });
         let { element } = component;
 
         await etchScheduler.getNextUpdatePromise();
 
         expect(
-          element.querySelectorAll('.incompatible-package').length
+          element.querySelectorAll('.incompatible-package').length,
         ).toEqual(2);
         expect(element.querySelector('button')).not.toBeNull();
       });
@@ -167,7 +167,7 @@ describe('IncompatiblePackagesComponent', () => {
         waitsForPromise(async () => {
           let component = new IncompatiblePackagesComponent({
             getActivePackages: () => packages,
-            getLoadedPackages: () => packages
+            getLoadedPackages: () => packages,
           });
           let { element } = component;
           jasmine.attachToDOM(element);
@@ -175,7 +175,7 @@ describe('IncompatiblePackagesComponent', () => {
           await etchScheduler.getNextUpdatePromise();
 
           component.refs.rebuildButton.dispatchEvent(
-            new CustomEvent('click', { bubbles: true })
+            new CustomEvent('click', { bubbles: true }),
           );
           await etchScheduler.getNextUpdatePromise(); // view update
 
@@ -185,10 +185,10 @@ describe('IncompatiblePackagesComponent', () => {
 
           expect(
             element.querySelector('.incompatible-package:nth-child(1) .badge')
-              .textContent
+              .textContent,
           ).toBe('Rebuilding');
           expect(
-            element.querySelector('.incompatible-package:nth-child(2) .badge')
+            element.querySelector('.incompatible-package:nth-child(2) .badge'),
           ).toBeNull();
 
           packages[0].resolveRebuild({ code: 0 }); // simulate rebuild success
@@ -198,30 +198,30 @@ describe('IncompatiblePackagesComponent', () => {
 
           expect(
             element.querySelector('.incompatible-package:nth-child(1) .badge')
-              .textContent
+              .textContent,
           ).toBe('Rebuild Succeeded');
           expect(
             element.querySelector('.incompatible-package:nth-child(2) .badge')
-              .textContent
+              .textContent,
           ).toBe('Rebuilding');
 
           packages[1].resolveRebuild({
             code: 12,
-            stderr: 'This is an error from the test!'
+            stderr: 'This is an error from the test!',
           }); // simulate rebuild failure
           await etchScheduler.getNextUpdatePromise(); // view update
 
           expect(
             element.querySelector('.incompatible-package:nth-child(1) .badge')
-              .textContent
+              .textContent,
           ).toBe('Rebuild Succeeded');
           expect(
             element.querySelector('.incompatible-package:nth-child(2) .badge')
-              .textContent
+              .textContent,
           ).toBe('Rebuild Failed');
           expect(
             element.querySelector('.incompatible-package:nth-child(2) pre')
-              .textContent
+              .textContent,
           ).toBe('This is an error from the test!');
         });
       });
@@ -230,14 +230,14 @@ describe('IncompatiblePackagesComponent', () => {
         waitsForPromise(async () => {
           let component = new IncompatiblePackagesComponent({
             getActivePackages: () => packages,
-            getLoadedPackages: () => packages
+            getLoadedPackages: () => packages,
           });
           let { element } = component;
           jasmine.attachToDOM(element);
           await etchScheduler.getNextUpdatePromise(); // view update
 
           component.refs.rebuildButton.dispatchEvent(
-            new CustomEvent('click', { bubbles: true })
+            new CustomEvent('click', { bubbles: true }),
           );
           expect(packages[0].resolveRebuild({ code: 0 }));
           await new Promise(global.setImmediate);
@@ -250,7 +250,7 @@ describe('IncompatiblePackagesComponent', () => {
 
           spyOn(atom, 'reload');
           component.refs.reloadButton.dispatchEvent(
-            new CustomEvent('click', { bubbles: true })
+            new CustomEvent('click', { bubbles: true }),
           );
           expect(atom.reload).toHaveBeenCalled();
         });
@@ -262,7 +262,7 @@ describe('IncompatiblePackagesComponent', () => {
         waitsForPromise(async () => {
           let component = new IncompatiblePackagesComponent({
             getActivePackages: () => packages,
-            getLoadedPackages: () => packages
+            getLoadedPackages: () => packages,
           });
           let { element } = component;
           jasmine.attachToDOM(element);
@@ -274,7 +274,7 @@ describe('IncompatiblePackagesComponent', () => {
             .querySelector('.incompatible-package:nth-child(2) button')
             .dispatchEvent(new CustomEvent('click', { bubbles: true }));
           expect(atom.workspace.open).toHaveBeenCalledWith(
-            'atom://config/packages/incompatible-2'
+            'atom://config/packages/incompatible-2',
           );
         });
       });

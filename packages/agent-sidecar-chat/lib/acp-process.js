@@ -18,7 +18,7 @@ module.exports = class AcpProcess extends JsonProcess {
       this.requests.delete(id);
       if (error) {
         request.reject(
-          Object.assign(new Error(error.message), { code: error.code })
+          Object.assign(new Error(error.message), { code: error.code }),
         );
       } else {
         request.resolve(result || {});
@@ -28,7 +28,7 @@ module.exports = class AcpProcess extends JsonProcess {
 
   // Returns a {Promise} for the result.
   request(method, params) {
-    return this.sendRequest(id => ({ jsonrpc: '2.0', id, method, params }));
+    return this.sendRequest((id) => ({ jsonrpc: '2.0', id, method, params }));
   }
 
   notify(method, params) {

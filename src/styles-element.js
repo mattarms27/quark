@@ -46,22 +46,22 @@ class StylesElement extends HTMLElement {
     this.styleManager = styleManager;
     if (this.styleManager == null) {
       throw new Error(
-        'Must pass a styleManager parameter when initializing a StylesElement'
+        'Must pass a styleManager parameter when initializing a StylesElement',
       );
     }
 
     this.subscriptions.add(
-      this.styleManager.observeStyleElements(this.styleElementAdded.bind(this))
+      this.styleManager.observeStyleElements(this.styleElementAdded.bind(this)),
     );
     this.subscriptions.add(
       this.styleManager.onDidRemoveStyleElement(
-        this.styleElementRemoved.bind(this)
-      )
+        this.styleElementRemoved.bind(this),
+      ),
     );
     this.subscriptions.add(
       this.styleManager.onDidUpdateStyleElement(
-        this.styleElementUpdated.bind(this)
-      )
+        this.styleElementUpdated.bind(this),
+      ),
     );
   }
 
@@ -91,7 +91,7 @@ class StylesElement extends HTMLElement {
     styleElementClone.priority = styleElement.priority;
     this.styleElementClonesByOriginalElement.set(
       styleElement,
-      styleElementClone
+      styleElementClone,
     );
 
     const { priority } = styleElement;
@@ -128,9 +128,8 @@ class StylesElement extends HTMLElement {
       return;
     }
 
-    const styleElementClone = this.styleElementClonesByOriginalElement.get(
-      styleElement
-    );
+    const styleElementClone =
+      this.styleElementClonesByOriginalElement.get(styleElement);
     styleElementClone.textContent = styleElement.textContent;
     this.emitter.emit('did-update-style-element', styleElementClone);
   }
@@ -147,5 +146,5 @@ function createStylesElement() {
 }
 
 module.exports = {
-  createStylesElement
+  createStylesElement,
 };

@@ -516,9 +516,9 @@ describe('TabBarView', function () {
       pane.activateItem(item3);
       const maxScrollLeft =
         tabBar.element.scrollWidth - tabBar.element.clientWidth;
-      expect(
-        Math.abs(tabBar.element.scrollLeft - maxScrollLeft),
-      ).toBeLessThan(1);
+      expect(Math.abs(tabBar.element.scrollLeft - maxScrollLeft)).toBeLessThan(
+        1,
+      );
     });
   });
 

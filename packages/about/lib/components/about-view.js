@@ -30,7 +30,7 @@ module.exports = class AboutView extends EtchComponent {
     e.preventDefault();
     atom.commands.dispatch(
       atom.views.getView(atom.workspace),
-      'application:open-license'
+      'application:open-license',
     );
   }
 
@@ -57,31 +57,28 @@ module.exports = class AboutView extends EtchComponent {
         { className: 'about-container' },
         $.header(
           { className: 'about-header' },
-          $.a(
-            { className: 'about-atom-io' },
-            $(AtomLogo)
-          ),
+          $.a({ className: 'about-atom-io' }, $(AtomLogo)),
           $.div(
             { className: 'about-header-info' },
             $.span(
               {
                 className: 'about-version-container inline-block atom',
-                onclick: this.handleAtomVersionClick.bind(this)
+                onclick: this.handleAtomVersionClick.bind(this),
               },
               $.span(
                 { className: 'about-version' },
-                `${this.props.currentAtomVersion} ${process.arch}`
+                `${this.props.currentAtomVersion} ${process.arch}`,
               ),
-              $.span({ className: 'icon icon-clippy about-copy-version' })
-            )
+              $.span({ className: 'icon icon-clippy about-copy-version' }),
+            ),
           ),
           $.span(
             {
               className:
                 'about-version-container inline-block show-more-expand',
-              onclick: this.handleShowMoreClick.bind(this)
+              onclick: this.handleShowMoreClick.bind(this),
             },
-            $.span({ className: 'about-more-expand' }, 'Show more')
+            $.span({ className: 'about-more-expand' }, 'Show more'),
           ),
           $.div(
             { className: 'show-more hidden about-more-info' },
@@ -90,45 +87,45 @@ module.exports = class AboutView extends EtchComponent {
               $.span(
                 {
                   className: 'about-version-container inline-block electron',
-                  onclick: this.handleElectronVersionClick.bind(this)
+                  onclick: this.handleElectronVersionClick.bind(this),
                 },
                 $.span(
                   { className: 'about-more-version' },
-                  `Electron: ${this.props.currentElectronVersion} `
+                  `Electron: ${this.props.currentElectronVersion} `,
                 ),
-                $.span({ className: 'icon icon-clippy about-copy-version' })
-              )
+                $.span({ className: 'icon icon-clippy about-copy-version' }),
+              ),
             ),
             $.div(
               { className: 'about-more-info' },
               $.span(
                 {
                   className: 'about-version-container inline-block chrome',
-                  onclick: this.handleChromeVersionClick.bind(this)
+                  onclick: this.handleChromeVersionClick.bind(this),
                 },
                 $.span(
                   { className: 'about-more-version' },
-                  `Chrome: ${this.props.currentChromeVersion} `
+                  `Chrome: ${this.props.currentChromeVersion} `,
                 ),
-                $.span({ className: 'icon icon-clippy about-copy-version' })
-              )
+                $.span({ className: 'icon icon-clippy about-copy-version' }),
+              ),
             ),
             $.div(
               { className: 'about-more-info' },
               $.span(
                 {
                   className: 'about-version-container inline-block node',
-                  onclick: this.handleNodeVersionClick.bind(this)
+                  onclick: this.handleNodeVersionClick.bind(this),
                 },
                 $.span(
                   { className: 'about-more-version' },
-                  `Node: ${this.props.currentNodeVersion} `
+                  `Node: ${this.props.currentNodeVersion} `,
                 ),
-                $.span({ className: 'icon icon-clippy about-copy-version' })
-              )
-            )
-          )
-        )
+                $.span({ className: 'icon icon-clippy about-copy-version' }),
+              ),
+            ),
+          ),
+        ),
       ),
 
       $.div(
@@ -138,11 +135,11 @@ module.exports = class AboutView extends EtchComponent {
           $.button(
             {
               className: 'btn view-license',
-              onclick: this.handleLicenseClick.bind(this)
+              onclick: this.handleLicenseClick.bind(this),
             },
-            'License'
-          )
-        )
+            'License',
+          ),
+        ),
       ),
 
       $.div(
@@ -151,20 +148,20 @@ module.exports = class AboutView extends EtchComponent {
         $.span({ className: 'inline' }, ' with '),
         $.span({ className: 'icon icon-heart' }),
         $.span({ className: 'inline' }, ' by '),
-        $.a({ className: 'icon icon-logo-github', href: 'https://github.com' })
+        $.a({ className: 'icon icon-logo-github', href: 'https://github.com' }),
       ),
 
       $.div(
         { className: 'about-credits group-item' },
-        $.span({ className: 'inline' }, 'And the awesome Atom Community')
-      )
+        $.span({ className: 'inline' }, 'And the awesome Atom Community'),
+      ),
     );
   }
 
   serialize() {
     return {
       deserializer: this.constructor.name,
-      uri: this.props.uri
+      uri: this.props.uri,
     };
   }
 

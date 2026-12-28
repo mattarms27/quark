@@ -22,7 +22,7 @@ module.exports = class LiveEdits {
     this.replays = new Map();
     this.subscriptions = new CompositeDisposable();
     this.subscriptions.add(
-      atom.project.observeBuffers(buffer => this.watch(buffer)),
+      atom.project.observeBuffers((buffer) => this.watch(buffer)),
       atom.commands.onWillDispatch(({ target }) => {
         const element = target.closest && target.closest('atom-text-editor');
         if (element) this.complete(element.getModel().getBuffer());
@@ -30,7 +30,7 @@ module.exports = class LiveEdits {
       new Disposable(() => {
         clearTimeout(this.timer);
         for (const replay of this.replays.values()) replay.complete();
-      })
+      }),
     );
   }
 
@@ -59,7 +59,7 @@ module.exports = class LiveEdits {
   async refresh(filePath) {
     const buffer = atom.project
       .getBuffers()
-      .find(buffer => buffer.getPath() === filePath);
+      .find((buffer) => buffer.getPath() === filePath);
     if (!buffer) return true;
 
     this.complete(buffer);
@@ -82,7 +82,7 @@ module.exports = class LiveEdits {
         if (replay) replay.cancel();
         changes = [];
       }),
-      buffer.onDidChangeText(event => {
+      buffer.onDidChangeText((event) => {
         if (changes) changes.push(...event.changes);
       }),
       buffer.onDidReload(() => {
@@ -102,7 +102,7 @@ module.exports = class LiveEdits {
         if (replay) replay.cancel();
         subscriptions.dispose();
         this.subscriptions.remove(subscriptions);
-      })
+      }),
     );
     this.subscriptions.add(subscriptions);
   }
@@ -124,7 +124,7 @@ module.exports = class LiveEdits {
       buffer,
       editors,
       mergeChanges(buffer, changes),
-      () => this.replays.delete(buffer)
+      () => this.replays.delete(buffer),
     );
     this.replays.set(buffer, replay);
     replay.start();
@@ -140,13 +140,13 @@ class Replay {
     this.length = getLength(changes);
     this.duration = Math.min(
       MAXIMUM_DURATION,
-      Math.max(MINIMUM_DURATION, (this.length / CHARACTERS_PER_SECOND) * 1000)
+      Math.max(MINIMUM_DURATION, (this.length / CHARACTERS_PER_SECOND) * 1000),
     );
     this.subscriptions = new CompositeDisposable(
-      ...editors.map(editor =>
-        editor.onWillInsertText(() => this.complete())
+      ...editors.map((editor) =>
+        editor.onWillInsertText(() => this.complete()),
       ),
-      ...editors.map(editor => editor.onDidDestroy(() => this.complete()))
+      ...editors.map((editor) => editor.onDidDestroy(() => this.complete())),
     );
   }
 
@@ -162,7 +162,7 @@ class Replay {
     this.layer = this.buffer.addMarkerLayer();
     for (const change of this.changes) {
       change.marker = this.layer.markRange(change.oldRange, {
-        invalidate: 'never'
+        invalidate: 'never',
       });
       change.remaining = change.oldText.length;
       change.typed = 0;
@@ -181,7 +181,7 @@ class Replay {
     this.frame = requestAnimationFrame(() => {
       const elapsed = performance.now() - this.startedAt;
       const target = Math.ceil(
-        this.length * Math.min(1, elapsed / this.duration)
+        this.length * Math.min(1, elapsed / this.duration),
       );
       this.edit(() => this.advance(target - this.done));
       if (this.index >= this.changes.length) {
@@ -201,7 +201,7 @@ class Replay {
         if (count <= 0) return;
         const end = previousBoundary(
           change.oldText,
-          change.remaining - Math.min(count, change.remaining)
+          change.remaining - Math.min(count, change.remaining),
         );
         const deleted = change.remaining - end;
         const range = change.marker.getRange();
@@ -270,11 +270,11 @@ class Replay {
   decorate(change) {
     for (const editor of this.editors) {
       const marker = editor.markBufferRange(change.marker.getRange(), {
-        invalidate: 'never'
+        invalidate: 'never',
       });
       const decoration = editor.decorateMarker(marker, {
         type: 'highlight',
-        class: 'agent-edit'
+        class: 'agent-edit',
       });
       this.decorations.push({ change, marker, decoration });
     }
@@ -316,7 +316,7 @@ class Replay {
 function getLength(changes) {
   return changes.reduce(
     (sum, { oldText, newText }) => sum + oldText.length + newText.length,
-    0
+    0,
   );
 }
 
@@ -324,9 +324,9 @@ function getVisibleEditors(buffer) {
   return atom.workspace
     .getCenter()
     .getPanes()
-    .map(pane => pane.getActiveItem())
-    .filter(item => atom.workspace.isTextEditor(item))
-    .filter(editor => editor.getBuffer() === buffer);
+    .map((pane) => pane.getActiveItem())
+    .filter((item) => atom.workspace.isTextEditor(item))
+    .filter((editor) => editor.getBuffer() === buffer);
 }
 
 function mergeChanges(buffer, changes) {
