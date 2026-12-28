@@ -38,17 +38,6 @@ const LocationSuffixRegExp = /(:\d+)(:\d+)?$/;
 // incompatible way.
 const APPLICATION_STATE_VERSION = '1';
 
-const getDefaultPath = () => {
-  const editor = atom.workspace.getActiveTextEditor();
-  if (!editor || !editor.getPath()) {
-    return;
-  }
-  const paths = atom.project.getPaths();
-  if (paths) {
-    return paths[0];
-  }
-};
-
 const getSocketSecretPath = atomVersion => {
   const { username } = os.userInfo();
   const atomHome = path.resolve(process.env.ATOM_HOME);
@@ -547,6 +536,12 @@ module.exports = class AtomApplication extends EventEmitter {
         safeMode: targetWindow ? targetWindow.safeMode : false,
         window: sameWindow && targetWindow ? targetWindow : null
       };
+    };
+
+    // Dialogs start in the project folder of the focused window.
+    const getDefaultPath = () => {
+      const window = this.focusedWindow();
+      return window ? window.projectRoots[0] : undefined;
     };
 
     this.on('application:quit', () => app.quit());
