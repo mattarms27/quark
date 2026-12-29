@@ -82,6 +82,17 @@ describe('parseCommandLine', () => {
     });
   });
 
+  describe('when --i-cant-code is passed', () => {
+    it('turns on LARP mode in development only', () => {
+      const args = parseCommandLine(['--dev', '--i-cant-code', '/some/path']);
+      assert.isTrue(args.larpMode);
+      assert.deepEqual(args.pathsToOpen, ['/some/path']);
+
+      assert.isFalse(parseCommandLine(['--i-cant-code']).larpMode);
+      assert.isFalse(parseCommandLine(['--dev']).larpMode);
+    });
+  });
+
   describe('when --uri-handler is passed', () => {
     it('ignores other arguments and limits to one URL', () => {
       const args = parseCommandLine([
