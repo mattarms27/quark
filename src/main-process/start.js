@@ -95,6 +95,11 @@ module.exports = function start(resourcePath, devResourcePath, startTime) {
 
   if (args.userDataDir != null) {
     app.setPath('userData', args.userDataDir);
+  } else if (args.larpMode) {
+    // It runs next to an editor with real work in it, and forgets everything
+    // afterwards.
+    const temporaryProfile = require('../larp-mode/temporary-profile');
+    app.setPath('userData', temporaryProfile.create());
   } else if (args.test || args.benchmark || args.benchmarkTest) {
     app.setPath('userData', temp.mkdirSync('atom-test-data'));
   }
