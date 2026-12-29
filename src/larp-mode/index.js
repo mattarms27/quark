@@ -70,8 +70,11 @@ class LarpMode {
   }
 
   start() {
+    const requireStylesheet = () =>
+      atom.themes.requireStylesheet(path.join(__dirname, 'larp-mode.less'));
     this.subscriptions.add(
-      atom.themes.requireStylesheet(path.join(__dirname, 'larp-mode.less')),
+      requireStylesheet(),
+      atom.themes.onDidChangeActiveThemes(requireStylesheet),
     );
     this.protectFiles();
 
@@ -99,20 +102,12 @@ class LarpMode {
   }
 
   askForCamera() {
-    const paragraphs = [
-      'Open a file or a project, then mash the keyboard. Quark types the code that’s already there. Your files won’t change. Press Esc when you’re done.',
-      'Quark can also use your camera to take three photos of you in the first 15 seconds, for the report at the end. They’re only saved if you export the report.',
-    ].map((text) => {
-      const paragraph = document.createElement('p');
-      paragraph.textContent = text;
-      return paragraph;
-    });
-    const title = document.createElement('h1');
-    title.textContent = 'So, you can’t code';
-
     this.dialog = new Dialog({
-      title: title.textContent,
-      content: [title, ...paragraphs],
+      title: 'So, you can’t code',
+      paragraphs: [
+        'Open a file or a project, then mash the keyboard. Quark types the code that’s already there. Your files won’t change. Press Esc when you’re done.',
+        'Quark can also use your camera to take three photos of you in the first 15 seconds, for the report at the end. They’re only saved if you export the report.',
+      ],
       buttons: [
         { label: 'No photos', onClick: () => this.closeDialog() },
         {
@@ -299,9 +294,10 @@ class LarpMode {
 
     this.coolDownEnd = Date.now() + COOL_DOWN;
     this.dialog = new Dialog({
-      title: 'Report',
+      title: 'Your report',
       className: 'larp-mode-report',
-      content: [page],
+      paragraphs: [],
+      content: page,
       buttons: [
         {
           label: 'Destroy the evidence',

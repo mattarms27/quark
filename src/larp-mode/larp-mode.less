@@ -2,7 +2,6 @@
 
 .larp-mode-hint {
   padding: 8px 12px;
-  color: @text-color-highlight;
   text-align: center;
 }
 
@@ -13,21 +12,29 @@
   h1 {
     margin: 0 0 8px;
     color: @text-color-highlight;
-    font-size: 1.4em;
+    font-size: 1.2em;
     font-weight: 600;
   }
 
   p {
-    margin: 0 0 12px;
+    margin: 0 0 16px;
     line-height: 1.5;
   }
 }
 
 .larp-mode-buttons {
   display: flex;
-  justify-content: flex-end;
   gap: 8px;
-  margin-top: 16px;
+
+  // What leads on is at the end, and the way out of it at the start.
+  > :first-child {
+    margin-right: auto;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid @text-color-info;
+    outline-offset: 1px;
+  }
 }
 
 atom-panel.modal.larp-mode-report {
@@ -39,8 +46,9 @@ atom-panel.modal.larp-mode-report {
 }
 
 .larp-mode-report-page {
-  max-height: calc(~"100vh - 160px");
+  max-height: calc(~"100vh - 200px");
   overflow-y: auto;
+  margin-bottom: 16px;
   border-radius: @component-border-radius;
 
   canvas {
