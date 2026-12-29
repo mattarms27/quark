@@ -53,7 +53,7 @@ const child = spawn(
   { stdio: 'inherit', env },
 );
 
-for (const signal of ['SIGINT', 'SIGTERM']) {
+for (const signal of ['SIGHUP', 'SIGINT', 'SIGTERM']) {
   process.on(signal, () => child.kill(signal));
 }
 child.on('error', (error) => {
