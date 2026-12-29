@@ -4,9 +4,27 @@
 
 A smaller [Atom](https://github.com/atom/atom): the hackable text editor, without the services that no longer exist and on a current version of Electron.
 
-Quark is a work in progress. You can run it from source or [build the app](#building-the-app) yourself; there are no downloads yet.
+Quark is a work in progress. You can install it on a Mac as described below, [run it from source](#running-from-source) or [build the app](#building-the-app) yourself.
 
-## Getting started
+## Installing Quark on macOS
+
+1. Download the disk image for your Mac from the [latest release](https://github.com/mattarms27/quark/releases/latest):
+   - **Apple silicon** (M1 or later): the file that ends in `darwin-arm64.dmg`
+   - **Intel**: the file that ends in `darwin-x64.dmg`
+2. Open it, and drag Quark into the Applications folder.
+3. Before you open Quark for the first time, run this in the Terminal:
+
+   ```sh
+   xattr -cr /Applications/Quark.app
+   ```
+
+4. Open Quark from the Applications folder.
+
+Step 3 is needed because Quark isn't signed with an Apple Developer ID yet. Without it, macOS refuses to open the app, or says that it is damaged. The command removes the mark that macOS puts on downloads, for Quark only. Only do this with a copy that you downloaded from this repository.
+
+You only have to do this once. Quark tells you about new versions when it starts, and installs them for you.
+
+## Running from source
 
 You need [pnpm](https://pnpm.io), a current Node.js, Python 3 and a C++ toolchain (on macOS, the Xcode Command Line Tools). So far only Apple Silicon Macs have been tested.
 
@@ -55,7 +73,7 @@ Run `pnpm install` first. A build takes a few minutes, needs an internet connect
 
 - **Build on the system you build for.** The native modules are compiled during the build, which is only possible on the same system. Any Mac can build both macOS versions, and any Windows computer both Windows versions.
 - **Windows** needs Python 3 and the _Desktop development with C++_ workload of the [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/). For `win-arm`, add the ARM64 build tools. These builds haven't been tested yet.
-- **The builds aren't signed with a certificate.** They run on the computer that built them, but macOS and Windows warn about them or block them after a download. To distribute them for macOS, they have to be signed with an Apple Developer ID and notarized.
+- **The builds aren't signed with a certificate.** They run on the computer that built them, but macOS and Windows warn about them or block them after a download. On macOS, people have to run [a command](#installing-quark-on-macos) before they open Quark for the first time, until the builds are signed with an Apple Developer ID and notarized.
 - **Settings** of the built app are in `~/.quark`, unlike those of `pnpm start`. Set `ATOM_HOME` to use another directory.
 
 The app's name and version come from `package.json`, and its icons from `resources/app-icons/`.
