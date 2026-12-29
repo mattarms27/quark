@@ -134,6 +134,8 @@ module.exports = function parseCommandLine(processArgs) {
       'Enable low-level logging messages from Electron.',
     );
   options.boolean('uri-handler');
+  // An easter egg, see `src/larp-mode/`. Not in the help, so that it stays one.
+  options.boolean('i-cant-code').hide('i-cant-code');
   options
     .version(
       dedent`Quark   : ${version}
@@ -210,6 +212,9 @@ module.exports = function parseCommandLine(processArgs) {
     devMode = true;
   }
 
+  // Only `pnpm start` has this.
+  const larpMode = Boolean(devMode && !test && args['i-cant-code']);
+
   if (args['path-environment']) {
     // On Yosemite the $PATH is not inherited by the "open" command, so we have to
     // explicitly pass it by command line, see http://git.io/YC8_Ew.
@@ -225,6 +230,7 @@ module.exports = function parseCommandLine(processArgs) {
     pidToKillWhenClosed,
     devMode,
     safeMode,
+    larpMode,
     newWindow,
     logFile,
     userDataDir,

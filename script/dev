@@ -37,16 +37,29 @@ const rebuild = spawnSync(
 );
 if (rebuild.status !== 0) process.exit(rebuild.status || 1);
 
+const args = process.argv.slice(2);
+
+// This easter egg runs next to an editor with real work in it, and forgets
+// everything afterwards. See `src/larp-mode/`.
+let larpData;
+if (args.includes('--i-cant-code')) {
+  larpData = fs.mkdtempSync(path.join(os.tmpdir(), 'quark-larp-mode-'));
+  args.push(`--user-data-dir=${larpData}`);
+}
+
 const child = spawn(
   require('electron'),
-  [root, '--dev', '--foreground', ...process.argv.slice(2)],
+  [root, '--dev', '--foreground', ...args],
   { stdio: 'inherit', env },
 );
 
-for (const signal of ['SIGINT', 'SIGTERM']) {
+for (const signal of ['SIGHUP', 'SIGINT', 'SIGTERM']) {
   process.on(signal, () => child.kill(signal));
 }
 child.on('error', (error) => {
   throw error;
 });
-child.on('exit', (code) => process.exit(code === null ? 1 : code));
+child.on('exit', (code) => {
+  if (larpData) fs.rmSync(larpData, { recursive: true, force: true });
+  process.exit(code === null ? 1 : code);
+});

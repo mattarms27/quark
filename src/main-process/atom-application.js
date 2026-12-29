@@ -160,6 +160,7 @@ module.exports = class AtomApplication extends EventEmitter {
       options.test ||
       options.benchmark ||
       options.benchmarkTest ||
+      options.larpMode ||
       (process.platform !== 'win32' && !fs.existsSync(socketPath))
     ) {
       return createApplication(options);
@@ -194,6 +195,7 @@ module.exports = class AtomApplication extends EventEmitter {
     this.version = options.version;
     this.devMode = options.devMode;
     this.safeMode = options.safeMode;
+    this.larpMode = options.larpMode;
     this.logFile = options.logFile;
     this.userDataDir = options.userDataDir;
     this._killProcess = options.killProcess || process.kill.bind(process);
@@ -248,7 +250,12 @@ module.exports = class AtomApplication extends EventEmitter {
     );
 
     let socketServerPromise;
-    if (options.test || options.benchmark || options.benchmarkTest) {
+    if (
+      options.test ||
+      options.benchmark ||
+      options.benchmarkTest ||
+      options.larpMode
+    ) {
       socketServerPromise = Promise.resolve();
     } else {
       socketServerPromise = this.listenForArgumentsFromNewProcess();
@@ -1397,6 +1404,7 @@ module.exports = class AtomApplication extends EventEmitter {
         resourcePath,
         devMode,
         safeMode,
+        larpMode: this.larpMode,
         windowDimensions,
         profileStartup,
         clearWindowState,
@@ -1472,7 +1480,8 @@ module.exports = class AtomApplication extends EventEmitter {
   }
 
   async saveCurrentWindowOptions(allowEmpty = false) {
-    if (this.quitting) return;
+    // The next normal start should open what was open before.
+    if (this.quitting || this.larpMode) return;
 
     const windows = this.getAllWindows();
     const hasASpecWindow = windows.some((window) => window.isSpec);
@@ -2049,6 +2058,7 @@ module.exports = class AtomApplication extends EventEmitter {
   getRestartArguments() {
     const args = [];
     if (this.safeMode) args.push('--safe');
+    if (this.larpMode) args.push('--i-cant-code');
     if (this.logFile != null) args.push(`--log-file=${this.logFile}`);
     if (this.userDataDir != null)
       args.push(`--user-data-dir=${this.userDataDir}`);

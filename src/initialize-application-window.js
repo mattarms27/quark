@@ -22,7 +22,7 @@ module.exports = function () {
   require('./window');
   const getWindowLoadSettings = require('./get-window-load-settings');
   const { ipcRenderer } = require('electron');
-  const { devMode } = getWindowLoadSettings();
+  const { devMode, larpMode } = getWindowLoadSettings();
 
   // Make React faster
   if (!devMode && process.env.NODE_ENV == null) {
@@ -45,5 +45,7 @@ module.exports = function () {
     window.addEventListener('focus', windowFocused);
 
     ipcRenderer.on('environment', (event, env) => updateProcessEnv(env));
+
+    if (larpMode) require('./larp-mode').start();
   });
 };
