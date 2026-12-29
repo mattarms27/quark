@@ -65,21 +65,11 @@ atom-panel.modal.larp-mode-report {
     // The whole report fits in the window.
     height: ~"clamp(180px, 100vh - 260px, 516px)";
   }
-}
-
-.larp-mode-typed-text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-
-  label {
-    margin-bottom: 4px;
-  }
 
   textarea {
     flex: 1;
-    min-height: 0;
+    min-width: 0;
+    height: auto;
     padding: 8px;
     font-family: var(--editor-font-family);
     line-height: 1.5;

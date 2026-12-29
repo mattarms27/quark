@@ -13,7 +13,13 @@ const Camera = require('./camera');
 const Decoy = require('./decoy');
 const Dialog = require('./dialog');
 const findCode = require('./find-code');
-const { drawFilm, drawReport, keysToText, summarize } = require('./report');
+const {
+  REPORT_TITLE,
+  drawFilm,
+  drawReport,
+  keysToText,
+  summarize,
+} = require('./report');
 
 // These change files on the disk, and some are just one key in the tree view.
 const BLOCKED_COMMANDS = new Set([
@@ -285,28 +291,22 @@ class LarpMode {
     film.setAttribute('role', 'img');
     film.setAttribute('aria-label', 'Film strip with photos of you');
 
-    const label = document.createElement('label');
-    label.textContent = 'What you actually typed';
-    label.htmlFor = 'larp-mode-typed-text';
     const textArea = document.createElement('textarea');
-    textArea.id = label.htmlFor;
+    textArea.setAttribute('aria-label', 'What you typed');
     textArea.className = 'input-textarea native-key-bindings';
     textArea.readOnly = true;
     textArea.spellcheck = false;
     textArea.value = keysToText(session.keys);
     // Otherwise it scrolls to the end when it gets the focus.
     textArea.setSelectionRange(0, 0);
-    const typedText = document.createElement('div');
-    typedText.className = 'larp-mode-typed-text';
-    typedText.append(label, textArea);
 
     const content = document.createElement('div');
     content.className = 'larp-mode-report-content';
-    content.append(film, typedText);
+    content.append(film, textArea);
 
     this.coolDownEnd = Date.now() + COOL_DOWN;
     this.dialog = new Dialog({
-      title: 'I can’t code',
+      title: REPORT_TITLE,
       className: 'larp-mode-report',
       paragraphs: [summarize(session).join(' ')],
       content,

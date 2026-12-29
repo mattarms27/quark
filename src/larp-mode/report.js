@@ -1,5 +1,7 @@
 const path = require('path');
 
+const REPORT_TITLE = 'Here’s what you actually typed';
+
 // The film strip, from top to bottom.
 const FILM = { frameWidth: 208, frameHeight: 156, gap: 12, side: 24 };
 const HOLE = { width: 10, height: 14, distance: 24 };
@@ -167,7 +169,7 @@ function drawReport(session, film) {
 
   context.fillStyle = theme.title;
   context.font = `600 20px ${theme.font}`;
-  context.fillText('I can’t code', MARGIN, 48);
+  context.fillText(REPORT_TITLE, MARGIN, 48);
   context.fillStyle = theme.text;
   context.font = `14px ${theme.font}`;
   context.fillText(
@@ -181,16 +183,13 @@ function drawReport(session, film) {
 
   const left = MARGIN + filmWidth + 24;
   const right = WIDTH - MARGIN;
-  context.fillText('What you actually typed', left, filmTop + 12);
 
-  const boxTop = filmTop + 24;
-  const boxHeight = filmHeight - 24;
   context.beginPath();
   context.roundRect(
     left + 0.5,
-    boxTop + 0.5,
+    filmTop + 0.5,
     right - left - 1,
-    boxHeight - 1,
+    filmHeight - 1,
     3,
   );
   context.fillStyle = theme.inputBackground;
@@ -203,11 +202,11 @@ function drawReport(session, film) {
   const lines = layOutKeys(
     session.keys,
     right - left - 2 * TEXT_PADDING,
-    Math.floor((boxHeight - 2 * TEXT_PADDING) / LINE_HEIGHT),
+    Math.floor((filmHeight - 2 * TEXT_PADDING) / LINE_HEIGHT),
     (text) => context.measureText(text).width,
   );
   lines.forEach((line, index) => {
-    const baseline = boxTop + TEXT_PADDING + 14 + index * LINE_HEIGHT;
+    const baseline = filmTop + TEXT_PADDING + 14 + index * LINE_HEIGHT;
     context.fillText(line, left + TEXT_PADDING, baseline);
   });
 
@@ -217,4 +216,11 @@ function drawReport(session, film) {
   return canvas;
 }
 
-module.exports = { drawFilm, drawReport, keysToText, layOutKeys, summarize };
+module.exports = {
+  REPORT_TITLE,
+  drawFilm,
+  drawReport,
+  keysToText,
+  layOutKeys,
+  summarize,
+};
