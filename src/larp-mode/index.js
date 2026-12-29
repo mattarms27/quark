@@ -6,7 +6,9 @@
 
 const path = require('path');
 const { CompositeDisposable, Disposable } = require('event-kit');
+const Camera = require('./camera');
 const Decoy = require('./decoy');
+const Dialog = require('./dialog');
 const findCode = require('./find-code');
 
 // These change files on the disk, and some are just one key in the tree view.
@@ -31,6 +33,19 @@ const MODIFIER_KEYS = new Set([
   'Shift',
 ]);
 
+// Keys that people without a mouse need in a dialog.
+const DIALOG_KEYS = new Set([
+  ' ',
+  'ArrowDown',
+  'ArrowUp',
+  'End',
+  'Enter',
+  'Home',
+  'PageDown',
+  'PageUp',
+  'Tab',
+]);
+
 const HINT = 'Mash the keyboard to write code. Your files won’t change.';
 const NO_CODE_HINT = 'Open a file or project first, then mash the keyboard.';
 const FINISHED_HINT = 'That’s all the code. Press Esc to see how you did.';
@@ -40,6 +55,8 @@ class LarpMode {
     this.decoys = new WeakMap();
     this.seenPaths = new Set();
     this.session = null;
+    this.camera = null;
+    this.dialog = null;
     this.handleKeydown = this.handleKeydown.bind(this);
     this.subscriptions = new CompositeDisposable();
   }
@@ -61,12 +78,62 @@ class LarpMode {
       new Disposable(() => {
         window.removeEventListener('keydown', this.handleKeydown, true);
         this.hintPanel.destroy();
+        this.closeDialog();
+        if (this.session?.camera) this.session.camera.stop();
       }),
     );
+
+    this.askForCamera();
   }
 
   destroy() {
     this.subscriptions.dispose();
+  }
+
+  askForCamera() {
+    const paragraphs = [
+      'Open a file or a project, then mash the keyboard. Quark types the code that’s already there. Your files won’t change. Press Esc when you’re done.',
+      'Quark can also use your camera to take three photos of you in the first 15 seconds, for the report at the end. They’re only saved if you export the report.',
+    ].map((text) => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      return paragraph;
+    });
+    const title = document.createElement('h1');
+    title.textContent = 'So, you can’t code';
+
+    this.dialog = new Dialog({
+      title: title.textContent,
+      content: [title, ...paragraphs],
+      buttons: [
+        { label: 'No photos', onClick: () => this.closeDialog() },
+        {
+          label: 'Use camera',
+          className: 'btn-primary',
+          onClick: () => {
+            this.closeDialog();
+            return this.enableCamera();
+          },
+        },
+      ],
+    });
+  }
+
+  async enableCamera() {
+    if (await Camera.requestAccess()) {
+      this.camera = new Camera();
+    } else {
+      atom.notifications.addWarning('Quark can’t use the camera', {
+        description:
+          'You can still mash the keyboard. To get photos, allow the camera in System Settings under Privacy & Security, then start again.',
+        dismissable: true,
+      });
+    }
+  }
+
+  closeDialog() {
+    if (this.dialog) this.dialog.close();
+    this.dialog = null;
   }
 
   protectFiles() {
@@ -114,13 +181,21 @@ class LarpMode {
   }
 
   handleKeydown(event) {
-    if (isTextField(event.target)) return;
+    if (!this.dialog && isTextField(event.target)) return;
 
     const { key } = event;
     if (MODIFIER_KEYS.has(key)) return;
     // Shortcuts still work. On Windows, AltGr is reported as Ctrl and Alt.
     const isShortcut = event.metaKey || event.ctrlKey;
     if (isShortcut && !event.getModifierState('AltGraph')) return;
+
+    if (this.dialog) {
+      event.stopImmediatePropagation();
+      this.dialog.focus();
+      if (!DIALOG_KEYS.has(key)) event.preventDefault();
+      return;
+    }
+
     // Until the mashing starts, arrows and so on can be used to pick a file.
     if (!this.session && key.length > 1) return;
 
@@ -148,7 +223,9 @@ class LarpMode {
         keys: [],
         characterCount: 0,
         paths: new Set(),
+        camera: this.camera,
       };
+      if (this.camera) this.camera.start();
       this.hintPanel.hide();
     }
 
@@ -187,6 +264,8 @@ class LarpMode {
   }
 
   finish() {
+    const { camera } = this.session;
+    if (camera) camera.stop();
     this.session = null;
     this.showHint(HINT);
   }
