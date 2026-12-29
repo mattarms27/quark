@@ -632,17 +632,21 @@ module.exports = class Selection {
     this.deleteSelectedText(options);
   }
 
-  // Public: Removes from the beginning of the line which the selection begins on
-  // all the way through to the end of the selection.
+  // Public: If the selection is empty, removes all text from the beginning of the
+  // line to the cursor. If the cursor is already at the beginning of the line, it
+  // removes the preceding newline. If the selection isn't empty, only deletes
+  // the contents of the selection.
   //
   // * `options` (optional) {Object}
   //   * `bypassReadOnly` (optional) {Boolean} Must be `true` to modify text within a read-only editor. (default: false)
   deleteToBeginningOfLine(options = {}) {
     if (!this.ensureWritable('deleteToBeginningOfLine', options)) return;
-    if (this.isEmpty() && this.cursor.isAtBeginningOfLine()) {
-      this.selectLeft();
-    } else {
-      this.selectToBeginningOfLine();
+    if (this.isEmpty()) {
+      if (this.cursor.isAtBeginningOfLine()) {
+        this.selectLeft();
+      } else {
+        this.selectToBeginningOfLine();
+      }
     }
     this.deleteSelectedText(options);
   }

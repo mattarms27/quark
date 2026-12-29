@@ -5870,7 +5870,7 @@ describe('TextEditor', () => {
       });
 
       describe('when text is selected', () => {
-        it('still deletes all text to beginning of the line', () => {
+        it('deletes only the text in the selections', () => {
           editor.setSelectedBufferRanges([
             [
               [1, 24],
@@ -5882,10 +5882,16 @@ describe('TextEditor', () => {
             ],
           ]);
           editor.deleteToBeginningOfLine();
-          expect(buffer.lineForRow(1)).toBe('ems) {');
+          expect(buffer.lineForRow(1)).toBe('  var sort = function(it) {');
           expect(buffer.lineForRow(2)).toBe(
-            '    if (items.length <= 1) return items;',
+            'if (items.length <= 1) return items;',
           );
+        });
+
+        it('deletes everything if everything is selected', () => {
+          editor.selectAll();
+          editor.deleteToBeginningOfLine();
+          expect(editor.getText()).toBe('');
         });
       });
     });
