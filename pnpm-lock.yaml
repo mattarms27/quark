@@ -313,7 +313,7 @@ catalogs:
       version: 18.4.4
     minimatch:
       specifier: ^11.0.0
-      version: 11.0.27
+      version: 11.0.28
     mocha:
       specifier: ^12.0.3
       version: 12.0.3
@@ -795,7 +795,7 @@ importers:
         version: link:packages/markdown-preview
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.27
+        version: 11.0.28
       normalize-package-data:
         specifier: 'catalog:'
         version: 9.0.0
@@ -1051,7 +1051,7 @@ importers:
         version: 18.4.4
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.27
+        version: 11.0.28
       selector-kit:
         specifier: 'catalog:'
         version: 0.1.0
@@ -1198,7 +1198,7 @@ importers:
         version: 1.8.2
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.27
+        version: 11.0.28
       underscore-plus:
         specifier: 'catalog:'
         version: 1.7.0
@@ -1591,7 +1591,7 @@ importers:
         version: 3.1.1
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.27
+        version: 11.0.28
       pathwatcher:
         specifier: 'catalog:'
         version: 8.1.2(patch_hash=5de62822d5c4ab4979a3a2b2c5b0d683090beccd06b1daf2f5d4c713d5b75386)
@@ -2768,8 +2768,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.27:
-    resolution: {integrity: sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==}
+  minimatch@11.0.28:
+    resolution: {integrity: sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -3596,7 +3596,7 @@ snapshots:
   '@electron/asar@4.3.4':
     dependencies:
       glob: 14.0.9
-      minimatch: 11.0.27
+      minimatch: 11.0.28
 
   '@electron/get@5.1.1(supports-color@8.1.1)':
     dependencies:
@@ -3691,7 +3691,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.27
+      minimatch: 11.0.28
     transitivePeerDependencies:
       - supports-color
 
@@ -4268,7 +4268,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.27
+      minimatch: 11.0.28
       natural-compare: 1.4.0
       optionator: 0.9.4
     transitivePeerDependencies:
@@ -4483,7 +4483,7 @@ snapshots:
 
   glob@14.0.9:
     dependencies:
-      minimatch: 11.0.27
+      minimatch: 11.0.28
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -4749,7 +4749,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.1.6
 
-  minimatch@11.0.27:
+  minimatch@11.0.28:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.13
       brace-expansion: 5.1.6
