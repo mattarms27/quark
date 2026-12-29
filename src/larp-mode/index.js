@@ -13,7 +13,7 @@ const Camera = require('./camera');
 const Decoy = require('./decoy');
 const Dialog = require('./dialog');
 const findCode = require('./find-code');
-const { drawReport, summarize } = require('./report');
+const { drawFilm, drawReport, keysToText, summarize } = require('./report');
 
 // These change files on the disk, and some are just one key in the tree view.
 const BLOCKED_COMMANDS = new Set([
@@ -278,26 +278,38 @@ class LarpMode {
 
     this.session = null;
     this.hintPanel.hide();
-    this.showReport(
-      drawReport(session, photos, missingPhotoReason),
-      summarize(session).join(' '),
-    );
+    this.showReport(session, drawFilm(photos, missingPhotoReason));
   }
 
-  showReport(canvas, summary) {
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', summary);
+  showReport(session, film) {
+    film.setAttribute('role', 'img');
+    film.setAttribute('aria-label', 'Film strip with photos of you');
 
-    const page = document.createElement('div');
-    page.className = 'larp-mode-report-page';
-    page.append(canvas);
+    const label = document.createElement('label');
+    label.textContent = 'What you actually typed';
+    label.htmlFor = 'larp-mode-typed-text';
+    const textArea = document.createElement('textarea');
+    textArea.id = label.htmlFor;
+    textArea.className = 'input-textarea native-key-bindings';
+    textArea.readOnly = true;
+    textArea.spellcheck = false;
+    textArea.value = keysToText(session.keys);
+    // Otherwise it scrolls to the end when it gets the focus.
+    textArea.setSelectionRange(0, 0);
+    const typedText = document.createElement('div');
+    typedText.className = 'larp-mode-typed-text';
+    typedText.append(label, textArea);
+
+    const content = document.createElement('div');
+    content.className = 'larp-mode-report-content';
+    content.append(film, typedText);
 
     this.coolDownEnd = Date.now() + COOL_DOWN;
     this.dialog = new Dialog({
-      title: 'Your report',
+      title: 'I can’t code',
       className: 'larp-mode-report',
-      paragraphs: [],
-      content: page,
+      paragraphs: [summarize(session).join(' ')],
+      content,
       buttons: [
         {
           label: 'Destroy the evidence',
@@ -307,7 +319,7 @@ class LarpMode {
         {
           label: 'Export image',
           className: 'btn-primary',
-          onClick: () => this.exportReport(canvas),
+          onClick: () => this.exportReport(drawReport(session, film)),
         },
       ],
     });

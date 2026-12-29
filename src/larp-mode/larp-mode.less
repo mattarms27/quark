@@ -1,5 +1,15 @@
 @import "ui-variables";
 
+// For what's drawn on a canvas, see `report.js`.
+atom-workspace {
+  --larp-mode-background: @{overlay-background-color};
+  --larp-mode-text: @{text-color};
+  --larp-mode-text-subtle: @{text-color-subtle};
+  --larp-mode-title: @{text-color-highlight};
+  --larp-mode-input-background: @{input-background-color};
+  --larp-mode-input-border: @{input-border-color};
+}
+
 .larp-mode-hint {
   padding: 8px 12px;
   text-align: center;
@@ -41,18 +51,39 @@ atom-panel.modal.larp-mode-report {
   left: 0;
   right: 0;
   width: auto;
-  max-width: 920px;
+  max-width: 800px;
   margin: 0 auto;
 }
 
-.larp-mode-report-page {
-  max-height: calc(~"100vh - 200px");
-  overflow-y: auto;
+.larp-mode-report-content {
+  display: flex;
+  gap: 16px;
   margin-bottom: 16px;
-  border-radius: @component-border-radius;
 
   canvas {
-    display: block;
-    width: 100%;
+    flex: none;
+    // The whole report fits in the window.
+    height: ~"clamp(180px, 100vh - 260px, 516px)";
+  }
+}
+
+.larp-mode-typed-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  label {
+    margin-bottom: 4px;
+  }
+
+  textarea {
+    flex: 1;
+    min-height: 0;
+    padding: 8px;
+    font-family: var(--editor-font-family);
+    line-height: 1.5;
+    word-break: break-all;
+    resize: none;
   }
 }

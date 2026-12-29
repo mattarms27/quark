@@ -3,7 +3,11 @@ const path = require('path');
 const temp = require('temp').track();
 const { LarpMode } = require('../src/larp-mode');
 const Camera = require('../src/larp-mode/camera');
-const { layOutKeys, summarize } = require('../src/larp-mode/report');
+const {
+  keysToText,
+  layOutKeys,
+  summarize,
+} = require('../src/larp-mode/report');
 
 const CODE = 'function add(a, b) {\n\treturn a + b; // 🎉\n}\n';
 
@@ -133,6 +137,23 @@ describe('LARP mode', () => {
     expect(Camera.prototype.start).not.toHaveBeenCalled();
   });
 
+  it('shows everything the user typed in a text box', async () => {
+    getButton('No photos').click();
+    await atom.workspace.open(filePath);
+    const keys = [...'asdf'.repeat(500)];
+    for (const key of keys) press(key);
+    press('Escape');
+
+    const textArea = document.querySelector('.larp-mode-report textarea');
+    expect(textArea.value).toBe(keys.join(''));
+    expect(textArea.readOnly).toBe(true);
+    expect(textArea.scrollHeight).toBeGreaterThan(textArea.clientHeight);
+    const film = document.querySelector('.larp-mode-report canvas');
+    expect(film.getBoundingClientRect().right).toBeLessThan(
+      textArea.getBoundingClientRect().left,
+    );
+  });
+
   it('exports the report as an image', async () => {
     getButton('No photos').click();
     await atom.workspace.open(filePath);
@@ -147,9 +168,14 @@ describe('LARP mode', () => {
     spyOn(atom.applicationDelegate, 'showSaveDialog').andReturn(
       Promise.resolve({ filePath: imagePath }),
     );
-    await larpMode.exportReport(
-      document.querySelector('.larp-mode-report canvas'),
-    );
+    let exportPromise;
+    const { exportReport } = larpMode;
+    spyOn(larpMode, 'exportReport').andCallFake((canvas) => {
+      exportPromise = exportReport.call(larpMode, canvas);
+    });
+    larpMode.coolDownEnd = 0;
+    getButton('Export image').click();
+    await exportPromise;
     expect(fs.readFileSync(imagePath).toString('latin1', 1, 4)).toBe('PNG');
   });
 
@@ -157,17 +183,25 @@ describe('LARP mode', () => {
     const measure = (text) => text.length;
 
     it('shows special keys and wraps lines', () => {
-      expect(layOutKeys(['a', 'Backspace', 'F5', 'b'], 4, measure)).toEqual([
+      expect(keysToText(['a', 'Backspace', 'Enter', 'F12'])).toBe('a⌫⏎\n[F12]');
+      expect(layOutKeys(['a', 'Backspace', 'F5', 'b'], 4, 9, measure)).toEqual([
         'a⌫F5',
         'b',
       ]);
-      expect(layOutKeys(['a', 'Enter', 'b'], 4, measure)).toEqual(['a⏎', 'b']);
+      expect(layOutKeys(['a', 'Enter', 'b'], 4, 9, measure)).toEqual([
+        'a⏎',
+        'b',
+      ]);
     });
 
-    it('says how many keys are left out', () => {
-      const lines = layOutKeys(Array(1100).fill('a'), 5, measure);
-      expect(lines.length).toBe(19);
-      expect(lines[18]).toBe('… and 1,010 more keys');
+    it('says how many keys are left out of the image', () => {
+      const keys = Array(1100).fill('a');
+      expect(layOutKeys(keys, 5, 3, measure)).toEqual([
+        'aaaaa',
+        'aaaaa',
+        '… and 1,090 more keys',
+      ]);
+      expect(layOutKeys(keys, 550, 2, measure).length).toBe(2);
     });
 
     it('sums up the session', () => {

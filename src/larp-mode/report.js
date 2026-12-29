@@ -1,17 +1,17 @@
 const path = require('path');
 
-const WIDTH = 880;
-const MARGIN = 40;
+// The film strip, from top to bottom.
+const FILM = { frameWidth: 208, frameHeight: 156, gap: 12, side: 24 };
+const HOLE = { width: 10, height: 14, distance: 24 };
+
+// The exported image.
+const WIDTH = 800;
+const MARGIN = 32;
+const LINE_HEIGHT = 20;
+const TEXT_PADDING = 12;
+
 // Sharp on high-density displays.
 const SCALE = 2;
-const MAX_LINES = 18;
-
-const SANS = 'system-ui, sans-serif';
-const MONOSPACE = 'Menlo, Consolas, "DejaVu Sans Mono", monospace';
-
-const FILM = { height: 252, frameWidth: 256, frameHeight: 192, holes: 30 };
-const LINE_HEIGHT = 22;
-const TITLE_BAR_HEIGHT = 36;
 
 const KEY_SYMBOLS = {
   Enter: '⏎',
@@ -29,31 +29,36 @@ function keyToText(key) {
   return key.length > 2 ? `[${key}]` : key;
 }
 
-// Splits the keys into lines that fit. The last one says how many are left out.
+function keysToText(keys) {
+  return keys
+    .map((key) => (key === 'Enter' ? `${keyToText(key)}\n` : keyToText(key)))
+    .join('');
+}
+
+// Splits the keys into lines that fit. If there are too many, the last line says how
+// many are left out.
 //
 // * `measure` A {Function} that returns the width of a {String}.
-function layOutKeys(keys, maxWidth, measure) {
+function layOutKeys(keys, maxWidth, maxLines, measure) {
   const lines = [''];
-  let index = 0;
-  for (; index < keys.length; index++) {
-    const text = keyToText(keys[index]);
-    if (measure(lines[lines.length - 1] + text) > maxWidth) {
-      if (lines.length === MAX_LINES) break;
-      lines.push('');
-    }
+  const lineStarts = [0];
+  const startLine = (index) => {
+    lines.push('');
+    lineStarts.push(index);
+  };
+  keys.forEach((key, index) => {
+    const text = keyToText(key);
+    if (measure(lines.at(-1) + text) > maxWidth) startLine(index);
     lines[lines.length - 1] += text;
-    if (keys[index] === 'Enter' && index < keys.length - 1) {
-      if (lines.length === MAX_LINES) {
-        index++;
-        break;
-      }
-      lines.push('');
-    }
-  }
-  if (index < keys.length) {
-    lines.push(`… and ${count(keys.length - index, 'more key')}`);
-  }
-  return lines;
+    if (key === 'Enter' && index < keys.length - 1) startLine(index + 1);
+  });
+  if (lines.length <= maxLines) return lines;
+
+  const restCount = keys.length - lineStarts[maxLines - 1];
+  return [
+    ...lines.slice(0, maxLines - 1),
+    `… and ${count(restCount, 'more key')}`,
+  ];
 }
 
 function count(number, noun) {
@@ -72,136 +77,144 @@ function summarize({ keys, startTime, endTime, characterCount, paths }) {
   ];
 }
 
-// Returns a {HTMLCanvasElement} with everything about a session, which is both what
-// the user sees and what they can export.
-//
-// * `photos` An {Array} with an image for each frame of the film, or null.
-// * `missingPhotoReason` A {String} to show in frames without a photo.
-function drawReport(session, photos, missingPhotoReason) {
+// The colors of the UI theme and the user's fonts, for drawing on a canvas. See
+// `larp-mode.less`.
+function readTheme() {
+  const style = getComputedStyle(atom.workspace.getElement());
+  const read = (name) => style.getPropertyValue(name).trim();
+  return {
+    background: read('--larp-mode-background'),
+    text: read('--larp-mode-text'),
+    subtleText: read('--larp-mode-text-subtle'),
+    title: read('--larp-mode-title'),
+    inputBackground: read('--larp-mode-input-background'),
+    inputBorder: read('--larp-mode-input-border'),
+    font: style.fontFamily,
+    monospaceFont: read('--editor-font-family') || 'monospace',
+  };
+}
+
+function createCanvas(width, height) {
   const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
-
-  const codeFont = `14px ${MONOSPACE}`;
-  context.font = codeFont;
-  const lines = layOutKeys(
-    session.keys,
-    WIDTH - 2 * MARGIN - 40,
-    (text) => context.measureText(text).width,
-  );
-
-  const filmTop = 156;
-  const windowTop = filmTop + FILM.height + MARGIN;
-  const windowHeight = TITLE_BAR_HEIGHT + 32 + lines.length * LINE_HEIGHT;
-  const height = windowTop + windowHeight + 64;
-
-  canvas.width = WIDTH * SCALE;
+  canvas.width = width * SCALE;
   canvas.height = height * SCALE;
+  const context = canvas.getContext('2d');
   context.scale(SCALE, SCALE);
-  context.fillStyle = '#23262e';
-  context.fillRect(0, 0, WIDTH, height);
+  return { canvas, context };
+}
 
-  context.textBaseline = 'alphabetic';
-  context.fillStyle = '#ffffff';
-  context.font = `700 34px ${SANS}`;
-  context.fillText('I can’t code', MARGIN, 66);
-  context.fillStyle = '#b9bfca';
-  context.font = `16px ${SANS}`;
-  summarize(session).forEach((line, index) => {
-    context.fillText(line, MARGIN, 98 + index * 24, WIDTH - 2 * MARGIN);
+// Returns a {HTMLCanvasElement} with a film strip. What's behind it shows through the
+// holes.
+//
+// * `photos` An {Array} with an image for each frame, or null.
+// * `missingPhotoReason` A {String} to show in frames without a photo.
+function drawFilm(photos, missingPhotoReason) {
+  const { frameWidth, frameHeight, gap, side } = FILM;
+  const width = frameWidth + 2 * side;
+  const height = photos.length * (frameHeight + gap) + gap;
+  const { canvas, context } = createCanvas(width, height);
+
+  context.fillStyle = '#0c0d10';
+  context.beginPath();
+  context.roundRect(0, 0, width, height, 3);
+  context.fill();
+
+  context.font = `13px ${readTheme().font}`;
+  context.textAlign = 'center';
+  photos.forEach((photo, index) => {
+    const top = gap + index * (frameHeight + gap);
+    if (photo) {
+      context.drawImage(photo, side, top, frameWidth, frameHeight);
+      return;
+    }
+    context.fillStyle = '#26282e';
+    context.fillRect(side, top, frameWidth, frameHeight);
+    context.fillStyle = '#b4b8c0';
+    context.fillText(
+      missingPhotoReason,
+      width / 2,
+      top + frameHeight / 2 + 4,
+      frameWidth - 16,
+    );
   });
 
-  drawFilm(context, filmTop, photos, missingPhotoReason);
-  drawWindow(context, windowTop, windowHeight, lines, codeFont);
-
-  context.fillStyle = '#8b92a0';
-  context.font = `13px ${MONOSPACE}`;
-  context.fillText('pnpm start --i-cant-code', MARGIN, height - 26);
+  context.globalCompositeOperation = 'destination-out';
+  const holeCount = Math.floor(height / HOLE.distance);
+  const firstHole = (height - holeCount * HOLE.distance) / 2;
+  context.beginPath();
+  for (let index = 0; index < holeCount; index++) {
+    const top = firstHole + (index + 0.5) * HOLE.distance - HOLE.height / 2;
+    for (const center of [side / 2, width - side / 2]) {
+      const left = center - HOLE.width / 2;
+      context.roundRect(left, top, HOLE.width, HOLE.height, 2);
+    }
+  }
+  context.fill();
   return canvas;
 }
 
-function drawFilm(context, top, photos, missingPhotoReason) {
-  context.fillStyle = '#0b0b0d';
-  context.fillRect(0, top, WIDTH, FILM.height);
+// Returns a {HTMLCanvasElement} that looks like the report on the screen, to export it.
+function drawReport(session, film) {
+  const theme = readTheme();
+  const filmWidth = film.width / SCALE;
+  const filmHeight = film.height / SCALE;
+  const filmTop = 108;
+  const height = filmTop + filmHeight + 60;
+  const { canvas, context } = createCanvas(WIDTH, height);
 
-  context.fillStyle = '#e9e4d8';
-  const holeDistance = WIDTH / FILM.holes;
-  for (let index = 0; index < FILM.holes; index++) {
-    const left = (index + 0.5) * holeDistance - 7;
-    for (const holeTop of [top + 9, top + FILM.height - 19]) {
-      context.beginPath();
-      context.roundRect(left, holeTop, 14, 10, 2.5);
-      context.fill();
-    }
-  }
+  context.fillStyle = theme.background;
+  context.fillRect(0, 0, WIDTH, height);
 
-  const gap = (WIDTH - photos.length * FILM.frameWidth) / (photos.length + 1);
-  const frameTop = top + (FILM.height - FILM.frameHeight) / 2;
-  context.textAlign = 'center';
-  photos.forEach((photo, index) => {
-    const left = gap + index * (FILM.frameWidth + gap);
-    const center = left + FILM.frameWidth / 2;
-    if (photo) {
-      context.drawImage(
-        photo,
-        left,
-        frameTop,
-        FILM.frameWidth,
-        FILM.frameHeight,
-      );
-    } else {
-      context.fillStyle = '#2c2c31';
-      context.fillRect(left, frameTop, FILM.frameWidth, FILM.frameHeight);
-      context.fillStyle = '#b5b5bd';
-      context.font = `14px ${SANS}`;
-      context.fillText(
-        missingPhotoReason,
-        center,
-        frameTop + FILM.frameHeight / 2 + 5,
-        FILM.frameWidth - 20,
-      );
-    }
-  });
-  context.textAlign = 'left';
-}
+  context.fillStyle = theme.title;
+  context.font = `600 20px ${theme.font}`;
+  context.fillText('I can’t code', MARGIN, 48);
+  context.fillStyle = theme.text;
+  context.font = `14px ${theme.font}`;
+  context.fillText(
+    summarize(session).join(' '),
+    MARGIN,
+    76,
+    WIDTH - 2 * MARGIN,
+  );
 
-function drawWindow(context, top, height, lines, font) {
-  const width = WIDTH - 2 * MARGIN;
-  context.save();
+  context.drawImage(film, MARGIN, filmTop, filmWidth, filmHeight);
+
+  const left = MARGIN + filmWidth + 24;
+  const right = WIDTH - MARGIN;
+  context.fillText('What you actually typed', left, filmTop + 12);
+
+  const boxTop = filmTop + 24;
+  const boxHeight = filmHeight - 24;
   context.beginPath();
-  context.roundRect(MARGIN, top, width, height, 10);
-  context.fillStyle = '#12141a';
+  context.roundRect(
+    left + 0.5,
+    boxTop + 0.5,
+    right - left - 1,
+    boxHeight - 1,
+    3,
+  );
+  context.fillStyle = theme.inputBackground;
   context.fill();
-  context.clip();
-  context.fillStyle = '#343945';
-  context.fillRect(MARGIN, top, width, TITLE_BAR_HEIGHT);
-  ['#ff5f57', '#febc2e', '#28c840'].forEach((color, index) => {
-    context.beginPath();
-    context.arc(
-      MARGIN + 20 + index * 20,
-      top + TITLE_BAR_HEIGHT / 2,
-      6,
-      0,
-      2 * Math.PI,
-    );
-    context.fillStyle = color;
-    context.fill();
-  });
-  context.fillStyle = '#d5d9e0';
-  context.font = `600 13px ${SANS}`;
-  context.textAlign = 'center';
-  context.fillText('What you actually typed', WIDTH / 2, top + 23);
-  context.textAlign = 'left';
+  context.strokeStyle = theme.inputBorder;
+  context.stroke();
 
-  context.fillStyle = '#98e08c';
-  context.font = font;
+  context.fillStyle = theme.text;
+  context.font = `13px ${theme.monospaceFont}`;
+  const lines = layOutKeys(
+    session.keys,
+    right - left - 2 * TEXT_PADDING,
+    Math.floor((boxHeight - 2 * TEXT_PADDING) / LINE_HEIGHT),
+    (text) => context.measureText(text).width,
+  );
   lines.forEach((line, index) => {
-    context.fillText(
-      line,
-      MARGIN + 20,
-      top + TITLE_BAR_HEIGHT + 32 + index * LINE_HEIGHT,
-    );
+    const baseline = boxTop + TEXT_PADDING + 14 + index * LINE_HEIGHT;
+    context.fillText(line, left + TEXT_PADDING, baseline);
   });
-  context.restore();
+
+  context.fillStyle = theme.subtleText;
+  context.font = `12px ${theme.monospaceFont}`;
+  context.fillText('pnpm start --i-cant-code', MARGIN, height - 24);
+  return canvas;
 }
 
-module.exports = { drawReport, layOutKeys, summarize };
+module.exports = { drawFilm, drawReport, keysToText, layOutKeys, summarize };
