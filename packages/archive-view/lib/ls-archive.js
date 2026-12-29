@@ -129,7 +129,6 @@ const TAR_TYPES = {
 };
 
 async function readTar(archivePath, onEntry) {
-  const pending = [];
   await require('tar').list({
     file: archivePath,
     strict: true,
@@ -138,12 +137,12 @@ async function readTar(archivePath, onEntry) {
         normalizePath(tarEntry.path),
         TAR_TYPES[tarEntry.type],
       );
-      pending.push(
-        onEntry(entry, async () => Buffer.from(await tarEntry.arrayBuffer())),
+      // The contents can only be read until the next entry, which waits for this.
+      return onEntry(entry, async () =>
+        Buffer.from(await tarEntry.arrayBuffer()),
       );
     },
   });
-  await Promise.all(pending);
 }
 
 function convertToTree(entries) {
