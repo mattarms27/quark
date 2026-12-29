@@ -29,3 +29,22 @@
   gap: 8px;
   margin-top: 16px;
 }
+
+atom-panel.modal.larp-mode-report {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.larp-mode-report-page {
+  max-height: calc(~"100vh - 160px");
+  overflow-y: auto;
+  border-radius: @component-border-radius;
+
+  canvas {
+    display: block;
+    width: 100%;
+  }
+}

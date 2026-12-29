@@ -4,12 +4,16 @@
 // The main process starts it apart from other editors, with a temporary folder for its
 // state, see `larpMode` in `src/main-process/`.
 
+const fs = require('fs');
 const path = require('path');
+const { ipcRenderer } = require('electron');
+const remote = require('@electron/remote');
 const { CompositeDisposable, Disposable } = require('event-kit');
 const Camera = require('./camera');
 const Decoy = require('./decoy');
 const Dialog = require('./dialog');
 const findCode = require('./find-code');
+const { drawReport, summarize } = require('./report');
 
 // These change files on the disk, and some are just one key in the tree view.
 const BLOCKED_COMMANDS = new Set([
@@ -46,6 +50,9 @@ const DIALOG_KEYS = new Set([
   'Tab',
 ]);
 
+// How long the user can go on mashing the keyboard after the report opens.
+const COOL_DOWN = 1500;
+
 const HINT = 'Mash the keyboard to write code. Your files won’t change.';
 const NO_CODE_HINT = 'Open a file or project first, then mash the keyboard.';
 const FINISHED_HINT = 'That’s all the code. Press Esc to see how you did.';
@@ -57,6 +64,7 @@ class LarpMode {
     this.session = null;
     this.camera = null;
     this.dialog = null;
+    this.coolDownEnd = 0;
     this.handleKeydown = this.handleKeydown.bind(this);
     this.subscriptions = new CompositeDisposable();
   }
@@ -192,7 +200,9 @@ class LarpMode {
     if (this.dialog) {
       event.stopImmediatePropagation();
       this.dialog.focus();
-      if (!DIALOG_KEYS.has(key)) event.preventDefault();
+      if (!DIALOG_KEYS.has(key) || Date.now() < this.coolDownEnd) {
+        event.preventDefault();
+      }
       return;
     }
 
@@ -264,10 +274,72 @@ class LarpMode {
   }
 
   finish() {
-    const { camera } = this.session;
-    if (camera) camera.stop();
+    const { session } = this;
+    const { camera } = session;
+    const photos = camera ? camera.stop() : [null, null, null];
+    let missingPhotoReason = 'Too quick for the camera';
+    if (!camera) missingPhotoReason = 'Camera-shy';
+    else if (camera.failed) missingPhotoReason = 'The camera didn’t work';
+
     this.session = null;
-    this.showHint(HINT);
+    this.hintPanel.hide();
+    this.showReport(
+      drawReport(session, photos, missingPhotoReason),
+      summarize(session).join(' '),
+    );
+  }
+
+  showReport(canvas, summary) {
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', summary);
+
+    const page = document.createElement('div');
+    page.className = 'larp-mode-report-page';
+    page.append(canvas);
+
+    this.coolDownEnd = Date.now() + COOL_DOWN;
+    this.dialog = new Dialog({
+      title: 'Report',
+      className: 'larp-mode-report',
+      content: [page],
+      buttons: [
+        {
+          label: 'Destroy the evidence',
+          className: 'btn-error',
+          onClick: () => ipcRenderer.send('command', 'application:quit'),
+        },
+        {
+          label: 'Export image',
+          className: 'btn-primary',
+          onClick: () => this.exportReport(canvas),
+        },
+      ],
+    });
+  }
+
+  async exportReport(canvas) {
+    const { filePath } = await atom.applicationDelegate.showSaveDialog({
+      title: 'Export image',
+      defaultPath: path.join(remote.app.getPath('pictures'), 'i-cant-code.png'),
+      filters: [{ name: 'PNG image', extensions: ['png'] }],
+    });
+    if (!filePath) return;
+
+    try {
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve));
+      await fs.promises.writeFile(
+        filePath,
+        Buffer.from(await blob.arrayBuffer()),
+      );
+      atom.notifications.addSuccess(`Saved ${path.basename(filePath)}`, {
+        detail: filePath,
+      });
+    } catch (error) {
+      atom.notifications.addError('The image could not be saved', {
+        detail: error.message,
+        dismissable: true,
+      });
+    }
   }
 }
 
