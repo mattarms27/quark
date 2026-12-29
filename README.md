@@ -1,3 +1,5 @@
+<img src="resources/branding/favicon.svg" width="96" alt="">
+
 # Quark
 
 A smaller [Atom](https://github.com/atom/atom): the hackable text editor, without the services that no longer exist and on a current version of Electron.

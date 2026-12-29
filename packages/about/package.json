@@ -3,9 +3,9 @@
   "author": "Machisté N. Quintana <mnquintana@users.noreply.github.com>",
   "main": "./lib/main",
   "version": "1.9.1",
-  "description": "View useful information about your Atom installation.",
+  "description": "View useful information about your Quark installation.",
   "keywords": [],
-  "repository": "https://github.com/atom/atom",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "engines": {
     "atom": ">=1.7 <2.0.0"

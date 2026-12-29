@@ -25,7 +25,7 @@ describe('About', () => {
   });
 
   describe('when the about:about-atom command is triggered', () => {
-    it('shows the About Atom view', async () => {
+    it('shows the About Quark view', async () => {
       // Attaching the workspaceElement to the DOM is required to allow the
       // `toBeVisible()` matchers to work. Anything testing visibility or focus
       // requires that the workspaceElement is on the DOM. Tests that attach the
@@ -37,10 +37,11 @@ describe('About', () => {
 
       let aboutElement = workspaceElement.querySelector('.about');
       expect(aboutElement).toBeVisible();
+      expect(aboutElement.querySelector('.about-logo svg')).not.toBeNull();
     });
   });
 
-  describe('when the Atom version number is clicked', () => {
+  describe('when the Quark version number is clicked', () => {
     it('copies the version number to the clipboard', async () => {
       await atom.workspace.open('atom://about');
       jasmine.attachToDOM(workspaceElement);

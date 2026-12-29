@@ -1,12 +1,29 @@
+const fs = require('fs');
+const path = require('path');
 const _ = require('underscore-plus');
 const { CompositeDisposable, Disposable } = require('atom');
 const Tips = require('./tips');
 
 const TEMPLATE = `\
 <ul class="centered background-message">
+  <li class="logo" aria-hidden="true"></li>
   <li class="message"></li>
 </ul>\
 `;
+
+let logo = null;
+
+// Part of the document, so that it has the color of the text.
+function getLogo() {
+  if (!logo) {
+    const { resourcePath } = atom.getLoadSettings();
+    logo = fs.readFileSync(
+      path.join(resourcePath, 'static', 'images', 'quark-logo.svg'),
+      'utf8',
+    );
+  }
+  return logo;
+}
 
 module.exports = class BackgroundTipsElement {
   constructor() {
@@ -55,6 +72,7 @@ module.exports = class BackgroundTipsElement {
   attach() {
     this.element.innerHTML = TEMPLATE;
     this.message = this.element.querySelector('.message');
+    this.element.querySelector('.logo').innerHTML = getLogo();
 
     const paneView = atom.views.getView(this.workspaceCenter.getActivePane());
     const itemViews = paneView.querySelector('.item-views');
