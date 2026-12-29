@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const temp = require('temp').track();
+const temp = require('temp');
 const { LarpMode } = require('../src/larp-mode');
 const Camera = require('../src/larp-mode/camera');
 const {
@@ -28,7 +28,10 @@ describe('LARP mode', () => {
     larpMode.start();
   });
 
-  afterEach(() => larpMode.destroy());
+  afterEach(() => {
+    larpMode.destroy();
+    fs.rmSync(directory, { recursive: true });
+  });
 
   const press = (key, target = document.activeElement, options) => {
     const event = new KeyboardEvent('keydown', {
