@@ -1,7 +1,7 @@
 {
   "name": "language-shellscript",
   "version": "0.28.2",
-  "description": "ShellScript language support in Atom",
+  "description": "ShellScript language support in Quark",
   "keywords": [
     "tree-sitter"
   ],
@@ -9,15 +9,8 @@
     "atom": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-shellscript",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-shellscript.git"
-  },
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/atom/language-shellscript/issues"
-  },
   "dependencies": {
     "tree-sitter-bash": "catalog:"
   }

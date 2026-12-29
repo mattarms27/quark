@@ -893,7 +893,7 @@ module.exports = class Package {
         Failed to require the main module of '${
           this.name
         }' because it requires one or more incompatible native modules (${nativeModuleNames}).
-        Run \`apm rebuild\` in the package directory and restart Atom to resolve.\
+        Compile them for Electron ${process.versions.electron} and restart Quark to resolve.\
       `);
     } else {
       const mainModulePath = this.getMainModulePath();

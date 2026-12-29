@@ -223,7 +223,7 @@
       "name": "getReleaseChannel",
       "text": "getReleaseChannel()",
       "snippet": null,
-      "description": "Gets the release channel of the Atom application.",
+      "description": "Gets the release channel of the Quark application.",
       "descriptionMoreURL": "https://atom.io/docs/api/latest/AtomEnvironment#instance-getReleaseChannel",
       "leftLabel": "String",
       "type": "method"
@@ -241,7 +241,7 @@
       "name": "getVersion",
       "text": "getVersion()",
       "snippet": null,
-      "description": "Get the version of the Atom application.",
+      "description": "Get the version of the Quark application.",
       "descriptionMoreURL": "https://atom.io/docs/api/latest/AtomEnvironment#instance-getVersion",
       "leftLabel": "String",
       "type": "method"
@@ -348,7 +348,7 @@
       "name": "open",
       "text": null,
       "snippet": "open(${1:params})",
-      "description": "Open a new Atom window using the given options.",
+      "description": "Open a new Quark window using the given options.",
       "descriptionMoreURL": "https://atom.io/docs/api/latest/AtomEnvironment#instance-open",
       "type": "method"
     },
@@ -2918,7 +2918,7 @@
       "name": "addKeystrokeResolver",
       "text": null,
       "snippet": "addKeystrokeResolver(${1:resolver})",
-      "description": "Customize translation of raw keyboard events to keystroke strings.\nThis API is useful for working around Chrome bugs or changing how Atom\nresolves certain key combinations. If multiple resolvers are installed,\nthe most recently-added resolver returning a string for a given keystroke\ntakes precedence.",
+      "description": "Customize translation of raw keyboard events to keystroke strings.\nThis API is useful for working around Chrome bugs or changing how Quark\nresolves certain key combinations. If multiple resolvers are installed,\nthe most recently-added resolver returning a string for a given keystroke\ntakes precedence.",
       "descriptionMoreURL": "https://atom.io/docs/api/latest/KeymapManager#instance-addKeystrokeResolver",
       "leftLabel": "Disposable",
       "type": "method"
@@ -3354,7 +3354,7 @@
       "name": "isCompatible",
       "text": "isCompatible()",
       "snippet": null,
-      "description": "Are all native modules depended on by this package correctly\ncompiled against the current version of Atom?",
+      "description": "Are all native modules depended on by this package correctly\ncompiled against the current version of Quark?",
       "descriptionMoreURL": "https://atom.io/docs/api/latest/Package#instance-isCompatible",
       "leftLabel": "Boolean",
       "type": "method"
@@ -3372,7 +3372,7 @@
       "name": "rebuild",
       "text": "rebuild()",
       "snippet": null,
-      "description": "Rebuild native modules in this package's dependencies for the\ncurrent version of Atom.",
+      "description": "Rebuild native modules in this package's dependencies for the\ncurrent version of Quark.",
       "descriptionMoreURL": "https://atom.io/docs/api/latest/Package#instance-rebuild",
       "leftLabel": "Promise",
       "type": "method"
@@ -3497,7 +3497,7 @@
       "name": "isBundledPackage",
       "text": null,
       "snippet": "isBundledPackage(${1:name})",
-      "description": "Is the package with the given name bundled with Atom?",
+      "description": "Is the package with the given name bundled with Quark?",
       "descriptionMoreURL": "https://atom.io/docs/api/latest/PackageManager#instance-isBundledPackage",
       "leftLabel": "Boolean",
       "type": "method"
@@ -8520,7 +8520,7 @@
       "name": "open",
       "text": null,
       "snippet": "open(${1:uri}, ${2:options})",
-      "description": "Opens the given URI in Atom asynchronously.\nIf the URI is already open, the existing item for that URI will be\nactivated. If no URI is given, or no registered opener can open\nthe URI, a new empty {TextEditor} will be created.",
+      "description": "Opens the given URI in Quark asynchronously.\nIf the URI is already open, the existing item for that URI will be\nactivated. If no URI is given, or no registered opener can open\nthe URI, a new empty {TextEditor} will be created.",
       "descriptionMoreURL": "https://atom.io/docs/api/latest/Workspace#instance-open",
       "leftLabel": "Promise",
       "type": "method"

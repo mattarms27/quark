@@ -1,10 +1,10 @@
 {
   "name": "autocomplete-atom-api",
   "version": "0.10.7",
-  "description": "Atom API autocompletions",
+  "description": "Completions for the API of Quark",
   "main": "./lib/main",
   "license": "MIT",
-  "repository": "https://github.com/atom/autocomplete-atom-api",
+  "repository": "https://github.com/mattarms27/quark",
   "engines": {
     "atom": ">=0.174.0 <2.0.0"
   },

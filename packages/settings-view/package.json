@@ -26,7 +26,7 @@
     "semver": "catalog:",
     "underscore-plus": "catalog:"
   },
-  "repository": "https://github.com/atom/settings-view",
+  "repository": "https://github.com/mattarms27/quark",
   "engines": {
     "atom": "*"
   },

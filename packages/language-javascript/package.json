@@ -1,21 +1,14 @@
 {
   "name": "language-javascript",
   "version": "0.134.1",
-  "description": "JavaScript language support in Atom",
+  "description": "JavaScript language support in Quark",
   "engines": {
     "atom": "*",
     "node": "*"
   },
   "main": "lib/main",
-  "homepage": "http://atom.github.io/language-javascript",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-javascript.git"
-  },
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/atom/language-javascript/issues"
-  },
   "keywords": [
     "tree-sitter"
   ],

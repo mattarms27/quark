@@ -11,7 +11,7 @@
     "spelling-manager": "catalog:",
     "underscore-plus": "catalog:"
   },
-  "repository": "https://github.com/atom/spell-check",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "engines": {
     "atom": "*"

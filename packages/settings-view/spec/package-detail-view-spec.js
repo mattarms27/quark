@@ -181,7 +181,7 @@ describe('PackageDetailView', function () {
     spyOn(shell, 'openExternal');
     view.refs.packageRepo.click();
     return expect(shell.openExternal).toHaveBeenCalledWith(
-      'https://github.com/atom/atom/tree/master/packages/package-internal',
+      'https://github.com/mattarms27/quark/tree/master/packages/package-internal',
     );
   });
 });

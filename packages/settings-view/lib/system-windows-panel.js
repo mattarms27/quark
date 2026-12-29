@@ -59,8 +59,8 @@ export default class SystemPanel {
                 System Settings
               </div>
               <div className="text icon icon-question">
-                These settings determine how Atom integrates with your operating
-                system.
+                These settings determine how Quark integrates with your
+                operating system.
               </div>
               <div className="section-body">
                 <div className="control-group">

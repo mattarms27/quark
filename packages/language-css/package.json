@@ -1,6 +1,6 @@
 {
   "name": "language-css",
-  "description": "CSS support in Atom",
+  "description": "CSS support in Quark",
   "keywords": [
     "tree-sitter"
   ],
@@ -9,15 +9,8 @@
     "atom": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-css",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-css.git"
-  },
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/atom/language-css/issues"
-  },
   "dependencies": {
     "tree-sitter-css": "catalog:"
   }

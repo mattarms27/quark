@@ -1,20 +1,13 @@
 {
   "version": "0.60.19",
   "name": "language-c",
-  "description": "Atom language support for C/C++",
+  "description": "Quark language support for C/C++",
   "keywords": [
     "tree-sitter"
   ],
   "main": "lib/main",
-  "homepage": "https://atom.github.io/language-c",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-c.git"
-  },
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/atom/language-c/issues"
-  },
   "engines": {
     "atom": "*",
     "node": "*"

@@ -9,7 +9,7 @@
       "go-to-line:toggle"
     ]
   },
-  "repository": "https://github.com/atom/atom",
+  "repository": "https://github.com/mattarms27/quark",
   "engines": {
     "atom": "*"
   }

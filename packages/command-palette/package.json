@@ -8,7 +8,7 @@
       "command-palette:toggle"
     ]
   },
-  "repository": "https://github.com/atom/command-palette",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "engines": {
     "atom": "*"

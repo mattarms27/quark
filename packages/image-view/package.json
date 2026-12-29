@@ -3,7 +3,7 @@
   "version": "0.64.0",
   "description": "Open images in an editor",
   "main": "./lib/main",
-  "repository": "https://github.com/atom/image-view",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "engines": {
     "atom": "*"

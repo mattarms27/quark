@@ -35,7 +35,7 @@ module.exports = {
       } else {
         // A path exists so it was intended to be used but we didn't have rights, so warn.
         console.log(
-          `Insufficient permission to portable Atom home "${portableHomePath}".`,
+          `Insufficient permission to portable Quark home "${portableHomePath}".`,
         );
       }
     }

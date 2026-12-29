@@ -11,7 +11,7 @@
     "temp": "catalog:",
     "yauzl": "catalog:"
   },
-  "repository": "https://github.com/atom/archive-view",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "engines": {
     "atom": "*"

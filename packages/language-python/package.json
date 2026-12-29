@@ -5,19 +5,12 @@
     "atom": "*",
     "node": "*"
   },
-  "description": "Python language support in Atom",
+  "description": "Python language support in Quark",
   "keywords": [
     "tree-sitter"
   ],
-  "homepage": "https://atom.github.io/language-python",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-python.git"
-  },
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/atom/language-python/issues"
-  },
   "dependencies": {
     "tree-sitter-python": "catalog:"
   }

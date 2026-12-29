@@ -1,18 +1,11 @@
 {
   "name": "language-sass",
   "version": "0.62.1",
-  "description": "Sass/SCSS language support in Atom",
+  "description": "Sass/SCSS language support in Quark",
   "license": "MIT",
   "engines": {
     "atom": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-sass",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-sass.git"
-  },
-  "bugs": {
-    "url": "https://github.com/atom/language-sass/issues"
-  }
+  "repository": "https://github.com/mattarms27/quark"
 }

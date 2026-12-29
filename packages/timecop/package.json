@@ -1,9 +1,9 @@
 {
   "name": "timecop",
   "version": "0.36.2",
-  "description": "Displays information about where time is spent while Atom loads.",
+  "description": "Displays information about where time is spent while Quark loads.",
   "main": "./lib/main",
-  "repository": "https://github.com/atom/timecop",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "engines": {
     "atom": "*"

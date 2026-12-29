@@ -1,18 +1,11 @@
 {
   "name": "language-less",
   "version": "0.34.3",
-  "description": "Less language support in Atom",
+  "description": "Less language support in Quark",
   "license": "MIT",
   "engines": {
     "atom": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-less",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-less.git"
-  },
-  "bugs": {
-    "url": "https://github.com/atom/language-less/issues"
-  }
+  "repository": "https://github.com/mattarms27/quark"
 }
