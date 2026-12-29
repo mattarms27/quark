@@ -168,7 +168,7 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
                   …
                 </span>
               </h3>
-              <p>Atom does not load deprecated packages.</p>
+              <p>Quark does not load deprecated packages.</p>
               <div
                 ref="deprecatedPackages"
                 className="container package-container"
@@ -293,7 +293,7 @@ export default class InstalledPackagesPanel extends CollapsibleSectionPanel {
 
     for (let pack of packages.core) {
       if (pack.repository == null) {
-        pack.repository = `https://github.com/atom/${pack.name}`;
+        pack.repository = 'https://github.com/mattarms27/quark';
       }
     }
 

@@ -111,8 +111,8 @@ module.exports = class ApplicationMenu {
   getDefaultTemplate() {
     return [
       {
-        label: 'Atom',
-        id: 'Atom',
+        label: 'Quark',
+        id: 'Quark',
         submenu: [
           {
             label: 'Reload',

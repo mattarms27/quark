@@ -1,18 +1,11 @@
 {
   "name": "language-clojure",
   "version": "0.22.8",
-  "description": "Clojure language support in Atom",
+  "description": "Clojure language support in Quark",
   "engines": {
     "atom": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-clojure",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-clojure"
-  },
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/atom/language-clojure/issues"
-  }
+  "repository": "https://github.com/mattarms27/quark",
+  "license": "MIT"
 }

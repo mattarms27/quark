@@ -3,7 +3,7 @@
   "version": "1.5.1",
   "main": "./lib/snippets",
   "description": "Expand snippets matching the current prefix with `tab`.",
-  "repository": "https://github.com/atom/snippets",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "engines": {
     "atom": "*"

@@ -1,5 +1,4 @@
 @import "ui-variables";
-@import "variables";
 
 .about {
   display: flex;
@@ -49,19 +48,16 @@
 
 // Header --------------------------------
 
-.about-atom-io:hover {
-  .about-logo {
-    color: @atom-green;
-  }
-}
-
 .about-logo {
-  display: block;
-  width: 100%;
   max-width: 280px;
   margin: 0 auto 1em auto;
   color: @text-color-highlight;
-  transition: color 0.2s;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
 .about-version-container {
@@ -141,27 +137,14 @@
 }
 
 
-// Love --------------------------------
-
-.about-love {
-  .icon::before {
-    // Make these octicons look good inlined with text
-    position: relative;
-    width: auto;
-    height: auto;
-    margin-right: 0;
-    font-size: 1.5em;
-    vertical-align: text-top;
-  }
-
-  .icon-logo-github::before {
-    font-size: 3.6em;
-    height: .36em;
-  }
-}
+// Credits --------------------------------
 
 .about-credits {
   color: @text-color-subtle;
+
+  a {
+    text-decoration: underline;
+  }
 }
 
 

@@ -199,7 +199,7 @@
       { label: 'View &License', command: 'application:open-license' }
       { label: "VERSION", enabled: false }
       { type: 'separator' }
-      { label: 'About Atom', command: 'application:about' }
+      { label: 'About Quark', command: 'application:about' }
       { type: 'separator' }
     ]
   }

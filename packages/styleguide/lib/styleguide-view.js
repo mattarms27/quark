@@ -191,15 +191,15 @@ export default class StyleguideView {
             title="Icons"
           >
             <p>
-              Atom comes bundled with the Octicons. It lets you easily add icons
-              to your packages.
+              Quark comes bundled with the Octicons. It lets you easily add
+              icons to your packages.
             </p>
             <p>
               Currently version <code>4.4.0</code> is available. In addition
               some older icons from version <code>2.1.2</code> are still kept
               for backwards compatibility. Make sure to use the{' '}
               <code>icon icon-</code> prefix in front of an icon name. See the{' '}
-              <a href="http://flight-manual.atom.io/hacking-atom/sections/iconography/">
+              <a href="https://github.com/atom/flight-manual.atom.io/blob/master/content/hacking-atom/sections/iconography.md">
                 documentation
               </a>{' '}
               for more details.
@@ -826,7 +826,7 @@ export default class StyleguideView {
             name="panel"
             title="Panels"
           >
-            <p>A container attached to some side of the Atom UI.</p>
+            <p>A container attached to some side of the Quark UI.</p>
             {this.renderExampleHTML(dedent`
               <atom-panel>
                 Some content

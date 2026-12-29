@@ -1,18 +1,11 @@
 {
   "name": "language-mustache",
   "version": "0.14.5",
-  "description": "Mustache language support in Atom",
+  "description": "Mustache language support in Quark",
   "license": "MIT",
   "engines": {
     "atom": "*",
     "node": "*"
   },
-  "homepage": "http://atom.github.io/language-mustache",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/atom/language-mustache.git"
-  },
-  "bugs": {
-    "url": "https://github.com/atom/language-mustache/issues"
-  }
+  "repository": "https://github.com/mattarms27/quark"
 }

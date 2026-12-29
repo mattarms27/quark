@@ -1,14 +1,14 @@
 {
   "name": "language-rust-bundled",
   "version": "0.1.0",
-  "description": "Rust support for Atom",
+  "description": "Rust support for Quark",
   "keywords": [
     "language",
     "grammar",
     "rust"
   ],
   "main": "lib/main.js",
-  "repository": "https://github.com/atom/atom",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "dependencies": {
     "tree-sitter-rust": "catalog:"

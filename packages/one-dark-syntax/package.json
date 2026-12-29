@@ -8,7 +8,7 @@
     "blue",
     "syntax"
   ],
-  "repository": "https://github.com/atom/atom",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "engines": {
     "atom": ">0.50.0"

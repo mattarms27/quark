@@ -199,7 +199,7 @@
       { label: 'VERSION', enabled: false }
       { label: 'Check for &Updates…', command: 'application:check-for-updates' }
       { type: 'separator' }
-      { label: 'About Atom', command: 'application:about' }
+      { label: 'About Quark', command: 'application:about' }
       { type: 'separator' }
     ]
   }

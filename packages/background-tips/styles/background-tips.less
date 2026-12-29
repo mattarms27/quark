@@ -15,8 +15,18 @@ background-tips {
   overflow: hidden;
 
   .background-message {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     user-select: none;
     cursor: default;
+
+    .logo svg {
+      display: block;
+      width: 120px;
+      height: auto;
+      margin: 0 auto 24px;
+    }
 
     .message {
       padding: 0 @component-padding*3;

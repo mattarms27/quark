@@ -2,8 +2,8 @@
   "name": "styleguide",
   "main": "./lib/styleguide",
   "version": "0.49.12",
-  "description": "A visual styleguide of the Atom's UI components.",
-  "repository": "https://github.com/atom/styleguide",
+  "description": "A visual styleguide of the UI components of Quark.",
+  "repository": "https://github.com/mattarms27/quark",
   "license": "MIT",
   "dependencies": {
     "atom-select-list": "catalog:",

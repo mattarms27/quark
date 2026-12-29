@@ -100,6 +100,12 @@ describe('BackgroundTips', () => {
       advanceClock(backgroundTipsView.fadeDuration);
     });
 
+    it('shows the logo above it', () => {
+      expect(
+        backgroundTipsView.element.querySelector('.logo svg'),
+      ).not.toBeNull();
+    });
+
     it('has text in the message', () => {
       expect(backgroundTipsView.element.parentNode).toBeTruthy();
       expect(backgroundTipsView.message.textContent).toBeTruthy();

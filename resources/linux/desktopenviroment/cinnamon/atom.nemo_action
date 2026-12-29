@@ -1,7 +1,7 @@
 [Nemo Action]
 Active=true
-Name=Open in Atom
-Comment=Open in Atom
+Name=Open in Quark
+Comment=Open in Quark
 #%U is the current selected file, this will also work on current directory
 Exec=atom -n %U
 Icon-Name=atom

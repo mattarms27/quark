@@ -86,7 +86,7 @@ export default class UriHandlerPanel {
                 URI Handling
               </div>
               <div className="text icon icon-question">
-                These settings determine how Atom handles atom:// URIs.
+                These settings determine how Quark handles atom:// URIs.
               </div>
               <div className="section-body">
                 <div className="control-group">
@@ -184,9 +184,9 @@ export default class UriHandlerPanel {
 
   renderRegistrationDescription() {
     if (this.isDefaultProtocolClient) {
-      return 'Atom is already the default handler for atom:// URIs.';
+      return 'Quark is already the default handler for atom:// URIs.';
     } else if (isSupported()) {
-      return 'Register Atom as the default handler for atom:// URIs.';
+      return 'Register Quark as the default handler for atom:// URIs.';
     } else {
       return 'Registration as the default handler for atom:// URIs is only supported on Windows and macOS.';
     }

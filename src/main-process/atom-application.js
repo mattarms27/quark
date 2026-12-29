@@ -2034,8 +2034,8 @@ module.exports = class AtomApplication extends EventEmitter {
         type: 'warning',
         title: 'Restart required',
         message:
-          'You will need to restart Atom for this change to take effect.',
-        buttons: ['Restart Atom', 'Cancel'],
+          'You will need to restart Quark for this change to take effect.',
+        buttons: ['Restart Quark', 'Cancel'],
       },
     );
     if (result.response === 0) this.restart();

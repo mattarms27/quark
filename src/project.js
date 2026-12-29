@@ -356,7 +356,7 @@ module.exports = class Project extends Model {
       );
     } catch (e) {
       atom.notifications.addError(
-        "Please clear Atom's window state with: atom --clear-window-state",
+        "Please clear Quark's window state with: quark --clear-window-state",
       );
     }
   }

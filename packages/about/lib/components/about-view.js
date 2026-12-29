@@ -1,6 +1,6 @@
 const { Disposable } = require('atom');
 const etch = require('etch');
-const AtomLogo = require('./atom-logo');
+const QuarkLogo = require('./quark-logo');
 const EtchComponent = require('../etch-component');
 
 const $ = etch.dom;
@@ -57,7 +57,7 @@ module.exports = class AboutView extends EtchComponent {
         { className: 'about-container' },
         $.header(
           { className: 'about-header' },
-          $.a({ className: 'about-atom-io' }, $(AtomLogo)),
+          $(QuarkLogo),
           $.div(
             { className: 'about-header-info' },
             $.span(
@@ -143,17 +143,10 @@ module.exports = class AboutView extends EtchComponent {
       ),
 
       $.div(
-        { className: 'about-love group-start' },
-        $.span({ className: 'icon icon-code' }),
-        $.span({ className: 'inline' }, ' with '),
-        $.span({ className: 'icon icon-heart' }),
-        $.span({ className: 'inline' }, ' by '),
-        $.a({ className: 'icon icon-logo-github', href: 'https://github.com' }),
-      ),
-
-      $.div(
-        { className: 'about-credits group-item' },
-        $.span({ className: 'inline' }, 'And the awesome Atom Community'),
+        { className: 'about-credits group-start' },
+        'Quark is based on ',
+        $.a({ href: 'https://github.com/atom/atom' }, 'Atom'),
+        ' by GitHub and the awesome Atom community.',
       ),
     );
   }
