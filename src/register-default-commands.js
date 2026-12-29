@@ -74,6 +74,9 @@ module.exports = function ({
       'application:about'() {
         return ipcRenderer.send('command', 'application:about');
       },
+      'application:check-for-updates'() {
+        return ipcRenderer.send('command', 'application:check-for-updates');
+      },
       'application:show-preferences'() {
         return ipcRenderer.send('command', 'application:show-settings');
       },

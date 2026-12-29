@@ -197,6 +197,7 @@
     submenu: [
       { label: 'View &License', command: 'application:open-license' }
       { label: 'VERSION', enabled: false }
+      { label: 'Check for &Updates…', command: 'application:check-for-updates' }
       { type: 'separator' }
       { label: 'About Atom', command: 'application:about' }
       { type: 'separator' }

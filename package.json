@@ -11,6 +11,7 @@
   "bugs": {
     "url": "https://github.com/mattarms27/quark/issues"
   },
+  "updateUrl": "https://api.github.com/repos/mattarms27/quark/releases/latest",
   "license": "MIT",
   "packageManager": "pnpm@12.15.0",
   "electronVersion": "45.8.2",
