@@ -1,0 +1,7 @@
+'.updates-panel, .updates-panel button':
+  'tab': 'core:focus-next'
+  'shift-tab': 'core:focus-previous'
+
+'.updates-panel button':
+  'enter': 'native!'
+  'space': 'native!'

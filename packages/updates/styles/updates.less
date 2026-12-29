@@ -1,0 +1,83 @@
+@import "ui-variables";
+
+.updates-panel {
+  padding: 8px;
+  outline: none;
+
+  h1 {
+    margin: 0 0 8px;
+    color: @text-color-highlight;
+    font-size: 1.2em;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 16px;
+    line-height: 1.5;
+  }
+
+  progress {
+    display: block;
+    width: 100%;
+    margin: 16px 0 8px;
+  }
+}
+
+.updates-panel-details {
+  color: @text-color-subtle;
+  font-variant-numeric: tabular-nums;
+}
+
+.updates-panel-notes {
+  max-height: 40vh;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid @base-border-color;
+  border-radius: @component-border-radius;
+  background-color: @inset-panel-background-color;
+  line-height: 1.5;
+  user-select: text;
+  cursor: auto;
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 16px 0 8px;
+    color: @text-color-highlight;
+    font-size: 1em;
+    font-weight: 600;
+  }
+  p, ul, ol, pre {
+    margin: 0 0 8px;
+  }
+  ul, ol {
+    padding-left: 20px;
+  }
+  a {
+    color: @text-color-info;
+  }
+  > :first-child {
+    margin-top: 0;
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.updates-panel-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  // What leads on is at the end, and the way out of it at the start.
+  > :first-child {
+    margin-right: auto;
+  }
+  > :only-child {
+    margin: 0 0 0 auto;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid @text-color-info;
+    outline-offset: 1px;
+  }
+}
