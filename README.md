@@ -58,6 +58,32 @@ Run `pnpm install` first. A build takes a few minutes, needs an internet connect
 
 The app's name and version come from `package.json`, and its icons from `resources/app-icons/`.
 
+## Releasing a new version
+
+Quark looks for the [latest release](https://github.com/mattarms27/quark/releases/latest) of this repository each time it starts. If that is newer, it offers to install it. To release one:
+
+1. Change the `version` in `package.json`, for example to `2.1.0`, and commit it.
+2. Run the `assemble` command for each target. Besides the app, it makes the files for the release:
+
+   | File in `release/`               | Purpose                                                         |
+   | -------------------------------- | --------------------------------------------------------------- |
+   | `Quark-2.1.0-darwin-arm64.dmg`   | For people who install Quark for the first time on macOS        |
+   | `Quark-2.1.0-darwin-arm64.zip`   | What Quark downloads to update itself. **Don't rename it**      |
+   | `Quark-2.1.0-win32-x64.zip`      | Both of these on Windows                                        |
+
+3. Create a release with the version as its tag, and attach the files. Quark shows the notes to its users:
+
+   ```sh
+   gh release create v2.1.0 release/Quark-2.1.0-* --title "Quark 2.1.0" --notes "What is new"
+   ```
+
+- **A draft or pre-release** isn't offered to anyone. Use a draft if the files for some targets come later.
+- **Computers without a matching file** in the release aren't told about it at startup.
+- **The first install** on macOS has to be moved to the Applications folder. Quark can't replace itself in a disk image.
+- **An update is only installed** if it matches the checksum that GitHub has for the file, has a valid signature and starts on that computer. If Quark was signed with an Apple Developer ID, the update has to be from the same developer.
+
+The code for this is in `src/main-process/updates/` and `packages/updates/`.
+
 ## License
 
 [MIT](LICENSE.md). Quark is based on Atom, copyright GitHub Inc.

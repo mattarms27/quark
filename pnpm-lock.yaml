@@ -895,6 +895,9 @@ importers:
       tree-view:
         specifier: workspace:*
         version: link:packages/tree-view
+      updates:
+        specifier: workspace:*
+        version: link:packages/updates
       whitespace:
         specifier: workspace:*
         version: link:packages/whitespace
@@ -1598,6 +1601,15 @@ importers:
       underscore-plus:
         specifier: 'catalog:'
         version: 1.7.0
+
+  packages/updates:
+    dependencies:
+      dompurify:
+        specifier: 'catalog:'
+        version: 3.5.2
+      marked:
+        specifier: 'catalog:'
+        version: 18.4.4
 
   packages/whitespace: {}
 

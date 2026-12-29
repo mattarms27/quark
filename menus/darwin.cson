@@ -4,6 +4,7 @@
     submenu: [
       { label: 'About Quark', command: 'application:about' }
       { label: 'VERSION', enabled: false }
+      { label: 'Check for Updates…', command: 'application:check-for-updates' }
       { type: 'separator' }
       { label: 'Preferences…', command: 'application:show-settings' }
       { type: 'separator' }

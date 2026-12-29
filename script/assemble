@@ -9,6 +9,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { createAppFolder, run } = require('./lib/app-folder');
+const { createReleaseFiles } = require('./lib/release-files');
 const { electronVersion, productName, version } = require('../package.json');
 
 const root = path.resolve(__dirname, '..');
@@ -52,17 +53,28 @@ async function assemble(platform, arch) {
       asar: false,
     });
 
+    const bundle =
+      platform === 'darwin' ? path.join(output, `${productName}.app`) : output;
     if (platform === 'darwin') {
       onStep('Signing for use on this computer');
-      const bundle = path.join(output, `${productName}.app`);
       // Without a certificate. Macs with Apple silicon refuse to run an app whose
       // signature doesn't match, and packaging has changed it.
       run('codesign', ['--force', '--deep', '--sign', '-', bundle]);
       run('codesign', ['--verify', '--deep', '--strict', bundle]);
     }
 
+    onStep('Making the files for a release');
+    const files = createReleaseFiles(bundle, {
+      folder: path.join(root, 'release'),
+      version,
+      platform,
+      arch,
+    });
+
     onStep('Done');
-    console.log(path.relative(root, output));
+    for (const file of [bundle, ...files]) {
+      console.log(path.relative(root, file));
+    }
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true, maxRetries: 3 });
   }

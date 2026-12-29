@@ -5,6 +5,9 @@ const StorageFolder = require('../storage-folder');
 const Config = require('../config');
 const ConfigFile = require('../config-file');
 const FileRecoveryService = require('./file-recovery-service');
+const UpdateInstaller = require('./updates/update-installer');
+const UpdateManager = require('./updates/update-manager');
+const { getAppDirectory } = require('../atom-paths');
 const StartupTime = require('../startup-time');
 const ipcHelpers = require('../ipc-helpers');
 const {
@@ -14,6 +17,7 @@ const {
   clipboard,
   dialog,
   ipcMain,
+  net: electronNet,
   screen,
 } = require('electron');
 const { CompositeDisposable, Disposable } = require('event-kit');
@@ -252,12 +256,46 @@ module.exports = class AtomApplication extends EventEmitter {
 
     await socketServerPromise;
     this.setupDockMenu();
+    if (!options.test && !options.benchmark && !options.benchmarkTest) {
+      this.updateManager = this.createUpdateManager();
+      this.disposable.add(this.updateManager);
+    }
 
     const result = await this.launch(options);
+    // The windows don't have to wait for this.
+    if (this.updateManager) this.updateManager.start();
 
     StartupTime.addMarker('main-process:atom-application:initialize:end');
 
     return result;
+  }
+
+  createUpdateManager() {
+    const fetch = (url, options) => electronNet.fetch(url, options);
+    return new UpdateManager({
+      version: this.version,
+      url: require('../../package.json').updateUrl,
+      fetch,
+      storageFolder: this.storageFolder,
+      installer: new UpdateInstaller({
+        target: getAppDirectory(),
+        executablePath: process.execPath,
+        resourcesPath: process.resourcesPath,
+        folder: path.join(app.getPath('userData'), 'update'),
+        isPackaged: app.isPackaged,
+        fetch,
+      }),
+      getActiveWebContents: () => {
+        const window = this.focusedWindow() || this.getLastFocusedWindow();
+        return window && window.browserWindow.webContents;
+      },
+      // Resolves with whether the app quits, which the user can cancel.
+      quit: async () => {
+        app.quit();
+        await this.lastBeforeQuitPromise;
+        return this.quitting;
+      },
+    });
   }
 
   async destroy() {
@@ -544,6 +582,14 @@ module.exports = class AtomApplication extends EventEmitter {
     };
 
     this.on('application:quit', () => app.quit());
+    this.on('application:check-for-updates', () => {
+      if (!this.updateManager) return;
+      // The result is shown in a window.
+      if (this.getAllWindows().length === 0) {
+        this.emit('application:new-window');
+      }
+      this.updateManager.check({ isManual: true });
+    });
     this.on('application:new-window', () =>
       this.openPath(createOpenSettings({})),
     );
@@ -695,6 +741,12 @@ module.exports = class AtomApplication extends EventEmitter {
     this.disposable.add(
       ipcHelpers.on(app, 'will-quit', () => {
         this.killAllProcesses();
+        if (this.updateManager) {
+          this.updateManager.willQuit({
+            args: this.getRestartArguments(),
+            env: { ATOM_HOME: process.env.ATOM_HOME },
+          });
+        }
 
         return Promise.all([
           this.deleteSocketFile(),
@@ -1990,6 +2042,11 @@ module.exports = class AtomApplication extends EventEmitter {
   }
 
   restart() {
+    app.relaunch({ args: this.getRestartArguments() });
+    app.quit();
+  }
+
+  getRestartArguments() {
     const args = [];
     if (this.safeMode) args.push('--safe');
     if (this.logFile != null) args.push(`--log-file=${this.logFile}`);
@@ -1999,8 +2056,7 @@ module.exports = class AtomApplication extends EventEmitter {
       args.push('--dev');
       args.push(`--resource-path=${this.resourcePath}`);
     }
-    app.relaunch({ args });
-    app.quit();
+    return args;
   }
 
   disableZoomOnDisplayChange() {
