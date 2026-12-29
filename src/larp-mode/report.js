@@ -75,8 +75,7 @@ function summarize({ keys, startTime, endTime, characterCount, paths }) {
 // Returns a {HTMLCanvasElement} with everything about a session, which is both what
 // the user sees and what they can export.
 //
-// * `photos` An {Array} with an item for each frame of the film: an {Object} with an
-//   `image` and a `time`, or null.
+// * `photos` An {Array} with an image for each frame of the film, or null.
 // * `missingPhotoReason` A {String} to show in frames without a photo.
 function drawReport(session, photos, missingPhotoReason) {
   const canvas = document.createElement('canvas');
@@ -143,23 +142,12 @@ function drawFilm(context, top, photos, missingPhotoReason) {
     const center = left + FILM.frameWidth / 2;
     if (photo) {
       context.drawImage(
-        photo.image,
+        photo,
         left,
         frameTop,
         FILM.frameWidth,
         FILM.frameHeight,
       );
-      const time = `${Math.round(photo.time / 1000)}s`;
-      context.font = `600 13px ${MONOSPACE}`;
-      const width = context.measureText(time).width + 14;
-      const right = left + FILM.frameWidth - 8;
-      const labelTop = frameTop + FILM.frameHeight - 30;
-      context.fillStyle = 'rgba(0, 0, 0, 0.65)';
-      context.beginPath();
-      context.roundRect(right - width, labelTop, width, 22, 4);
-      context.fill();
-      context.fillStyle = '#ffffff';
-      context.fillText(time, right - width / 2, labelTop + 16);
     } else {
       context.fillStyle = '#2c2c31';
       context.fillRect(left, frameTop, FILM.frameWidth, FILM.frameHeight);

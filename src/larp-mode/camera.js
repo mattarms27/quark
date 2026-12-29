@@ -54,8 +54,8 @@ module.exports = class Camera {
   }
 
   takePhoto(index) {
-    const time = Date.now() - this.startTime;
-    if (this.isStopped || !this.video || time > DEADLINE) return;
+    if (this.isStopped || !this.video) return;
+    if (Date.now() - this.startTime > DEADLINE) return;
 
     const { videoWidth, videoHeight } = this.video;
     if (!videoWidth) return;
@@ -75,7 +75,7 @@ module.exports = class Camera {
         width,
         height,
       );
-    this.photos[index] = { image: canvas, time };
+    this.photos[index] = canvas;
   }
 
   // Turns the camera off and returns the photos, with null for the missing ones.
