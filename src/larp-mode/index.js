@@ -1,5 +1,6 @@
-// The easter egg behind `pnpm start --i-cant-code`: mash the keyboard, and the code of
-// the open file or project appears as if you were typing it. Nothing is ever saved.
+// The easter egg behind `--i-cant-code`, which works with `pnpm start` and the packaged
+// app: mash the keyboard, and the code of the open file or project appears as if you
+// were typing it. Nothing is ever saved.
 //
 // The main process starts it apart from other editors, with a temporary folder for its
 // state, see `larpMode` in `src/main-process/`.

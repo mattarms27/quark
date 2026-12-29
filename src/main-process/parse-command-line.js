@@ -212,8 +212,7 @@ module.exports = function parseCommandLine(processArgs) {
     devMode = true;
   }
 
-  // Only `pnpm start` has this.
-  const larpMode = Boolean(devMode && !test && args['i-cant-code']);
+  const larpMode = Boolean(!test && args['i-cant-code']);
 
   if (args['path-environment']) {
     // On Yosemite the $PATH is not inherited by the "open" command, so we have to
