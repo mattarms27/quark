@@ -52,7 +52,7 @@ catalog:
   fuzzaldrin: ^2.1.0
   fuzzaldrin-plus: ^0.6.0
   git-utils: 5.7.3
-  glob: ^15.0.0
+  glob: ^15.0.14
   globals: ^17.15.1
   grim: ^2.0.3
   hosted-git-info: ^10.1.1
