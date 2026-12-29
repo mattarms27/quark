@@ -263,7 +263,13 @@ module.exports = class AtomApplication extends EventEmitter {
 
     await socketServerPromise;
     this.setupDockMenu();
-    if (!options.test && !options.benchmark && !options.benchmarkTest) {
+    // In LARP mode, another Quark may be running, which an update would replace.
+    if (
+      !options.test &&
+      !options.benchmark &&
+      !options.benchmarkTest &&
+      !options.larpMode
+    ) {
       this.updateManager = this.createUpdateManager();
       this.disposable.add(this.updateManager);
     }

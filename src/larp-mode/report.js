@@ -212,7 +212,8 @@ function drawReport(session, film) {
 
   context.fillStyle = theme.subtleText;
   context.font = `12px ${theme.monospaceFont}`;
-  context.fillText('pnpm start --i-cant-code', MARGIN, height - 24);
+  const command = atom.inDevMode() ? 'pnpm start' : 'quark';
+  context.fillText(`${command} --i-cant-code`, MARGIN, height - 24);
   return canvas;
 }
 

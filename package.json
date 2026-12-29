@@ -1,7 +1,7 @@
 {
   "name": "quark",
   "productName": "Quark",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A hackable text editor for the 21st Century.",
   "main": "./src/main-process/main.js",
   "repository": {

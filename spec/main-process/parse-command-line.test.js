@@ -83,13 +83,14 @@ describe('parseCommandLine', () => {
   });
 
   describe('when --i-cant-code is passed', () => {
-    it('turns on LARP mode in development only', () => {
-      const args = parseCommandLine(['--dev', '--i-cant-code', '/some/path']);
+    it('turns on LARP mode, except for specs', () => {
+      const args = parseCommandLine(['/some/path', '--i-cant-code']);
       assert.isTrue(args.larpMode);
       assert.deepEqual(args.pathsToOpen, ['/some/path']);
 
-      assert.isFalse(parseCommandLine(['--i-cant-code']).larpMode);
-      assert.isFalse(parseCommandLine(['--dev']).larpMode);
+      assert.isTrue(parseCommandLine(['--dev', '--i-cant-code']).larpMode);
+      assert.isFalse(parseCommandLine(['--test', '--i-cant-code']).larpMode);
+      assert.isFalse(parseCommandLine([]).larpMode);
     });
   });
 
